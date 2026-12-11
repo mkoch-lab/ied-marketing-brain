@@ -1,0 +1,22 @@
+---
+type: module
+title: "Elementi di Storia della Comunicazione Sociale"
+lecturer: "Laura Bastianetto"
+created: 2026-12-11
+updated: 2026-12-11
+tags: [module, materia/comunicazione-sociale]
+---
+
+# Elementi di Storia della Comunicazione Sociale
+
+- **Docente:** Laura Bastianetto
+- **Filtro Graph View:** `tag:#materia/comunicazione-sociale`
+
+## Lezioni Allineate
+- [[aligned/comunicazione-sociale-lezione-2-con-slide|Elementi di Storia della Comunicazione Sociale · Lezione 2 (30.XI.2026)]]
+
+## Concetti Chiave
+- [[concepts/notizia-fonti-agenda-setting-e-framing|Notizia, fonti, agenda setting e framing effect]]
+- [[concepts/comunicato-stampa-5w-e-piramide-rovesciata|Comunicato stampa: funzioni, 5W e piramide rovesciata]]
+- [[concepts/stile-comunicato-stampa-e-virgolettato|Stile di scrittura, virgolettato, invio stampa ed errori]]
+- [[concepts/laboratorio-comunicato-25-novembre|Laboratorio pratico: comunicato stampa 25 novembre Roma Capitale]]

@@ -1,0 +1,10 @@
+.venv/
+.tools/
+__pycache__/
+*.pyc
+.DS_Store
+raw/audio/*.m4a
+raw/audio/*.mp3
+raw/audio/*.wav
+.obsidian/workspace.json
+raw/lectures/.segments/

@@ -1,0 +1,17 @@
+{
+  "useMarkdownLinks": false,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "raw/lectures",
+  "attachmentFolderPath": "raw/assets",
+  "strictLineBreaks": false,
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [
+    "scripts/",
+    "wiki/_templates/",
+    "slides-manifest\\.md$",
+    "slides-manifest\\.json$",
+    "^AGENTS\\.md$",
+    "^CLAUDE\\.md$",
+    "^README\\.md$"
+  ]
+}

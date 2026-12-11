@@ -1,0 +1,58 @@
+{
+  "collapse-filter": false,
+  "search": "-path:raw -file:index -file:log",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "tag:#materia/marketing",
+      "color": {
+        "a": 1,
+        "rgb": 14969866
+      }
+    },
+    {
+      "query": "tag:#materia/diritto",
+      "color": {
+        "a": 1,
+        "rgb": 8414370
+      }
+    },
+    {
+      "query": "tag:#materia/metodologia",
+      "color": {
+        "a": 1,
+        "rgb": 14245788
+      }
+    },
+    {
+      "query": "tag:#materia/comunicazione-sociale",
+      "color": {
+        "a": 1,
+        "rgb": 3708883
+      }
+    },
+    {
+      "query": "tag:#materia/orientamento",
+      "color": {
+        "a": 1,
+        "rgb": 3108717
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": true,
+  "textFadeMultiplier": -1,
+  "nodeSizeMultiplier": 1.15,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.45,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 220,
+  "scale": 0.5508644877011032,
+  "close": true
+}
