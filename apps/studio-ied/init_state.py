@@ -25,8 +25,16 @@ def build_initial_state() -> dict:
         },
         "priorities": [
             {
-                "id": "pr-met-1",
+                "id": "pr-com-1",
                 "order": 1,
+                "title": "Scrivere comunicato stampa verticale (25 novembre Roma Capitale)",
+                "subject": "comunicazione",
+                "done": False,
+                "notes": "Per lunedì 14 dic (Aula B1.5): scegliere settore e riviste di destinazione, scrivere su Word con oggetto mail in alto, titolo, dateline, lead 5W, 1° virgolettato assessora e contatti.",
+            },
+            {
+                "id": "pr-met-1",
+                "order": 2,
                 "title": "Trovare l’insight di 6 pubblicità",
                 "subject": "metodologia",
                 "done": False,
@@ -34,7 +42,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-1",
-                "order": 2,
+                "order": 3,
                 "title": "Ricerca per Tartaglia: «Stare tra le soglie» (indizi di fruizione e buchi di mercato)",
                 "subject": "marketing",
                 "done": False,
@@ -42,7 +50,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-2",
-                "order": 3,
+                "order": 4,
                 "title": "Migliorare l’app Mémoire de l’IED",
                 "subject": "generale",
                 "done": False,
@@ -50,7 +58,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-3",
-                "order": 4,
+                "order": 5,
                 "title": "Controllo sbobine con slide (in ordine cronologico)",
                 "subject": "generale",
                 "done": False,
@@ -58,7 +66,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-4",
-                "order": 5,
+                "order": 6,
                 "title": "Schematizzare «Dal cyborg al postumano»",
                 "subject": "marketing",
                 "done": False,
@@ -66,7 +74,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-5",
-                "order": 6,
+                "order": 7,
                 "title": "Preparare discorso su «Dal cyborg al postumano»",
                 "subject": "marketing",
                 "done": False,
@@ -443,6 +451,16 @@ def build_initial_state() -> dict:
         ],
         "deadlines": [
             {
+                "id": "dl-com-1",
+                "due_date": "2026-12-14",
+                "title": "Comunicato stampa verticale (25 novembre Roma Capitale)",
+                "subject": "comunicazione",
+                "scope": "individuale",
+                "priority": "alta",
+                "done": False,
+                "notes": "Lunedì 14 dic (Aula B1.5, prof.ssa Bastianetto): versione verticale del comunicato 25 novembre per riviste di settore (indicare settore e testate scelte, su Word con oggetto mail in alto, 5W nel lead, 1° virgolettato assessora e contatti). Versione classica solo per esercizio personale.",
+            },
+            {
                 "id": "dl-0",
                 "due_date": "2026-12-17",
                 "title": "Trovare l’insight di 6 pubblicità",
@@ -565,12 +583,12 @@ def build_initial_state() -> dict:
             ],
             "days": [
                 {"date": "2026-12-13", "week_id": "w1", "blocks": [
-                    {"id": "sp-1213-m", "slot": "Mattina (~3h)", "title": "Avvio ricerche «I Dimenticati» psichiatrici e atto notarile ’73", "subject": "generale", "done": False},
+                    {"id": "sp-1213-m", "slot": "Mattina (~3h)", "title": "Comunicato stampa verticale 25 novembre (scelta settore/riviste + stesura Word completa) + 1° report «I Dimenticati»", "subject": "comunicazione", "done": False},
                     {"id": "sp-1213-p", "slot": "Pomeriggio (~3h)", "title": "Caronia, «Dal cyborg al postumano» · pp. 1-25 (25 pp. · lettura + appunti)", "subject": "marketing", "done": False},
                 ]},
                 {"date": "2026-12-14", "week_id": "w1", "blocks": [
-                    {"id": "sp-1214-m", "slot": "Mattina (~3h)", "title": "Ricerche «I Dimenticati» (o insight 6 pubblicità se escono slide L2)", "subject": "generale", "done": False},
-                    {"id": "sp-1214-l", "slot": "Lezione 12:00-15:00", "title": "Lezione Comunicazione Sociale (Aula B1.5)", "subject": "comunicazione", "done": False},
+                    {"id": "sp-1214-m", "slot": "Mattina (~3h)", "title": "Rilettura finale comunicato verticale (check 5W, oggetto mail, testate) + ricerche «I Dimenticati»", "subject": "comunicazione", "done": False},
+                    {"id": "sp-1214-l", "slot": "Lezione 12:00-15:00", "title": "Lezione Comunicazione Sociale (Aula B1.5 · revisione comunicato verticale)", "subject": "comunicazione", "done": False},
                 ]},
                 {"date": "2026-12-15", "week_id": "w1", "blocks": [
                     {"id": "sp-1215-m", "slot": "Mattina (~3h)", "title": "Insight 6 pubblicità (se slide L2 su Moodle) oppure «I Dimenticati»", "subject": "metodologia", "done": False},
