@@ -122,3 +122,29 @@
 - Creati 4 hub di materia in `wiki/modules/` (`marketing-culturale`, `diritto-informazione`, `metodologia-progettuale`, `storia-comunicazione-sociale`) e collegato `project-work-tesi` alle 13 autopsie.
 - Create 20 note concetto in `wiki/concepts/` ancorate alle slide verificate delle 4 materie (`5` Marketing, `6` Diritto, `5` Metodologia, `4` Comunicazione Sociale).
 - Taggate tutte le note in `wiki/aligned/`, `wiki/case-studies/` e `wiki/entities/` con `materia/<slug>` e configurato `.obsidian/graph.json` (`5` gruppi colore, esclusione di `raw/`, `index` e `log`, `0` link rotti).
+
+## [2026-12-12] ingest-lezione | Marketing Culturale · Lezione 3 (11.XII.2026)
+- Estratte le `24` slide di `raw/assets/g03-deck-teorico.pdf` in `wiki/aligned/assets/g03-deck-teorico/` (`slides-manifest.md` / `.json`).
+- Trascritte e pulite in fedeltà letterale le 3 parti audio (`raw/lectures/marketing-lezione-3-parte-1.md`, `marketing-terza-lezione-seconda-parte.md`, `marketing-terza-lezione-parte-tre.md`) con patch chirurgiche sui termini di dominio e zero caratteri anomali.
+- Allineato `wiki/aligned/marketing-lezione-3-con-slide.md` (`24/24` slide, `99.8%` copertura lessicale, `0` lineette vietate) ed esportato in `wiki/aligned/marketing-lezione-3-con-slide.docx` (`bold=0`, `italic=0`, `non_tnr=0`, `bad_q=0`, `bad_dash=0`, `inline_shapes=24`).
+- Revisione editoriale completa in parallelo su tutti e 6 i blocchi (`100.3%-103.3%` fedeltà letterale, punteggiatura italiana completa, etichette dialogo `- **Docente:**`/`- **Studente:**` e rimozione refusi fonetici Whisper), ri-verificato `check_alignment.py` (`99.8%`, `VERIFICA SUPERATA`) e ri-esportato `marketing-lezione-3-con-slide.docx` (`794` paragrafi, `24` slide, `0` anomalie QA).
+- Aggiornata `.agents/skills/wiki-slide-align/SKILL.md`: resi obbligatori il promemoria `/compact` iniziale, il divieto assoluto di saltare frasi e la revisione integrale frase per frase in parallelo (`Model: "flash"`).
+- Aggiunte 3 note concetto in `wiki/concepts/` (`worlding-iperstizione-e-sympoiesis`, `combinatoria-oulipo-e-propaganda-game`, `versionamento-urna-e-banco-dei-libri`) e aggiornati `modules/marketing-culturale.md` e `index.md`.
+
+## [2026-12-12] align-accurate | Marketing Lezione 3 ri-trascritta da zero con whisper-large-v3-mlx
+- Aggiornato `scripts/transcribe.py` (`ACCURATE_MODEL = "mlx-community/whisper-large-v3-mlx"`, `import sys`) e ri-trascritte da zero tutte e 3 le registrazioni d'aula (`/Users/micol/Desktop/ IED/MARKETING/TERZA LEZIONE/REGISTRAZIONI/*.m4a`) con Silero VAD e `--slides-json`.
+- Eseguiti `clean_transcript.py --clean`, allineamento alle 24 slide (`build_aligned.py`), revisione integrale frase per frase in 6 blocchi paralleli (`scrivere-da-umano` + `humanizer`, zero tagli) e lettura diretta di verifica in [marketing-lezione-3-con-slide.md](wiki/aligned/marketing-lezione-3-con-slide.md).
+- Verifica `check_alignment.py`: `24/24` slide presenti, `38881/39134` parole parlate (`99.4%`), `0` lineette vietate (`STATO: VERIFICA SUPERATA`).
+- Esportato [marketing-lezione-3-con-slide.docx](wiki/aligned/marketing-lezione-3-con-slide.docx) (`793` paragrafi, `24` immagini slide, `bold=0`, `italic=0`, `non_tnr=0`, `straight_quotes=0`, `bad_dash=0`, `backticks=0`, `underline=556`, `ALL_DOCX_QA_CHECKS_PASSED`).
+
+## [2026-12-12] workspace | Create 5 finestre di dialogo Antigravity dedicate e fissate
+- Attivate e fissate (`pinned: true`) 5 chat separate collegate al Second Brain (`/Users/micol/.gemini/antigravity/scratch/ied-marketing-brain`):
+  1. `1. Sbobinature e Slide IED` (`aeaa269c-2b19-4f99-96ab-b88ac83836b6`)
+  2. `2. Ricerche Salute Mentale e Project Work` (`4ece0e2a-89a8-4e4e-ba6c-804f80a915d9`)
+  3. `3. Studio, Schemi e 4 Materie IED` (`3f2d02cc-8667-4762-a0eb-962c4088d4ad`)
+  4. `4. Libri del Corso e Banco dei Libri` (`822cf3b5-ecea-44fa-b262-9b058bf70118`)
+  5. `5. Gestione Second Brain, Obsidian e GitHub` (`01c554a8-5052-4437-a942-4d1c98d860dd`)
+
+## [2026-12-12] memory | Salvata memoria operativa condivisa (wiki/contesto-micol.md)
+- Creata [contesto-micol.md](wiki/contesto-micol.md) con il riepilogo compatto di tutte le regole Word/sbobinature, lezioni completate, 13 ricerche e 3 Word del Project Work, setup GitHub/Obsidian e ID delle 5 finestre di dialogo.
+- Collegata in [AGENTS.md](AGENTS.md), [index.md](wiki/index.md) e [project-work-tesi.md](wiki/modules/project-work-tesi.md) così tutte le nuove chat condividono subito decisioni e risultati senza caricare vecchi log.

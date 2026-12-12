@@ -3,7 +3,7 @@ type: module
 title: "Project Work, Brief & Tesi"
 lecturer: ""
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-12
 tags: [module, project-work, brief, salute-mentale, materia/marketing]
 ---
 
@@ -26,9 +26,21 @@ Usare la griglia autoptica a sei campi sui competitor/benchmark esistenti (ad es
 
 ## Mappa dei Contenuti
 ### Hub e Lezioni Collegate
+- [[contesto-micol|Memoria Operativa e Riepilogo Decisioni di Micol]]
 - [[modules/marketing-culturale]]
 - [[aligned/marketing-lezione-1-con-slide]]
 - [[aligned/marketing-lezione-2-con-slide]]
+- [[aligned/marketing-lezione-3-con-slide]]
+
+### Documenti Word Finali delle Ricerche (`wiki/case-studies/`)
+- `dossier-autopsia-13-organizzazioni.docx`: sintesi buchi di mercato sui 6 assi + tutte e 13 le autopsie complete.
+- `tabella-riassuntiva-13-organizzazioni-indesign.docx`: tabella comparativa completa pronta per InDesign.
+- `discorso-esposizione-3-associazioni.docx`: discorso orale 10–15 min (ADHD Italia ODV, Psichiatria Democratica, Croce Rossa 1520).
+
+### Prossime Tappe (da Lezione 3 · 11.XII.2026)
+- Contattare gli enti studiati con domande reali e puntuali entro la pausa natalizia.
+- **15 gennaio 2027:** sorteggio dei vincoli dall’Urna e restituzione da 5 min del primo libro del Banco dei Libri.
+- **7 maggio:** consegna e verifica su prototipo funzionante (`PW v1.0`).
 
 ### Casi Studio & Autopsie (13 Soggetti)
 - [[case-studies/autopsia-persone-in-mente-ets]]

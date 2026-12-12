@@ -12,6 +12,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import unicodedata
 from datetime import datetime
@@ -28,7 +29,7 @@ os.environ["PATH"] = f"{VENV_BIN}{os.pathsep}{os.environ.get('PATH', '')}"
 os.environ.setdefault("HF_HOME", str(HF_CACHE))
 
 DEFAULT_MODEL = "mlx-community/whisper-large-v3-turbo"
-ACCURATE_MODEL = "mlx-community/whisper-large-v3"
+ACCURATE_MODEL = "mlx-community/whisper-large-v3-mlx"
 BASE_MARKETING_PROMPT = (
     "Lezione del Master allo IED in italiano con termini di marketing, brand strategy, diritto e progettazione: "
     "brand positioning, brand identity, storytelling, tone of voice, target, insight, "
@@ -86,8 +87,10 @@ def build_initial_prompt(slides_json: Path | None) -> str:
 def preprocess_with_vad(audio_path: Path, tmp_dir: Path) -> tuple[Path, list[dict]]:
     """Usa ffmpeg + silero-vad per rimuovere silenzi morti lunghi senza alterare il parlato.
     Ritorna (percorso_wav_pulito, mapping_segmenti_vad)."""
+    import numpy as np
+    import scipy.io.wavfile as wavfile
     import torch
-    from silero_vad import get_speech_timestamps, load_silero_vad, read_audio
+    from silero_vad import get_speech_timestamps, load_silero_vad
 
     raw_wav = tmp_dir / "input_16k.wav"
     clean_wav = tmp_dir / "speech_vad.wav"
@@ -100,7 +103,8 @@ def preprocess_with_vad(audio_path: Path, tmp_dir: Path) -> tuple[Path, list[dic
         stderr=subprocess.DEVNULL,
     )
 
-    wav = read_audio(str(raw_wav), sampling_rate=16000)
+    _, pcm_in = wavfile.read(str(raw_wav))
+    wav = torch.from_numpy(pcm_in.astype(np.float32) / 32768.0)
     total_sec = len(wav) / 16000.0
     if total_sec < 20.0:
         return raw_wav, [{"orig_start": 0.0, "orig_end": total_sec, "vad_start": 0.0, "vad_end": total_sec}]

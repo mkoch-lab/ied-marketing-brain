@@ -15,6 +15,7 @@ tags: [module, materia/marketing]
 ## Lezioni Allineate
 - [[aligned/marketing-lezione-1-con-slide|Marketing Culturale · Lezione 1 (27.XI.2026)]]
 - [[aligned/marketing-lezione-2-con-slide|Marketing Culturale · Lezione 2 (04.XII.2026)]]
+- [[aligned/marketing-lezione-3-con-slide|Marketing Culturale · Lezione 3 (11.XII.2026)]]
 
 ## Concetti Chiave
 - [[concepts/accademia-aperta-e-sistema-xyz|Accademia aperta e Sistema X · Y · Z]]
@@ -22,6 +23,9 @@ tags: [module, materia/marketing]
 - [[concepts/tektologia-bogdanov-e-anello-debole|Tektologia di Bogdanov e anello debole]]
 - [[concepts/cinque-regimi-economici-e-patto-materiale|Cinque regimi economici e patto materiale]]
 - [[concepts/forma-giuridica-e-posture-istituzionali|Forma giuridica, posture istituzionali e autopsia]]
+- [[concepts/worlding-iperstizione-e-sympoiesis|Worlding, iperstizione e sympoiesis]]
+- [[concepts/combinatoria-oulipo-e-propaganda-game|Combinatoria, Oulipo e Propaganda Game]]
+- [[concepts/versionamento-urna-e-banco-dei-libri|Versionamento, Urna e Banco dei Libri]]
 
 ## Project Work e 13 Autopsie
 - [[modules/project-work-tesi|Brief Project Work · Diritti nella salute mentale]]

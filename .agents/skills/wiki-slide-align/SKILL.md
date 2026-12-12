@@ -14,7 +14,9 @@ Abbina ogni slide di un deck PDF o PPTX alla porzione esatta di trascrizione par
 
 ## Regole Fondamentali
 
-- **Fedeltà letterale assoluta al parlato (regola prioritaria):** riporta **tutto** il parlato reale parola per parola dall'audio, mantenendo formulazioni, ripetizioni naturali, esempi, citazioni, autori, titoli e scambi in aula così come pronunciati, **senza tagliare, parafrasare né aggiungere nulla** ("meglio che l'utente tolga dopo a mano ciò che non serve, piuttosto che tagliare o rielaborare").
+- **Promemoria `/compact` prima di iniziare:** quando l'utente chiede di sbobinare o allineare una nuova lezione, prima di avviare il lavoro ricordagli subito di lanciare `/compact` per alleggerire la chat e consumare meno token.
+- **Fedeltà letterale assoluta al parlato (regola prioritaria):** riporta **tutto** il parlato reale parola per parola dall'audio, mantenendo formulazioni, ripetizioni naturali, esempi, citazioni, autori, titoli e scambi in aula così come pronunciati, **senza tagliare, saltare, parafrasare né riassumere nessuna frase detta** (copertura attesa `~95-103%`, "meglio che l'utente tolga dopo a mano ciò che non serve, piuttosto che tagliare o rielaborare").
+- **Revisione editoriale integrale frase per frase (mai solo dizionario automatico):** non fermarti mai a script automatici basati su dizionario (`clean_transcript.py`), perché lasciano passare parole italiane reali ma sbagliate nel contesto e muri di testo senza punteggiatura. Prima di generare il Word, tutto il testo va riletto integralmente frase per frase in italiano pulito e scorrevole.
 - **Doppio livello di matching (lessicale e semantico):**
   - *Lessicale:* titoli di slide, frasi identiche, elenchi puntati, date, cifre, sigle, autori, case study e citazioni.
   - *Semantico:* spiegazioni orali, metafore, aneddoti o riformulazioni in cui il docente sviluppa il concetto sintetizzato nella slide senza leggerlo parola per parola.
@@ -45,8 +47,8 @@ Abbina ogni slide di un deck PDF o PPTX alla porzione esatta di trascrizione par
    - Leggi integralmente `slides-manifest.md` con `read_file`. Nel caso di file `.pptx`, esporta prima graficamente tutte le slide originali in PDF tramite Microsoft PowerPoint (oppure `soffice` se presente) così da estrarre con `extract_slides.py --render-mode all` immagini PNG identiche alle slide proiettate (senza ritrascrivere il testo della slide al posto della grafica).
    - Per tutte le slide segnalate come `Richiede ispezione visiva` (diagrammi, foto, annunci stampa, campagne o slide con poco testo estraibile), apri e guarda la corrispondente immagine PNG `slide-NN.png` con `read_file` in modo da cogliere anche gli elementi visivi citati a voce dal docente.
 
-3. **Pre-allineamento automatico a zero token (`preflight_align.py`) e rifinitura chirurgica:**
-   - Anziché leggere e riscrivere manualmente 50.000 caratteri di trascrizione dentro `write_file`, genera automaticamente lo scaffold completo in `wiki/aligned/<lezione-slug>-con-slide.md`:
+3. **Allineamento cronologico e revisione integrale frase per frase a basso consumo (`flash` in parallelo):**
+   - Genera lo scaffold iniziale con `preflight_align.py` (usando `--title`, `--subject`, `--date`, `--docente`, `--module`, `--assets-rel`) e verifica i confini reali di ogni slide in ordine cronologico:
      ```bash
      /Users/micol/.gemini/antigravity/scratch/ied-marketing-brain/.venv/bin/python \
        /Users/micol/.gemini/antigravity/scratch/ied-marketing-brain/.agents/skills/wiki-slide-align/scripts/preflight_align.py \
@@ -59,8 +61,8 @@ Abbina ogni slide di un deck PDF o PPTX alla porzione esatta di trascrizione par
        --date "GG mese AAAA" \
        --docente "Nome Docente"
      ```
-   - Controlla nel report stampato da `preflight_align.py` solo i confini di slide segnalati a bassa confidenza, usa `read_file` mirato (`StartLine`/`EndLine`) attorno a quei punti e sposta eventualmente i paragrafi con `edit_file` verificando eventuali slide visive/digressioni.
-   - Se una slide svela l'ortografia esatta di un nome proprio o termine tecnico che nella sbobina aveva `[passaggio poco chiaro]`, puoi chiarirlo nel file unito lasciando intatto l'originale in `raw/lectures/`.
+   - **Passaggio obbligatorio:** suddividi il testo allineato in blocchi da `~100-120` righe e fai eseguire in parallelo a subagenti leggeri (`Model: "flash"`) la **rilettura integrale frase per frase** di ogni blocco (con glossario della lezione), correggendo ogni errore fonetico di Whisper (anche su parole italiane esistenti ma insensate nel contesto), inserendo punteggiatura italiana completa, capoversi naturali e turni `- **Docente:**` / `- **Studente:**`, preservando al 100% intestazioni `## Slide N:` e `![Slide N](...)` e usando `[passaggio poco chiaro]` solo per brevi rumori davvero irrecuperabili.
+   - Riassembla i blocchi controllando che il conteggio parole di ogni blocco resti tra `88%` e `108%` dell'originale, poi esegui `check_alignment.py` ed `export_docx.py` con QA tipografica sul `.docx`.
 
 4. **Scrivi `wiki/aligned/<lezione-slug>-con-slide.md` (secondo il modello approvato dall'utente su Diritto Slide 1-12):**
    - Usa un'intestazione pulita stile dispensa universitaria (data, materia, numero lezione, docente), evitando nel `.docx` finale percorsi tecnici `raw/...` o righe di metadati `Trascrizione collegata (...)`.

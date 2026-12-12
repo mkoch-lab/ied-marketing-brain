@@ -14,24 +14,24 @@ Questa skill sostituisce la rilettura e riscrittura integrale manuale di trascri
 
 ## Regole Anti-Spreco Obbligatorie
 
+0. **Promemoria `/compact` prima di iniziare:**
+   - Appena l'utente chiede di sbobinare o allineare una nuova lezione, ricordagli di lanciare `/compact` prima di iniziare per tenere la chat leggera e consumare meno token.
 1. **Estrai le slide PRIMA di trascrivere (se disponibili):**
    - Se esistono le slide PDF/PPTX, esegui prima `extract_slides.py` per ottenere `slides-manifest.json`.
    - Passa `--slides-json "<percorso>/slides-manifest.json"` a `scripts/transcribe.py`: tutti i nomi propri, gli autori e i termini tecnici delle slide entrano automaticamente nel prompt iniziale di Whisper, tagliando alla radice le parole storpiate.
 2. **Silero VAD e output compatto attivi di default:**
    - Lascia attivo Silero VAD in `scripts/transcribe.py` (niente `--no-vad`): rimuove i silenzi morti d'aula prima di `mlx-whisper` (evita loop sul rumore e dimezza i tempi).
    - Lascia attivo `--compact-paragraphs` (default): salva in `.md` paragrafi scorrevoli senza ripetere 1.000+ timestamp `**[00:xx:xx]**` nel testo, conservando tutti i timestamp nel JSON sidecar `raw/lectures/.segments/<slug>.segments.json`.
-3. **MAI leggere o riscrivere tutto il file per correggerlo:**
-   - Esegui subito la pulizia deterministica a **zero token**:
+3. **Prima passata automatica + revisione integrale frase per frase con `flash` (`scrivere-da-umano` + `humanizer`):**
+   - Esegui prima la pulizia deterministica a **zero token** con `ied_glossary.json` e `--slides-json`:
      ```bash
      /Users/micol/.gemini/antigravity/scratch/ied-marketing-brain/.venv/bin/python \
        /Users/micol/.gemini/antigravity/scratch/ied-marketing-brain/scripts/clean_transcript.py \
        "raw/lectures/<slug>.md" \
        --slides-json "wiki/aligned/assets/<deck-slug>/slides-manifest.json" \
-       --clean \
-       --extract-suspects "/tmp/<slug>-suspects.json"
+       --clean
      ```
-   - Leggi **solo** `<slug>-suspects.json` (tipicamente poche decine di righe sospette invece di migliaia di righe intere).
-   - Scrivi **solo** una micro-patch JSON (`{"<numero_riga>": "<riga corretta>", ...}`) con le parole storpiate risolte, rispettando la fedeltà letterale assoluta, e applicala con `--apply-patch`.
+   - **NON fermarti mai alla sola lista `suspects.json`:** `clean_transcript.py` non rileva parole italiane reali ma sbagliate nel contesto (es. *"professione"* al posto di *"perfezione"*). Dopo `preflight_align.py`, suddividi il file in blocchi (`~100-120` righe) e fai rileggere ogni blocco integralmente frase per frase in parallelo a subagenti leggeri (`Model: "flash"`), applicando `scrivere-da-umano` e `humanizer`: italiano perfetto, punteggiatura completa, capoversi e turni `- **Docente:**`/`- **Studente:**`, **senza tagliare, saltare né riassumere nessuna frase detta** (copertura `88%-108%` per blocco).
 4. **Pre-allineamento automatico alle slide (`preflight_align.py`):**
    - Non generare `wiki/aligned/<slug>-con-slide.md` scrivendo 50.000 caratteri a mano con `write_file`.
    - Esegui `.agents/skills/wiki-slide-align/scripts/preflight_align.py` (usa `rapidfuzz` + programmazione dinamica su `slides-manifest.json` in `0` token), poi usa `read_file` mirato (`StartLine`/`EndLine`) e `edit_file` **solo** sui confini di transizione segnalati a bassa confidenza.

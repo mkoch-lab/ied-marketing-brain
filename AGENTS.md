@@ -6,6 +6,12 @@ Questo repository implementa il pattern **LLM Wiki** teorizzato da Andrej Karpat
 
 ---
 
+## 0. Memoria Operativa di Micol (`wiki/contesto-micol.md`)
+
+All'avvio di qualsiasi conversazione su questo Second Brain, leggi `wiki/contesto-micol.md` per avere subito tutte le preferenze personali di Micol (regole Word/Times New Roman, fedeltà letterale 100%, `--accurate`, promemoria `/compact`), lo stato delle lezioni già sbobinate, il riepilogo delle 13 ricerche sul Project Work e le 5 chat dedicate, senza dover rileggere vecchie conversazioni.
+
+---
+
 ## 1. Architettura a 3 Livelli
 
 1. **Livello 1 — `raw/` (Fonti Grezze, IMMUTABILE)**

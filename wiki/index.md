@@ -3,6 +3,7 @@
 > Punto di ingresso per l'agente AI e per la navigazione rapida. Ogni nuova pagina creata in `wiki/` deve comparire qui con una descrizione di una riga.
 
 ## Visione Generale
+- [[contesto-micol|Memoria Operativa e Riepilogo Decisioni di Micol]]: Regole Word/sbobinature, lezioni completate, risultati 13 ricerche e mappa delle 5 chat dedicate.
 - [[overview]]: Mappa evolutiva dei temi portanti, delle connessioni e degli obiettivi del Master in Marketing IED.
 - [[log]]: Registro cronologico append-only di tutte le operazioni (`ingest`, `query`, `lint`).
 
@@ -16,7 +17,7 @@ Per vedere in Obsidian il grafo isolato di una singola materia, apri la pagina h
 ---
 
 ## Moduli del Master (`modules/`)
-- [[modules/marketing-culturale]]: Hub di Marketing Culturale (Lezioni 1-2, concetti chiave, Project Work e 13 autopsie).
+- [[modules/marketing-culturale]]: Hub di Marketing Culturale (Lezioni 1-3, concetti chiave, Project Work e 13 autopsie).
 - [[modules/diritto-informazione]]: Hub di Diritto dell'Informazione (Lezione 1 e 6 concetti costituzionali/stampa/oblio/piattaforme).
 - [[modules/metodologia-progettuale]]: Hub di Metodologia Progettuale (Lezione 1 e 5 concetti di Brand Equity, semiotica, storytelling, attivismo).
 - [[modules/storia-comunicazione-sociale]]: Hub di Comunicazione Sociale (Lezione 2, notizia/framing e laboratorio comunicato stampa).
@@ -29,7 +30,7 @@ Per vedere in Obsidian il grafo isolato di una singola materia, apri la pagina h
 ---
 
 ## Concetti (`concepts/`)
-- **Marketing Culturale:** [[concepts/accademia-aperta-e-sistema-xyz]], [[concepts/egemonia-e-capitali-gramsci-bourdieu]], [[concepts/tektologia-bogdanov-e-anello-debole]], [[concepts/cinque-regimi-economici-e-patto-materiale]], [[concepts/forma-giuridica-e-posture-istituzionali]]
+- **Marketing Culturale:** [[concepts/accademia-aperta-e-sistema-xyz]], [[concepts/egemonia-e-capitali-gramsci-bourdieu]], [[concepts/tektologia-bogdanov-e-anello-debole]], [[concepts/cinque-regimi-economici-e-patto-materiale]], [[concepts/forma-giuridica-e-posture-istituzionali]], [[concepts/worlding-iperstizione-e-sympoiesis]], [[concepts/combinatoria-oulipo-e-propaganda-game]], [[concepts/versionamento-urna-e-banco-dei-libri]]
 - **Diritto dell'Informazione:** [[concepts/fondamento-costituzionale-art-15-e-21]], [[concepts/stampa-legge-47-1948-e-rettifica]], [[concepts/diffamazione-online-e-bilanciamento]], [[concepts/cronaca-critica-satira-decalogo]], [[concepts/riservatezza-e-diritto-all-oblio]], [[concepts/piattaforme-online-dsa-e-emfa]]
 - **Metodologia Progettuale:** [[concepts/brand-equity-e-reputazione]], [[concepts/brand-sistema-semiotico-e-polisemia]], [[concepts/storytelling-archetipi-e-cocreazione]], [[concepts/capitale-simbolico-e-produzione-culturale]], [[concepts/brand-activism-e-dissonanza-culturale]]
 - **Comunicazione Sociale:** [[concepts/notizia-fonti-agenda-setting-e-framing]], [[concepts/comunicato-stampa-5w-e-piramide-rovesciata]], [[concepts/stile-comunicato-stampa-e-virgolettato]], [[concepts/laboratorio-comunicato-25-novembre]]
@@ -83,6 +84,7 @@ Per vedere in Obsidian il grafo isolato di una singola materia, apri la pagina h
 ## Slide Allineate (`aligned/`)
 - [[aligned/marketing-lezione-1-con-slide]]: Marketing Lezione 1 (L'Accademia aperta e il cantiere, Strategia-Design-Tecnologia, retroazione, Gramsci e avvio gruppi), tutte le 26 slide di `g01-deck-teorico.pdf` abbinate a `mia-marketing-1-parte.md` e `marketing-1-seconda-parte.md` (nota: slide 10-24 assenti dall'audio mattutino registrato).
 - [[aligned/marketing-lezione-2-con-slide]]: Marketing Lezione 2 (Tektologia delle organizzazioni, sostenibilità economica, forme giuridiche, casi territoriali e Second Brain), tutte le 25 slide di `G02_deck_teorico.pdf` abbinate alle tre parti integrali di sbobina.
+- [[aligned/marketing-lezione-3-con-slide]]: Marketing Lezione 3 (Restituzioni autopsie, demo Second Brain/GitHub, Banco dei Libri, worldbuilding, 5 operazioni di Goodman, iperstizione, sympoiesis, combinatoria e Propaganda Game), tutte le 24 slide di `G03_deck_teorico.pdf` abbinate alle tre parti integrali di sbobina.
 - [[aligned/metodologia-lezione-1-con-slide]]: Metodologia Progettuale Lezione 1 (Introduzione alla Brand Communication), tutte le 54 slide di `master-introduzione-alla-brand-strategy-1.pdf` più i 4 link video di `introduzione-alla-brand-communication-link.pptx` abbinati alle due parti di sbobina (disponibile anche diviso in [[aligned/metodologia-lezione-1-parte-1-con-slide|Parte 1 (Slide 1-27)]] e [[aligned/metodologia-lezione-1-parte-2-con-slide|Parte 2 (Slide 28-54)]]).
 - [[aligned/diritto-dellinformazione-lezione-1-con-slide]]: Diritto dell'Informazione Lezione 1 (Fondamento costituzionale, artt. 15 e 21 Cost., stampa, diffamazione e scriminanti), tutte le 64 slide di `diritto-lezione-1-slide.pptx` abbinate alle due parti di sbobina (con slide 39-43 rinviate a voce alla lezione successiva).
 - [[aligned/comunicazione-sociale-lezione-2-con-slide]]: Comunicazione Sociale Lezione 2 (Il comunicato stampa ed esercitazione Roma Capitale 25 novembre), tutte le 5 pagine di appunti/schede di `elementi-di-storia-della-comunicazione-sociale.pdf` abbinate alle due parti di sbobina.
