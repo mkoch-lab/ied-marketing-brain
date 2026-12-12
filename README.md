@@ -2,7 +2,7 @@
 
 > **App Web / PWA «Mémoire de l’IED» (Demo interattiva live):** https://mkoch-lab.github.io/ied-marketing-brain/
 >
-> App mobile e desktop nata da questo Second Brain a `0` token LLM a runtime, con calendario IED sincronizzato via Cineca, presenze, sbobinature, libri con doppia spunta (comprato/schematizzato), consegne, piano di studio giorno per giorno e mappa a 7 variabili visive.
+> App mobile e desktop nata da questo Second Brain a `0` token LLM a runtime, con calendario IED sincronizzato via Cineca, presenze, sbobinature, libri con doppia spunta (comprato/schematizzato), consegne e piano di studio giorno per giorno.
 
 Questo workspace è un **Second Brain** costruito secondo l'architettura **LLM Wiki** teorizzata da Andrej Karpathy, progettato per accompagnarti durante tutto il Master in Marketing allo IED.
 
