@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Genera la demo statica pubblica di Mémoire de l’IED in /docs per GitHub Pages."""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+import shutil
+from pathlib import Path
+
+from init_state import STATE_PATH, ensure_state
+from server import WIKI_DIR, list_concepts
+
+APP_DIR = Path(__file__).resolve().parent
+WEB_DIR = APP_DIR / "web"
+BRAIN_DIR = APP_DIR.parent.parent
+DOCS_DIR = BRAIN_DIR / "docs"
+
+STATIC_FILES = [
+    "styles.css",
+    "app.js",
+    "icon.svg",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
+]
+
+
+def extract_preview(rel_path: str, max_chars: int = 700) -> str:
+    if not rel_path:
+        return ""
+    target = (WIKI_DIR / rel_path.lstrip("/")).resolve()
+    if not target.is_relative_to(WIKI_DIR) or not target.is_file():
+        return ""
+    raw = target.read_text(encoding="utf-8")
+    body = raw
+    if raw.startswith("---"):
+        parts = raw.split("---", 2)
+        if len(parts) >= 3:
+            body = parts[2].lstrip()
+    clean_lines: list[str] = []
+    for ln in body.splitlines():
+        s = ln.strip()
+        if s.startswith("![") or not s:
+            continue
+        clean_lines.append(re.sub(r"^#+\s*", "", s))
+    preview = "\n".join(clean_lines)[:max_chars].strip()
+    if len("\n".join(clean_lines)) > max_chars:
+        preview += "..."
+    return preview
+
+
+def build_demo() -> Path:
+    ensure_state()
+    state = copy.deepcopy(json.loads(STATE_PATH.read_text(encoding="utf-8")))
+
+    # Sanitizza dati privati/personali
+    state["quick_notes"] = []
+    state["notifications"] = []
+    cfg = state.get("config") or {}
+    for secret_key in (
+        "ied_ical_url",
+        "moodle_user",
+        "moodle_courses",
+        "moodle_items_count",
+        "moodle_connected",
+        "last_moodle_sync",
+    ):
+        cfg.pop(secret_key, None)
+    state["config"] = cfg
+
+    # Aggiunge brevi anteprime sicure alle lezioni
+    for lesson in state.get("lessons", []):
+        dp = lesson.get("doc_path") or ""
+        if dp:
+            prev = extract_preview(dp, max_chars=700)
+            if prev:
+                lesson["demo_preview"] = prev
+
+    # Aggiunge i concetti ripuliti
+    concepts = list_concepts()
+    state["concepts"] = concepts
+
+    # Ricostruisce /docs da zero in modo pulito
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
+    for name in STATIC_FILES:
+        src = WEB_DIR / name
+        if src.is_file():
+            shutil.copy2(src, DOCS_DIR / name)
+
+    # Manifest relativo per GitHub Pages (/ied-marketing-brain/)
+    manifest = json.loads((WEB_DIR / "manifest.json").read_text(encoding="utf-8"))
+    manifest["start_url"] = "./"
+    manifest["scope"] = "./"
+    for ico in manifest.get("icons", []):
+        if isinstance(ico.get("src"), str) and ico["src"].startswith("/"):
+            ico["src"] = "." + ico["src"]
+    (DOCS_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # index.html relativo + flag MEMOIRE_DEMO_MODE
+    html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+    for asset in ('manifest.json', 'icon.svg', 'apple-touch-icon.png', 'styles.css', 'app.js'):
+        html = html.replace(f'/{asset}', f'./{asset}')
+    html = html.replace('Pronta · 0 token', 'Demo interattiva · 0 token')
+    html = html.replace(
+        '<script src="./app.js"></script>',
+        '<script>window.MEMOIRE_DEMO_MODE = true;</script>\n  <script src="./app.js"></script>',
+    )
+    (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
+
+    (DOCS_DIR / "demo-state.json").write_text(
+        json.dumps(state, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return DOCS_DIR
+
+
+if __name__ == "__main__":
+    out = build_demo()
+    print(f"Demo generata in: {out}")

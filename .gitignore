@@ -8,3 +8,5 @@ raw/audio/*.mp3
 raw/audio/*.wav
 .obsidian/workspace.json
 raw/lectures/.segments/
+apps/studio-ied/data/.moodle_secret.json
+apps/studio-ied/data/moodle_snapshot.json

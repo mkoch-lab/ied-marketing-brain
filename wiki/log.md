@@ -148,3 +148,25 @@
 ## [2026-12-12] memory | Salvata memoria operativa condivisa (wiki/contesto-micol.md)
 - Creata [contesto-micol.md](wiki/contesto-micol.md) con il riepilogo compatto di tutte le regole Word/sbobinature, lezioni completate, 13 ricerche e 3 Word del Project Work, setup GitHub/Obsidian e ID delle 5 finestre di dialogo.
 - Collegata in [AGENTS.md](AGENTS.md), [index.md](wiki/index.md) e [project-work-tesi.md](wiki/modules/project-work-tesi.md) così tutte le nuove chat condividono subito decisioni e risultati senza caricare vecchi log.
+
+## [2026-12-12] app1 | Creata e avviata App 1 «Studio IED» (PWA per iPhone 16 + Mac)
+- Creata in [apps/studio-ied/](apps/studio-ied/) la PWA installabile su iPhone 16 e Mac (`0` token LLM a runtime, file pesanti sul Mac):
+  - `init_state.py` + `data/state.json`: `5` materie (coi colori IED), `8` lezioni/sbobine con priorità e spunte, `8` libri iniziali con stato *Schematizzato*, `9` voci calendario + calcolo `%` presenze, `4` consegne in ordine cronologico crescente, Centro Novità Moodle/IED, Note al volo e `23` concetti `wiki/concepts/` per ripasso.
+  - `server.py` (`ThreadingHTTPServer` Python stdlib porta `8765`) con API `/api/state`, `/api/quick-note` (salva anche in `wiki/queries/note-al-volo.md`), `/api/doc` (protetto contro path traversal) e `/api/network-info`.
+  - `web/` (`index.html`, `styles.css`, `app.js`, `manifest.json`, `sw.js`, icone SVG/PNG): 5 tab, filtro materie, Mappa SVG a 7 variabili visive, reader mobile e modale setup iPhone 16.
+- Verificati tutti gli endpoint HTTP live su `127.0.0.1:8765` (`200 OK` su asset e API, `403` path traversal guard, `LIVE_HTTP_CHECKS_PASSED`).
+
+## [2026-12-12] app1-v2 | Aggiornata a «Mémoire de l’IED» v2 con dati 100% reali e sync Cineca iCal
+- Rinominata l’app in **Mémoire de l’IED**, aggiunta barra fissa chiara a 6 funzioni (`Home`, `Orario`, `Sbobine`, `Libri`, `Consegne`, `Programma`) + barra materie sticky e griglia Home 2×3 cliccabile (`Prossima lezione`, `Sbobine`, `Presenze`, `Consegne`, `Libri`, `Programma`).
+- Collegato il feed ufficiale iCal Cineca (`ied.prod.up.cineca.it`) con `POST /api/sync-calendar` per importare le lezioni reali fino al 2027 e notificare solo in caso di cambi orario/aula o nuovi caricamenti.
+- Segnate `100%` presenze su tutte le lezioni svolte fino al 12 dicembre; inserita la consegna `2026-12-17` (*Trovare l’insight di 6 pubblicità*), il libro reale *Dal cyborg al postumano* (Antonio Caronia), le `5` priorità spuntabili di Micol, sbobine ordinate cronologicamente ed estratti i programmi ufficiali dai PDF IED per Marketing, Diritto e Comunicazione Sociale.
+
+## [2026-12-12] app1-v2.1 | Aggiornamento v2.1: 18 libri reali a 2 flag, Orario Prossime/Passate, Sbobine e sezione Pazze
+- Aggiornato `apps/studio-ied/init_state.py` e migrato `apps/studio-ied/data/state.json` preservando le `129` lezioni Cineca e le spunte esistenti: inseriti `18` libri reali (`12` Marketing di cui `5` obbligatori + `7` consigliati, `3` Metodologia, `3` Diritto) senza alcun PDF in app, con flag indipendenti `comprato` e `schematizzato`.
+- Aggiornate `deadlines` (`4` voci senza sigle PW: *Trovare l’insight di 6 pubblicità*, *Schematizzare e raccontare «Dal cyborg al postumano» (5 min)*, *Domande scomode e sorteggio dall’Urna*, *Esame finale Marketing*) e aggiunta la sezione leggera `pazze` (*Contatti enti* + scopo aggiornabile del gruppo).
+- Aggiornata UI PWA (`web/index.html`, `web/styles.css`, `web/app.js`, `web/sw.js` -> `memoire-ied-v2.1`): filtro `Prossime` (default) / `Passate · Presenze` / `Tutte` in Orario, gerarchia Sbobine con titolo `Materia · Lezione N · Data` e sottotitolo argomento, due caselle flag indipendenti su Libri (`Comprato` / `Schematizzato`), filtri libri e pulsante `Pazze` in topbar + banner Home.
+
+## [2026-12-12] app1-v2.5 | Piacere, raggruppamento Libri, pulizia Pazze e Piano di studio (13 dic - 10 gen)
+- Aggiunta categoria `Piacere` in Libri (Falcinelli *Critica portatile al visual design*, Pirella *Il copywriter. Mestiere d’arte*), rimossi i 2 titoli extra di Diritto (lasciando solo Sica & Zeno-Zencovich) e raggruppati tutti i `18` libri per materia.
+- Semplificata la sezione `Pazze` lasciando solo *Contattare gli enti* senza evidenziazione rosa (accento `#0f766e`).
+- Sostituita la modale `Ripasso` con la nuova vista interattiva **Piano di studio** (`29` giorni dal `2026-12-13` al `2027-01-10`, `3` camminate da ~1h + `3h` mattina + `3h` primo pomeriggio, `25` dicembre libero, blocchi spuntabili e tasto `+ Blocco`), aggiornata la Priorità #1 alla ricerca per Tartaglia *«Stare tra le soglie»* e aggiornato il Service Worker a `memoire-ied-v2.5`.

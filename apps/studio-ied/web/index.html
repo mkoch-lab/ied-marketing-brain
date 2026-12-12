@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#18181B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mémoire IED" />
+  <title>Mémoire de l’IED</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">Mémoire de l’IED</h1>
+          <p class="brand-sub" id="save-status">Pronta · 0 token</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn pazze-btn" id="btn-open-pazze" type="button">Pazze</button>
+        <button class="icon-btn" id="btn-open-map" type="button">Mappa</button>
+        <button class="icon-btn" id="btn-open-piano" type="button">Piano</button>
+        <button class="icon-btn" id="btn-open-sync" type="button">
+          Avvisi <span class="notif-dot hidden" id="notif-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="sticky-subjects">
+      <div class="filter-bar" id="subject-filter-bar" aria-label="Filtra per materia"></div>
+    </div>
+
+    <main class="main-content" id="main-content"></main>
+
+    <button class="fab" id="btn-quick-note" type="button" aria-label="Nota al volo">+ Nota</button>
+
+    <nav class="tabbar" aria-label="Funzioni principali">
+      <button class="tab-btn active" data-tab="home" type="button">
+        <span class="tab-ico">⌂</span>
+        <span>Home</span>
+      </button>
+      <button class="tab-btn" data-tab="calendario" type="button">
+        <span class="tab-ico">◷</span>
+        <span>Orario</span>
+      </button>
+      <button class="tab-btn" data-tab="sbobine" type="button">
+        <span class="tab-ico">✎</span>
+        <span>Sbobine</span>
+      </button>
+      <button class="tab-btn" data-tab="libri" type="button">
+        <span class="tab-ico">▤</span>
+        <span>Libri</span>
+      </button>
+      <button class="tab-btn" data-tab="consegne" type="button">
+        <span class="tab-ico">⚑</span>
+        <span>Consegne</span>
+      </button>
+      <button class="tab-btn" data-tab="programma" type="button">
+        <span class="tab-ico">☑</span>
+        <span>Programma</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Dettaglio</h2>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Chiudi">Chiudi</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
