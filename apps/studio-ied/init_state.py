@@ -25,8 +25,16 @@ def build_initial_state() -> dict:
         },
         "priorities": [
             {
-                "id": "pr-1",
+                "id": "pr-met-1",
                 "order": 1,
+                "title": "Trovare l’insight di 6 pubblicità",
+                "subject": "metodologia",
+                "done": False,
+                "notes": "Consegna di giovedì 17 dicembre (Aula B0.4), appena escono le slide L2 su Moodle.",
+            },
+            {
+                "id": "pr-1",
+                "order": 2,
                 "title": "Ricerca per Tartaglia: «Stare tra le soglie» (indizi di fruizione e buchi di mercato)",
                 "subject": "marketing",
                 "done": False,
@@ -34,7 +42,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-2",
-                "order": 2,
+                "order": 3,
                 "title": "Migliorare l’app Mémoire de l’IED",
                 "subject": "generale",
                 "done": False,
@@ -42,7 +50,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-3",
-                "order": 3,
+                "order": 4,
                 "title": "Controllo sbobine con slide (in ordine cronologico)",
                 "subject": "generale",
                 "done": False,
@@ -50,7 +58,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-4",
-                "order": 4,
+                "order": 5,
                 "title": "Schematizzare «Dal cyborg al postumano»",
                 "subject": "marketing",
                 "done": False,
@@ -58,7 +66,7 @@ def build_initial_state() -> dict:
             },
             {
                 "id": "pr-5",
-                "order": 5,
+                "order": 6,
                 "title": "Preparare discorso su «Dal cyborg al postumano»",
                 "subject": "marketing",
                 "done": False,
