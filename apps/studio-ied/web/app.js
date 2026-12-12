@@ -295,7 +295,7 @@ function renderHome(main) {
 
   const unseenNotifs = (appState.notifications || []).filter((n) => !n.seen);
 
-  let priorities = (appState.priorities || []).filter((p) => subjectFilter === "all" || p.subject === subjectFilter || p.subject === "generale");
+  let priorities = (appState.priorities || []).filter((p) => subjectFilter === "all" || p.subject === subjectFilter);
   if (onlyTodoPriorities) priorities = priorities.filter((p) => !p.done);
   priorities = [...priorities].sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)) || (a.order || 99) - (b.order || 99));
 
@@ -372,7 +372,9 @@ function renderHome(main) {
       </button>
     </div>
 
-    <button class="pazze-banner" data-go="pazze" type="button">
+    ${
+      subjectFilter === "all" || subjectFilter === "marketing"
+        ? `<button class="pazze-banner" data-go="pazze" type="button">
       <div>
         <div class="tile-kicker" style="color:#0f766e">Pazze · Gruppo</div>
         <div style="font-size:14px; font-weight:800; color:var(--ink); margin-top:2px">
@@ -380,7 +382,9 @@ function renderHome(main) {
         </div>
       </div>
       <span class="badge">Apri →</span>
-    </button>
+    </button>`
+        : ""
+    }
 
     <div class="section-head">
       <h2 class="section-title">Priorità di studio (${priorities.filter((p) => !p.done).length} aperte)</h2>
@@ -411,7 +415,7 @@ function renderHome(main) {
       </div>`;
             })
             .join("")
-        : `<div class="empty-state">Tutte le priorità risultano completate!</div>`
+        : `<div class="empty-state">${subjectFilter === "all" ? "Tutte le priorità risultano completate!" : "Nessuna priorità aperta per questa materia. Usa «+ Priorità» per aggiungerne una."}</div>`
     }
 
     ${
@@ -1132,9 +1136,9 @@ async function openDocReader(relPath) {
   openModal(data.title || "Documento", `<div class="doc-reader">${esc(data.content)}</div>`);
 }
 
-function subjectOptionsHtml() {
+function subjectOptionsHtml(defaultKey = subjectFilter) {
   return Object.entries(appState.subjects || {})
-    .map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)}</option>`)
+    .map(([k, v]) => `<option value="${esc(k)}"${k === defaultKey ? " selected" : ""}>${esc(v.label)}</option>`)
     .join("");
 }
 
@@ -1480,10 +1484,12 @@ function renderPianoBody(main, switcherHtml = "") {
   let totalBlocks = 0;
   let doneBlocks = 0;
   allDays.forEach((d) => {
-    (d.blocks || []).forEach((b) => {
-      totalBlocks += 1;
-      if (b.done) doneBlocks += 1;
-    });
+    (d.blocks || [])
+      .filter((b) => subjectFilter === "all" || b.subject === subjectFilter)
+      .forEach((b) => {
+        totalBlocks += 1;
+        if (b.done) doneBlocks += 1;
+      });
   });
   const pct = totalBlocks ? Math.round((doneBlocks / totalBlocks) * 100) : 0;
 
