@@ -74,6 +74,47 @@ def get_bonjour_host() -> str:
     return f"{host.lower()}.local"
 
 
+def _strip_md(line: str) -> str:
+    """Rimuove formattazione Markdown grezza per ottenere testo pulito e leggibile."""
+    cleaned = re.sub(r"^\s*[-*•]\s+", "", line.strip())
+    cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cleaned)
+    cleaned = cleaned.replace("**", "").replace("__", "").replace("`", "").replace("*", "")
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _clean_concept_summary(body: str, max_chars: int = 360) -> str:
+    """Estrae una sintesi leggibile senza mai troncare le parole a metà."""
+    clean_lines: list[str] = []
+    for ln in body.splitlines():
+        raw = ln.strip()
+        if not raw or raw.startswith("#") or raw.startswith("!") or raw == "---":
+            continue
+        stripped = _strip_md(raw)
+        if stripped:
+            clean_lines.append(stripped)
+
+    if not clean_lines:
+        return ""
+
+    first = clean_lines[0]
+    text = f"{first} {clean_lines[1]}" if first.endswith(":") and len(clean_lines) > 1 else first
+    if len(text) <= max_chars:
+        return text
+
+    window = text[:max_chars]
+    best_period = window.rfind(". ")
+    best_semi = window.rfind("; ")
+    if best_period >= 100 and best_period >= best_semi:
+        return window[: best_period + 1].strip()
+    if best_semi >= 100:
+        return window[:best_semi].strip() + "."
+
+    last_space = window.rfind(" ")
+    trimmed = window[:last_space] if last_space > 0 else window
+    trimmed = trimmed.rstrip(" ,;:-(")
+    return trimmed + "…"
+
+
 def parse_concept_metadata(path: Path) -> dict:
     """Estrae titolo, materia e anteprima di una nota concetto in wiki/concepts/."""
     text = path.read_text(encoding="utf-8")
@@ -101,12 +142,7 @@ def parse_concept_metadata(path: Path) -> dict:
     if m_h1:
         title = m_h1.group(1).strip()
 
-    plain_lines = [
-        ln.strip()
-        for ln in body.splitlines()
-        if ln.strip() and not ln.strip().startswith("#") and not ln.strip().startswith("!")
-    ]
-    summary = " ".join(plain_lines[:3])[:260]
+    summary = _clean_concept_summary(body)
     return {
         "id": f"con-{path.stem}",
         "slug": path.stem,

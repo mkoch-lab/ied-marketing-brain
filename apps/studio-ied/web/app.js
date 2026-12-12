@@ -11,6 +11,8 @@ let calendarView = "upcoming";
 let bookFilter = "all";
 let planFilter = "upcoming";
 let programmaView = "piano";
+let mapSubjectFilter = "all";
+let mapTypeFilter = "all";
 
 function esc(str) {
   return String(str ?? "")
@@ -1392,77 +1394,234 @@ function openAddTopicModal(subjectKey) {
   };
 }
 
-function openVisualMapModal() {
-  const subjects = ["marketing", "diritto", "metodologia", "comunicazione"];
-  const width = 660;
-  const colW = width / subjects.length;
-  const nodes = [];
+function renderMapGlyphSvg(type, color, done, prio, svgSize = 32) {
+  const half = svgSize / 2;
+  const scale = svgSize / 32;
+  const baseSize = prio === "alta" ? 12 : prio === "media" ? 9.5 : 8;
+  const size = +(baseSize * scale).toFixed(2);
+  const fill = done ? color : "#ffffff";
+  const dash = done ? "" : 'stroke-dasharray="3 2"';
+  const sw = +(2.4 * scale).toFixed(2);
+  let shape = `<circle cx="${half}" cy="${half}" r="${size}" fill="${fill}" stroke="${color}" stroke-width="${sw}" ${dash} />`;
+  if (type === "book") {
+    shape = `<rect x="${+(half - size).toFixed(2)}" y="${+(half - size).toFixed(2)}" width="${+(size * 2).toFixed(2)}" height="${+(size * 2).toFixed(2)}" rx="${+(3 * scale).toFixed(2)}" fill="${fill}" stroke="${color}" stroke-width="${sw}" ${dash} />`;
+  } else if (type === "concept") {
+    shape = `<polygon points="${half},${+(half - size).toFixed(2)} ${+(half + size).toFixed(2)},${half} ${half},${+(half + size).toFixed(2)} ${+(half - size).toFixed(2)},${half}" fill="${fill}" stroke="${color}" stroke-width="${+(2.2 * scale).toFixed(2)}" ${dash} />`;
+  } else if (type === "deadline") {
+    shape = `<polygon points="${half},${+(half - size).toFixed(2)} ${+(half + size).toFixed(2)},${+(half + size).toFixed(2)} ${+(half - size).toFixed(2)},${+(half + size).toFixed(2)}" fill="${fill}" stroke="${color}" stroke-width="${sw}" ${dash} />`;
+  }
+  return `<svg viewBox="0 0 ${svgSize} ${svgSize}" width="${svgSize}" height="${svgSize}" aria-hidden="true">${shape}</svg>`;
+}
 
-  subjects.forEach((sk, si) => {
-    const cx = colW * si + colW / 2;
-    const s = subjectOf(sk);
-    let y = 64;
-    const addNode = (type, label, done, prio, docPath) => {
-      nodes.push({ cx, y, color: s.color, type, label, done, prio: prio || "media", docPath });
-      y += 40;
-    };
-    (appState.lessons || []).filter((l) => l.subject === sk).forEach((l) => addNode("lesson", `L${l.number}: ${l.title}`, l.aligned && l.studied, l.priority, l.doc_path));
-    (appState.books || []).filter((b) => b.subject === sk).forEach((b) => addNode("book", b.title, b.schematizzato, b.priority, b.doc_path));
-    (appState.deadlines || []).filter((d) => d.subject === sk).forEach((d) => addNode("deadline", d.title, d.done, d.priority, ""));
-    (appState.concepts || []).filter((c) => c.subject === sk).slice(0, 6).forEach((c) => addNode("concept", c.title, true, "media", c.doc_path));
+function openVisualMapModal() {
+  mapSubjectFilter = ["marketing", "diritto", "metodologia", "comunicazione"].includes(subjectFilter) ? subjectFilter : "all";
+  mapTypeFilter = "all";
+  renderVisualMapModal();
+}
+
+function renderVisualMapModal() {
+  const allSubjects = ["marketing", "diritto", "metodologia", "comunicazione"];
+  const catRank = { obbligatorio: 0, consigliato: 1, piacere: 2 };
+  const visibleSubjects = mapSubjectFilter === "all" ? allSubjects : [mapSubjectFilter];
+
+  const nodesBySubject = {};
+  const interactiveNodes = [];
+
+  visibleSubjects.forEach((sk) => {
+    const items = [];
+    const lessons = [...(appState.lessons || [])]
+      .filter((l) => l.subject === sk)
+      .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || (a.number || 0) - (b.number || 0));
+    lessons.forEach((l) => {
+      const done = Boolean(l.aligned && l.studied);
+      items.push({
+        type: "lesson",
+        title: l.title,
+        meta: (l.number ? `Lezione ${l.number}` : "Extra") + (l.date ? ` · ${formatDateShort(l.date)}` : ""),
+        done,
+        statusText: done ? "Controllata ✓" : l.aligned ? "Sbobinata" : "Da completare",
+        prio: l.priority || "media",
+        sub: l.notes || "",
+        docPath: l.doc_path || "",
+      });
+    });
+
+    const deadlines = [...(appState.deadlines || [])]
+      .filter((d) => d.subject === sk)
+      .sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+    deadlines.forEach((d) => {
+      const done = Boolean(d.done);
+      items.push({
+        type: "deadline",
+        title: d.title,
+        meta: `Consegna${d.due_date ? ` · ${formatDateShort(d.due_date)}` : ""}`,
+        done,
+        statusText: done ? "Fatta ✓" : "Da fare",
+        prio: d.priority || "alta",
+        sub: d.notes || "",
+        docPath: "",
+      });
+    });
+
+    const books = [...(appState.books || [])]
+      .filter((b) => b.subject === sk)
+      .sort(
+        (a, b) =>
+          (catRank[bookCategoryOf(a)] ?? 9) - (catRank[bookCategoryOf(b)] ?? 9) ||
+          (a.title || "").localeCompare(b.title || "", "it")
+      );
+    books.forEach((b) => {
+      const done = Boolean(b.schematizzato);
+      const catLabel = b.source_type || (bookCategoryOf(b) === "obbligatorio" ? "Obbligatorio" : "Consigliato");
+      items.push({
+        type: "book",
+        title: b.title,
+        meta: `Libro · ${catLabel}`,
+        done,
+        statusText: `${b.comprato ? "Comprato" : "Da comprare"} · ${done ? "Schematizzato ✓" : "Da schematizzare"}`,
+        prio: b.priority || "media",
+        sub: [b.author, b.notes].filter(Boolean).join(" · "),
+        docPath: b.doc_path || "",
+      });
+    });
+
+    const concepts = [...(appState.concepts || [])]
+      .filter((c) => c.subject === sk)
+      .sort((a, b) => (a.title || "").localeCompare(b.title || "", "it"));
+    concepts.forEach((c) => {
+      items.push({
+        type: "concept",
+        title: c.title,
+        meta: "Concetto · Second Brain",
+        done: true,
+        statusText: "Scheda pronta",
+        prio: "media",
+        sub: c.summary || "",
+        docPath: c.doc_path || "",
+      });
+    });
+
+    nodesBySubject[sk] = mapTypeFilter === "all" ? items : items.filter((n) => n.type === mapTypeFilter);
   });
 
-  const maxY = Math.max(260, ...nodes.map((n) => n.y + 40));
-  const shapesSvg = nodes
-    .map((n, idx) => {
-      const size = n.prio === "alta" ? 13 : n.prio === "media" ? 10 : 8;
-      const fill = n.done ? n.color : "#ffffff";
-      const dash = n.done ? "" : 'stroke-dasharray="3 2"';
-      let shape = `<circle cx="${n.cx}" cy="${n.y}" r="${size}" fill="${fill}" stroke="${n.color}" stroke-width="2.5" ${dash} />`;
-      if (n.type === "book") {
-        shape = `<rect x="${n.cx - size}" y="${n.y - size}" width="${size * 2}" height="${size * 2}" rx="3" fill="${fill}" stroke="${n.color}" stroke-width="2.5" ${dash} />`;
-      } else if (n.type === "concept") {
-        shape = `<polygon points="${n.cx},${n.y - size} ${n.cx + size},${n.y} ${n.cx},${n.y + size} ${n.cx - size},${n.y}" fill="${fill}" stroke="${n.color}" stroke-width="2.2" ${dash} />`;
-      } else if (n.type === "deadline") {
-        shape = `<polygon points="${n.cx},${n.y - size} ${n.cx + size},${n.y + size} ${n.cx - size},${n.y + size}" fill="${fill}" stroke="${n.color}" stroke-width="2.5" ${dash} />`;
-      }
-      return `<g class="map-node" data-nidx="${idx}" style="cursor:pointer">
-        ${shape}
-        <text x="${n.cx}" y="${n.y + size + 13}" text-anchor="middle" font-size="10" fill="#27272a">${esc(n.label.slice(0, 18))}</text>
-      </g>`;
-    })
-    .join("");
+  const legendItems = [
+    [renderMapGlyphSvg("lesson", "#18181b", true, "media", 18), "Lezione"],
+    [renderMapGlyphSvg("book", "#18181b", true, "media", 18), "Libro"],
+    [renderMapGlyphSvg("concept", "#18181b", true, "media", 18), "Concetto"],
+    [renderMapGlyphSvg("deadline", "#18181b", true, "media", 18), "Consegna"],
+    [renderMapGlyphSvg("lesson", "#15803d", true, "media", 18), "Fatto (pieno)"],
+    [renderMapGlyphSvg("lesson", "#b45309", false, "media", 18), "Da fare (tratteggiato)"],
+    [renderMapGlyphSvg("lesson", "#dc2626", true, "alta", 18), "Urgente (grande)"],
+  ];
 
-  const headersSvg = subjects
-    .map((sk, si) => {
-      const cx = colW * si + colW / 2;
+  const subjectChipDefs = [
+    ["all", "Tutte"],
+    ["marketing", "Marketing"],
+    ["diritto", "Diritto"],
+    ["metodologia", "Metodologia"],
+    ["comunicazione", "Comunicazione"],
+  ];
+
+  const typeChipDefs = [
+    ["all", "Tutti"],
+    ["lesson", "Lezioni"],
+    ["deadline", "Consegne"],
+    ["book", "Libri"],
+    ["concept", "Concetti"],
+  ];
+
+  const colsHtml = visibleSubjects
+    .map((sk) => {
       const s = subjectOf(sk);
-      return `<text x="${cx}" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="${s.color}">${esc(s.label.split(" ")[0])}</text>`;
+      const list = nodesBySubject[sk] || [];
+      const nodesHtml = list.length
+        ? list
+            .map((n) => {
+              const idx = interactiveNodes.length;
+              interactiveNodes.push(n);
+              return `
+          <button class="vmap-node" data-nidx="${idx}" type="button">
+            <span class="vmap-glyph">${renderMapGlyphSvg(n.type, s.color, n.done, n.prio, 32)}</span>
+            <span class="vmap-body">
+              <span class="vmap-meta-row">
+                <span class="vmap-meta">${esc(n.meta)}</span>
+                <span class="vmap-status ${n.done ? "ok" : ""}">${esc(n.statusText)}</span>
+                ${n.docPath ? `<span class="vmap-open">Apri →</span>` : ""}
+              </span>
+              <div class="vmap-title">${esc(n.title)}</div>
+              ${n.sub ? `<div class="vmap-sub">${esc(n.sub)}</div>` : ""}
+            </span>
+          </button>`;
+            })
+            .join("")
+        : `<div class="empty-state">Nessun elemento in questa vista.</div>`;
+
+      return `
+      <section class="vmap-col" style="--subj-color:${esc(s.color)}">
+        <div class="vmap-col-head">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="chip-dot" style="background:${esc(s.color)}"></span>
+            <strong>${esc(s.label)}</strong>
+          </div>
+          <span class="badge">${list.length}</span>
+        </div>
+        <div class="vmap-list">
+          ${nodesHtml}
+        </div>
+      </section>`;
     })
     .join("");
 
   openModal(
     "Mappa 7 Variabili Visive",
     `
-    <div class="badge-row">
-      <span class="badge">Colore = Materia</span>
-      <span class="badge">Cerchio = Lezione</span>
-      <span class="badge">Quadrato = Libro</span>
-      <span class="badge">Rombo = Concetto</span>
-      <span class="badge">Triangolo = Consegna</span>
-      <span class="badge">Pieno = Fatto / Tratteggiato = Da fare</span>
+    <div class="vmap-legend">
+      ${legendItems
+        .map(([svg, txt]) => `<span class="vmap-legend-item">${svg}<span>${esc(txt)}</span></span>`)
+        .join("")}
     </div>
-    <div class="svg-map-wrap">
-      <svg width="${width}" height="${maxY}" viewBox="0 0 ${width} ${maxY}">
-        ${headersSvg}
-        ${shapesSvg}
-      </svg>
+    <div class="seg-bar" aria-label="Filtra materia nella mappa">
+      ${subjectChipDefs
+        .map(
+          ([k, label]) =>
+            `<button class="seg-btn ${mapSubjectFilter === k ? "active" : ""}" data-mapsubj="${esc(k)}" type="button">${esc(label)}</button>`
+        )
+        .join("")}
+    </div>
+    <div class="seg-bar" aria-label="Filtra tipo nella mappa">
+      ${typeChipDefs
+        .map(
+          ([k, label]) =>
+            `<button class="seg-btn ${mapTypeFilter === k ? "active" : ""}" data-maptype="${esc(k)}" type="button">${esc(label)}</button>`
+        )
+        .join("")}
+    </div>
+    <div class="vmap-grid ${visibleSubjects.length === 1 ? "single-col" : ""}">
+      ${colsHtml}
     </div>`
   );
-  document.querySelectorAll(".map-node").forEach((el) => {
+
+  document.querySelectorAll("[data-mapsubj]").forEach((btn) => {
+    btn.onclick = () => {
+      mapSubjectFilter = btn.dataset.mapsubj;
+      renderVisualMapModal();
+    };
+  });
+  document.querySelectorAll("[data-maptype]").forEach((btn) => {
+    btn.onclick = () => {
+      mapTypeFilter = btn.dataset.maptype;
+      renderVisualMapModal();
+    };
+  });
+  document.querySelectorAll(".vmap-node").forEach((el) => {
     el.onclick = () => {
-      const node = nodes[Number(el.dataset.nidx)];
-      if (node && node.docPath) openDocReader(node.docPath);
+      const node = interactiveNodes[Number(el.dataset.nidx)];
+      if (!node) return;
+      if (node.docPath) {
+        openDocReader(node.docPath);
+      } else {
+        el.classList.toggle("expanded");
+      }
     };
   });
 }

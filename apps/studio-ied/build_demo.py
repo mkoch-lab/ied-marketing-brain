@@ -45,10 +45,14 @@ def extract_preview(rel_path: str, max_chars: int = 700) -> str:
         if s.startswith("![") or not s:
             continue
         clean_lines.append(re.sub(r"^#+\s*", "", s))
-    preview = "\n".join(clean_lines)[:max_chars].strip()
-    if len("\n".join(clean_lines)) > max_chars:
-        preview += "..."
-    return preview
+    full_text = "\n".join(clean_lines).strip()
+    if len(full_text) <= max_chars:
+        return full_text
+    chunk = full_text[:max_chars]
+    split_at = max(chunk.rfind("\n"), chunk.rfind(" "))
+    if split_at > max_chars // 2:
+        chunk = chunk[:split_at]
+    return chunk.rstrip(" ,;:-(") + "…"
 
 
 def build_demo() -> Path:
