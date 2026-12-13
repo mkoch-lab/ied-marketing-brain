@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>pz · Archivio I Dimenticati</title>
+  <meta name="theme-color" content="#EFFF00" />
+  <meta name="apple-mobile-web-app-title" content="pz" />
+  <link rel="manifest" href="./manifest.json?v=4" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand-row">
+        <div class="pz-mark" aria-hidden="true">pz</div>
+        <div>
+          <div class="eyebrow">Archivio Condiviso · pz (AES-256)</div>
+          <h1>Archivio I Dimenticati</h1>
+          <p class="subtitle" id="archive-stats">Dal Manifesto di Psichiatria Democratica (1973) a oggi: Leggi vs Realtà</p>
+        </div>
+      </div>
+      <div class="header-actions" id="header-actions">
+        <button class="btn" id="btn-share-sync" type="button">⇄ Condividi</button>
+        <button class="btn" id="btn-add-law" type="button">+ Legge / Emendamento</button>
+        <button class="btn primary" id="btn-add-case" type="button">+ Caso</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Sezioni archivio">
+      <button class="nav-tab active" data-tab="timeline" type="button">Legge vs Realtà (1973-Oggi)</button>
+      <button class="nav-tab" data-tab="cases" type="button">I Dimenticati</button>
+      <button class="nav-tab" data-tab="notes" type="button">Appunti</button>
+      <button class="nav-tab" data-tab="act73" type="button">Atto Notarile ’73</button>
+      <button class="nav-tab" data-tab="reports" type="button">Report delle 07:00</button>
+    </nav>
+
+    <main id="main-view" class="main"></main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-title">Dettaglio</h2>
+        <button class="btn" id="modal-close" type="button">Chiudi</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>window.PZ_CLOUD_MODE = true;</script>
+  <script src="./app.js?v=12"></script>
+</body>
+</html>
