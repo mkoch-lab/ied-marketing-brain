@@ -11,7 +11,8 @@ let calendarView = "upcoming";
 let bookFilter = "all";
 let planFilter = "upcoming";
 let programmaView = "piano";
-let fattoFilter = "all";
+let memoireCategory = "all";
+let memoireOutcomeFilter = "all";
 
 function esc(str) {
   return String(str ?? "")
@@ -258,8 +259,8 @@ function syncNavActiveState() {
   });
   const pazzeBtn = document.getElementById("btn-open-pazze");
   if (pazzeBtn) pazzeBtn.classList.toggle("active", currentTab === "pazze");
-  const fattoBtn = document.getElementById("btn-open-fatto");
-  if (fattoBtn) fattoBtn.classList.toggle("active", currentTab === "fatto");
+  const memBtn = document.getElementById("btn-open-memoire");
+  if (memBtn) memBtn.classList.toggle("active", currentTab === "memoire");
   const pianoBtn = document.getElementById("btn-open-piano");
   if (pianoBtn) pianoBtn.classList.toggle("active", currentTab === "piano" || (currentTab === "programma" && programmaView === "piano"));
 }
@@ -275,7 +276,7 @@ function renderAll() {
   else if (currentTab === "sbobine") renderSbobine(main);
   else if (currentTab === "libri") renderLibri(main);
   else if (currentTab === "consegne") renderConsegne(main);
-  else if (currentTab === "fatto") renderFatto(main);
+  else if (currentTab === "memoire") renderMemoire(main);
   else if (currentTab === "programma") renderProgramma(main);
   else if (currentTab === "pazze") renderPazze(main);
   else if (currentTab === "piano") renderProgramma(main);
@@ -476,7 +477,8 @@ function renderHome(main) {
       const item = (appState.priorities || []).find((x) => x.id === btn.dataset.prioDone);
       if (item) {
         item.done = !item.done;
-        persistState();
+        if (item.done && !item.completed_at) item.completed_at = todayIso();
+        persistState(item.done ? "Archiviata in Mémoire ✓" : "Salvato sul Mac");
       }
     };
   });
@@ -655,7 +657,10 @@ function renderSbobine(main) {
       const l = appState.lessons.find((x) => x.id === id);
       if (l) {
         l[field] = !l[field];
-        persistState();
+        if (field === "studied" && l.studied && !l.completed_at) {
+          l.completed_at = todayIso();
+        }
+        persistState(field === "studied" && l.studied ? "Sbobina salvata in Mémoire ✓" : "Salvato sul Mac");
       }
     };
   });
@@ -819,7 +824,10 @@ function renderLibri(main) {
       const b = appState.books.find((x) => x.id === btn.dataset.bshem);
       if (b) {
         b.schematizzato = !Boolean(b.schematizzato);
-        persistState();
+        if (b.schematizzato && !b.completed_at) {
+          b.completed_at = todayIso();
+        }
+        persistState(b.schematizzato ? "Libro salvato in Mémoire ✓" : "Salvato sul Mac");
       }
     };
   });
@@ -828,8 +836,13 @@ function renderLibri(main) {
   });
 }
 
-const OUTCOME_LABELS = { bene: "Bene ✓", cosi_cosi: "Così così", male: "Male" };
-const OUTCOME_BADGE_CLASS = { bene: "ok", cosi_cosi: "media", male: "alta" };
+const OUTCOME_LABELS = { bene: "Bene ✓", medio: "Medio", male: "Male" };
+const OUTCOME_BADGE_CLASS = { bene: "ok", medio: "media", male: "alta" };
+
+function normalizeOutcome(val) {
+  if (val === "cosi_cosi") return "medio";
+  return val || "";
+}
 
 function renderConsegne(main) {
   const scopedAll = (appState.deadlines || []).filter((d) => subjectFilter === "all" || d.subject === subjectFilter);
@@ -872,8 +885,8 @@ function renderConsegne(main) {
     }
     ${
       doneCount
-        ? `<button class="fatto-banner" id="btn-go-fatto" type="button">
-            <span>Vedi ${doneCount} ${doneCount === 1 ? "consegna archiviata" : "consegne archiviate"} in <strong>Fatto</strong></span>
+        ? `<button class="fatto-banner" id="btn-go-memoire" type="button">
+            <span>Vedi ${doneCount} ${doneCount === 1 ? "consegna archiviata" : "consegne archiviate"} in <strong>Mémoire</strong></span>
             <span class="badge ok">Apri →</span>
           </button>`
         : ""
@@ -881,94 +894,246 @@ function renderConsegne(main) {
   `;
 
   document.getElementById("btn-add-dl").onclick = openAddDeadlineModal;
-  const goFatto = document.getElementById("btn-go-fatto");
-  if (goFatto) goFatto.onclick = () => switchTab("fatto");
+  const goMem = document.getElementById("btn-go-memoire");
+  if (goMem) goMem.onclick = () => {
+    memoireCategory = "consegne";
+    switchTab("memoire");
+  };
   main.querySelectorAll("[data-dl]").forEach((btn) => {
     btn.onclick = () => {
       const d = appState.deadlines.find((x) => x.id === btn.dataset.dl);
       if (d) {
         d.done = true;
         d.completed_at = d.completed_at || todayIso();
-        d.outcome = d.outcome || "";
+        d.outcome = normalizeOutcome(d.outcome);
         d.outcome_notes = d.outcome_notes || "";
-        persistState("Spostata in Fatto ✓");
+        persistState("Spostata in Mémoire ✓");
       }
     };
   });
 }
 
-function renderFatto(main) {
-  const baseDone = (appState.deadlines || []).filter(
-    (d) => (subjectFilter === "all" || d.subject === subjectFilter) && d.done
-  );
-  const cntBene = baseDone.filter((d) => d.outcome === "bene").length;
-  const cntCosi = baseDone.filter((d) => d.outcome === "cosi_cosi").length;
-  const cntMale = baseDone.filter((d) => d.outcome === "male").length;
-  const cntUnrated = baseDone.filter((d) => !d.outcome).length;
+function renderMemoire(main) {
+  const matchSubj = (sk) => subjectFilter === "all" || sk === subjectFilter;
 
-  let rows = baseDone;
-  if (fattoFilter === "bene") rows = baseDone.filter((d) => d.outcome === "bene");
-  else if (fattoFilter === "cosi_cosi") rows = baseDone.filter((d) => d.outcome === "cosi_cosi");
-  else if (fattoFilter === "male") rows = baseDone.filter((d) => d.outcome === "male");
-  else if (fattoFilter === "unrated") rows = baseDone.filter((d) => !d.outcome);
+  const doneDeadlines = (appState.deadlines || []).filter((d) => matchSubj(d.subject) && d.done);
+  const doneLessons = (appState.lessons || []).filter((l) => matchSubj(l.subject) && l.studied);
+  const doneBooks = (appState.books || []).filter((b) => matchSubj(b.subject) && b.schematizzato);
+  const donePrio = (appState.priorities || []).filter((p) => matchSubj(p.subject) && p.done);
+  const donePazze =
+    subjectFilter === "all" || subjectFilter === "marketing"
+      ? ((appState.pazze && appState.pazze.items) || []).filter((x) => x.done)
+      : [];
 
-  rows = [...rows].sort((a, b) =>
-    (b.completed_at || b.due_date || "").localeCompare(a.completed_at || a.due_date || "")
-  );
+  const doneTasks = [...donePrio, ...donePazze];
+  const totalAll = doneDeadlines.length + doneLessons.length + doneBooks.length + doneTasks.length;
 
-  main.innerHTML = `
-    <div class="section-head">
-      <h2 class="section-title">Consegne fatte (${rows.length})</h2>
-      <button class="btn-small primary" id="btn-add-fatto" type="button">+ Già fatta</button>
-    </div>
-    <div class="seg-bar" aria-label="Filtra esito consegne">
-      <button class="seg-btn ${fattoFilter === "all" ? "active" : ""}" data-fflt="all" type="button">Tutte (${baseDone.length})</button>
-      <button class="seg-btn ${fattoFilter === "bene" ? "active" : ""}" data-fflt="bene" type="button">Bene (${cntBene})</button>
-      <button class="seg-btn ${fattoFilter === "cosi_cosi" ? "active" : ""}" data-fflt="cosi_cosi" type="button">Così così (${cntCosi})</button>
-      <button class="seg-btn ${fattoFilter === "male" ? "active" : ""}" data-fflt="male" type="button">Male (${cntMale})</button>
-      <button class="seg-btn ${fattoFilter === "unrated" ? "active" : ""}" data-fflt="unrated" type="button">Da valutare (${cntUnrated})</button>
-    </div>
-    ${
-      rows.length
-        ? rows
-            .map((d) => {
-              const s = subjectOf(d.subject);
-              const out = d.outcome || "";
-              const outLabel = OUTCOME_LABELS[out] || "";
-              const outCls = OUTCOME_BADGE_CLASS[out] || "";
-              return `
+  const entries = [];
+  doneDeadlines.forEach((d) => {
+    entries.push({
+      kind: "consegne",
+      item: d,
+      sortDate: d.completed_at || d.due_date || "",
+    });
+  });
+  doneLessons.forEach((l) => {
+    entries.push({
+      kind: "sbobine",
+      item: l,
+      sortDate: l.completed_at || l.date || "",
+    });
+  });
+  doneBooks.forEach((b) => {
+    entries.push({
+      kind: "libri",
+      item: b,
+      sortDate: b.completed_at || "",
+    });
+  });
+  donePrio.forEach((p) => {
+    entries.push({
+      kind: "compiti",
+      subKind: "prio",
+      item: p,
+      sortDate: p.completed_at || "",
+    });
+  });
+  donePazze.forEach((pz) => {
+    entries.push({
+      kind: "compiti",
+      subKind: "pazze",
+      item: pz,
+      sortDate: pz.completed_at || pz.due_date || "",
+    });
+  });
+
+  let rows = memoireCategory === "all" ? entries : entries.filter((e) => e.kind === memoireCategory);
+  if (memoireCategory === "consegne" && memoireOutcomeFilter !== "all") {
+    rows = rows.filter((e) => {
+      const out = normalizeOutcome(e.item.outcome);
+      return memoireOutcomeFilter === "unrated" ? !out : out === memoireOutcomeFilter;
+    });
+  }
+  rows = [...rows].sort((a, b) => (b.sortDate || "").localeCompare(a.sortDate || ""));
+
+  const cntBene = doneDeadlines.filter((d) => normalizeOutcome(d.outcome) === "bene").length;
+  const cntMedio = doneDeadlines.filter((d) => normalizeOutcome(d.outcome) === "medio").length;
+  const cntMale = doneDeadlines.filter((d) => normalizeOutcome(d.outcome) === "male").length;
+  const cntUnrated = doneDeadlines.filter((d) => !normalizeOutcome(d.outcome)).length;
+
+  const outcomeSubbar =
+    memoireCategory === "consegne"
+      ? `<div class="seg-bar" aria-label="Filtra esito consegne">
+          <button class="seg-btn ${memoireOutcomeFilter === "all" ? "active" : ""}" data-mout="all" type="button">Tutte (${doneDeadlines.length})</button>
+          <button class="seg-btn ${memoireOutcomeFilter === "bene" ? "active" : ""}" data-mout="bene" type="button">Bene (${cntBene})</button>
+          <button class="seg-btn ${memoireOutcomeFilter === "medio" ? "active" : ""}" data-mout="medio" type="button">Medio (${cntMedio})</button>
+          <button class="seg-btn ${memoireOutcomeFilter === "male" ? "active" : ""}" data-mout="male" type="button">Male (${cntMale})</button>
+          <button class="seg-btn ${memoireOutcomeFilter === "unrated" ? "active" : ""}" data-mout="unrated" type="button">Da valutare (${cntUnrated})</button>
+        </div>`
+      : "";
+
+  const cardsHtml = rows.length
+    ? rows
+        .map((e) => {
+          if (e.kind === "consegne") {
+            const d = e.item;
+            const s = subjectOf(d.subject);
+            const out = normalizeOutcome(d.outcome);
+            const outLabel = OUTCOME_LABELS[out] || "";
+            const outCls = OUTCOME_BADGE_CLASS[out] || "";
+            return `
       <div class="card" style="--subj-color:${esc(s.color)}">
         <div class="card-top">
           <div>
             <div class="badge-row">
+              <span class="badge">Consegna</span>
               <span class="badge">${esc(formatDateIt(d.due_date))}</span>
-              <span class="badge">${esc(d.scope || "individuale")}</span>
               ${outLabel ? `<span class="badge ${esc(outCls)}">${esc(outLabel)}</span>` : `<span class="badge">Da valutare</span>`}
             </div>
             <h3 class="card-title" style="margin-top:6px">${esc(d.title)}</h3>
-            <div class="card-meta">${esc(s.label)}</div>
+            <div class="card-meta">${esc(s.label)} · ${esc(d.scope || "individuale")}</div>
           </div>
-          <button class="btn-small" data-reopen="${esc(d.id)}" type="button">Riapri</button>
+          <button class="btn-small" data-reopen-dl="${esc(d.id)}" type="button">Riapri</button>
         </div>
         ${d.notes ? `<p class="card-notes">${esc(d.notes)}</p>` : ""}
         ${d.outcome_notes ? `<p class="card-notes outcome-note"><strong>Esito / feedback:</strong> ${esc(d.outcome_notes)}</p>` : ""}
         <div class="toggle-row">
           <button class="pill-toggle ${out === "bene" ? "on" : ""}" data-outcome="${esc(d.id)}:bene" type="button">Bene ✓</button>
-          <button class="pill-toggle ${out === "cosi_cosi" ? "warn" : ""}" data-outcome="${esc(d.id)}:cosi_cosi" type="button">Così così</button>
+          <button class="pill-toggle ${out === "medio" ? "warn" : ""}" data-outcome="${esc(d.id)}:medio" type="button">Medio</button>
           <button class="pill-toggle ${out === "male" ? "absent" : ""}" data-outcome="${esc(d.id)}:male" type="button">Male</button>
           <button class="pill-toggle reader" data-outnote="${esc(d.id)}" type="button">${d.outcome_notes ? "Modifica esito" : "Nota esito"}</button>
         </div>
       </div>`;
-            })
-            .join("")
-        : `<div class="empty-state">Qui finiranno automaticamente tutte le consegne che spunti come fatte (o aggiungine una con «+ Già fatta»).</div>`
-    }
+          }
+          if (e.kind === "sbobine") {
+            const l = e.item;
+            const s = subjectOf(l.subject);
+            const bigTitle = `${s.label} · ${l.number ? `Lezione ${l.number}` : "Extra"} · ${formatDateShort(l.date)}`;
+            return `
+      <div class="card" style="--subj-color:${esc(s.color)}">
+        <div class="card-top">
+          <div>
+            <div class="badge-row">
+              <span class="badge ok">Sbobina finita ✓</span>
+              ${l.completed_at ? `<span class="badge">${esc(formatDateShort(l.completed_at))}</span>` : ""}
+            </div>
+            <h3 class="card-title" style="margin-top:6px">${esc(bigTitle)}</h3>
+            <p class="card-subtitle">${esc(l.title)}</p>
+          </div>
+          <button class="btn-small" data-reopen-lesson="${esc(l.id)}" type="button">Riapri</button>
+        </div>
+        ${l.doc_path ? `<div class="toggle-row"><button class="pill-toggle reader" data-read="${esc(l.doc_path)}" type="button">Leggi</button></div>` : ""}
+      </div>`;
+          }
+          if (e.kind === "libri") {
+            const b = e.item;
+            const s = subjectOf(b.subject);
+            const isPiac = bookCategoryOf(b) === "piacere" && b.subject === "generale";
+            const color = isPiac ? "#0d9488" : s.color;
+            return `
+      <div class="card" style="--subj-color:${esc(color)}">
+        <div class="card-top">
+          <div>
+            <div class="badge-row">
+              <span class="badge ok">Libro finito ✓</span>
+              <span class="badge">${esc(isPiac ? "Piacere" : s.label)}</span>
+              ${b.completed_at ? `<span class="badge">${esc(formatDateShort(b.completed_at))}</span>` : ""}
+            </div>
+            <h3 class="card-title" style="margin-top:6px">${esc(b.title)}</h3>
+            ${b.author ? `<div class="card-meta">${esc(b.author)}</div>` : ""}
+          </div>
+          <button class="btn-small" data-reopen-book="${esc(b.id)}" type="button">Riapri</button>
+        </div>
+        ${b.notes ? `<p class="card-notes">${esc(b.notes)}</p>` : ""}
+        ${b.doc_path ? `<div class="toggle-row"><button class="pill-toggle reader" data-read="${esc(b.doc_path)}" type="button">Apri scheda</button></div>` : ""}
+      </div>`;
+          }
+          if (e.subKind === "pazze") {
+            const pz = e.item;
+            return `
+      <div class="card" style="--subj-color:#0f766e">
+        <div class="card-top">
+          <div>
+            <div class="badge-row">
+              <span class="badge ok">Compito Pazze ✓</span>
+              ${pz.due_date ? `<span class="badge">${esc(formatDateIt(pz.due_date))}</span>` : ""}
+            </div>
+            <h3 class="card-title" style="margin-top:6px">${esc(pz.title)}</h3>
+            <div class="card-meta">Pazze · Gruppo Marketing</div>
+          </div>
+          <button class="btn-small" data-reopen-pazze="${esc(pz.id)}" type="button">Riapri</button>
+        </div>
+        ${pz.notes ? `<p class="card-notes">${esc(pz.notes)}</p>` : ""}
+      </div>`;
+          }
+          const p = e.item;
+          const s = subjectOf(p.subject);
+          return `
+      <div class="card" style="--subj-color:${esc(s.color)}">
+        <div class="card-top">
+          <div>
+            <div class="badge-row">
+              <span class="badge ok">Compito fatto ✓</span>
+              <span class="badge">${esc(s.label)}</span>
+              ${p.completed_at ? `<span class="badge">${esc(formatDateShort(p.completed_at))}</span>` : ""}
+            </div>
+            <h3 class="card-title" style="margin-top:6px">${esc(p.title)}</h3>
+          </div>
+          <button class="btn-small" data-reopen-prio="${esc(p.id)}" type="button">Riapri</button>
+        </div>
+        ${p.notes ? `<p class="card-notes">${esc(p.notes)}</p>` : ""}
+      </div>`;
+        })
+        .join("")
+    : `<div class="empty-state">Qui si raccoglie tutto ciò che porti a termine: consegne (con esito Bene/Medio/Male), sbobine controllate, libri schematizzati e compiti chiusi.</div>`;
+
+  main.innerHTML = `
+    <div class="section-head">
+      <h2 class="section-title">Mémoire (${totalAll})</h2>
+      <button class="btn-small primary" id="btn-add-memoire-dl" type="button">+ Consegna fatta</button>
+    </div>
+    <div class="seg-bar" aria-label="Filtra categoria Mémoire">
+      <button class="seg-btn ${memoireCategory === "all" ? "active" : ""}" data-mcat="all" type="button">Tutto (${totalAll})</button>
+      <button class="seg-btn ${memoireCategory === "consegne" ? "active" : ""}" data-mcat="consegne" type="button">Consegne (${doneDeadlines.length})</button>
+      <button class="seg-btn ${memoireCategory === "sbobine" ? "active" : ""}" data-mcat="sbobine" type="button">Sbobine (${doneLessons.length})</button>
+      <button class="seg-btn ${memoireCategory === "libri" ? "active" : ""}" data-mcat="libri" type="button">Libri (${doneBooks.length})</button>
+      <button class="seg-btn ${memoireCategory === "compiti" ? "active" : ""}" data-mcat="compiti" type="button">Compiti (${doneTasks.length})</button>
+    </div>
+    ${outcomeSubbar}
+    ${cardsHtml}
   `;
 
-  document.getElementById("btn-add-fatto").onclick = openAddDoneDeadlineModal;
-  main.querySelectorAll("[data-fflt]").forEach((btn) => {
+  document.getElementById("btn-add-memoire-dl").onclick = openAddDoneDeadlineModal;
+  main.querySelectorAll("[data-mcat]").forEach((btn) => {
     btn.onclick = () => {
-      fattoFilter = btn.dataset.fflt;
+      memoireCategory = btn.dataset.mcat;
+      if (memoireCategory !== "consegne") memoireOutcomeFilter = "all";
+      renderAll();
+    };
+  });
+  main.querySelectorAll("[data-mout]").forEach((btn) => {
+    btn.onclick = () => {
+      memoireOutcomeFilter = btn.dataset.mout;
       renderAll();
     };
   });
@@ -977,7 +1142,7 @@ function renderFatto(main) {
       const [id, val] = btn.dataset.outcome.split(":");
       const d = (appState.deadlines || []).find((x) => x.id === id);
       if (d) {
-        d.outcome = d.outcome === val ? "" : val;
+        d.outcome = normalizeOutcome(d.outcome) === val ? "" : val;
         persistState();
       }
     };
@@ -985,14 +1150,53 @@ function renderFatto(main) {
   main.querySelectorAll("[data-outnote]").forEach((btn) => {
     btn.onclick = () => openOutcomeNoteModal(btn.dataset.outnote);
   });
-  main.querySelectorAll("[data-reopen]").forEach((btn) => {
+  main.querySelectorAll("[data-reopen-dl]").forEach((btn) => {
     btn.onclick = () => {
-      const d = (appState.deadlines || []).find((x) => x.id === btn.dataset.reopen);
+      const d = (appState.deadlines || []).find((x) => x.id === btn.dataset.reopenDl);
       if (d) {
         d.done = false;
         persistState("Rimessa in Consegne");
       }
     };
+  });
+  main.querySelectorAll("[data-reopen-lesson]").forEach((btn) => {
+    btn.onclick = () => {
+      const l = (appState.lessons || []).find((x) => x.id === btn.dataset.reopenLesson);
+      if (l) {
+        l.studied = false;
+        persistState("Rimessa in Sbobine");
+      }
+    };
+  });
+  main.querySelectorAll("[data-reopen-book]").forEach((btn) => {
+    btn.onclick = () => {
+      const b = (appState.books || []).find((x) => x.id === btn.dataset.reopenBook);
+      if (b) {
+        b.schematizzato = false;
+        persistState("Rimesso in Libri");
+      }
+    };
+  });
+  main.querySelectorAll("[data-reopen-prio]").forEach((btn) => {
+    btn.onclick = () => {
+      const p = (appState.priorities || []).find((x) => x.id === btn.dataset.reopenPrio);
+      if (p) {
+        p.done = false;
+        persistState("Rimesso in Home");
+      }
+    };
+  });
+  main.querySelectorAll("[data-reopen-pazze]").forEach((btn) => {
+    btn.onclick = () => {
+      const pz = ensurePazzeState().items.find((x) => x.id === btn.dataset.reopenPazze);
+      if (pz) {
+        pz.done = false;
+        persistState("Rimesso in Pazze");
+      }
+    };
+  });
+  main.querySelectorAll("[data-read]").forEach((btn) => {
+    btn.onclick = () => openDocReader(btn.dataset.read);
   });
 }
 
@@ -1135,7 +1339,8 @@ function renderPazze(main) {
       const item = pz.items.find((x) => x.id === btn.dataset.pzdone);
       if (item) {
         item.done = !item.done;
-        persistState();
+        if (item.done && !item.completed_at) item.completed_at = todayIso();
+        persistState(item.done ? "Archiviata in Mémoire ✓" : "Salvato sul Mac");
       }
     };
   });
@@ -1531,13 +1736,13 @@ function openAddDoneDeadlineModal() {
       <label class="field">Come è andata?
         <select id="dld-out">
           <option value="bene">Bene</option>
-          <option value="cosi_cosi">Così così</option>
+          <option value="medio">Medio</option>
           <option value="male">Male</option>
           <option value="">Da valutare</option>
         </select>
       </label>
       <label class="field">Note o feedback docente <textarea id="dld-on"></textarea></label>
-      <button class="btn-small primary" type="submit" style="padding:12px">Salva in Fatto</button>
+      <button class="btn-small primary" type="submit" style="padding:12px">Salva in Mémoire</button>
     </form>`
   );
   document.getElementById("form-dl-done").onsubmit = (e) => {
@@ -1556,7 +1761,7 @@ function openAddDoneDeadlineModal() {
       notes: "",
     });
     closeModal();
-    persistState("Salvata in Fatto ✓");
+    persistState("Salvata in Mémoire ✓");
   };
 }
 
@@ -2031,8 +2236,8 @@ document.addEventListener("DOMContentLoaded", () => {
     b.onclick = () => switchTab(b.dataset.tab);
   });
   document.getElementById("btn-open-pazze").onclick = () => switchTab("pazze");
-  const fattoBtn = document.getElementById("btn-open-fatto");
-  if (fattoBtn) fattoBtn.onclick = () => switchTab("fatto");
+  const memBtn = document.getElementById("btn-open-memoire");
+  if (memBtn) memBtn.onclick = () => switchTab("memoire");
   const pianoBtn = document.getElementById("btn-open-piano");
   if (pianoBtn) pianoBtn.onclick = () => {
     programmaView = "piano";

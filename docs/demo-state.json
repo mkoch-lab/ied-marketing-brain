@@ -2244,8 +2244,11 @@
       "subject": "comunicazione",
       "scope": "individuale",
       "priority": "alta",
-      "done": false,
-      "notes": "Lunedì 14 dic (Aula B1.5, prof.ssa Bastianetto): versione verticale del comunicato 25 novembre per riviste di settore (indicare settore e testate scelte, su Word con oggetto mail in alto, 5W nel lead, 1° virgolettato assessora e contatti). Versione classica solo per esercizio personale."
+      "done": true,
+      "notes": "Lunedì 14 dic (Aula B1.5, prof.ssa Bastianetto): versione verticale del comunicato 25 novembre per riviste di settore (indicare settore e testate scelte, su Word con oggetto mail in alto, 5W nel lead, 1° virgolettato assessora e contatti). Versione classica solo per esercizio personale.",
+      "completed_at": "2026-12-13",
+      "outcome": "",
+      "outcome_notes": ""
     },
     {
       "id": "dl-0",
