@@ -195,11 +195,7 @@ h1 {
   .split-grid {
     grid-template-columns: minmax(320px, 0.92fr) minmax(440px, 1.38fr);
     gap: 18px;
-    align-items: start;
-  }
-  .panel.paper {
-    position: sticky;
-    top: 18px;
+    align-items: stretch;
   }
 }
 
