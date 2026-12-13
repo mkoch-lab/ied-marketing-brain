@@ -55,8 +55,117 @@ function formatDateShort(dateStr) {
 }
 
 const IS_DEMO = Boolean(window.MEMOIRE_DEMO_MODE);
-const LS_STATE_KEY = IS_DEMO ? "memoire_ied_demo_state_v1" : "memoire_ied_state_v2";
+const LS_STATE_KEY = IS_DEMO ? "memoire_ied_cloud_state_v2" : "memoire_ied_state_v2";
 const LS_DIRTY_KEY = "memoire_ied_dirty_v2";
+const LS_PASS_KEY = "memoire_ied_vault_pass_v1";
+let sessionVaultPass = null;
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function decryptVault(vaultObj, password) {
+  const salt = b64ToBytes(vaultObj.salt);
+  const iv = b64ToBytes(vaultObj.iv);
+  const ct = b64ToBytes(vaultObj.ct);
+  const mac = b64ToBytes(vaultObj.mac);
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt, iterations: vaultObj.iter || 250000, hash: "SHA-256" },
+    baseKey,
+    512
+  );
+  const encKeyRaw = bits.slice(0, 32);
+  const macKeyRaw = bits.slice(32, 64);
+
+  const macKey = await crypto.subtle.importKey(
+    "raw",
+    macKeyRaw,
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["verify"]
+  );
+  const ivPlusCt = new Uint8Array(iv.length + ct.length);
+  ivPlusCt.set(iv, 0);
+  ivPlusCt.set(ct, iv.length);
+  const ok = await crypto.subtle.verify("HMAC", macKey, mac, ivPlusCt);
+  if (!ok) throw new Error("Password errata");
+
+  const aesKey = await crypto.subtle.importKey("raw", encKeyRaw, { name: "AES-CBC" }, false, ["decrypt"]);
+  const plainBuf = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, aesKey, ct);
+  return JSON.parse(new TextDecoder().decode(plainBuf));
+}
+
+function getSavedVaultPass() {
+  if (sessionVaultPass) return sessionVaultPass;
+  try {
+    return localStorage.getItem(LS_PASS_KEY) || "";
+  } catch (e) {
+    return "";
+  }
+}
+
+function renderVaultLockScreen(errorMsg = "") {
+  document.body.classList.add("vault-locked");
+  setStatusBadge("Accesso privato");
+  const main = document.getElementById("main-content");
+  if (!main) return;
+  main.innerHTML = `
+    <div class="vault-card">
+      <div class="badge-row"><span class="badge">Area riservata · AES-256</span></div>
+      <h2 class="vault-title">Sblocca Mémoire de l’IED</h2>
+      <p class="card-notes">Inserisci la tua password per decifrare i dati su questo dispositivo.</p>
+      <form class="form-grid" id="vault-unlock-form">
+        <label class="field">Password
+          <input id="vault-pass-input" type="password" autocomplete="current-password" required placeholder="Password..." />
+        </label>
+        <label class="vault-check-row">
+          <input id="vault-remember" type="checkbox" checked />
+          <span>Ricorda su questo dispositivo</span>
+        </label>
+        <div class="vault-error" id="vault-error">${esc(errorMsg)}</div>
+        <button class="btn-small primary" type="submit" style="padding:11px; font-size:14px;">Sblocca</button>
+      </form>
+    </div>`;
+
+  const form = document.getElementById("vault-unlock-form");
+  const errEl = document.getElementById("vault-error");
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const pass = document.getElementById("vault-pass-input").value;
+    const remember = document.getElementById("vault-remember").checked;
+    errEl.textContent = "Verifica in corso...";
+    try {
+      const res = await fetchWithTimeout("./vault.enc.json?t=" + Date.now(), { cache: "no-store" }, 4000);
+      if (!res.ok) throw new Error("Impossibile scaricare i dati");
+      const vault = await res.json();
+      const remote = await decryptVault(vault, pass);
+      sessionVaultPass = pass;
+      if (remember) {
+        try {
+          localStorage.setItem(LS_PASS_KEY, pass);
+        } catch (err) {}
+      }
+      const cached = loadLocalCache();
+      appState = cached ? mergeCloudState(remote, cached) : remote;
+      saveLocalCache(appState, false);
+      document.body.classList.remove("vault-locked");
+      setStatusBadge("Privata · Salvata su iPhone");
+      renderAll();
+    } catch (err) {
+      errEl.textContent = err && err.message === "Password errata" ? "Password errata, riprova." : "Password errata o rete assente.";
+    }
+  };
+}
 
 function setStatusBadge(msg) {
   const badge = document.getElementById("save-status");
@@ -182,25 +291,42 @@ function mergeCloudState(remote, local) {
 
 async function fetchState() {
   if (IS_DEMO) {
+    const pass = getSavedVaultPass();
+    if (!pass) {
+      renderVaultLockScreen();
+      return;
+    }
+    document.body.classList.remove("vault-locked");
     const cached = loadLocalCache();
     if (cached) {
       appState = cached;
-      setStatusBadge("Sempre attiva · Salvata su iPhone");
+      setStatusBadge("Privata · Salvata su iPhone");
       renderAll();
     }
     try {
-      const res = await fetchWithTimeout("./demo-state.json?t=" + Date.now(), { cache: "no-store" }, 4000);
+      const res = await fetchWithTimeout("./vault.enc.json?t=" + Date.now(), { cache: "no-store" }, 4000);
       if (!res.ok) throw new Error("HTTP " + res.status);
-      const remote = await res.json();
+      const vault = await res.json();
+      let remote;
+      try {
+        remote = await decryptVault(vault, pass);
+      } catch (decErr) {
+        sessionVaultPass = null;
+        try {
+          localStorage.removeItem(LS_PASS_KEY);
+        } catch (e) {}
+        renderVaultLockScreen("Password aggiornata, reinseriscila.");
+        return;
+      }
       appState = cached ? mergeCloudState(remote, cached) : remote;
       saveLocalCache(appState, false);
-      setStatusBadge("Sempre attiva · Salvata su iPhone");
+      setStatusBadge("Privata · Salvata su iPhone");
       renderAll();
     } catch (e) {
       if (appState) {
-        setStatusBadge("Offline · Salvata su iPhone");
+        setStatusBadge("Offline · Privata su iPhone");
       } else {
-        setStatusBadge("Offline · Riapri con rete una volta");
+        renderVaultLockScreen("Riapri con rete la prima volta per scaricare i dati cifrati.");
       }
     }
     return;
@@ -2039,27 +2165,40 @@ function openAddPlanBlockModal() {
 async function openSyncAndNotifModal() {
   if (IS_DEMO) {
     openModal(
-      "Mémoire de l’IED · Sempre attiva (24/7)",
+      "Mémoire de l’IED · Accesso privato",
       `
       <div class="card" style="--subj-color:#0EA5E9">
         <div class="badge-row">
-          <span class="badge ok">Online 24/7 + Offline ✓</span>
+          <span class="badge ok">Cifrata AES-256 · 24/7</span>
           <span class="badge">Indipendente dal Mac</span>
         </div>
-        <h3 class="card-title" style="margin-top:6px">App salvata su iPhone</h3>
-        <p class="card-notes">Funziona ovunque (bar, metro, IED) anche a Mac spento o senza hotspot: le tue spunte, i libri, le note e le valutazioni in Mémoire restano salvate sul tuo telefono.</p>
-        <p class="card-notes">Calendario (${(appState.calendar || []).length} lezioni), sbobine e piano di studio (${((appState.study_plan && appState.study_plan.days) || []).length} giorni) si aggiornano senza cancellare ciò che hai già spuntato.</p>
-        <button class="btn-small primary" id="btn-refresh-cloud" type="button" style="align-self:flex-start; padding:9px 13px;">↻ Controlla aggiornamenti</button>
+        <h3 class="card-title" style="margin-top:6px">App privata su iPhone</h3>
+        <p class="card-notes">I dati sono cifrati con la tua password e sbloccati solo su questo dispositivo: nessun estraneo può leggerli online.</p>
+        <p class="card-notes">Calendario (${(appState.calendar || []).length} lezioni), sbobine e piano di studio (${((appState.study_plan && appState.study_plan.days) || []).length} giorni) si aggiornano senza cancellare le tue spunte.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn-small primary" id="btn-refresh-cloud" type="button" style="padding:9px 13px;">↻ Controlla aggiornamenti</button>
+          <button class="btn-small" id="btn-lock-vault" type="button" style="padding:9px 13px;">Blocca app</button>
+        </div>
       </div>
       <div class="card" style="--subj-color:#18181B">
         <h3 class="card-title">Ripristina dati iniziali</h3>
-        <p class="card-notes">Svuota la memoria locale del telefono e ricarica l’ultima versione pubblicata.</p>
+        <p class="card-notes">Svuota la memoria locale del telefono e ricarica l’ultima versione cifrata.</p>
         <button class="btn-small" id="btn-reset-demo" type="button" style="align-self:flex-start; padding:9px 13px;">Ripristina dati iniziali</button>
       </div>`
     );
     document.getElementById("btn-refresh-cloud").onclick = async () => {
       closeModal();
       await fetchState();
+    };
+    document.getElementById("btn-lock-vault").onclick = () => {
+      sessionVaultPass = null;
+      appState = null;
+      try {
+        localStorage.removeItem(LS_PASS_KEY);
+        localStorage.removeItem(LS_STATE_KEY);
+      } catch (e) {}
+      closeModal();
+      renderVaultLockScreen();
     };
     document.getElementById("btn-reset-demo").onclick = async () => {
       try {

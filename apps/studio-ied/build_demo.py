@@ -3,10 +3,15 @@
 
 from __future__ import annotations
 
+import base64
 import copy
+import hashlib
+import hmac
 import json
 import re
+import secrets
 import shutil
+import subprocess
 from pathlib import Path
 
 from init_state import STATE_PATH, ensure_state
@@ -16,6 +21,7 @@ APP_DIR = Path(__file__).resolve().parent
 WEB_DIR = APP_DIR / "web"
 BRAIN_DIR = APP_DIR.parent.parent
 DOCS_DIR = BRAIN_DIR / "docs"
+VAULT_PASS_PATH = APP_DIR / "data" / ".vault_pass"
 
 STATIC_FILES = [
     "styles.css",
@@ -25,6 +31,33 @@ STATIC_FILES = [
     "icon-192.png",
     "icon-512.png",
 ]
+
+
+def encrypt_vault(payload_dict: dict, password: str) -> dict:
+    """Cifra il payload JSON con PBKDF2-SHA256 + AES-256-CBC + HMAC-SHA256."""
+    salt = secrets.token_bytes(16)
+    iv = secrets.token_bytes(16)
+    iterations = 250_000
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations, dklen=64)
+    enc_key, mac_key = dk[:32], dk[32:]
+    plaintext = json.dumps(payload_dict, ensure_ascii=False).encode("utf-8")
+    proc = subprocess.run(
+        ["/usr/bin/openssl", "enc", "-aes-256-cbc", "-K", enc_key.hex(), "-iv", iv.hex(), "-nosalt"],
+        input=plaintext,
+        capture_output=True,
+        check=True,
+    )
+    ct = proc.stdout
+    mac = hmac.new(mac_key, iv + ct, hashlib.sha256).digest()
+    return {
+        "v": 1,
+        "alg": "PBKDF2-SHA256+AES-256-CBC+HMAC-SHA256",
+        "iter": iterations,
+        "salt": base64.b64encode(salt).decode("ascii"),
+        "iv": base64.b64encode(iv).decode("ascii"),
+        "ct": base64.b64encode(ct).decode("ascii"),
+        "mac": base64.b64encode(mac).decode("ascii"),
+    }
 
 
 def extract_preview(rel_path: str, max_chars: int = 700) -> str:
@@ -108,7 +141,7 @@ def build_demo() -> Path:
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     for asset in ('manifest.json', 'icon.svg', 'apple-touch-icon.png', 'styles.css', 'app.js'):
         html = html.replace(f'/{asset}', f'./{asset}')
-    html = html.replace('Pronta · 0 token', 'Sempre attiva · Salvata su iPhone')
+    html = html.replace('Pronta · 0 token', 'Accesso privato')
     html = re.sub(
         r'(<script\s+src="\./app\.js[^"]*"></script>)',
         r'<script>window.MEMOIRE_DEMO_MODE = true;</script>\n  \1',
@@ -117,14 +150,14 @@ def build_demo() -> Path:
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
     # Service worker relativo per uso offline 24/7 su iPhone anche senza segnale
-    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.20";
+    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.21";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2.20",
-  "./app.js?v=2.20",
+  "./styles.css?v=2.21",
+  "./app.js?v=2.21",
   "./manifest.json",
-  "./demo-state.json",
+  "./vault.enc.json",
   "./icon.svg",
   "./apple-touch-icon.png",
   "./icon-192.png",
@@ -175,8 +208,16 @@ self.addEventListener("fetch", (event) => {
 """
     (DOCS_DIR / "sw.js").write_text(sw_code, encoding="utf-8")
 
-    (DOCS_DIR / "demo-state.json").write_text(
-        json.dumps(state, ensure_ascii=False, indent=2),
+    if not VAULT_PASS_PATH.is_file():
+        raise FileNotFoundError(f"Manca il file password locale: {VAULT_PASS_PATH}")
+    vault_pass = VAULT_PASS_PATH.read_text(encoding="utf-8").strip()
+    if not vault_pass:
+        raise ValueError("La password in .vault_pass è vuota")
+
+    (DOCS_DIR / "demo-state.json").unlink(missing_ok=True)
+    vault_obj = encrypt_vault(state, vault_pass)
+    (DOCS_DIR / "vault.enc.json").write_text(
+        json.dumps(vault_obj, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     return DOCS_DIR

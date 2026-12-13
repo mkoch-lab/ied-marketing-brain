@@ -10,3 +10,4 @@ raw/audio/*.wav
 raw/lectures/.segments/
 apps/studio-ied/data/.moodle_secret.json
 apps/studio-ied/data/moodle_snapshot.json
+apps/studio-ied/data/.vault_pass
