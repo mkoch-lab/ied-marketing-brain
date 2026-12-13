@@ -56,16 +56,25 @@ html, body {
   z-index: 30;
 }
 
-.topbar-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.topbar-brand { display: flex; align-items: center; gap: 9px; flex: 1 1 auto; min-width: 0; }
 .brand-dot {
   width: 14px; height: 14px; border-radius: 4px;
   background: conic-gradient(var(--mkt), var(--dir), var(--met), var(--com), var(--mkt));
   flex-shrink: 0;
 }
 .brand-title { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-.brand-sub { font-size: 11px; margin: 1px 0 0; color: var(--muted); }
+.brand-sub { font-size: 11px; line-height: 1.2; margin: 1px 0 0; color: var(--muted); }
 
-.topbar-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.topbar-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.topbar-actions::-webkit-scrollbar { display: none; }
 .icon-btn {
   position: relative;
   border: 1px solid var(--line);
@@ -76,6 +85,8 @@ html, body {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .icon-btn.active {
   background: var(--ink);

@@ -1,9 +1,9 @@
-const CACHE_NAME = "memoire-ied-pages-v2.21";
+const CACHE_NAME = "memoire-ied-pages-v2.22";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2.21",
-  "./app.js?v=2.21",
+  "./styles.css?v=2.22",
+  "./app.js?v=2.22",
   "./manifest.json",
   "./vault.enc.json",
   "./icon.svg",
