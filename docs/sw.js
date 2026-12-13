@@ -1,9 +1,9 @@
-const CACHE_NAME = "memoire-ied-pages-v2.22";
+const CACHE_NAME = "memoire-ied-pages-v2.23";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2.22",
-  "./app.js?v=2.22",
+  "./styles.css?v=2.23",
+  "./app.js?v=2.23",
   "./manifest.json",
   "./vault.enc.json",
   "./icon.svg",
@@ -15,12 +15,24 @@ const STATIC_ASSETS = [
 function fetchWithFastTimeout(request, ms = 2000) {
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), ms);
-  return fetch(request, { signal: ctrl.signal }).finally(() => clearTimeout(tid));
+  const target = request.mode === "navigate" ? request.url : request;
+  return fetch(target, { signal: ctrl.signal, cache: "no-cache" }).finally(() => clearTimeout(tid));
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          STATIC_ASSETS.map((url) =>
+            fetch(url, { cache: "no-cache" }).then((resp) => {
+              if (resp && resp.ok) return cache.put(url, resp);
+            })
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 

@@ -289,6 +289,18 @@ function mergeCloudState(remote, local) {
   return merged;
 }
 
+async function forceFullRefresh() {
+  await fetchState();
+  if (!navigator.onLine) return;
+  try {
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update();
+    }
+  } catch (e) {}
+  window.location.reload();
+}
+
 async function fetchState() {
   if (IS_DEMO) {
     const pass = getSavedVaultPass();
@@ -2100,7 +2112,7 @@ function renderPianoBody(main, switcherHtml = "") {
       renderAll();
     };
   });
-  document.getElementById("btn-refresh-plan").onclick = () => fetchState();
+  document.getElementById("btn-refresh-plan").onclick = () => forceFullRefresh();
   document.getElementById("btn-add-plan").onclick = openAddPlanBlockModal;
   main.querySelectorAll("[data-pflt]").forEach((btn) => {
     btn.onclick = () => {
@@ -2188,7 +2200,7 @@ async function openSyncAndNotifModal() {
     );
     document.getElementById("btn-refresh-cloud").onclick = async () => {
       closeModal();
-      await fetchState();
+      await forceFullRefresh();
     };
     document.getElementById("btn-lock-vault").onclick = () => {
       sessionVaultPass = null;
@@ -2444,7 +2456,18 @@ function switchTab(tab) {
 
 document.addEventListener("DOMContentLoaded", () => {
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register(IS_DEMO ? "./sw.js" : "/sw.js").catch(() => {});
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !swReloading) {
+        swReloading = true;
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker
+      .register(IS_DEMO ? "./sw.js" : "/sw.js", { updateViaCache: "none" })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   }
   document.querySelectorAll(".tab-btn").forEach((b) => {
     b.onclick = () => switchTab(b.dataset.tab);
@@ -2477,6 +2500,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
+      }
       if (!IS_DEMO && isLocalDirty()) syncPendingOfflineChanges();
       else fetchState();
     }
