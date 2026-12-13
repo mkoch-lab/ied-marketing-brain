@@ -3,7 +3,7 @@ type: module
 title: "Project Work, Brief & Tesi"
 lecturer: ""
 created: 2026-12-04
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [module, project-work, brief, salute-mentale, materia/marketing]
 ---
 
@@ -36,6 +36,12 @@ Usare la griglia autoptica a sei campi sui competitor/benchmark esistenti (ad es
 - `dossier-autopsia-13-organizzazioni.docx`: sintesi buchi di mercato sui 6 assi + tutte e 13 le autopsie complete.
 - `tabella-riassuntiva-13-organizzazioni-indesign.docx`: tabella comparativa completa pronta per InDesign.
 - `discorso-esposizione-3-associazioni.docx`: discorso orale 10–15 min (ADHD Italia ODV, Psichiatria Democratica, Croce Rossa 1520).
+
+### App di Ricerca «pz · Archivio I Dimenticati»
+- **Live Web App / PWA (accesso riservato con password di gruppo):** https://mkoch-lab.github.io/ied-marketing-brain/pz/
+- **Versione locale su Mac:** http://localhost:8766
+- **Cartella archivio e report giornalieri delle 07:00:** `progetto-dimenticati/` (esterna al vault per tenere separate le ricerche pesanti).
+- **Contenuto:** linea del tempo comparata *La Legge sulla carta* vs *La Realtà dei corpi* dal 1973 a oggi (16 snodi normativi con articoli originali e link ufficiali a Normattiva, Gazzetta Ufficiale, Corte Costituzionale e CNB), collage fotografici d'archivio, schede matricola per i casi privi di immagine pubblica, sezione appunti e sincronizzazione tra il gruppo di lavoro.
 
 ### Prossime Tappe (da Lezione 3 · 11.XII.2026)
 - Contattare gli enti studiati con domande reali e puntuali entro la pausa natalizia.

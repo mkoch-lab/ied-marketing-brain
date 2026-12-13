@@ -1506,10 +1506,26 @@ function renderPazze(main) {
     return (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31");
   });
 
+  const pzHref = IS_DEMO ? "./pz/" : "http://localhost:8766";
+
   main.innerHTML = `
     <div class="section-head">
       <h2 class="section-title">Pazze</h2>
       <button class="btn-small primary" id="btn-add-pazze" type="button">+ Aggiungi</button>
+    </div>
+
+    <div class="card" style="--subj-color:#11100f">
+      <div class="card-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge" style="background:#EFFF00; color:#11100f; border-color:#d9e600; font-weight:900;">pz</span>
+            <span class="badge">App di gruppo (AES-256)</span>
+          </div>
+          <h3 class="card-title" style="margin-top:6px">Archivio «I Dimenticati»</h3>
+          <p class="card-notes">Linea del tempo Leggi vs Realtà dal 1973 a oggi, collage d’archivio e appunti condivisibili con le colleghe.</p>
+        </div>
+        <a class="btn-small primary" href="${esc(pzHref)}" target="_blank" rel="noopener" style="text-decoration:none; white-space:nowrap;">Apri Archivio pz ↗</a>
+      </div>
     </div>
 
     ${
