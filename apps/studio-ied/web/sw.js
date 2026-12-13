@@ -1,15 +1,21 @@
-const CACHE_NAME = "memoire-ied-v2.16";
+const CACHE_NAME = "memoire-ied-v2.20";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
-  "/styles.css",
-  "/app.js",
+  "/styles.css?v=2.20",
+  "/app.js?v=2.20",
   "/manifest.json",
   "/icon.svg",
   "/apple-touch-icon.png",
   "/icon-192.png",
   "/icon-512.png",
 ];
+
+function fetchWithFastTimeout(request, ms = 1500) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), ms);
+  return fetch(request, { signal: ctrl.signal }).finally(() => clearTimeout(tid));
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -30,7 +36,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.pathname.startsWith("/api/")) return;
   event.respondWith(
-    fetch(event.request)
+    fetchWithFastTimeout(event.request, 1500)
       .then((resp) => {
         if (resp && resp.status === 200) {
           const copy = resp.clone();
@@ -39,10 +45,10 @@ self.addEventListener("fetch", (event) => {
         return resp;
       })
       .catch(async () => {
-        const cached = await caches.match(event.request);
+        const cached = await caches.match(event.request, { ignoreSearch: true });
         if (cached) return cached;
         if (event.request.mode === "navigate") {
-          return caches.match("/index.html");
+          return caches.match("/index.html", { ignoreSearch: true });
         }
         return Response.error();
       })

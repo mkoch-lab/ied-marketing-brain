@@ -32,8 +32,9 @@
       "order": 1,
       "title": "Scrivere comunicato stampa verticale (25 novembre Roma Capitale)",
       "subject": "comunicazione",
-      "done": false,
-      "notes": "Per lunedì 14 dic (Aula B1.5): scegliere settore e riviste di destinazione, scrivere su Word con oggetto mail in alto, titolo, dateline, lead 5W, 1° virgolettato assessora e contatti."
+      "done": true,
+      "notes": "Per lunedì 14 dic (Aula B1.5): scegliere settore e riviste di destinazione, scrivere su Word con oggetto mail in alto, titolo, dateline, lead 5W, 1° virgolettato assessora e contatti.",
+      "completed_at": "2026-12-13"
     },
     {
       "id": "pr-met-1",
@@ -188,6 +189,20 @@
       "studied": false,
       "doc_path": "",
       "notes": "In attesa che la docente carichi le slide su Moodle."
+    },
+    {
+      "id": "gen-career",
+      "subject": "generale",
+      "number": 0,
+      "title": "Presentazione Career Service Master ITA (Career Day)",
+      "date": "2026-12-10",
+      "priority": "",
+      "audio": true,
+      "slides": false,
+      "aligned": false,
+      "studied": false,
+      "doc_path": "",
+      "notes": "Presentazione Career Service del 10 dicembre (Aula C.AM)."
     },
     {
       "id": "mkt-l3",
@@ -613,7 +628,7 @@
     },
     {
       "id": "cal-14",
-      "uid": "c4jg@up-calendar",
+      "uid": "69eu@up-calendar",
       "date": "2026-12-14",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -627,7 +642,7 @@
     },
     {
       "id": "cal-15",
-      "uid": "p3vb@up-calendar",
+      "uid": "ttwv@up-calendar",
       "date": "2026-12-15",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -641,7 +656,7 @@
     },
     {
       "id": "cal-16",
-      "uid": "vrp1@up-calendar",
+      "uid": "pqac@up-calendar",
       "date": "2026-12-17",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -655,7 +670,7 @@
     },
     {
       "id": "cal-ics-4",
-      "uid": "y3lx@up-calendar",
+      "uid": "gim3@up-calendar",
       "date": "2027-01-11",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -669,7 +684,7 @@
     },
     {
       "id": "cal-ics-5",
-      "uid": "c520@up-calendar",
+      "uid": "n4ez@up-calendar",
       "date": "2027-01-12",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -683,7 +698,7 @@
     },
     {
       "id": "cal-ics-6",
-      "uid": "gb4t@up-calendar",
+      "uid": "wrqc@up-calendar",
       "date": "2027-01-14",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -697,7 +712,7 @@
     },
     {
       "id": "cal-ics-7",
-      "uid": "98ni@up-calendar",
+      "uid": "574a@up-calendar",
       "date": "2027-01-15",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -711,7 +726,7 @@
     },
     {
       "id": "cal-ics-8",
-      "uid": "rmec@up-calendar",
+      "uid": "0j7j@up-calendar",
       "date": "2027-01-15",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -725,7 +740,7 @@
     },
     {
       "id": "cal-ics-9",
-      "uid": "0qok@up-calendar",
+      "uid": "o3dm@up-calendar",
       "date": "2027-01-19",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -739,7 +754,7 @@
     },
     {
       "id": "cal-ics-10",
-      "uid": "oum8@up-calendar",
+      "uid": "d4k6@up-calendar",
       "date": "2027-01-21",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -753,7 +768,7 @@
     },
     {
       "id": "cal-ics-11",
-      "uid": "8gbh@up-calendar",
+      "uid": "2t7i@up-calendar",
       "date": "2027-01-22",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -767,7 +782,7 @@
     },
     {
       "id": "cal-ics-12",
-      "uid": "pevr@up-calendar",
+      "uid": "kw8r@up-calendar",
       "date": "2027-01-22",
       "start_time": "12:00",
       "end_time": "16:00",
@@ -781,7 +796,7 @@
     },
     {
       "id": "cal-ics-13",
-      "uid": "ny2o@up-calendar",
+      "uid": "bys1@up-calendar",
       "date": "2027-01-26",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -795,7 +810,7 @@
     },
     {
       "id": "cal-ics-14",
-      "uid": "1pb9@up-calendar",
+      "uid": "tjos@up-calendar",
       "date": "2027-01-28",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -809,7 +824,7 @@
     },
     {
       "id": "cal-ics-15",
-      "uid": "xmcs@up-calendar",
+      "uid": "j6hp@up-calendar",
       "date": "2027-01-29",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -823,7 +838,7 @@
     },
     {
       "id": "cal-ics-16",
-      "uid": "xodm@up-calendar",
+      "uid": "54md@up-calendar",
       "date": "2027-01-29",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -837,7 +852,7 @@
     },
     {
       "id": "cal-ics-17",
-      "uid": "a1wg@up-calendar",
+      "uid": "hg0r@up-calendar",
       "date": "2027-02-02",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -851,7 +866,7 @@
     },
     {
       "id": "cal-ics-18",
-      "uid": "8cgr@up-calendar",
+      "uid": "cuh5@up-calendar",
       "date": "2027-02-02",
       "start_time": "18:30",
       "end_time": "19:30",
@@ -865,7 +880,7 @@
     },
     {
       "id": "cal-ics-19",
-      "uid": "q3cq@up-calendar",
+      "uid": "e5nt@up-calendar",
       "date": "2027-02-04",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -879,7 +894,7 @@
     },
     {
       "id": "cal-ics-20",
-      "uid": "xufd@up-calendar",
+      "uid": "kmso@up-calendar",
       "date": "2027-02-05",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -893,7 +908,7 @@
     },
     {
       "id": "cal-ics-21",
-      "uid": "h9nb@up-calendar",
+      "uid": "eu0w@up-calendar",
       "date": "2027-02-05",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -907,7 +922,7 @@
     },
     {
       "id": "cal-ics-22",
-      "uid": "5f85@up-calendar",
+      "uid": "dw8h@up-calendar",
       "date": "2027-02-09",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -921,7 +936,7 @@
     },
     {
       "id": "cal-ics-23",
-      "uid": "qqsh@up-calendar",
+      "uid": "8k79@up-calendar",
       "date": "2027-02-09",
       "start_time": "18:30",
       "end_time": "19:30",
@@ -935,7 +950,7 @@
     },
     {
       "id": "cal-ics-24",
-      "uid": "9sl5@up-calendar",
+      "uid": "p6sd@up-calendar",
       "date": "2027-02-11",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -949,7 +964,7 @@
     },
     {
       "id": "cal-ics-25",
-      "uid": "soqp@up-calendar",
+      "uid": "xdup@up-calendar",
       "date": "2027-02-12",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -963,7 +978,7 @@
     },
     {
       "id": "cal-ics-26",
-      "uid": "dho9@up-calendar",
+      "uid": "s80x@up-calendar",
       "date": "2027-02-12",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -977,7 +992,7 @@
     },
     {
       "id": "cal-ics-27",
-      "uid": "rjnw@up-calendar",
+      "uid": "4sou@up-calendar",
       "date": "2027-02-16",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -991,7 +1006,7 @@
     },
     {
       "id": "cal-ics-28",
-      "uid": "gbpe@up-calendar",
+      "uid": "nd6z@up-calendar",
       "date": "2027-02-16",
       "start_time": "18:30",
       "end_time": "19:30",
@@ -1005,7 +1020,7 @@
     },
     {
       "id": "cal-ics-29",
-      "uid": "ppm8@up-calendar",
+      "uid": "eahw@up-calendar",
       "date": "2027-02-18",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1019,7 +1034,7 @@
     },
     {
       "id": "cal-ics-30",
-      "uid": "o6y6@up-calendar",
+      "uid": "w2x1@up-calendar",
       "date": "2027-02-19",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1033,7 +1048,7 @@
     },
     {
       "id": "cal-ics-31",
-      "uid": "xr73@up-calendar",
+      "uid": "4mqv@up-calendar",
       "date": "2027-02-19",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1047,7 +1062,7 @@
     },
     {
       "id": "cal-ics-32",
-      "uid": "v0ag@up-calendar",
+      "uid": "s4es@up-calendar",
       "date": "2027-02-23",
       "start_time": "18:30",
       "end_time": "19:30",
@@ -1061,7 +1076,7 @@
     },
     {
       "id": "cal-ics-33",
-      "uid": "ul2r@up-calendar",
+      "uid": "46gq@up-calendar",
       "date": "2027-02-25",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1075,7 +1090,7 @@
     },
     {
       "id": "cal-ics-34",
-      "uid": "u7hn@up-calendar",
+      "uid": "9gl3@up-calendar",
       "date": "2027-02-26",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1089,7 +1104,7 @@
     },
     {
       "id": "cal-ics-35",
-      "uid": "84g6@up-calendar",
+      "uid": "a34i@up-calendar",
       "date": "2027-02-26",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1103,7 +1118,7 @@
     },
     {
       "id": "cal-ics-36",
-      "uid": "tjwt@up-calendar",
+      "uid": "c16g@up-calendar",
       "date": "2027-03-01",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1117,7 +1132,7 @@
     },
     {
       "id": "cal-ics-37",
-      "uid": "pr27@up-calendar",
+      "uid": "8yuk@up-calendar",
       "date": "2027-03-02",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1131,7 +1146,7 @@
     },
     {
       "id": "cal-ics-38",
-      "uid": "4tmb@up-calendar",
+      "uid": "wjf8@up-calendar",
       "date": "2027-03-03",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1145,7 +1160,7 @@
     },
     {
       "id": "cal-ics-39",
-      "uid": "m92c@up-calendar",
+      "uid": "zmvz@up-calendar",
       "date": "2027-03-04",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1159,7 +1174,7 @@
     },
     {
       "id": "cal-ics-40",
-      "uid": "k11x@up-calendar",
+      "uid": "n596@up-calendar",
       "date": "2027-03-05",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1173,7 +1188,7 @@
     },
     {
       "id": "cal-ics-41",
-      "uid": "cgmm@up-calendar",
+      "uid": "9qre@up-calendar",
       "date": "2027-03-05",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1187,7 +1202,7 @@
     },
     {
       "id": "cal-ics-42",
-      "uid": "2bnz@up-calendar",
+      "uid": "6ipo@up-calendar",
       "date": "2027-03-08",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1201,7 +1216,7 @@
     },
     {
       "id": "cal-ics-43",
-      "uid": "94lu@up-calendar",
+      "uid": "vh31@up-calendar",
       "date": "2027-03-10",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1215,7 +1230,7 @@
     },
     {
       "id": "cal-ics-44",
-      "uid": "r407@up-calendar",
+      "uid": "j740@up-calendar",
       "date": "2027-03-11",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1229,7 +1244,7 @@
     },
     {
       "id": "cal-ics-45",
-      "uid": "s43m@up-calendar",
+      "uid": "ewsy@up-calendar",
       "date": "2027-03-11",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1243,7 +1258,7 @@
     },
     {
       "id": "cal-ics-46",
-      "uid": "z6rq@up-calendar",
+      "uid": "qk0q@up-calendar",
       "date": "2027-03-12",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1257,7 +1272,7 @@
     },
     {
       "id": "cal-ics-47",
-      "uid": "tmbc@up-calendar",
+      "uid": "aa3t@up-calendar",
       "date": "2027-03-12",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1271,7 +1286,7 @@
     },
     {
       "id": "cal-ics-48",
-      "uid": "pwnn@up-calendar",
+      "uid": "m1kk@up-calendar",
       "date": "2027-03-15",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1285,7 +1300,7 @@
     },
     {
       "id": "cal-ics-49",
-      "uid": "wdsd@up-calendar",
+      "uid": "r5m6@up-calendar",
       "date": "2027-03-17",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1299,7 +1314,7 @@
     },
     {
       "id": "cal-ics-50",
-      "uid": "49nk@up-calendar",
+      "uid": "gddy@up-calendar",
       "date": "2027-03-18",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1313,7 +1328,7 @@
     },
     {
       "id": "cal-ics-51",
-      "uid": "wbtz@up-calendar",
+      "uid": "0sur@up-calendar",
       "date": "2027-03-18",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1327,7 +1342,7 @@
     },
     {
       "id": "cal-ics-52",
-      "uid": "5prz@up-calendar",
+      "uid": "ufqu@up-calendar",
       "date": "2027-03-19",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1341,7 +1356,7 @@
     },
     {
       "id": "cal-ics-53",
-      "uid": "jn3h@up-calendar",
+      "uid": "b8yi@up-calendar",
       "date": "2027-03-19",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1355,7 +1370,7 @@
     },
     {
       "id": "cal-ics-54",
-      "uid": "sjmw@up-calendar",
+      "uid": "1pnk@up-calendar",
       "date": "2027-03-22",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1369,7 +1384,7 @@
     },
     {
       "id": "cal-ics-55",
-      "uid": "aq9i@up-calendar",
+      "uid": "omdq@up-calendar",
       "date": "2027-03-24",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1383,7 +1398,7 @@
     },
     {
       "id": "cal-ics-56",
-      "uid": "t59e@up-calendar",
+      "uid": "a2ua@up-calendar",
       "date": "2027-03-25",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1397,7 +1412,7 @@
     },
     {
       "id": "cal-ics-57",
-      "uid": "dxkk@up-calendar",
+      "uid": "16u4@up-calendar",
       "date": "2027-03-25",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1411,7 +1426,7 @@
     },
     {
       "id": "cal-ics-58",
-      "uid": "v5cw@up-calendar",
+      "uid": "io1x@up-calendar",
       "date": "2027-03-26",
       "start_time": "00:00",
       "end_time": "23:59",
@@ -1425,7 +1440,7 @@
     },
     {
       "id": "cal-ics-59",
-      "uid": "m5at@up-calendar",
+      "uid": "aq8t@up-calendar",
       "date": "2027-03-27",
       "start_time": "00:00",
       "end_time": "23:59",
@@ -1439,7 +1454,7 @@
     },
     {
       "id": "cal-ics-60",
-      "uid": "uofm@up-calendar",
+      "uid": "dbwn@up-calendar",
       "date": "2027-03-29",
       "start_time": "00:00",
       "end_time": "23:59",
@@ -1453,7 +1468,7 @@
     },
     {
       "id": "cal-ics-61",
-      "uid": "tvj3@up-calendar",
+      "uid": "9htf@up-calendar",
       "date": "2027-03-30",
       "start_time": "00:00",
       "end_time": "23:59",
@@ -1467,7 +1482,7 @@
     },
     {
       "id": "cal-ics-62",
-      "uid": "fro9@up-calendar",
+      "uid": "f443@up-calendar",
       "date": "2027-04-01",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1481,7 +1496,7 @@
     },
     {
       "id": "cal-ics-63",
-      "uid": "qblk@up-calendar",
+      "uid": "0vcp@up-calendar",
       "date": "2027-04-01",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1495,7 +1510,7 @@
     },
     {
       "id": "cal-ics-64",
-      "uid": "7ib5@up-calendar",
+      "uid": "ehgt@up-calendar",
       "date": "2027-04-05",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1509,7 +1524,7 @@
     },
     {
       "id": "cal-ics-65",
-      "uid": "k1rx@up-calendar",
+      "uid": "0g7k@up-calendar",
       "date": "2027-04-05",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -1523,7 +1538,7 @@
     },
     {
       "id": "cal-ics-66",
-      "uid": "tz27@up-calendar",
+      "uid": "50fx@up-calendar",
       "date": "2027-04-06",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1537,7 +1552,7 @@
     },
     {
       "id": "cal-ics-67",
-      "uid": "g7s5@up-calendar",
+      "uid": "fta5@up-calendar",
       "date": "2027-04-07",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1551,7 +1566,7 @@
     },
     {
       "id": "cal-ics-68",
-      "uid": "32j6@up-calendar",
+      "uid": "leev@up-calendar",
       "date": "2027-04-08",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1565,7 +1580,7 @@
     },
     {
       "id": "cal-ics-69",
-      "uid": "cspd@up-calendar",
+      "uid": "krc1@up-calendar",
       "date": "2027-04-08",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1579,7 +1594,7 @@
     },
     {
       "id": "cal-ics-70",
-      "uid": "72ud@up-calendar",
+      "uid": "nftp@up-calendar",
       "date": "2027-04-12",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1593,7 +1608,7 @@
     },
     {
       "id": "cal-ics-71",
-      "uid": "zxas@up-calendar",
+      "uid": "2l3o@up-calendar",
       "date": "2027-04-12",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -1607,7 +1622,7 @@
     },
     {
       "id": "cal-ics-72",
-      "uid": "519r@up-calendar",
+      "uid": "vbcv@up-calendar",
       "date": "2027-04-13",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1621,7 +1636,7 @@
     },
     {
       "id": "cal-ics-73",
-      "uid": "2zmu@up-calendar",
+      "uid": "6zyw@up-calendar",
       "date": "2027-04-14",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1635,7 +1650,7 @@
     },
     {
       "id": "cal-ics-74",
-      "uid": "upn9@up-calendar",
+      "uid": "tnhc@up-calendar",
       "date": "2027-04-15",
       "start_time": "08:30",
       "end_time": "10:30",
@@ -1649,7 +1664,7 @@
     },
     {
       "id": "cal-ics-75",
-      "uid": "ueuf@up-calendar",
+      "uid": "zqdw@up-calendar",
       "date": "2027-04-15",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1663,7 +1678,7 @@
     },
     {
       "id": "cal-ics-76",
-      "uid": "rzsk@up-calendar",
+      "uid": "0fev@up-calendar",
       "date": "2027-04-19",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1677,7 +1692,7 @@
     },
     {
       "id": "cal-ics-77",
-      "uid": "lavq@up-calendar",
+      "uid": "o56w@up-calendar",
       "date": "2027-04-19",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -1691,7 +1706,7 @@
     },
     {
       "id": "cal-ics-78",
-      "uid": "t20m@up-calendar",
+      "uid": "6t9k@up-calendar",
       "date": "2027-04-20",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1705,7 +1720,7 @@
     },
     {
       "id": "cal-ics-79",
-      "uid": "d4uk@up-calendar",
+      "uid": "fyaj@up-calendar",
       "date": "2027-04-21",
       "start_time": "12:00",
       "end_time": "14:00",
@@ -1719,7 +1734,7 @@
     },
     {
       "id": "cal-ics-80",
-      "uid": "4o4h@up-calendar",
+      "uid": "xe3x@up-calendar",
       "date": "2027-04-22",
       "start_time": "12:00",
       "end_time": "16:00",
@@ -1733,7 +1748,7 @@
     },
     {
       "id": "cal-ics-81",
-      "uid": "x85x@up-calendar",
+      "uid": "cixb@up-calendar",
       "date": "2027-04-26",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1747,7 +1762,7 @@
     },
     {
       "id": "cal-ics-82",
-      "uid": "xm1w@up-calendar",
+      "uid": "qgvo@up-calendar",
       "date": "2027-04-26",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -1761,7 +1776,7 @@
     },
     {
       "id": "cal-ics-83",
-      "uid": "xtqi@up-calendar",
+      "uid": "4eeh@up-calendar",
       "date": "2027-04-27",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1775,7 +1790,7 @@
     },
     {
       "id": "cal-ics-84",
-      "uid": "ggp3@up-calendar",
+      "uid": "2y2k@up-calendar",
       "date": "2027-04-28",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1789,7 +1804,7 @@
     },
     {
       "id": "cal-ics-85",
-      "uid": "z3th@up-calendar",
+      "uid": "tl9d@up-calendar",
       "date": "2027-04-29",
       "start_time": "12:00",
       "end_time": "16:00",
@@ -1803,7 +1818,7 @@
     },
     {
       "id": "cal-ics-86",
-      "uid": "9xw8@up-calendar",
+      "uid": "sldr@up-calendar",
       "date": "2027-05-01",
       "start_time": "00:00",
       "end_time": "23:59",
@@ -1817,7 +1832,7 @@
     },
     {
       "id": "cal-ics-87",
-      "uid": "wuiv@up-calendar",
+      "uid": "bdwl@up-calendar",
       "date": "2027-05-03",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1831,7 +1846,7 @@
     },
     {
       "id": "cal-ics-88",
-      "uid": "op3b@up-calendar",
+      "uid": "m1vx@up-calendar",
       "date": "2027-05-03",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -1845,7 +1860,7 @@
     },
     {
       "id": "cal-ics-89",
-      "uid": "542a@up-calendar",
+      "uid": "9nps@up-calendar",
       "date": "2027-05-04",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1859,7 +1874,7 @@
     },
     {
       "id": "cal-ics-90",
-      "uid": "z0mm@up-calendar",
+      "uid": "9t3h@up-calendar",
       "date": "2027-05-04",
       "start_time": "18:30",
       "end_time": "19:30",
@@ -1873,7 +1888,7 @@
     },
     {
       "id": "cal-ics-91",
-      "uid": "eq7l@up-calendar",
+      "uid": "wwnh@up-calendar",
       "date": "2027-05-05",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1887,7 +1902,7 @@
     },
     {
       "id": "cal-ics-92",
-      "uid": "7sgu@up-calendar",
+      "uid": "8fgn@up-calendar",
       "date": "2027-05-06",
       "start_time": "12:00",
       "end_time": "14:00",
@@ -1901,7 +1916,7 @@
     },
     {
       "id": "cal-ics-93",
-      "uid": "0avs@up-calendar",
+      "uid": "dxqk@up-calendar",
       "date": "2027-05-07",
       "start_time": "08:30",
       "end_time": "11:30",
@@ -1915,7 +1930,7 @@
     },
     {
       "id": "cal-ics-94",
-      "uid": "0zgw@up-calendar",
+      "uid": "4lq0@up-calendar",
       "date": "2027-05-09",
       "start_time": "00:00",
       "end_time": "23:59",
@@ -1929,7 +1944,7 @@
     },
     {
       "id": "cal-ics-95",
-      "uid": "15ll@up-calendar",
+      "uid": "74dw@up-calendar",
       "date": "2027-05-10",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1943,7 +1958,7 @@
     },
     {
       "id": "cal-ics-96",
-      "uid": "shdf@up-calendar",
+      "uid": "zqzh@up-calendar",
       "date": "2027-05-10",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -1957,7 +1972,7 @@
     },
     {
       "id": "cal-ics-97",
-      "uid": "3vhc@up-calendar",
+      "uid": "97lj@up-calendar",
       "date": "2027-05-11",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1971,7 +1986,7 @@
     },
     {
       "id": "cal-ics-98",
-      "uid": "omfw@up-calendar",
+      "uid": "f5vs@up-calendar",
       "date": "2027-05-11",
       "start_time": "18:30",
       "end_time": "19:30",
@@ -1985,7 +2000,7 @@
     },
     {
       "id": "cal-ics-99",
-      "uid": "ek2a@up-calendar",
+      "uid": "gs8g@up-calendar",
       "date": "2027-05-13",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -1999,7 +2014,7 @@
     },
     {
       "id": "cal-ics-100",
-      "uid": "fiu6@up-calendar",
+      "uid": "0oi7@up-calendar",
       "date": "2027-05-17",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -2013,7 +2028,7 @@
     },
     {
       "id": "cal-ics-101",
-      "uid": "4emc@up-calendar",
+      "uid": "hie8@up-calendar",
       "date": "2027-05-18",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2027,7 +2042,7 @@
     },
     {
       "id": "cal-ics-102",
-      "uid": "84pa@up-calendar",
+      "uid": "v47w@up-calendar",
       "date": "2027-05-20",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2041,7 +2056,7 @@
     },
     {
       "id": "cal-ics-103",
-      "uid": "xwse@up-calendar",
+      "uid": "m7ab@up-calendar",
       "date": "2027-05-24",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2055,7 +2070,7 @@
     },
     {
       "id": "cal-ics-104",
-      "uid": "rftz@up-calendar",
+      "uid": "21e7@up-calendar",
       "date": "2027-05-24",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -2069,7 +2084,7 @@
     },
     {
       "id": "cal-ics-105",
-      "uid": "orbh@up-calendar",
+      "uid": "s39l@up-calendar",
       "date": "2027-05-25",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2083,7 +2098,7 @@
     },
     {
       "id": "cal-ics-106",
-      "uid": "nfm2@up-calendar",
+      "uid": "qmn6@up-calendar",
       "date": "2027-05-27",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2097,7 +2112,7 @@
     },
     {
       "id": "cal-ics-107",
-      "uid": "v13a@up-calendar",
+      "uid": "mrjw@up-calendar",
       "date": "2027-05-31",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -2111,7 +2126,7 @@
     },
     {
       "id": "cal-ics-108",
-      "uid": "djbk@up-calendar",
+      "uid": "8qsu@up-calendar",
       "date": "2027-06-02",
       "start_time": "00:00",
       "end_time": "23:59",
@@ -2125,7 +2140,7 @@
     },
     {
       "id": "cal-ics-109",
-      "uid": "tv79@up-calendar",
+      "uid": "uwna@up-calendar",
       "date": "2027-06-03",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2139,7 +2154,7 @@
     },
     {
       "id": "cal-ics-110",
-      "uid": "n7xe@up-calendar",
+      "uid": "tpj5@up-calendar",
       "date": "2027-06-07",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -2153,7 +2168,7 @@
     },
     {
       "id": "cal-ics-111",
-      "uid": "lllo@up-calendar",
+      "uid": "gzy9@up-calendar",
       "date": "2027-06-08",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2167,7 +2182,7 @@
     },
     {
       "id": "cal-ics-112",
-      "uid": "0wem@up-calendar",
+      "uid": "giur@up-calendar",
       "date": "2027-06-10",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2181,7 +2196,7 @@
     },
     {
       "id": "cal-ics-113",
-      "uid": "aay8@up-calendar",
+      "uid": "5lln@up-calendar",
       "date": "2027-06-14",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -2195,7 +2210,7 @@
     },
     {
       "id": "cal-ics-114",
-      "uid": "p10i@up-calendar",
+      "uid": "g8hw@up-calendar",
       "date": "2027-06-17",
       "start_time": "12:00",
       "end_time": "16:00",
@@ -2209,7 +2224,7 @@
     },
     {
       "id": "cal-ics-115",
-      "uid": "iz5w@up-calendar",
+      "uid": "adyu@up-calendar",
       "date": "2027-06-21",
       "start_time": "15:30",
       "end_time": "18:30",
@@ -2223,7 +2238,7 @@
     },
     {
       "id": "cal-ics-116",
-      "uid": "vjpv@up-calendar",
+      "uid": "di6d@up-calendar",
       "date": "2027-06-24",
       "start_time": "12:00",
       "end_time": "15:00",
@@ -2434,7 +2449,7 @@
     "attendance_threshold_pct": 80,
     "moodle_url": "https://learn.ied.it/my/",
     "ied_calendar_url": "https://ied.prod.up.cineca.it/calendarioPubblico/linkCalendarioId=6b1d509ff0d529023c757416",
-    "last_calendar_sync": "2026-12-13 05:14"
+    "last_calendar_sync": "2026-12-13 08:33"
   },
   "pazze": {
     "name": "Pazze",
@@ -2482,15 +2497,15 @@
           {
             "id": "sp-1213-m",
             "slot": "Mattina (~3h)",
-            "title": "Comunicato stampa verticale 25 novembre (scelta settore/riviste + stesura Word completa) + 1° report «I Dimenticati»",
-            "subject": "comunicazione",
+            "title": "1° report «I Dimenticati» + configurazione app pz & Mémoire IED",
+            "subject": "generale",
             "done": false
           },
           {
             "id": "sp-1213-p",
             "slot": "Pomeriggio (~3h)",
-            "title": "Caronia, «Dal cyborg al postumano» · pp. 1-25 (25 pp. · lettura + appunti)",
-            "subject": "marketing",
+            "title": "Sbobine: Career Day / Career Service (~1h) + Comunicazione L2 (~3h)",
+            "subject": "comunicazione",
             "done": false
           }
         ]
@@ -2502,14 +2517,14 @@
           {
             "id": "sp-1214-m",
             "slot": "Mattina (~3h)",
-            "title": "Rilettura finale comunicato verticale (check 5W, oggetto mail, testate) + ricerche «I Dimenticati»",
+            "title": "Ricerche «I Dimenticati» + ripasso veloce Comunicazione L2",
             "subject": "comunicazione",
             "done": false
           },
           {
             "id": "sp-1214-l",
             "slot": "Lezione 12:00-15:00",
-            "title": "Lezione Comunicazione Sociale (Aula B1.5 · revisione comunicato verticale)",
+            "title": "Lezione Comunicazione Sociale (Aula B1.5)",
             "subject": "comunicazione",
             "done": false
           }
@@ -2549,7 +2564,7 @@
           {
             "id": "sp-1216-p",
             "slot": "Pomeriggio (~3h)",
-            "title": "Caronia, «Dal cyborg al postumano» · pp. 26-50 (25 pp. · lettura + appunti)",
+            "title": "Caronia, «Dal cyborg al postumano» · pp. 1-25 (25 pp. · lettura + appunti)",
             "subject": "marketing",
             "done": false
           }
@@ -2582,8 +2597,8 @@
           {
             "id": "sp-1218-m",
             "slot": "Mattina (~3-4h)",
-            "title": "Sbobine: Orientamento Biblioteca (~1h) + Comunicazione L2 (~3h)",
-            "subject": "comunicazione",
+            "title": "Caronia, «Dal cyborg al postumano» · pp. 26-50 (25 pp. · lettura + appunti)",
+            "subject": "marketing",
             "done": false
           },
           {

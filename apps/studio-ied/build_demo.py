@@ -108,12 +108,72 @@ def build_demo() -> Path:
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     for asset in ('manifest.json', 'icon.svg', 'apple-touch-icon.png', 'styles.css', 'app.js'):
         html = html.replace(f'/{asset}', f'./{asset}')
-    html = html.replace('Pronta · 0 token', 'Demo interattiva · 0 token')
-    html = html.replace(
-        '<script src="./app.js"></script>',
-        '<script>window.MEMOIRE_DEMO_MODE = true;</script>\n  <script src="./app.js"></script>',
+    html = html.replace('Pronta · 0 token', 'Sempre attiva · Salvata su iPhone')
+    html = re.sub(
+        r'(<script\s+src="\./app\.js[^"]*"></script>)',
+        r'<script>window.MEMOIRE_DEMO_MODE = true;</script>\n  \1',
+        html,
     )
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
+
+    # Service worker relativo per uso offline 24/7 su iPhone anche senza segnale
+    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.20";
+const STATIC_ASSETS = [
+  "./",
+  "./index.html",
+  "./styles.css?v=2.20",
+  "./app.js?v=2.20",
+  "./manifest.json",
+  "./demo-state.json",
+  "./icon.svg",
+  "./apple-touch-icon.png",
+  "./icon-192.png",
+  "./icon-512.png",
+];
+
+function fetchWithFastTimeout(request, ms = 2000) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), ms);
+  return fetch(request, { signal: ctrl.signal }).finally(() => clearTimeout(tid));
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    fetchWithFastTimeout(event.request, 2000)
+      .then((resp) => {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
+        return resp;
+      })
+      .catch(async () => {
+        const cached = await caches.match(event.request, { ignoreSearch: true });
+        if (cached) return cached;
+        if (event.request.mode === "navigate") {
+          return caches.match("./index.html", { ignoreSearch: true });
+        }
+        return Response.error();
+      })
+  );
+});
+"""
+    (DOCS_DIR / "sw.js").write_text(sw_code, encoding="utf-8")
 
     (DOCS_DIR / "demo-state.json").write_text(
         json.dumps(state, ensure_ascii=False, indent=2),

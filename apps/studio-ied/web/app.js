@@ -123,20 +123,86 @@ async function syncPendingOfflineChanges() {
   }
 }
 
+function mergeById(remoteList, localList, copyFields) {
+  const localById = Object.fromEntries((localList || []).map((x) => [x.id, x]));
+  const seen = new Set();
+  const merged = (remoteList || []).map((item) => {
+    seen.add(item.id);
+    const loc = localById[item.id];
+    if (!loc) return item;
+    const out = { ...item };
+    copyFields.forEach((f) => {
+      if (loc[f] !== undefined) out[f] = loc[f];
+    });
+    return out;
+  });
+  (localList || []).forEach((item) => {
+    if (item && item.id && !seen.has(item.id)) merged.push(item);
+  });
+  return merged;
+}
+
+function mergeCloudState(remote, local) {
+  if (!local || typeof local !== "object") return remote;
+  const merged = JSON.parse(JSON.stringify(remote));
+
+  const localDaysByDate = Object.fromEntries(((local.study_plan && local.study_plan.days) || []).map((d) => [d.date, d]));
+  const seenDates = new Set();
+  const mergedDays = ((merged.study_plan && merged.study_plan.days) || []).map((rd) => {
+    seenDates.add(rd.date);
+    const ld = localDaysByDate[rd.date];
+    if (!ld) return rd;
+    return { ...rd, blocks: mergeById(rd.blocks, ld.blocks, ["done"]) };
+  });
+  ((local.study_plan && local.study_plan.days) || []).forEach((ld) => {
+    if (ld && ld.date && !seenDates.has(ld.date)) mergedDays.push(ld);
+  });
+  if (merged.study_plan) merged.study_plan.days = mergedDays;
+
+  merged.deadlines = mergeById(merged.deadlines, local.deadlines, ["done", "completed_at", "outcome", "outcome_notes"]);
+  merged.priorities = mergeById(merged.priorities, local.priorities, ["done", "completed_at", "notes"]);
+  merged.lessons = mergeById(merged.lessons, local.lessons, ["studied", "studied_at", "priority", "notes"]);
+  merged.books = mergeById(merged.books, local.books, ["comprato", "schematizzato", "schematizzato_at", "priority", "notes"]);
+
+  const localSylBySubj = Object.fromEntries((local.syllabus || []).map((s) => [s.subject, s]));
+  merged.syllabus = (merged.syllabus || []).map((rs) => {
+    const ls = localSylBySubj[rs.subject];
+    if (!ls) return rs;
+    return { ...rs, topics: mergeById(rs.topics, ls.topics, ["done"]) };
+  });
+
+  if (merged.pazze && local.pazze) {
+    merged.pazze.items = mergeById(merged.pazze.items, local.pazze.items, ["done", "completed_at"]);
+  }
+  if (Array.isArray(local.quick_notes) && local.quick_notes.length) {
+    merged.quick_notes = local.quick_notes;
+  }
+  return merged;
+}
+
 async function fetchState() {
   if (IS_DEMO) {
     const cached = loadLocalCache();
     if (cached) {
       appState = cached;
-      setStatusBadge("Demo interattiva · 0 token");
+      setStatusBadge("Sempre attiva · Salvata su iPhone");
       renderAll();
-      return;
     }
-    const res = await fetch("./demo-state.json");
-    appState = await res.json();
-    saveLocalCache(appState, false);
-    setStatusBadge("Demo interattiva · 0 token");
-    renderAll();
+    try {
+      const res = await fetchWithTimeout("./demo-state.json?t=" + Date.now(), { cache: "no-store" }, 4000);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const remote = await res.json();
+      appState = cached ? mergeCloudState(remote, cached) : remote;
+      saveLocalCache(appState, false);
+      setStatusBadge("Sempre attiva · Salvata su iPhone");
+      renderAll();
+    } catch (e) {
+      if (appState) {
+        setStatusBadge("Offline · Salvata su iPhone");
+      } else {
+        setStatusBadge("Offline · Riapri con rete una volta");
+      }
+    }
     return;
   }
 
@@ -155,7 +221,7 @@ async function fetchState() {
   }
 
   try {
-    const res = await fetchWithTimeout("/api/state", {}, 4000);
+    const res = await fetchWithTimeout("/api/state?t=" + Date.now(), { cache: "no-store" }, 2000);
     if (!res.ok) throw new Error("HTTP " + res.status);
     appState = await res.json();
     saveLocalCache(appState, false);
@@ -174,7 +240,7 @@ async function persistState(statusMsg = "Salvato sul Mac") {
   if (IS_DEMO) {
     saveLocalCache(appState, false);
     renderAll();
-    setStatusBadge("Demo salvata nel browser · 0 token");
+    setStatusBadge("Salvata su iPhone ✓");
     return;
   }
   saveLocalCache(appState, null);
@@ -1823,7 +1889,10 @@ function renderPianoBody(main, switcherHtml = "") {
     ${switcherHtml}
     <div class="section-head">
       <h2 class="section-title">Piano di studio</h2>
-      <button class="btn-small primary" id="btn-add-plan" type="button">+ Blocco</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-small" id="btn-refresh-plan" type="button">↻ Aggiorna</button>
+        <button class="btn-small primary" id="btn-add-plan" type="button">+ Blocco</button>
+      </div>
     </div>
 
     <div class="card" style="--subj-color:#18181B">
@@ -1905,6 +1974,7 @@ function renderPianoBody(main, switcherHtml = "") {
       renderAll();
     };
   });
+  document.getElementById("btn-refresh-plan").onclick = () => fetchState();
   document.getElementById("btn-add-plan").onclick = openAddPlanBlockModal;
   main.querySelectorAll("[data-pflt]").forEach((btn) => {
     btn.onclick = () => {
@@ -1969,23 +2039,28 @@ function openAddPlanBlockModal() {
 async function openSyncAndNotifModal() {
   if (IS_DEMO) {
     openModal(
-      "Mémoire de l’IED · Demo Interattiva",
+      "Mémoire de l’IED · Sempre attiva (24/7)",
       `
       <div class="card" style="--subj-color:#0EA5E9">
         <div class="badge-row">
-          <span class="badge ok">0 token LLM</span>
-          <span class="badge">Second Brain locale su Mac</span>
+          <span class="badge ok">Online 24/7 + Offline ✓</span>
+          <span class="badge">Indipendente dal Mac</span>
         </div>
-        <h3 class="card-title" style="margin-top:6px">Architettura Mémoire de l’IED</h3>
-        <p class="card-notes">Questa è una demo interattiva pubblica: puoi esplorare e spuntare libri, lezioni, consegne e piano di studio salvando le modifiche nel browser.</p>
-        <p class="card-notes">Nella versione reale sul Mac, l’app gira in locale a 0 token LLM, sincronizza automaticamente ogni 30 minuti il calendario Cineca IED (${(appState.calendar || []).length} lezioni) e Moodle (learn.ied.it), e funziona offline su iPhone 16.</p>
+        <h3 class="card-title" style="margin-top:6px">App salvata su iPhone</h3>
+        <p class="card-notes">Funziona ovunque (bar, metro, IED) anche a Mac spento o senza hotspot: le tue spunte, i libri, le note e le valutazioni in Mémoire restano salvate sul tuo telefono.</p>
+        <p class="card-notes">Calendario (${(appState.calendar || []).length} lezioni), sbobine e piano di studio (${((appState.study_plan && appState.study_plan.days) || []).length} giorni) si aggiornano senza cancellare ciò che hai già spuntato.</p>
+        <button class="btn-small primary" id="btn-refresh-cloud" type="button" style="align-self:flex-start; padding:9px 13px;">↻ Controlla aggiornamenti</button>
       </div>
       <div class="card" style="--subj-color:#18181B">
-        <h3 class="card-title">Ripristina Demo</h3>
-        <p class="card-notes">Riporta tutte le spunte e le modifiche allo stato iniziale di dimostrazione.</p>
-        <button class="btn-small primary" id="btn-reset-demo" type="button" style="align-self:flex-start; padding:9px 13px;">Ripristina stato Demo</button>
+        <h3 class="card-title">Ripristina dati iniziali</h3>
+        <p class="card-notes">Svuota la memoria locale del telefono e ricarica l’ultima versione pubblicata.</p>
+        <button class="btn-small" id="btn-reset-demo" type="button" style="align-self:flex-start; padding:9px 13px;">Ripristina dati iniziali</button>
       </div>`
     );
+    document.getElementById("btn-refresh-cloud").onclick = async () => {
+      closeModal();
+      await fetchState();
+    };
     document.getElementById("btn-reset-demo").onclick = async () => {
       try {
         localStorage.removeItem(LS_STATE_KEY);
@@ -2229,8 +2304,8 @@ function switchTab(tab) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (!IS_DEMO && "serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register(IS_DEMO ? "./sw.js" : "/sw.js").catch(() => {});
   }
   document.querySelectorAll(".tab-btn").forEach((b) => {
     b.onclick = () => switchTab(b.dataset.tab);
@@ -2249,12 +2324,22 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("modal-backdrop").onclick = (e) => {
     if (e.target.id === "modal-backdrop") closeModal();
   };
+  const statusBadge = document.getElementById("save-status");
+  if (statusBadge) {
+    statusBadge.style.cursor = "pointer";
+    statusBadge.onclick = () => fetchState();
+  }
+  window.addEventListener("pageshow", () => {
+    if (IS_DEMO || !isLocalDirty()) fetchState();
+  });
   window.addEventListener("online", () => {
-    syncPendingOfflineChanges();
+    if (IS_DEMO) fetchState();
+    else syncPendingOfflineChanges();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && isLocalDirty()) {
-      syncPendingOfflineChanges();
+    if (document.visibilityState === "visible") {
+      if (!IS_DEMO && isLocalDirty()) syncPendingOfflineChanges();
+      else fetchState();
     }
   });
   fetchState();
