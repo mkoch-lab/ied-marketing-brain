@@ -11,6 +11,7 @@ let calendarView = "upcoming";
 let bookFilter = "all";
 let planFilter = "upcoming";
 let programmaView = "piano";
+let fattoFilter = "all";
 
 function esc(str) {
   return String(str ?? "")
@@ -251,20 +252,30 @@ function updateNotifBadge() {
   if (dot) dot.classList.toggle("hidden", unseen === 0);
 }
 
+function syncNavActiveState() {
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === currentTab);
+  });
+  const pazzeBtn = document.getElementById("btn-open-pazze");
+  if (pazzeBtn) pazzeBtn.classList.toggle("active", currentTab === "pazze");
+  const fattoBtn = document.getElementById("btn-open-fatto");
+  if (fattoBtn) fattoBtn.classList.toggle("active", currentTab === "fatto");
+  const pianoBtn = document.getElementById("btn-open-piano");
+  if (pianoBtn) pianoBtn.classList.toggle("active", currentTab === "piano" || (currentTab === "programma" && programmaView === "piano"));
+}
+
 function renderAll() {
   if (!appState) return;
   renderFilterBar();
   updateNotifBadge();
-  const pazzeBtn = document.getElementById("btn-open-pazze");
-  if (pazzeBtn) pazzeBtn.classList.toggle("active", currentTab === "pazze");
-  const pianoBtn = document.getElementById("btn-open-piano");
-  if (pianoBtn) pianoBtn.classList.toggle("active", currentTab === "piano" || (currentTab === "programma" && programmaView === "piano"));
+  syncNavActiveState();
   const main = document.getElementById("main-content");
   if (currentTab === "home") renderHome(main);
   else if (currentTab === "calendario") renderCalendario(main);
   else if (currentTab === "sbobine") renderSbobine(main);
   else if (currentTab === "libri") renderLibri(main);
   else if (currentTab === "consegne") renderConsegne(main);
+  else if (currentTab === "fatto") renderFatto(main);
   else if (currentTab === "programma") renderProgramma(main);
   else if (currentTab === "pazze") renderPazze(main);
   else if (currentTab === "piano") renderProgramma(main);
@@ -817,13 +828,15 @@ function renderLibri(main) {
   });
 }
 
+const OUTCOME_LABELS = { bene: "Bene ✓", cosi_cosi: "Così così", male: "Male" };
+const OUTCOME_BADGE_CLASS = { bene: "ok", cosi_cosi: "media", male: "alta" };
+
 function renderConsegne(main) {
-  const rows = (appState.deadlines || [])
-    .filter((d) => subjectFilter === "all" || d.subject === subjectFilter)
-    .sort((a, b) => {
-      if (Boolean(a.done) !== Boolean(b.done)) return Number(Boolean(a.done)) - Number(Boolean(b.done));
-      return (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31");
-    });
+  const scopedAll = (appState.deadlines || []).filter((d) => subjectFilter === "all" || d.subject === subjectFilter);
+  const openRows = scopedAll
+    .filter((d) => !d.done)
+    .sort((a, b) => (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31"));
+  const doneCount = scopedAll.filter((d) => d.done).length;
 
   main.innerHTML = `
     <div class="section-head">
@@ -831,41 +844,153 @@ function renderConsegne(main) {
       <button class="btn-small primary" id="btn-add-dl" type="button">+ Consegna</button>
     </div>
     ${
-      rows.length
-        ? rows
+      openRows.length
+        ? openRows
             .map((d) => {
               const s = subjectOf(d.subject);
               const left = daysUntil(d.due_date);
               const leftLabel = left === null ? "" : left < 0 ? "Scaduta" : left === 0 ? "Oggi!" : `Tra ${left} giorni`;
               return `
-      <div class="card ${d.done ? "done-card" : ""}" style="--subj-color:${esc(s.color)}">
+      <div class="card" style="--subj-color:${esc(s.color)}">
         <div class="card-top">
           <div>
             <div class="badge-row">
               <span class="badge">${esc(formatDateIt(d.due_date))}</span>
-              ${leftLabel ? `<span class="badge ${left <= 7 && !d.done ? "alta" : ""}">${esc(leftLabel)}</span>` : ""}
+              ${leftLabel ? `<span class="badge ${left <= 7 ? "alta" : ""}">${esc(leftLabel)}</span>` : ""}
               <span class="badge">${esc(d.scope || "individuale")}</span>
             </div>
             <h3 class="card-title" style="margin-top:6px">${esc(d.title)}</h3>
             <div class="card-meta">${esc(s.label)}</div>
           </div>
-          <button class="pill-toggle ${d.done ? "on" : ""}" data-dl="${esc(d.id)}" type="button">${d.done ? "Fatto ✓" : "Da fare"}</button>
+          <button class="pill-toggle" data-dl="${esc(d.id)}" type="button">Segna fatta ✓</button>
         </div>
         ${d.notes ? `<p class="card-notes">${esc(d.notes)}</p>` : ""}
       </div>`;
             })
             .join("")
-        : `<div class="empty-state">Nessuna consegna inserita.</div>`
+        : `<div class="empty-state">Nessuna consegna aperta! Tutto completato.</div>`
+    }
+    ${
+      doneCount
+        ? `<button class="fatto-banner" id="btn-go-fatto" type="button">
+            <span>Vedi ${doneCount} ${doneCount === 1 ? "consegna archiviata" : "consegne archiviate"} in <strong>Fatto</strong></span>
+            <span class="badge ok">Apri →</span>
+          </button>`
+        : ""
     }
   `;
 
   document.getElementById("btn-add-dl").onclick = openAddDeadlineModal;
+  const goFatto = document.getElementById("btn-go-fatto");
+  if (goFatto) goFatto.onclick = () => switchTab("fatto");
   main.querySelectorAll("[data-dl]").forEach((btn) => {
     btn.onclick = () => {
       const d = appState.deadlines.find((x) => x.id === btn.dataset.dl);
       if (d) {
-        d.done = !d.done;
+        d.done = true;
+        d.completed_at = d.completed_at || todayIso();
+        d.outcome = d.outcome || "";
+        d.outcome_notes = d.outcome_notes || "";
+        persistState("Spostata in Fatto ✓");
+      }
+    };
+  });
+}
+
+function renderFatto(main) {
+  const baseDone = (appState.deadlines || []).filter(
+    (d) => (subjectFilter === "all" || d.subject === subjectFilter) && d.done
+  );
+  const cntBene = baseDone.filter((d) => d.outcome === "bene").length;
+  const cntCosi = baseDone.filter((d) => d.outcome === "cosi_cosi").length;
+  const cntMale = baseDone.filter((d) => d.outcome === "male").length;
+  const cntUnrated = baseDone.filter((d) => !d.outcome).length;
+
+  let rows = baseDone;
+  if (fattoFilter === "bene") rows = baseDone.filter((d) => d.outcome === "bene");
+  else if (fattoFilter === "cosi_cosi") rows = baseDone.filter((d) => d.outcome === "cosi_cosi");
+  else if (fattoFilter === "male") rows = baseDone.filter((d) => d.outcome === "male");
+  else if (fattoFilter === "unrated") rows = baseDone.filter((d) => !d.outcome);
+
+  rows = [...rows].sort((a, b) =>
+    (b.completed_at || b.due_date || "").localeCompare(a.completed_at || a.due_date || "")
+  );
+
+  main.innerHTML = `
+    <div class="section-head">
+      <h2 class="section-title">Consegne fatte (${rows.length})</h2>
+      <button class="btn-small primary" id="btn-add-fatto" type="button">+ Già fatta</button>
+    </div>
+    <div class="seg-bar" aria-label="Filtra esito consegne">
+      <button class="seg-btn ${fattoFilter === "all" ? "active" : ""}" data-fflt="all" type="button">Tutte (${baseDone.length})</button>
+      <button class="seg-btn ${fattoFilter === "bene" ? "active" : ""}" data-fflt="bene" type="button">Bene (${cntBene})</button>
+      <button class="seg-btn ${fattoFilter === "cosi_cosi" ? "active" : ""}" data-fflt="cosi_cosi" type="button">Così così (${cntCosi})</button>
+      <button class="seg-btn ${fattoFilter === "male" ? "active" : ""}" data-fflt="male" type="button">Male (${cntMale})</button>
+      <button class="seg-btn ${fattoFilter === "unrated" ? "active" : ""}" data-fflt="unrated" type="button">Da valutare (${cntUnrated})</button>
+    </div>
+    ${
+      rows.length
+        ? rows
+            .map((d) => {
+              const s = subjectOf(d.subject);
+              const out = d.outcome || "";
+              const outLabel = OUTCOME_LABELS[out] || "";
+              const outCls = OUTCOME_BADGE_CLASS[out] || "";
+              return `
+      <div class="card" style="--subj-color:${esc(s.color)}">
+        <div class="card-top">
+          <div>
+            <div class="badge-row">
+              <span class="badge">${esc(formatDateIt(d.due_date))}</span>
+              <span class="badge">${esc(d.scope || "individuale")}</span>
+              ${outLabel ? `<span class="badge ${esc(outCls)}">${esc(outLabel)}</span>` : `<span class="badge">Da valutare</span>`}
+            </div>
+            <h3 class="card-title" style="margin-top:6px">${esc(d.title)}</h3>
+            <div class="card-meta">${esc(s.label)}</div>
+          </div>
+          <button class="btn-small" data-reopen="${esc(d.id)}" type="button">Riapri</button>
+        </div>
+        ${d.notes ? `<p class="card-notes">${esc(d.notes)}</p>` : ""}
+        ${d.outcome_notes ? `<p class="card-notes outcome-note"><strong>Esito / feedback:</strong> ${esc(d.outcome_notes)}</p>` : ""}
+        <div class="toggle-row">
+          <button class="pill-toggle ${out === "bene" ? "on" : ""}" data-outcome="${esc(d.id)}:bene" type="button">Bene ✓</button>
+          <button class="pill-toggle ${out === "cosi_cosi" ? "warn" : ""}" data-outcome="${esc(d.id)}:cosi_cosi" type="button">Così così</button>
+          <button class="pill-toggle ${out === "male" ? "absent" : ""}" data-outcome="${esc(d.id)}:male" type="button">Male</button>
+          <button class="pill-toggle reader" data-outnote="${esc(d.id)}" type="button">${d.outcome_notes ? "Modifica esito" : "Nota esito"}</button>
+        </div>
+      </div>`;
+            })
+            .join("")
+        : `<div class="empty-state">Qui finiranno automaticamente tutte le consegne che spunti come fatte (o aggiungine una con «+ Già fatta»).</div>`
+    }
+  `;
+
+  document.getElementById("btn-add-fatto").onclick = openAddDoneDeadlineModal;
+  main.querySelectorAll("[data-fflt]").forEach((btn) => {
+    btn.onclick = () => {
+      fattoFilter = btn.dataset.fflt;
+      renderAll();
+    };
+  });
+  main.querySelectorAll("[data-outcome]").forEach((btn) => {
+    btn.onclick = () => {
+      const [id, val] = btn.dataset.outcome.split(":");
+      const d = (appState.deadlines || []).find((x) => x.id === id);
+      if (d) {
+        d.outcome = d.outcome === val ? "" : val;
         persistState();
+      }
+    };
+  });
+  main.querySelectorAll("[data-outnote]").forEach((btn) => {
+    btn.onclick = () => openOutcomeNoteModal(btn.dataset.outnote);
+  });
+  main.querySelectorAll("[data-reopen]").forEach((btn) => {
+    btn.onclick = () => {
+      const d = (appState.deadlines || []).find((x) => x.id === btn.dataset.reopen);
+      if (d) {
+        d.done = false;
+        persistState("Rimessa in Consegne");
       }
     };
   });
@@ -1364,10 +1489,74 @@ function openAddDeadlineModal() {
       scope: document.getElementById("dl-sc").value,
       priority: "",
       done: false,
+      outcome: "",
+      outcome_notes: "",
       notes: document.getElementById("dl-n").value.trim(),
     });
     closeModal();
     persistState();
+  };
+}
+
+function openOutcomeNoteModal(deadlineId) {
+  const d = (appState.deadlines || []).find((x) => x.id === deadlineId);
+  if (!d) return;
+  openModal(
+    `Esito: ${d.title}`,
+    `
+    <form class="form-grid" id="form-outnote">
+      <label class="field">Feedback, voto o note personali
+        <textarea id="on-txt" placeholder="Es. Commento della prof, voto, cosa migliorare...">${esc(d.outcome_notes || "")}</textarea>
+      </label>
+      <button class="btn-small primary" type="submit" style="padding:12px">Salva nota esito</button>
+    </form>`
+  );
+  document.getElementById("form-outnote").onsubmit = (e) => {
+    e.preventDefault();
+    d.outcome_notes = document.getElementById("on-txt").value.trim();
+    closeModal();
+    persistState();
+  };
+}
+
+function openAddDoneDeadlineModal() {
+  openModal(
+    "Aggiungi consegna già fatta",
+    `
+    <form class="form-grid" id="form-dl-done">
+      <label class="field">Materia <select id="dld-s">${subjectOptionsHtml()}</select></label>
+      <label class="field">Data consegna <input id="dld-d" type="date" value="${todayIso()}" required /></label>
+      <label class="field">Titolo consegna <input id="dld-t" required placeholder="Es. Presentazione, esercitazione..." /></label>
+      <label class="field">Tipo <select id="dld-sc"><option value="individuale">Individuale</option><option value="gruppo">Di gruppo</option></select></label>
+      <label class="field">Come è andata?
+        <select id="dld-out">
+          <option value="bene">Bene</option>
+          <option value="cosi_cosi">Così così</option>
+          <option value="male">Male</option>
+          <option value="">Da valutare</option>
+        </select>
+      </label>
+      <label class="field">Note o feedback docente <textarea id="dld-on"></textarea></label>
+      <button class="btn-small primary" type="submit" style="padding:12px">Salva in Fatto</button>
+    </form>`
+  );
+  document.getElementById("form-dl-done").onsubmit = (e) => {
+    e.preventDefault();
+    appState.deadlines.push({
+      id: "dl-" + Date.now(),
+      due_date: document.getElementById("dld-d").value,
+      title: document.getElementById("dld-t").value.trim(),
+      subject: document.getElementById("dld-s").value,
+      scope: document.getElementById("dld-sc").value,
+      priority: "",
+      done: true,
+      completed_at: todayIso(),
+      outcome: document.getElementById("dld-out").value,
+      outcome_notes: document.getElementById("dld-on").value.trim(),
+      notes: "",
+    });
+    closeModal();
+    persistState("Salvata in Fatto ✓");
   };
 }
 
@@ -1830,13 +2019,7 @@ async function openSyncAndNotifModal() {
 
 function switchTab(tab) {
   currentTab = tab;
-  document.querySelectorAll(".tab-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.tab === tab);
-  });
-  const pazzeBtn = document.getElementById("btn-open-pazze");
-  if (pazzeBtn) pazzeBtn.classList.toggle("active", tab === "pazze");
-  const pianoBtn = document.getElementById("btn-open-piano");
-  if (pianoBtn) pianoBtn.classList.toggle("active", tab === "piano" || (tab === "programma" && programmaView === "piano"));
+  syncNavActiveState();
   renderAll();
 }
 
@@ -1848,6 +2031,8 @@ document.addEventListener("DOMContentLoaded", () => {
     b.onclick = () => switchTab(b.dataset.tab);
   });
   document.getElementById("btn-open-pazze").onclick = () => switchTab("pazze");
+  const fattoBtn = document.getElementById("btn-open-fatto");
+  if (fattoBtn) fattoBtn.onclick = () => switchTab("fatto");
   const pianoBtn = document.getElementById("btn-open-piano");
   if (pianoBtn) pianoBtn.onclick = () => {
     programmaView = "piano";

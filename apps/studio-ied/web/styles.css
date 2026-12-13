@@ -363,6 +363,11 @@ html, body {
   color: var(--ok);
   border-color: #86efac;
 }
+.pill-toggle.warn {
+  background: #fffbeb;
+  color: var(--warn);
+  border-color: #fde68a;
+}
 .pill-toggle.absent {
   background: #fef2f2;
   color: var(--high);
@@ -546,4 +551,27 @@ textarea { min-height: 90px; resize: vertical; }
   font-weight: 700;
   color: var(--muted);
   margin-bottom: 2px;
+}
+.outcome-note {
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+.fatto-banner {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ok);
+  border-radius: var(--radius);
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
 }
