@@ -270,7 +270,7 @@ function mergeCloudState(remote, local) {
 
   merged.deadlines = mergeById(merged.deadlines, local.deadlines, ["done", "completed_at", "outcome", "outcome_notes"]);
   merged.priorities = mergeById(merged.priorities, local.priorities, ["done", "completed_at", "notes"]);
-  merged.lessons = mergeById(merged.lessons, local.lessons, ["studied", "studied_at", "priority", "notes"]);
+  merged.lessons = mergeById(merged.lessons, local.lessons, ["studied", "studied_at", "priority"]);
   merged.books = mergeById(merged.books, local.books, ["comprato", "schematizzato", "schematizzato_at", "priority", "notes"]);
 
   const localSylBySubj = Object.fromEntries((local.syllabus || []).map((s) => [s.subject, s]));
@@ -493,7 +493,7 @@ function renderHome(main) {
     .sort((a, b) => `${a.date} ${a.start_time}`.localeCompare(`${b.date} ${b.start_time}`))[0];
 
   const allLessons = (appState.lessons || []).filter((l) => subjectFilter === "all" || l.subject === subjectFilter);
-  const lessonsTodo = allLessons.filter((l) => !l.aligned || !l.studied);
+  const lessonsTodo = allLessons.filter((l) => !l.skip_review && (!l.aligned || !l.studied));
   const att = calcAttendanceStats(subjectFilter);
 
   const openDeadlines = (appState.deadlines || [])
@@ -794,7 +794,7 @@ function renderCalendario(main) {
 
 function renderSbobine(main) {
   let rows = (appState.lessons || []).filter((l) => subjectFilter === "all" || l.subject === subjectFilter);
-  if (onlyTodoLessons) rows = rows.filter((l) => !l.aligned || !l.studied);
+  if (onlyTodoLessons) rows = rows.filter((l) => !l.skip_review && (!l.aligned || !l.studied));
   // Ordine strettamente cronologico dalla prima lezione in poi
   rows = [...rows].sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || a.number - b.number);
 
@@ -820,7 +820,7 @@ function renderSbobine(main) {
           <div>
             <div class="badge-row">
               <span class="badge ${esc(prioKey)} clickable" data-lprio="${esc(l.id)}">${esc(PRIORITY_LABEL[prioKey])}</span>
-              ${allDone ? `<span class="badge ok">Completata ✓</span>` : ""}
+              ${l.skip_review ? `<span class="badge">Solo al bisogno</span>` : allDone ? `<span class="badge ok">Completata ✓</span>` : ""}
             </div>
             <h3 class="card-title" style="margin-top:6px">${esc(bigTitle)}</h3>
             <p class="card-subtitle">${esc(l.title)}</p>
@@ -831,7 +831,7 @@ function renderSbobine(main) {
           <button class="pill-toggle ${l.audio ? "on" : ""}" data-ltog="${esc(l.id)}:audio" type="button">Audio</button>
           <button class="pill-toggle ${l.slides ? "on" : ""}" data-ltog="${esc(l.id)}:slides" type="button">Slide</button>
           <button class="pill-toggle ${l.aligned ? "on" : ""}" data-ltog="${esc(l.id)}:aligned" type="button">Sbobinata</button>
-          <button class="pill-toggle ${l.studied ? "on" : ""}" data-ltog="${esc(l.id)}:studied" type="button">Controllata ✓</button>
+          ${l.skip_review ? "" : `<button class="pill-toggle ${l.studied ? "on" : ""}" data-ltog="${esc(l.id)}:studied" type="button">Controllata ✓</button>`}
           ${l.doc_path ? `<button class="pill-toggle reader" data-read="${esc(l.doc_path)}" type="button">Leggi</button>` : ""}
         </div>
       </div>`;
@@ -2047,7 +2047,7 @@ function renderPianoBody(main, switcherHtml = "") {
     ${
       sp.routine.length
         ? `<details class="routine-box">
-            <summary>Ritmo tipo: 3 camminate (~1h) + 2 blocchi studio (3h + 3h)</summary>
+            <summary>Ritmo tipo (giorni senza lezione): 3 camminate (~1h) + 2 blocchi studio (3h + 3h)</summary>
             <ul class="routine-list">
               ${sp.routine.map((r) => `<li><strong>${esc(r.slot)}</strong>: ${esc(r.label)}</li>`).join("")}
             </ul>
