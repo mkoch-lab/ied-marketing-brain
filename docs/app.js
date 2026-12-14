@@ -833,7 +833,6 @@ function renderSbobine(main) {
           <button class="pill-toggle ${l.slides ? "on" : ""}" data-ltog="${esc(l.id)}:slides" type="button">Slide</button>
           <button class="pill-toggle ${l.aligned ? "on" : ""}" data-ltog="${esc(l.id)}:aligned" type="button">Sbobinata</button>
           ${l.skip_review ? "" : `<button class="pill-toggle ${l.studied ? "on" : ""}" data-ltog="${esc(l.id)}:studied" type="button">Controllata ✓</button>`}
-          ${l.doc_path ? `<button class="pill-toggle reader" data-read="${esc(l.doc_path)}" type="button">Leggi</button>` : ""}
         </div>
       </div>`;
             })
@@ -1247,7 +1246,6 @@ function renderMemoire(main) {
           </div>
           <button class="btn-small" data-reopen-lesson="${esc(l.id)}" type="button">Riapri</button>
         </div>
-        ${l.doc_path ? `<div class="toggle-row"><button class="pill-toggle reader" data-read="${esc(l.doc_path)}" type="button">Leggi</button></div>` : ""}
       </div>`;
           }
           if (e.kind === "libri") {

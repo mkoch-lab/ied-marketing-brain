@@ -107,13 +107,9 @@ def build_demo() -> Path:
         cfg.pop(secret_key, None)
     state["config"] = cfg
 
-    # Aggiunge brevi anteprime sicure alle lezioni
+    # Nessun testo o anteprima delle sbobine esportato nel vault
     for lesson in state.get("lessons", []):
-        dp = lesson.get("doc_path") or ""
-        if dp:
-            prev = extract_preview(dp, max_chars=700)
-            if prev:
-                lesson["demo_preview"] = prev
+        lesson.pop("demo_preview", None)
 
     # Aggiunge i concetti ripuliti
     concepts = list_concepts()
@@ -150,12 +146,12 @@ def build_demo() -> Path:
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
     # Service worker relativo per uso offline 24/7 su iPhone anche senza segnale
-    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.28";
+    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.29";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2.28",
-  "./app.js?v=2.28",
+  "./styles.css?v=2.29",
+  "./app.js?v=2.29",
   "./manifest.json",
   "./vault.enc.json",
   "./icon.svg",
