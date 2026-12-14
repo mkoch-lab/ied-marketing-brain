@@ -253,6 +253,27 @@ function renderSourceLinks(sources) {
     .join("");
 }
 
+function getLawSources(m) {
+  const out = [];
+  const seen = new Set();
+  const pushItem = (url, label) => {
+    const cleanUrl = String(url || "").trim();
+    if (!cleanUrl || seen.has(cleanUrl)) return;
+    seen.add(cleanUrl);
+    out.push({ url: cleanUrl, label: String(label || "").trim() });
+  };
+  if (Array.isArray(m.sources)) {
+    m.sources.forEach((item) => {
+      if (typeof item === "string") pushItem(item, "");
+      else if (item && item.url) pushItem(item.url, item.label || "");
+    });
+  }
+  if (m.official_url) {
+    pushItem(m.official_url, m.official_label || "Fonte ufficiale");
+  }
+  return out;
+}
+
 function renderMatricolaCard(c, caseIndex = 1, stampText = "IMMAGINE NON PERVENUTA") {
   const matr = caseMatricolaCode(c, caseIndex);
   const place = [c.structure_type || "Archivio", c.city || ""].filter(Boolean).join(" · ");
@@ -470,7 +491,8 @@ function render() {
 
 function renderLegalColumn(m, linkedCount = 0) {
   const keyArticles = Array.isArray(m.key_articles) ? m.key_articles : [];
-  const hasExtended = Boolean(m.full_text_excerpt || m.official_url);
+  const lawSources = getLawSources(m);
+  const hasExtended = Boolean(m.full_text_excerpt);
   return `
     <div class="panel paper">
       <div class="panel-label">La Legge sulla carta (Articoli originali)</div>
@@ -497,16 +519,14 @@ function renderLegalColumn(m, linkedCount = 0) {
       ${
         hasExtended
           ? `<details class="legal-full-drawer"${linkedCount >= 2 ? " open" : ""}>
-              <summary>Testo esteso e fonte ufficiale</summary>
-              ${m.full_text_excerpt ? `<div class="legal-excerpt">${esc(m.full_text_excerpt)}</div>` : ""}
-              ${
-                m.official_url
-                  ? `<a class="official-link-btn" href="${esc(m.official_url)}" target="_blank" rel="noopener">${esc(
-                      m.official_label || "Apri fonte ufficiale"
-                    )} ↗</a>`
-                  : ""
-              }
+              <summary>Testo esteso e inquadramento</summary>
+              <div class="legal-excerpt">${esc(m.full_text_excerpt)}</div>
             </details>`
+          : ""
+      }
+      ${
+        lawSources.length
+          ? `<div class="links-list legal-links">${renderSourceLinks(lawSources)}</div>`
           : ""
       }
     </div>`;
@@ -1282,6 +1302,7 @@ function openAddLawModal() {
       <label>Nota sulla norma <textarea id="lw-p" required></textarea></label>
       <label>Cosa succede sul piano reale <textarea id="lw-g"></textarea></label>
       <label>URL testo ufficiale (Normattiva / Gazzetta Ufficiale / Corte Cost.) <input id="lw-url" type="url" placeholder="https://..." /></label>
+      <label>Etichetta fonte ufficiale (opzionale) <input id="lw-url-label" placeholder="Es. Normattiva · Legge 180/1978" /></label>
       <button class="btn primary" type="submit" style="padding:10px;">Salva snodo giuridico</button>
     </form>`
   );
@@ -1290,6 +1311,8 @@ function openAddLawModal() {
     const ref = document.getElementById("lw-ref").value.trim();
     const quote = document.getElementById("lw-quote").value.trim();
     const url = document.getElementById("lw-url").value.trim();
+    const urlLabel = document.getElementById("lw-url-label").value.trim();
+    const cleanLabel = urlLabel || "Fonte ufficiale";
     archive.legal_milestones = archive.legal_milestones || [];
     archive.legal_milestones.push({
       id: "law-" + Date.now(),
@@ -1300,7 +1323,8 @@ function openAddLawModal() {
       on_paper: document.getElementById("lw-p").value.trim(),
       real_gap: document.getElementById("lw-g").value.trim(),
       official_url: url,
-      official_label: url ? "Apri fonte ufficiale" : "",
+      official_label: url ? cleanLabel : "",
+      sources: url ? [{ label: cleanLabel, url }] : [],
     });
     closeModal();
     persistArchive();
