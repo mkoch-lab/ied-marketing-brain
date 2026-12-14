@@ -259,6 +259,7 @@ h1 {
   color: #1e293b;
 }
 .legal-full-drawer {
+  flex: 1;
   background: #ffffff;
   border: 1px solid #bfdbfe;
   border-radius: 8px;
@@ -278,7 +279,7 @@ h1 {
   white-space: pre-wrap;
   font-family: "Georgia", "Times New Roman", serif;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink);
 }
 .official-link-btn {

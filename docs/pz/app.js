@@ -530,8 +530,8 @@ function renderLegalColumn(m, linkedCount = 0) {
       }
       ${
         hasExtended
-          ? `<details class="legal-full-drawer"${linkedCount >= 2 ? " open" : ""}>
-              <summary>Testo esteso e inquadramento</summary>
+          ? `<details class="legal-full-drawer" open>
+              <summary>Testo completo e articoli integrali</summary>
               <div class="legal-excerpt">${esc(m.full_text_excerpt)}</div>
             </details>`
           : ""
