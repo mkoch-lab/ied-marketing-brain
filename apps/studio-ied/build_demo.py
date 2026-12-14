@@ -146,12 +146,12 @@ def build_demo() -> Path:
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
     # Service worker relativo per uso offline 24/7 su iPhone anche senza segnale
-    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.32";
+    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.33";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2.32",
-  "./app.js?v=2.32",
+  "./styles.css?v=2.33",
+  "./app.js?v=2.33",
   "./manifest.json",
   "./vault.enc.json",
   "./icon.svg",
