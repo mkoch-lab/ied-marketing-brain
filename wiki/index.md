@@ -20,7 +20,7 @@ Per vedere in Obsidian il grafo isolato di una singola materia, apri la pagina h
 - [[modules/marketing-culturale]]: Hub di Marketing Culturale (Lezioni 1-3, concetti chiave, Project Work e 13 autopsie).
 - [[modules/diritto-informazione]]: Hub di Diritto dell'Informazione (Lezione 1 e 6 concetti costituzionali/stampa/oblio/piattaforme).
 - [[modules/metodologia-progettuale]]: Hub di Metodologia Progettuale (Lezione 1 e 5 concetti di Brand Equity, semiotica, storytelling, attivismo).
-- [[modules/storia-comunicazione-sociale]]: Hub di Comunicazione Sociale (Lezione 2, notizia/framing e laboratorio comunicato stampa).
+- [[modules/storia-comunicazione-sociale]]: Hub di Comunicazione Sociale (Lezione 1 appunti di Sofi, Lezione 2 solo sbobina integrale, notizia/framing e laboratorio comunicato stampa).
 - [[modules/brand-strategy]]: Brand positioning, brand identity, storytelling e architettura di marca.
 - [[modules/digital-content-marketing]]: Social media strategy, content marketing, creator economy e omnicanalità.
 - [[modules/consumer-behavior-research]]: Psicologia del consumo, insight research, segmentazione e customer journey.
@@ -87,7 +87,8 @@ Per vedere in Obsidian il grafo isolato di una singola materia, apri la pagina h
 - [[aligned/marketing-lezione-3-con-slide]]: Marketing Lezione 3 (Restituzioni autopsie, demo Second Brain/GitHub, Banco dei Libri, worldbuilding, 5 operazioni di Goodman, iperstizione, sympoiesis, combinatoria e Propaganda Game), tutte le 24 slide di `G03_deck_teorico.pdf` abbinate alle tre parti integrali di sbobina.
 - [[aligned/metodologia-lezione-1-con-slide]]: Metodologia Progettuale Lezione 1 (Introduzione alla Brand Communication), tutte le 54 slide di `master-introduzione-alla-brand-strategy-1.pdf` più i 4 link video di `introduzione-alla-brand-communication-link.pptx` abbinati alle due parti di sbobina (disponibile anche diviso in [[aligned/metodologia-lezione-1-parte-1-con-slide|Parte 1 (Slide 1-27)]] e [[aligned/metodologia-lezione-1-parte-2-con-slide|Parte 2 (Slide 28-54)]]).
 - [[aligned/diritto-dellinformazione-lezione-1-con-slide]]: Diritto dell'Informazione Lezione 1 (Fondamento costituzionale, artt. 15 e 21 Cost., stampa, diffamazione e scriminanti), tutte le 64 slide di `diritto-lezione-1-slide.pptx` abbinate alle due parti di sbobina (con slide 39-43 rinviate a voce alla lezione successiva).
-- [[aligned/comunicazione-sociale-lezione-2-con-slide]]: Comunicazione Sociale Lezione 2 (Il comunicato stampa ed esercitazione Roma Capitale 25 novembre), tutte le 5 pagine di appunti/schede di `elementi-di-storia-della-comunicazione-sociale.pdf` abbinate alle due parti di sbobina.
+- [[aligned/comunicazione-sociale-lezione-1-appunti-sofi]]: Comunicazione Sociale Lezione 1 (Appunti integrali di Sofia Casetta estratti da `elementi-di-storia-della-comunicazione-sociale.pdf`, pronti da unire agli appunti di Micol).
+- [[aligned/comunicazione-sociale-lezione-2-sbobina]]: Comunicazione Sociale Lezione 2 (Solo sbobina integrale delle due parti audio del 30 novembre, notizia, framing, comunicato stampa ed esercitazione Roma Capitale 25 novembre, senza slide).
 
 ---
 
