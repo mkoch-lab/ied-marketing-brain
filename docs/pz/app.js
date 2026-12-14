@@ -8,6 +8,7 @@ let activeTab = "timeline";
 let searchQuery = "";
 let filterLaw = "all";
 let filterStructure = "all";
+let timelineScope = "active";
 let notesQuery = "";
 
 function pzB64ToBytes(b64) {
@@ -145,6 +146,9 @@ function mergePzCloudState(remote, local) {
     }
   });
 
+  if (!Array.isArray(merged.backlog_cases)) {
+    merged.backlog_cases = Array.isArray(local.backlog_cases) ? local.backlog_cases : [];
+  }
   return merged;
 }
 
@@ -468,11 +472,19 @@ function updateStats() {
   const el = document.getElementById("archive-stats");
   if (!el || !archive) return;
   const laws = (archive.legal_milestones || []).length;
-  const cases = (archive.cases || []).length;
+  const caseList = archive.cases || [];
+  const cases = caseList.length;
   const sigs = (archive.signatories_1973 || []).length;
   const reps = (archive.reports || []).length;
   const notesCount = (archive.notes_entries || []).length;
-  el.textContent = `Cursore cronologico: ${archive.current_year_cursor || 1973} · ${laws} snodi giuridici · ${cases} casi reali · ${notesCount} appunti · ${sigs} firmatari ’73 · ${reps} report`;
+  const backlog = (archive.backlog_cases || []).length;
+  const yrs = caseList.map((c) => Number(c.year) || 0).filter(Boolean);
+  const rangeLabel = yrs.length
+    ? Math.min(...yrs) === Math.max(...yrs)
+      ? `${Math.min(...yrs)}`
+      : `${Math.min(...yrs)}-${Math.max(...yrs)}`
+    : `${archive.current_year_cursor || 1973}`;
+  el.textContent = `Scavo cronologico: ${rangeLabel} · ${cases} casi reali · ${laws} snodi giuridici · ${notesCount} appunti · ${sigs} firmatari ’73 · ${reps} report${backlog ? ` · ${backlog} casi futuri in attesa` : ""}`;
 }
 
 function render() {
@@ -535,12 +547,30 @@ function renderLegalColumn(m, linkedCount = 0) {
 function renderTimeline(main) {
   const laws = [...(archive.legal_milestones || [])].sort((a, b) => (a.year || 0) - (b.year || 0));
   const cases = archive.cases || [];
+  const caseYears = cases.map((c) => Number(c.year) || 0).filter(Boolean);
+  const minCaseYear = caseYears.length ? Math.min(...caseYears) : (archive.current_year_cursor || 1973);
+  const maxCaseYear = caseYears.length ? Math.max(...caseYears) : (archive.current_year_cursor || 1973);
+  const firstLawYear = laws.length ? laws[0].year : 1973;
+  const lastLawYear = laws.length ? laws[laws.length - 1].year : 2022;
+  const visibleLaws = timelineScope === "all" ? laws : laws.filter((m) => (m.year || 0) <= maxCaseYear);
+  const scopeLabel = minCaseYear === maxCaseYear ? `${minCaseYear}` : `${minCaseYear}-${maxCaseYear}`;
 
-  main.innerHTML = laws.length
-    ? `<div class="timeline-wrap">
-        ${laws
+  const scopeBarHtml = `
+    <div class="timeline-scope-bar">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="btn ${timelineScope !== "all" ? "primary" : ""}" data-tl-scope="active" type="button">Scavo cronologico (${esc(scopeLabel)})</button>
+        <button class="btn ${timelineScope === "all" ? "primary" : ""}" data-tl-scope="all" type="button">Tutta la cornice normativa (${esc(firstLawYear)}-${esc(lastLawYear)})</button>
+      </div>
+      <span class="timeline-scope-note">Avanzamento continuo anno per anno: gli anni successivi si riempiono cronologicamente alle 07:00 senza salti.</span>
+    </div>`;
+
+  main.innerHTML = visibleLaws.length
+    ? `${scopeBarHtml}<div class="timeline-wrap">
+        ${visibleLaws
           .map((m) => {
-            const linked = cases.filter((c) => c.legal_milestone_id === m.id);
+            const linked = cases
+              .filter((c) => c.legal_milestone_id === m.id)
+              .sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
             return `
           <div class="timeline-node">
             <span class="timeline-dot" aria-hidden="true"></span>
@@ -595,8 +625,14 @@ function renderTimeline(main) {
           })
           .join("")}
       </div>`
-    : `<div class="empty">Nessuno snodo giuridico ancora inserito.</div>`;
+    : `${scopeBarHtml}<div class="empty">Nessuno snodo giuridico ancora inserito.</div>`;
 
+  main.querySelectorAll("[data-tl-scope]").forEach((btn) => {
+    btn.onclick = () => {
+      timelineScope = btn.dataset.tlScope === "all" ? "all" : "active";
+      render();
+    };
+  });
   bindCaseInteractions(main);
 }
 
@@ -774,7 +810,7 @@ function renderCases(main) {
       if (!hay.includes(searchQuery.toLowerCase())) return false;
     }
     return true;
-  });
+  }).sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
 
   main.innerHTML = `
     <div class="filters">
