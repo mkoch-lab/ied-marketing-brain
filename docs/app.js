@@ -10,6 +10,7 @@ let onlyTodoLessons = false;
 let calendarView = "upcoming";
 let bookFilter = "all";
 let planFilter = "upcoming";
+let planCompletedOpen = false;
 let programmaView = "piano";
 let memoireCategory = "all";
 let memoireOutcomeFilter = "all";
@@ -2039,6 +2040,81 @@ function renderPianoBody(main, switcherHtml = "") {
     days = allDays.filter((d) => d.week_id === planFilter);
   }
 
+  const activeDaysHtml = days
+    .map((d) => {
+      const blocks = (d.blocks || []).filter((b) => subjectFilter === "all" || b.subject === subjectFilter);
+      if (subjectFilter !== "all" && !blocks.length) return "";
+      const todoBlocks = blocks.filter((b) => !b.done);
+      if (!todoBlocks.length) return "";
+      const doneDayCount = blocks.filter((b) => b.done).length;
+      const isToday = d.date === today;
+      const firstSubj = todoBlocks[0] ? subjectOf(todoBlocks[0].subject) : subjectOf("generale");
+      return `
+      <div class="card" style="--subj-color:${esc(d.is_off ? "#15803d" : d.is_buffer ? "#b45309" : firstSubj.color)}">
+        <div class="card-top">
+          <div class="badge-row">
+            <span class="badge">${esc(formatDateIt(d.date))}</span>
+            ${isToday ? `<span class="badge alta">OGGI</span>` : ""}
+            ${d.is_off ? `<span class="badge ok">Giorno libero</span>` : ""}
+            ${d.is_buffer ? `<span class="badge media">Cuscinetto</span>` : ""}
+          </div>
+          <span class="card-meta">${doneDayCount}/${blocks.length}</span>
+        </div>
+        <div class="topic-list">
+          ${todoBlocks
+            .map((b) => {
+              const s = subjectOf(b.subject);
+              return `
+            <button class="topic-item" data-pblk="${esc(d.date)}:${esc(b.id)}" type="button">
+              <span class="topic-box"></span>
+              <span style="min-width:0; flex:1;">
+                <span class="plan-slot"><span class="chip-dot" style="background:${esc(s.color)}"></span><span>${esc(b.slot)} · ${esc(s.label)}</span></span>
+                <span class="topic-text">${esc(b.title)}</span>
+              </span>
+            </button>`;
+            })
+            .join("")}
+        </div>
+      </div>`;
+    })
+    .join("");
+
+  const completedSourceDays = ["w1", "w2", "w3", "w4"].includes(planFilter) ? days : allDays;
+  const completedItems = [];
+  completedSourceDays.forEach((d) => {
+    (d.blocks || []).forEach((b) => {
+      if (b.done && (subjectFilter === "all" || b.subject === subjectFilter)) {
+        completedItems.push({ date: d.date, block: b });
+      }
+    });
+  });
+  completedItems.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+  const completedDrawerHtml = completedItems.length
+    ? `<details class="routine-box" id="plan-completed-drawer" style="margin-top:14px;" ${planCompletedOpen ? "open" : ""}>
+        <summary>Completati (${completedItems.length}) · tocca per vedere o annullare</summary>
+        <div class="topic-list" style="margin-top:10px;">
+          ${completedItems
+            .map(({ date, block: b }) => {
+              const s = subjectOf(b.subject);
+              return `
+            <button class="topic-item done" data-pblk="${esc(date)}:${esc(b.id)}" type="button">
+              <span class="topic-box">✓</span>
+              <span style="min-width:0; flex:1;">
+                <span class="plan-slot"><span class="chip-dot" style="background:${esc(s.color)}"></span><span>${esc(formatDateIt(date))} · ${esc(b.slot)} · ${esc(s.label)}</span></span>
+                <span class="topic-text">${esc(b.title)}</span>
+              </span>
+            </button>`;
+            })
+            .join("")}
+        </div>
+      </details>`
+    : "";
+
+  const activeEmptyHtml = completedItems.length
+    ? `<div class="empty-state">Tutto completato in questa vista! Trovi lo storico qui sotto in «Completati».</div>`
+    : `<div class="empty-state">Nessun giorno in questa vista.</div>`;
+
   main.innerHTML = `
     ${switcherHtml}
     <div class="section-head">
@@ -2080,47 +2156,16 @@ function renderPianoBody(main, switcherHtml = "") {
       <button class="seg-btn ${planFilter === "w4" ? "active" : ""}" data-pflt="w4" type="button">Sett. 4</button>
     </div>
 
-    ${
-      days.length
-        ? days
-            .map((d) => {
-              const blocks = (d.blocks || []).filter((b) => subjectFilter === "all" || b.subject === subjectFilter);
-              if (subjectFilter !== "all" && !blocks.length) return "";
-              const allDayDone = blocks.length > 0 && blocks.every((b) => b.done);
-              const isToday = d.date === today;
-              const firstSubj = blocks[0] ? subjectOf(blocks[0].subject) : subjectOf("generale");
-              return `
-      <div class="card ${allDayDone ? "done-card" : ""}" style="--subj-color:${esc(d.is_off ? "#15803d" : d.is_buffer ? "#b45309" : firstSubj.color)}">
-        <div class="card-top">
-          <div class="badge-row">
-            <span class="badge">${esc(formatDateIt(d.date))}</span>
-            ${isToday ? `<span class="badge alta">OGGI</span>` : ""}
-            ${d.is_off ? `<span class="badge ok">Giorno libero</span>` : ""}
-            ${d.is_buffer ? `<span class="badge media">Cuscinetto</span>` : ""}
-          </div>
-          <span class="card-meta">${blocks.filter((b) => b.done).length}/${blocks.length}</span>
-        </div>
-        <div class="topic-list">
-          ${blocks
-            .map((b) => {
-              const s = subjectOf(b.subject);
-              return `
-            <button class="topic-item ${b.done ? "done" : ""}" data-pblk="${esc(d.date)}:${esc(b.id)}" type="button">
-              <span class="topic-box">${b.done ? "✓" : ""}</span>
-              <span style="min-width:0; flex:1;">
-                <span class="plan-slot"><span class="chip-dot" style="background:${esc(s.color)}"></span><span>${esc(b.slot)} · ${esc(s.label)}</span></span>
-                <span class="topic-text">${esc(b.title)}</span>
-              </span>
-            </button>`;
-            })
-            .join("")}
-        </div>
-      </div>`;
-            })
-            .join("")
-        : `<div class="empty-state">Nessun giorno in questa vista.</div>`
-    }
+    ${activeDaysHtml.trim() ? activeDaysHtml : activeEmptyHtml}
+    ${completedDrawerHtml}
   `;
+
+  const completedDrawer = document.getElementById("plan-completed-drawer");
+  if (completedDrawer) {
+    completedDrawer.addEventListener("toggle", () => {
+      planCompletedOpen = completedDrawer.open;
+    });
+  }
 
   main.querySelectorAll("[data-progview]").forEach((btn) => {
     btn.onclick = () => {
