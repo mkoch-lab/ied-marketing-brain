@@ -544,6 +544,10 @@ function renderLegalColumn(m, linkedCount = 0) {
     </div>`;
 }
 
+function caseChronoKey(c) {
+  return String(c.date || c.year || "9999");
+}
+
 function renderTimeline(main) {
   const laws = [...(archive.legal_milestones || [])].sort((a, b) => (a.year || 0) - (b.year || 0));
   const cases = archive.cases || [];
@@ -570,7 +574,7 @@ function renderTimeline(main) {
           .map((m) => {
             const linked = cases
               .filter((c) => c.legal_milestone_id === m.id)
-              .sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
+              .sort((a, b) => caseChronoKey(a).localeCompare(caseChronoKey(b)));
             return `
           <div class="timeline-node">
             <span class="timeline-dot" aria-hidden="true"></span>
@@ -599,7 +603,7 @@ function renderTimeline(main) {
                         ${renderPhotoCollage(c, i + 1)}
                         <div>
                           <div class="badge-row" style="margin-bottom:5px;">
-                            <span class="badge acc">${esc(c.year || "?")}</span>
+                            <span class="badge acc">${esc(c.date || c.year || "?")}</span>
                             ${c.structure_type ? `<span class="badge">${esc(c.structure_type)}</span>` : ""}
                             ${c.author ? `<span class="badge">Inserito da ${esc(c.author)}</span>` : ""}
                           </div>
@@ -697,7 +701,7 @@ function renderNotesListHtml() {
             (c) => `
           <article class="card">
             <div class="badge-row" style="margin-bottom:6px;">
-              <span class="badge acc">${esc(c.year || "?")}</span>
+              <span class="badge acc">${esc(c.date || c.year || "?")}</span>
               ${c.city ? `<span class="badge">${esc(c.city)}</span>` : ""}
             </div>
             <h3 style="margin:0 0 6px; font-size:17px;">${esc(c.name)}</h3>
@@ -810,7 +814,7 @@ function renderCases(main) {
       if (!hay.includes(searchQuery.toLowerCase())) return false;
     }
     return true;
-  }).sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
+  }).sort((a, b) => caseChronoKey(a).localeCompare(caseChronoKey(b)));
 
   main.innerHTML = `
     <div class="filters">
@@ -834,7 +838,7 @@ function renderCases(main) {
           ${renderPhotoCollage(c, idx + 1)}
           <div style="margin-top:12px;">
             <div class="badge-row">
-              <span class="badge acc">${esc(c.year || "?")}</span>
+              <span class="badge acc">${esc(c.date || c.year || "?")}</span>
               ${c.structure_type ? `<span class="badge">${esc(c.structure_type)}</span>` : ""}
               ${law ? `<span class="badge law">${esc(law.year)} · ${esc(law.title)}</span>` : ""}
               ${c.author ? `<span class="badge">Inserito da ${esc(c.author)}</span>` : ""}
