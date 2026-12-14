@@ -93,14 +93,14 @@ html, body {
   border-color: var(--ink);
   color: #ffffff;
 }
-.icon-btn.pazze-btn {
+.icon-btn.esami-btn {
   border-color: var(--line);
-  color: #0f766e;
+  color: #7c3aed;
   background: var(--surface);
 }
-.icon-btn.pazze-btn.active {
-  background: #0f766e;
-  border-color: #0f766e;
+.icon-btn.esami-btn.active {
+  background: #7c3aed;
+  border-color: #7c3aed;
   color: #ffffff;
 }
 
@@ -327,12 +327,12 @@ html, body {
   color: #ffffff;
 }
 
-.pazze-banner {
+.esami-banner {
   width: 100%;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 5px solid #0f766e;
+  border-left: 5px solid #7c3aed;
   border-radius: var(--radius);
   padding: 11px 13px;
   display: flex;

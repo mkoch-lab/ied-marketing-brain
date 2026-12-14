@@ -27,6 +27,17 @@ function subjectOf(key) {
   return (appState && appState.subjects && appState.subjects[key]) || { label: key, color: "#64748B", lecturer: "" };
 }
 
+function isPazzeItem(item) {
+  if (!item) return false;
+  if ((item.scope || "").toLowerCase() === "gruppo") return true;
+  return /\bpazze\b|\burna\b/i.test(String(item.title || ""));
+}
+
+function deadlineColor(d) {
+  if (isPazzeItem(d)) return "#0f766e";
+  return subjectOf(d.subject).color;
+}
+
 function todayIso() {
   const now = new Date();
   const y = now.getFullYear();
@@ -273,7 +284,8 @@ function mergeCloudState(remote, local) {
   if (merged.study_plan) merged.study_plan.days = mergedDays;
 
   merged.deadlines = mergeById(merged.deadlines, local.deadlines, ["done", "completed_at", "outcome", "outcome_notes"]);
-  merged.priorities = mergeById(merged.priorities, local.priorities, ["done", "completed_at", "notes"]);
+  const isManualPriority = (item) => /^pr-\d{10,}$/.test(String(item.id || ""));
+  merged.priorities = mergeById(merged.priorities, local.priorities, ["done", "completed_at", "notes"], isManualPriority);
   merged.lessons = mergeById(merged.lessons, local.lessons, ["studied", "studied_at", "priority"]);
   merged.books = mergeById(merged.books, local.books, ["comprato", "schematizzato", "schematizzato_at", "priority", "notes"]);
   merged.notifications = mergeById(merged.notifications, local.notifications, ["seen"]);
@@ -466,8 +478,8 @@ function syncNavActiveState() {
   document.querySelectorAll(".tab-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === currentTab);
   });
-  const pazzeBtn = document.getElementById("btn-open-pazze");
-  if (pazzeBtn) pazzeBtn.classList.toggle("active", currentTab === "pazze");
+  const esamiBtn = document.getElementById("btn-open-esami");
+  if (esamiBtn) esamiBtn.classList.toggle("active", currentTab === "esami");
   const memBtn = document.getElementById("btn-open-memoire");
   if (memBtn) memBtn.classList.toggle("active", currentTab === "memoire");
   const pianoBtn = document.getElementById("btn-open-piano");
@@ -487,7 +499,7 @@ function renderAll() {
   else if (currentTab === "consegne") renderConsegne(main);
   else if (currentTab === "memoire") renderMemoire(main);
   else if (currentTab === "programma") renderProgramma(main);
-  else if (currentTab === "pazze") renderPazze(main);
+  else if (currentTab === "esami") renderEsami(main);
   else if (currentTab === "piano") renderProgramma(main);
 }
 
@@ -501,18 +513,18 @@ function renderHome(main) {
   const lessonsTodo = allLessons.filter((l) => !l.skip_review && (!l.aligned || !l.studied));
   const att = calcAttendanceStats(subjectFilter);
 
-  const openDeadlines = (appState.deadlines || [])
+  const openRows = (appState.deadlines || [])
     .filter((d) => (subjectFilter === "all" || d.subject === subjectFilter) && !d.done)
     .sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
-  const nextDl = openDeadlines[0];
+  const openConsegne = openRows.filter((d) => (d.scope || "").toLowerCase() !== "esame");
+  const openExams = openRows.filter((d) => (d.scope || "").toLowerCase() === "esame");
+  const nextDl = openConsegne[0];
+  const nextExam = openExams[0];
 
   const books = (appState.books || []).filter((b) => subjectFilter === "all" || b.subject === subjectFilter);
   const booksBought = books.filter((b) => b.comprato).length;
   const booksDone = books.filter((b) => b.schematizzato).length;
   const syl = calcSyllabusStats(subjectFilter);
-  const pazzeItems = (appState.pazze && appState.pazze.items) || [];
-  const pazzeOpen = pazzeItems.filter((x) => !x.done);
-  const nextPazze = pazzeOpen[0];
 
   const unseenNotifs = (appState.notifications || []).filter((n) => !n.seen);
 
@@ -574,8 +586,8 @@ function renderHome(main) {
         <span class="tile-sub">${att.present}/${att.total} lezioni (${att.absent} assenze)</span>
       </button>
 
-      <button class="tile" data-go="consegne" style="--tile-color:${esc(dlSubj ? dlSubj.color : "#EC4899")}" type="button">
-        <span class="tile-kicker">Consegne e Esami (${openDeadlines.length})</span>
+      <button class="tile" data-go="consegne" style="--tile-color:${esc(nextDl ? deadlineColor(nextDl) : "#EC4899")}" type="button">
+        <span class="tile-kicker">Consegne (${openConsegne.length})</span>
         <span class="tile-main">${nextDl ? esc(formatDateShort(nextDl.due_date)) : "0 aperte"}</span>
         <span class="tile-sub">${nextDl ? esc(nextDl.title) : "Tutte completate"}</span>
       </button>
@@ -594,17 +606,23 @@ function renderHome(main) {
     </div>
 
     ${
-      subjectFilter === "all" || subjectFilter === "marketing"
-        ? `<button class="pazze-banner" data-go="pazze" type="button">
+      `<button class="esami-banner" data-go="esami" type="button">
       <div>
-        <div class="tile-kicker" style="color:#0f766e">Pazze · Gruppo</div>
+        <div class="tile-kicker" style="color:#7c3aed">Esami · ${openExams.length} in calendario</div>
         <div style="font-size:14px; font-weight:800; color:var(--ink); margin-top:2px">
-          ${pazzeOpen.length ? `${pazzeOpen.length} ${pazzeOpen.length === 1 ? "cosa aperta" : "cose aperte"} · ${esc(nextPazze.title)}` : "Tutte le attività completate ✓"}
+          ${
+            nextExam
+              ? `${esc(formatDateIt(nextExam.due_date))} · ${esc(nextExam.title.replace(/^Esame\s+/i, ""))}`
+              : "Nessun esame aperto ✓"
+          }
         </div>
       </div>
-      <span class="badge">Apri →</span>
+      <span class="badge">${
+        nextExam && daysUntil(nextExam.due_date) !== null
+          ? `Tra ${daysUntil(nextExam.due_date)} gg →`
+          : "Apri →"
+      }</span>
     </button>`
-        : ""
     }
 
     <div class="section-head">
@@ -1054,12 +1072,14 @@ function normalizeOutcome(val) {
 
 function renderDeadlineCard(d, isExam) {
   const s = subjectOf(d.subject);
+  const cardColor = isExam ? s.color : deadlineColor(d);
+  const metaLabel = !isExam && isPazzeItem(d) ? `Pazze · ${s.label}` : s.label;
   const left = daysUntil(d.due_date);
   const leftLabel = left === null ? "" : left < 0 ? "Scaduta" : left === 0 ? "Oggi!" : `Tra ${left} giorni`;
   const badgeLabel = isExam ? "Esame" : (d.scope || "individuale");
   const doneLabel = isExam ? "Segna fatto ✓" : "Segna fatta ✓";
   return `
-      <div class="card" style="--subj-color:${esc(s.color)}">
+      <div class="card" style="--subj-color:${esc(cardColor)}">
         <div class="card-top">
           <div>
             <div class="badge-row">
@@ -1068,7 +1088,7 @@ function renderDeadlineCard(d, isExam) {
               <span class="badge">${esc(badgeLabel)}</span>
             </div>
             <h3 class="card-title" style="margin-top:6px">${esc(d.title)}</h3>
-            <div class="card-meta">${esc(s.label)}</div>
+            <div class="card-meta">${esc(metaLabel)}</div>
           </div>
           <button class="pill-toggle" data-dl="${esc(d.id)}" type="button">${doneLabel}</button>
         </div>
@@ -1083,7 +1103,7 @@ function renderConsegne(main) {
     .sort((a, b) => (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31"));
   const openTasks = openRows.filter((d) => (d.scope || "").toLowerCase() !== "esame");
   const openExams = openRows.filter((d) => (d.scope || "").toLowerCase() === "esame");
-  const doneCount = scopedAll.filter((d) => d.done).length;
+  const doneCount = scopedAll.filter((d) => d.done && (d.scope || "").toLowerCase() !== "esame").length;
 
   main.innerHTML = `
     <div class="section-head">
@@ -1095,13 +1115,18 @@ function renderConsegne(main) {
         ? openTasks.map((d) => renderDeadlineCard(d, false)).join("")
         : `<div class="empty-state">Nessuna consegna aperta.</div>`
     }
-    <div class="section-head" style="margin-top:18px">
-      <h2 class="section-title">Date degli esami (${openExams.length})</h2>
-    </div>
     ${
       openExams.length
-        ? openExams.map((d) => renderDeadlineCard(d, true)).join("")
-        : `<div class="empty-state">Nessun esame aperto con questo filtro.</div>`
+        ? `<button class="esami-banner" id="btn-go-esami" type="button" style="margin-top:14px">
+            <div>
+              <div class="tile-kicker" style="color:#7c3aed">Date degli esami (${openExams.length})</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-top:2px">
+                Prossimo: ${esc(formatDateIt(openExams[0].due_date))} · ${esc(openExams[0].title.replace(/^Esame\s+/i, ""))}
+              </div>
+            </div>
+            <span class="badge">Apri →</span>
+          </button>`
+        : ""
     }
     ${
       doneCount
@@ -1114,6 +1139,8 @@ function renderConsegne(main) {
   `;
 
   document.getElementById("btn-add-dl").onclick = openAddDeadlineModal;
+  const goEx = document.getElementById("btn-go-esami");
+  if (goEx) goEx.onclick = () => switchTab("esami");
   const goMem = document.getElementById("btn-go-memoire");
   if (goMem) goMem.onclick = () => {
     memoireCategory = "consegne";
@@ -1131,6 +1158,86 @@ function renderConsegne(main) {
       }
     };
   });
+}
+
+function renderEsami(main) {
+  const scopedAll = (appState.deadlines || []).filter(
+    (d) => (d.scope || "").toLowerCase() === "esame" && (subjectFilter === "all" || d.subject === subjectFilter)
+  );
+  const openExams = scopedAll
+    .filter((d) => !d.done)
+    .sort((a, b) => (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31"));
+  const doneExams = scopedAll.filter((d) => d.done);
+
+  main.innerHTML = `
+    <div class="section-head">
+      <h2 class="section-title">Date degli esami (${openExams.length})</h2>
+      <button class="btn-small primary" id="btn-add-exam" type="button">+ Esame</button>
+    </div>
+    ${
+      openExams.length
+        ? openExams.map((d) => renderDeadlineCard(d, true)).join("")
+        : `<div class="empty-state">Nessun esame aperto con questo filtro.</div>`
+    }
+    ${
+      doneExams.length
+        ? `<button class="fatto-banner" id="btn-go-memoire-ex" type="button">
+            <span>Vedi ${doneExams.length} ${doneExams.length === 1 ? "esame archiviato" : "esami archiviati"} in <strong>Mémoire</strong></span>
+            <span class="badge ok">Apri →</span>
+          </button>`
+        : ""
+    }
+  `;
+
+  document.getElementById("btn-add-exam").onclick = openAddExamModal;
+  const goMem = document.getElementById("btn-go-memoire-ex");
+  if (goMem) goMem.onclick = () => {
+    memoireCategory = "consegne";
+    switchTab("memoire");
+  };
+  main.querySelectorAll("[data-dl]").forEach((btn) => {
+    btn.onclick = () => {
+      const d = appState.deadlines.find((x) => x.id === btn.dataset.dl);
+      if (d) {
+        d.done = true;
+        d.completed_at = d.completed_at || todayIso();
+        d.outcome = normalizeOutcome(d.outcome);
+        d.outcome_notes = d.outcome_notes || "";
+        persistState("Esame archiviato in Mémoire ✓");
+      }
+    };
+  });
+}
+
+function openAddExamModal() {
+  openModal(
+    "Nuovo esame",
+    `
+    <form class="form-grid" id="form-ex">
+      <label class="field">Materia <select id="ex-s">${subjectOptionsHtml()}</select></label>
+      <label class="field">Data esame <input id="ex-d" type="date" required /></label>
+      <label class="field">Nome esame <input id="ex-t" required placeholder="Es. Esame Storia e Teoria..." /></label>
+      <label class="field">Note <textarea id="ex-n" placeholder="Aula, modalità, appunti..."></textarea></label>
+      <button class="btn-small primary" type="submit" style="padding:12px">Aggiungi esame</button>
+    </form>`
+  );
+  document.getElementById("form-ex").onsubmit = (e) => {
+    e.preventDefault();
+    appState.deadlines.push({
+      id: "dl-ex-" + Date.now(),
+      due_date: document.getElementById("ex-d").value,
+      title: document.getElementById("ex-t").value.trim(),
+      subject: document.getElementById("ex-s").value,
+      scope: "esame",
+      priority: "alta",
+      done: false,
+      outcome: "",
+      outcome_notes: "",
+      notes: document.getElementById("ex-n").value.trim(),
+    });
+    closeModal();
+    persistState("Esame aggiunto ✓");
+  };
 }
 
 function renderMemoire(main) {
@@ -1218,11 +1325,12 @@ function renderMemoire(main) {
           if (e.kind === "consegne") {
             const d = e.item;
             const s = subjectOf(d.subject);
+            const cardColor = (d.scope || "").toLowerCase() === "esame" ? s.color : deadlineColor(d);
             const out = normalizeOutcome(d.outcome);
             const outLabel = OUTCOME_LABELS[out] || "";
             const outCls = OUTCOME_BADGE_CLASS[out] || "";
             return `
-      <div class="card" style="--subj-color:${esc(s.color)}">
+      <div class="card" style="--subj-color:${esc(cardColor)}">
         <div class="card-top">
           <div>
             <div class="badge-row">
@@ -2598,7 +2706,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".tab-btn").forEach((b) => {
     b.onclick = () => switchTab(b.dataset.tab);
   });
-  document.getElementById("btn-open-pazze").onclick = () => switchTab("pazze");
+  const esamiNav = document.getElementById("btn-open-esami");
+  if (esamiNav) esamiNav.onclick = () => switchTab("esami");
   const memBtn = document.getElementById("btn-open-memoire");
   if (memBtn) memBtn.onclick = () => switchTab("memoire");
   const pianoBtn = document.getElementById("btn-open-piano");
