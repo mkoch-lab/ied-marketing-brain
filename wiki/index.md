@@ -90,6 +90,7 @@ Per vedere in Obsidian il grafo isolato di una singola materia, apri la pagina h
 - [[aligned/diritto-dellinformazione-lezione-1-con-slide]]: Diritto dell'Informazione Lezione 1 (Fondamento costituzionale, artt. 15 e 21 Cost., stampa, diffamazione e scriminanti), tutte le 64 slide di `diritto-lezione-1-slide.pptx` abbinate alle due parti di sbobina (con slide 39-43 rinviate a voce alla lezione successiva).
 - [[aligned/comunicazione-sociale-lezione-1-appunti-sofi]]: Comunicazione Sociale Lezione 1 (Appunti integrali di Sofia Casetta estratti da `elementi-di-storia-della-comunicazione-sociale.pdf`, pronti da unire agli appunti di Micol).
 - [[aligned/comunicazione-sociale-lezione-2-sbobina]]: Comunicazione Sociale Lezione 2 (Solo sbobina integrale delle due parti audio del 30 novembre, notizia, framing, comunicato stampa ed esercitazione Roma Capitale 25 novembre, senza slide).
+- [[aligned/comunicazione-sociale-lezione-3-sbobina]]: Comunicazione Sociale Lezione 3 (Solo sbobina integrale del 14 dicembre: revisione comunicati verticali, tempi redazionali, simulazioni pitch telefonico, Pubbliche Relazioni, stakeholder e comunicazione strategica).
 
 ---
 
