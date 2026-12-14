@@ -16,6 +16,7 @@ tags: [module, materia/metodologia]
 - [[aligned/metodologia-lezione-1-con-slide|Metodologia Progettuale · Lezione 1 Unificata (02.XII.2026)]]
 - [[aligned/metodologia-lezione-1-parte-1-con-slide|Metodologia Progettuale · Lezione 1 (Parte 1, Slide 1-44)]]
 - [[aligned/metodologia-lezione-1-parte-2-con-slide|Metodologia Progettuale · Lezione 1 (Parte 2, Slide 45-54)]]
+- [[aligned/metodologia-lezione-2-con-slide|Metodologia Progettuale · Lezione 2 (10.XII.2026 · 76 slide e 10 link)]]
 
 ## Concetti Chiave
 - [[concepts/brand-equity-e-reputazione|Brand Equity, quattro pilastri e reputazione]]
