@@ -862,6 +862,84 @@ body.pz-vault-locked .nav-tabs {
   margin: 8px 0;
   color: #1e293b;
 }
+.pazza-task-item {
+  border: 1px solid #e7e5e4;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #fafaf9;
+}
+.pazza-task-item.is-done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.pazza-check-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: inherit;
+}
+.pazza-check-box {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: 5px;
+  border: 2px solid #a8a29e;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 1px;
+}
+.pazza-task-item.is-done .pazza-check-box,
+.pazza-assoc-card.is-contacted .pazza-check-box {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+.pazza-task-title {
+  font-size: 14.5px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.pazza-task-item.is-done .pazza-task-title {
+  text-decoration: line-through;
+  color: #57534e;
+  font-weight: 400;
+}
+.pazza-assoc-card {
+  border: 1px solid #e7e5e4;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #ffffff;
+}
+.pazza-assoc-card.is-contacted {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+.pazza-contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  color: #44403c;
+}
+.pazza-contact-grid a {
+  color: var(--law);
+  font-weight: 700;
+  text-decoration: none;
+}
 
 @media (max-width: 640px) {
   .shell {

@@ -161,6 +161,52 @@ function mergePzCloudState(remote, local) {
   if (!Array.isArray(merged.backlog_cases)) {
     merged.backlog_cases = Array.isArray(local.backlog_cases) ? local.backlog_cases : [];
   }
+  if (local.pazza_group && typeof local.pazza_group === "object") {
+    const rpg = merged.pazza_group || { identity_summary: "", identity_notes: "", tasks: [], associations: [] };
+    const lpg = local.pazza_group;
+    if (typeof lpg.identity_notes === "string" && lpg.identity_notes.trim()) {
+      if (!rpg.identity_notes || !rpg.identity_notes.trim()) {
+        rpg.identity_notes = lpg.identity_notes;
+      } else if (rpg.identity_notes.trim() !== lpg.identity_notes.trim() && !rpg.identity_notes.includes(lpg.identity_notes.trim())) {
+        rpg.identity_notes = `${rpg.identity_notes.trim()}\n\n${lpg.identity_notes.trim()}`;
+      }
+    }
+    const rTaskMap = Object.fromEntries((rpg.tasks || []).map((t) => [t.id, t]));
+    (lpg.tasks || []).forEach((lt) => {
+      if (!lt || !lt.id) return;
+      const rt = rTaskMap[lt.id];
+      if (!rt) {
+        rpg.tasks = rpg.tasks || [];
+        rpg.tasks.push(lt);
+      } else {
+        if (typeof lt.done === "boolean") rt.done = lt.done;
+        if (typeof lt.notes === "string" && lt.notes.trim()) {
+          if (!rt.notes || !rt.notes.trim()) rt.notes = lt.notes;
+          else if (rt.notes.trim() !== lt.notes.trim() && !rt.notes.includes(lt.notes.trim())) {
+            rt.notes = `${rt.notes.trim()}\n\n${lt.notes.trim()}`;
+          }
+        }
+      }
+    });
+    const rAssocMap = Object.fromEntries((rpg.associations || []).map((a) => [a.id, a]));
+    (lpg.associations || []).forEach((la) => {
+      if (!la || !la.id) return;
+      const ra = rAssocMap[la.id];
+      if (!ra) {
+        rpg.associations = rpg.associations || [];
+        rpg.associations.push(la);
+      } else {
+        if (typeof la.contacted === "boolean") ra.contacted = la.contacted;
+        if (typeof la.notes === "string" && la.notes.trim()) {
+          if (!ra.notes || !ra.notes.trim()) ra.notes = la.notes;
+          else if (ra.notes.trim() !== la.notes.trim() && !ra.notes.includes(la.notes.trim())) {
+            ra.notes = `${ra.notes.trim()}\n\n${la.notes.trim()}`;
+          }
+        }
+      }
+    });
+    merged.pazza_group = rpg;
+  }
   if (Array.isArray(merged.cases)) {
     merged.cases.sort((a, b) => caseChronoKey(a).localeCompare(caseChronoKey(b)));
   }
@@ -514,6 +560,7 @@ function render() {
   else if (activeTab === "notes") renderNotes(main);
   else if (activeTab === "act73") renderAct73(main);
   else if (activeTab === "reports") renderReports(main);
+  else if (activeTab === "pazza") renderPazza(main);
 }
 
 function renderLegalColumn(m, linkedCount = 0) {
@@ -963,6 +1010,247 @@ function renderReports(main) {
   });
 }
 
+function ensurePazzaGroup() {
+  if (!archive.pazza_group || typeof archive.pazza_group !== "object") {
+    archive.pazza_group = { identity_summary: "", identity_notes: "", tasks: [], associations: [] };
+  }
+  archive.pazza_group.tasks = archive.pazza_group.tasks || [];
+  archive.pazza_group.associations = archive.pazza_group.associations || [];
+  return archive.pazza_group;
+}
+
+function openAddPazzaTaskModal(section = "todo") {
+  openModal(
+    "Aggiungi punto al report di gruppo",
+    `<form class="form-grid" id="f-pazza-task">
+      <label>Sezione
+        <select id="pzt-sec">
+          <option value="todo"${section === "todo" ? " selected" : ""}>Quello che ci manca da fare</option>
+          <option value="done"${section === "done" ? " selected" : ""}>Quello che abbiamo fatto</option>
+        </select>
+      </label>
+      <label>Titolo / attività <input id="pzt-title" required placeholder="Es. Preparare 3 domande per UNASAM..." /></label>
+      <label>Appunti iniziali (opzionale) <textarea id="pzt-notes" placeholder="Dettagli, chi se ne occupa, scadenza..."></textarea></label>
+      <button class="btn primary" type="submit" style="padding:10px;">Salva punto</button>
+    </form>`
+  );
+  document.getElementById("f-pazza-task").onsubmit = (e) => {
+    e.preventDefault();
+    const sec = document.getElementById("pzt-sec").value;
+    const title = document.getElementById("pzt-title").value.trim();
+    const notes = document.getElementById("pzt-notes").value;
+    if (!title) return;
+    const pg = ensurePazzaGroup();
+    pg.tasks.push({
+      id: "pzg-" + Date.now(),
+      section: sec,
+      title,
+      done: sec === "done",
+      notes,
+    });
+    closeModal();
+    persistArchive();
+  };
+}
+
+function renderPazza(main) {
+  const pg = ensurePazzaGroup();
+  const doneTasks = pg.tasks.filter((t) => t.section === "done");
+  const todoTasks = pg.tasks.filter((t) => t.section !== "done");
+  const coreAssocs = pg.associations.filter((a) => !a.extra);
+  const extraAssocs = pg.associations.filter((a) => a.extra);
+  const hasIdNotes = Boolean((pg.identity_notes || "").trim());
+
+  const renderTaskRow = (t) => {
+    const hasNotes = Boolean((t.notes || "").trim());
+    return `
+      <div class="pazza-task-item ${t.done ? "is-done" : ""}">
+        <button class="pazza-check-btn" data-pz-task="${esc(t.id)}" type="button">
+          <span class="pazza-check-box">${t.done ? "✓" : ""}</span>
+          <span class="pazza-task-title">${esc(t.title)}</span>
+        </button>
+        <details class="notes-drawer"${hasNotes ? " open" : ""}>
+          <summary>Appunti${hasNotes ? " · compilati" : ""}</summary>
+          <textarea class="note-input" data-pz-task-note="${esc(t.id)}" placeholder="Scrivi qui appunti, chi se ne occupa, link o decisioni...">${esc(t.notes || "")}</textarea>
+          <div class="note-actions">
+            <button class="btn btn-xs primary" data-pz-save-task="${esc(t.id)}" type="button">Salva appunti</button>
+            <span class="save-feedback" data-pz-task-status="${esc(t.id)}"></span>
+          </div>
+        </details>
+      </div>`;
+  };
+
+  const renderAssocCard = (a) => {
+    const hasNotes = Boolean((a.notes || "").trim());
+    const isDirectEmail = a.email && !a.email.includes(" ") && a.email.includes("@");
+    return `
+      <article class="pazza-assoc-card ${a.contacted ? "is-contacted" : ""}">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <button class="pazza-check-box" data-pz-assoc="${esc(a.id)}" type="button" title="Segna contattata" style="cursor:pointer;">${a.contacted ? "✓" : ""}</button>
+            <div>
+              <strong style="font-size:15px;">${esc(a.name)}</strong>
+              <div style="font-family:sans-serif; font-size:11px; color:${a.contacted ? "#15803d" : "#57534e"}; font-weight:700;">
+                ${a.contacted ? "Contattata ✓" : "Da contattare"}
+              </div>
+            </div>
+          </div>
+          ${a.website ? `<a class="btn btn-xs" href="${esc(a.website)}" target="_blank" rel="noopener">Sito ↗</a>` : ""}
+        </div>
+        <div class="pazza-contact-grid">
+          ${
+            a.email
+              ? `<div><strong>Email:</strong> ${
+                  isDirectEmail
+                    ? `<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`
+                    : esc(a.email)
+                }</div>`
+              : ""
+          }
+          ${a.phone ? `<div><strong>Tel / Canali:</strong> ${esc(a.phone)}</div>` : ""}
+          ${a.office ? `<div><strong>Sede:</strong> ${esc(a.office)}</div>` : ""}
+        </div>
+        <details class="notes-drawer"${hasNotes ? " open" : ""}>
+          <summary>Appunti e risposte ricevute${hasNotes ? " · compilati" : ""}</summary>
+          <textarea class="note-input" data-pz-assoc-note="${esc(a.id)}" placeholder="Domande inviate, persona sentita, risposte o mancata risposta...">${esc(a.notes || "")}</textarea>
+          <div class="note-actions">
+            <button class="btn btn-xs primary" data-pz-save-assoc="${esc(a.id)}" type="button">Salva appunti</button>
+            <span class="save-feedback" data-pz-assoc-status="${esc(a.id)}"></span>
+          </div>
+        </details>
+      </article>`;
+  };
+
+  main.innerHTML = `
+    <div class="card" style="border-left-color:#1e3a8a;">
+      <div class="badge-row" style="margin-bottom:6px;">
+        <span class="badge law">Report di gruppo · Pazza</span>
+        <span class="badge">${pg.tasks.filter((t) => t.done).length}/${pg.tasks.length} fasi completate</span>
+        <span class="badge acc">${coreAssocs.filter((a) => a.contacted).length}/${coreAssocs.length} associazioni contattate</span>
+      </div>
+      <h2 style="margin:4px 0 8px;">Per ora cos’è la nostra associazione</h2>
+      <div style="font-size:14.5px; line-height:1.58; color:#1c1917; white-space:pre-wrap;">${esc(pg.identity_summary || "")}</div>
+      <details class="notes-drawer"${hasIdNotes ? " open" : ""}>
+        <summary>Appunti del gruppo sull’identità${hasIdNotes ? " · compilati" : ""}</summary>
+        <textarea class="note-input" id="pz-id-notes" placeholder="Aggiorna qui idee, forma giuridica, cambiamenti decisi insieme...">${esc(pg.identity_notes || "")}</textarea>
+        <div class="note-actions">
+          <button class="btn btn-xs primary" id="btn-pz-save-id" type="button">Salva appunti</button>
+          <span class="save-feedback" id="pz-id-status"></span>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" style="border-left-color:#15803d;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h2 style="margin:0;">Quello che abbiamo fatto</h2>
+        <button class="btn btn-xs" id="btn-pz-add-done" type="button">+ Aggiungi punto</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        ${doneTasks.map(renderTaskRow).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h2 style="margin:0;">Quello che ci manca da fare</h2>
+        <button class="btn btn-xs primary" id="btn-pz-add-todo" type="button">+ Aggiungi punto</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        ${todoTasks.map(renderTaskRow).join("")}
+      </div>
+    </div>
+
+    <div class="card" style="border-left-color:#1e3a8a;">
+      <h2 style="margin:0 0 4px;">Contatti delle 10 associazioni (da lezione)</h2>
+      <p style="margin:0 0 12px; font-family:sans-serif; font-size:13px; color:#57534e;">
+        Spunta ogni associazione quando viene contattata e annota sotto le risposte alle domande scomode.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        ${coreAssocs.map(renderAssocCard).join("")}
+      </div>
+      ${
+        extraAssocs.length
+          ? `<h3 style="margin:16px 0 8px; font-size:16px;">Piste extra suggerite dal professore</h3>
+             <div style="display:flex; flex-direction:column; gap:10px;">
+               ${extraAssocs.map(renderAssocCard).join("")}
+             </div>`
+          : ""
+      }
+    </div>
+  `;
+
+  document.getElementById("btn-pz-add-done").onclick = () => openAddPazzaTaskModal("done");
+  document.getElementById("btn-pz-add-todo").onclick = () => openAddPazzaTaskModal("todo");
+
+  document.getElementById("btn-pz-save-id").onclick = async () => {
+    const ta = document.getElementById("pz-id-notes");
+    const st = document.getElementById("pz-id-status");
+    if (!ta) return;
+    pg.identity_notes = ta.value;
+    await persistArchive(false);
+    if (st) {
+      st.textContent = "Salvato ✓";
+      setTimeout(() => { st.textContent = ""; }, 2500);
+    }
+  };
+
+  main.querySelectorAll("[data-pz-task]").forEach((btn) => {
+    btn.onclick = () => {
+      const t = pg.tasks.find((x) => x.id === btn.dataset.pzTask);
+      if (t) {
+        t.done = !t.done;
+        persistArchive(true);
+      }
+    };
+  });
+
+  main.querySelectorAll("[data-pz-save-task]").forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.pzSaveTask;
+      const t = pg.tasks.find((x) => x.id === id);
+      const ta = main.querySelector(`[data-pz-task-note="${CSS.escape(id)}"]`);
+      const st = main.querySelector(`[data-pz-task-status="${CSS.escape(id)}"]`);
+      if (!t || !ta) return;
+      t.notes = ta.value;
+      await persistArchive(false);
+      const summary = btn.closest("details")?.querySelector("summary");
+      if (summary) summary.textContent = t.notes.trim() ? "Appunti · compilati" : "Appunti";
+      if (st) {
+        st.textContent = "Salvato ✓";
+        setTimeout(() => { st.textContent = ""; }, 2500);
+      }
+    };
+  });
+
+  main.querySelectorAll("[data-pz-assoc]").forEach((btn) => {
+    btn.onclick = () => {
+      const a = pg.associations.find((x) => x.id === btn.dataset.pzAssoc);
+      if (a) {
+        a.contacted = !a.contacted;
+        persistArchive(true);
+      }
+    };
+  });
+
+  main.querySelectorAll("[data-pz-save-assoc]").forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.pzSaveAssoc;
+      const a = pg.associations.find((x) => x.id === id);
+      const ta = main.querySelector(`[data-pz-assoc-note="${CSS.escape(id)}"]`);
+      const st = main.querySelector(`[data-pz-assoc-status="${CSS.escape(id)}"]`);
+      if (!a || !ta) return;
+      a.notes = ta.value;
+      await persistArchive(false);
+      const summary = btn.closest("details")?.querySelector("summary");
+      if (summary) summary.textContent = a.notes.trim() ? "Appunti e risposte ricevute · compilati" : "Appunti e risposte ricevute";
+      if (st) {
+        st.textContent = "Salvato ✓";
+        setTimeout(() => { st.textContent = ""; }, 2500);
+      }
+    };
+  });
+}
+
 function openModal(title, html) {
   document.getElementById("modal-title").textContent = title;
   document.getElementById("modal-body").innerHTML = html;
@@ -1253,6 +1541,7 @@ function buildShareExportPayload() {
       sources: c.sources || [],
     })),
     legal_milestones: (archive && archive.legal_milestones) || [],
+    pazza_group: (archive && archive.pazza_group) || null,
   };
 }
 
@@ -1337,7 +1626,7 @@ function openShareSyncModal() {
     }
     try {
       const imported = JSON.parse(raw);
-      if (!imported || typeof imported !== "object" || (!imported.cases && !imported.notes_entries && !imported.project_notes && !imported.legal_milestones)) {
+      if (!imported || typeof imported !== "object" || (!imported.cases && !imported.notes_entries && !imported.project_notes && !imported.legal_milestones && !imported.pazza_group)) {
         throw new Error("Formato non riconosciuto");
       }
       const prevCases = (archive.cases || []).length;
