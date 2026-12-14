@@ -571,7 +571,7 @@ function renderHome(main) {
       </button>
 
       <button class="tile" data-go="consegne" style="--tile-color:${esc(dlSubj ? dlSubj.color : "#EC4899")}" type="button">
-        <span class="tile-kicker">Consegne (${openDeadlines.length})</span>
+        <span class="tile-kicker">Consegne e Esami (${openDeadlines.length})</span>
         <span class="tile-main">${nextDl ? esc(formatDateShort(nextDl.due_date)) : "0 aperte"}</span>
         <span class="tile-sub">${nextDl ? esc(nextDl.title) : "Tutte completate"}</span>
       </button>
@@ -1048,11 +1048,37 @@ function normalizeOutcome(val) {
   return val || "";
 }
 
+function renderDeadlineCard(d, isExam) {
+  const s = subjectOf(d.subject);
+  const left = daysUntil(d.due_date);
+  const leftLabel = left === null ? "" : left < 0 ? "Scaduta" : left === 0 ? "Oggi!" : `Tra ${left} giorni`;
+  const badgeLabel = isExam ? "Esame" : (d.scope || "individuale");
+  const doneLabel = isExam ? "Segna fatto ✓" : "Segna fatta ✓";
+  return `
+      <div class="card" style="--subj-color:${esc(s.color)}">
+        <div class="card-top">
+          <div>
+            <div class="badge-row">
+              <span class="badge">${esc(formatDateIt(d.due_date))}</span>
+              ${leftLabel ? `<span class="badge ${left <= 7 ? "alta" : ""}">${esc(leftLabel)}</span>` : ""}
+              <span class="badge">${esc(badgeLabel)}</span>
+            </div>
+            <h3 class="card-title" style="margin-top:6px">${esc(d.title)}</h3>
+            <div class="card-meta">${esc(s.label)}</div>
+          </div>
+          <button class="pill-toggle" data-dl="${esc(d.id)}" type="button">${doneLabel}</button>
+        </div>
+        ${d.notes ? `<p class="card-notes">${esc(d.notes)}</p>` : ""}
+      </div>`;
+}
+
 function renderConsegne(main) {
   const scopedAll = (appState.deadlines || []).filter((d) => subjectFilter === "all" || d.subject === subjectFilter);
   const openRows = scopedAll
     .filter((d) => !d.done)
     .sort((a, b) => (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31"));
+  const openTasks = openRows.filter((d) => (d.scope || "").toLowerCase() !== "esame");
+  const openExams = openRows.filter((d) => (d.scope || "").toLowerCase() === "esame");
   const doneCount = scopedAll.filter((d) => d.done).length;
 
   main.innerHTML = `
@@ -1061,31 +1087,17 @@ function renderConsegne(main) {
       <button class="btn-small primary" id="btn-add-dl" type="button">+ Consegna</button>
     </div>
     ${
-      openRows.length
-        ? openRows
-            .map((d) => {
-              const s = subjectOf(d.subject);
-              const left = daysUntil(d.due_date);
-              const leftLabel = left === null ? "" : left < 0 ? "Scaduta" : left === 0 ? "Oggi!" : `Tra ${left} giorni`;
-              return `
-      <div class="card" style="--subj-color:${esc(s.color)}">
-        <div class="card-top">
-          <div>
-            <div class="badge-row">
-              <span class="badge">${esc(formatDateIt(d.due_date))}</span>
-              ${leftLabel ? `<span class="badge ${left <= 7 ? "alta" : ""}">${esc(leftLabel)}</span>` : ""}
-              <span class="badge">${esc(d.scope || "individuale")}</span>
-            </div>
-            <h3 class="card-title" style="margin-top:6px">${esc(d.title)}</h3>
-            <div class="card-meta">${esc(s.label)}</div>
-          </div>
-          <button class="pill-toggle" data-dl="${esc(d.id)}" type="button">Segna fatta ✓</button>
-        </div>
-        ${d.notes ? `<p class="card-notes">${esc(d.notes)}</p>` : ""}
-      </div>`;
-            })
-            .join("")
-        : `<div class="empty-state">Nessuna consegna aperta! Tutto completato.</div>`
+      openTasks.length
+        ? openTasks.map((d) => renderDeadlineCard(d, false)).join("")
+        : `<div class="empty-state">Nessuna consegna aperta.</div>`
+    }
+    <div class="section-head" style="margin-top:18px">
+      <h2 class="section-title">Date degli esami (${openExams.length})</h2>
+    </div>
+    ${
+      openExams.length
+        ? openExams.map((d) => renderDeadlineCard(d, true)).join("")
+        : `<div class="empty-state">Nessun esame aperto con questo filtro.</div>`
     }
     ${
       doneCount
