@@ -32,7 +32,8 @@ QUICK_NOTES_MD = WIKI_DIR / "queries" / "note-al-volo.md"
 MOODLE_BASE = "https://learn.ied.it"
 MOODLE_SECRET_PATH = APP_DIR / "data" / ".moodle_secret.json"
 MOODLE_SNAPSHOT_PATH = APP_DIR / "data" / "moodle_snapshot.json"
-AUTO_SYNC_INTERVAL_SEC = 1800
+NTFY_TOPIC_PATH = APP_DIR / "data" / ".ntfy_topic"
+AUTO_SYNC_INTERVAL_SEC = 900
 
 STATE_LOCK = threading.Lock()
 MOODLE_LOCK = threading.Lock()
@@ -405,8 +406,42 @@ def sync_calendar_from_ical() -> dict:
     save_state(state)
     if changes:
         notify_macos("Mémoire de l’IED · Orario", changes[0])
+        notify_iphone_push("Memoire IED: Orario", "\n".join(changes[:3]))
     state["concepts"] = list_concepts()
     return {"ok": True, "changes": changes, "count": len(merged), "synced_at": now_str, "state": state}
+
+
+def load_ntfy_topic() -> str:
+    if not NTFY_TOPIC_PATH.is_file():
+        return ""
+    try:
+        return NTFY_TOPIC_PATH.read_text(encoding="utf-8").strip()
+    except Exception:
+        return ""
+
+
+def notify_iphone_push(title: str, body: str, click_url: str = "https://mkoch-lab.github.io/ied-marketing-brain/") -> bool:
+    """Invia una notifica push su iPhone via ntfy.sh (solo 0 token)."""
+    topic = load_ntfy_topic()
+    if not topic:
+        return False
+    ascii_title = title.encode("ascii", "ignore").decode("ascii").strip() or "Memoire IED"
+    try:
+        req = urllib.request.Request(
+            f"https://ntfy.sh/{urllib.parse.quote(topic)}",
+            data=body.encode("utf-8"),
+            headers={
+                "Title": ascii_title,
+                "Priority": "high",
+                "Click": click_url,
+                "Content-Type": "text/plain; charset=utf-8",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            return 200 <= getattr(resp, "status", 200) < 300
+    except Exception:
+        return False
 
 
 def notify_macos(title: str, body: str) -> None:
@@ -612,6 +647,7 @@ def sync_moodle(is_initial: bool = False) -> dict:
         save_state(state)
         if new_items_txt:
             notify_macos("Mémoire de l’IED · Moodle", new_items_txt[0])
+            notify_iphone_push("Memoire IED: Moodle", "\n".join(new_items_txt[:3]))
         state["concepts"] = list_concepts()
         return {
             "ok": True,
@@ -804,6 +840,11 @@ class StudioHandler(BaseHTTPRequestHandler):
             save_state(state)
             state["concepts"] = list_concepts()
             self.send_json(HTTPStatus.OK, {"ok": True, "state": state})
+            return
+
+        if path == "/api/push/test":
+            ok = notify_iphone_push("Memoire IED: Test", "Notifiche push attive sul tuo iPhone!")
+            self.send_json(HTTPStatus.OK, {"ok": ok})
             return
 
         if path == "/api/quick-note":

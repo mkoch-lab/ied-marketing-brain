@@ -273,6 +273,7 @@ function mergeCloudState(remote, local) {
   merged.priorities = mergeById(merged.priorities, local.priorities, ["done", "completed_at", "notes"]);
   merged.lessons = mergeById(merged.lessons, local.lessons, ["studied", "studied_at", "priority"]);
   merged.books = mergeById(merged.books, local.books, ["comprato", "schematizzato", "schematizzato_at", "priority", "notes"]);
+  merged.notifications = mergeById(merged.notifications, local.notifications, ["seen"]);
 
   const localSylBySubj = Object.fromEntries((local.syllabus || []).map((s) => [s.subject, s]));
   merged.syllabus = (merged.syllabus || []).map((rs) => {
@@ -2247,9 +2248,39 @@ function openAddPlanBlockModal() {
 
 async function openSyncAndNotifModal() {
   if (IS_DEMO) {
+    const demoNotifs = ((appState && appState.notifications) || []).slice(0, 10);
+    const demoUnseen = demoNotifs.filter((n) => !n.seen).length;
     openModal(
-      "Mémoire de l’IED · Accesso privato",
+      "Avvisi · Mémoire de l’IED",
       `
+      <div class="card" style="--subj-color:#dc2626">
+        <div class="section-head" style="margin-bottom:8px">
+          <h3 class="card-title">Avvisi Moodle e Orario (${demoNotifs.length})</h3>
+          ${demoUnseen ? `<button class="btn-small" id="demo-mark-all-seen" type="button">Segna tutti visti</button>` : ""}
+        </div>
+        ${
+          demoNotifs.length
+            ? demoNotifs
+                .map(
+                  (n) => `
+            <div class="card ${n.seen ? "done-card" : ""}" style="--subj-color:${n.seen ? "#cbd5e1" : "#dc2626"}; margin-top:8px">
+              <div class="card-top">
+                <div>
+                  <div class="badge-row">
+                    ${!n.seen ? `<span class="badge alta">Nuovo</span>` : `<span class="badge">Visto</span>`}
+                    <span class="badge">${esc((n.source || "AVVISO").toUpperCase())}</span>
+                    <span class="card-meta">${esc(n.date)}</span>
+                  </div>
+                  <p class="card-notes" style="margin-top:6px">${esc(n.text)}</p>
+                </div>
+                ${!n.seen ? `<button class="pill-toggle" data-demo-not="${esc(n.id)}" type="button">Visto</button>` : ""}
+              </div>
+            </div>`
+                )
+                .join("")
+            : `<p class="card-notes">Tutto aggiornato: vedrai qui i nuovi file di Moodle e i cambi d’orario.</p>`
+        }
+      </div>
       <div class="card" style="--subj-color:#0EA5E9">
         <div class="badge-row">
           <span class="badge ok">Cifrata AES-256 · 24/7</span>
@@ -2257,6 +2288,7 @@ async function openSyncAndNotifModal() {
         </div>
         <h3 class="card-title" style="margin-top:6px">App privata su iPhone</h3>
         <p class="card-notes">I dati sono cifrati con la tua password e sbloccati solo su questo dispositivo: nessun estraneo può leggerli online.</p>
+        <p class="card-notes">Notifiche push sulla schermata di blocco: arrivano gratis via app <strong>ntfy</strong> (controllo automatico Moodle e Orario ogni 15 minuti quando il Mac è acceso).</p>
         <p class="card-notes">Calendario (${(appState.calendar || []).length} lezioni), sbobine e piano di studio (${((appState.study_plan && appState.study_plan.days) || []).length} giorni) si aggiornano senza cancellare le tue spunte.</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn-small primary" id="btn-refresh-cloud" type="button" style="padding:9px 13px;">↻ Controlla aggiornamenti</button>
@@ -2269,6 +2301,26 @@ async function openSyncAndNotifModal() {
         <button class="btn-small" id="btn-reset-demo" type="button" style="align-self:flex-start; padding:9px 13px;">Ripristina dati iniziali</button>
       </div>`
     );
+    const markAllDemo = document.getElementById("demo-mark-all-seen");
+    if (markAllDemo) {
+      markAllDemo.onclick = () => {
+        (appState.notifications || []).forEach((n) => {
+          n.seen = true;
+        });
+        persistState("Avvisi segnati come visti ✓");
+        openSyncAndNotifModal();
+      };
+    }
+    document.querySelectorAll("[data-demo-not]").forEach((btn) => {
+      btn.onclick = () => {
+        const n = (appState.notifications || []).find((x) => x.id === btn.dataset.demoNot);
+        if (n) {
+          n.seen = true;
+          persistState("Avviso segnato come visto ✓");
+          openSyncAndNotifModal();
+        }
+      };
+    });
     document.getElementById("btn-refresh-cloud").onclick = async () => {
       closeModal();
       await forceFullRefresh();

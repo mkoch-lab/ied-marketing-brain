@@ -92,9 +92,9 @@ def build_demo() -> Path:
     ensure_state()
     state = copy.deepcopy(json.loads(STATE_PATH.read_text(encoding="utf-8")))
 
-    # Sanitizza dati privati/personali
+    # Mantiene gli ultimi 20 avvisi reali nel vault cifrato AES-256
     state["quick_notes"] = []
-    state["notifications"] = []
+    state["notifications"] = (state.get("notifications") or [])[:20]
     cfg = state.get("config") or {}
     for secret_key in (
         "ied_ical_url",
@@ -146,12 +146,12 @@ def build_demo() -> Path:
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
     # Service worker relativo per uso offline 24/7 su iPhone anche senza segnale
-    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.30";
+    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.31";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2.30",
-  "./app.js?v=2.30",
+  "./styles.css?v=2.31",
+  "./app.js?v=2.31",
   "./manifest.json",
   "./vault.enc.json",
   "./icon.svg",
