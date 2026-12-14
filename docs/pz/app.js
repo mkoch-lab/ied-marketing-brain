@@ -1124,7 +1124,7 @@ function renderPazza(main) {
   main.innerHTML = `
     <div class="card" style="border-left-color:#1e3a8a;">
       <div class="badge-row" style="margin-bottom:6px;">
-        <span class="badge law">Report di gruppo · Pazza</span>
+        <span class="badge law">Report di gruppo · Pazze</span>
         <span class="badge">${pg.tasks.filter((t) => t.done).length}/${pg.tasks.length} fasi completate</span>
         <span class="badge acc">${coreAssocs.filter((a) => a.contacted).length}/${coreAssocs.length} associazioni contattate</span>
       </div>
