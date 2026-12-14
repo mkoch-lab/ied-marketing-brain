@@ -233,7 +233,7 @@ async function syncPendingOfflineChanges() {
   }
 }
 
-function mergeById(remoteList, localList, copyFields) {
+function mergeById(remoteList, localList, copyFields, allowExtraFn = null) {
   const localById = Object.fromEntries((localList || []).map((x) => [x.id, x]));
   const seen = new Set();
   const merged = (remoteList || []).map((item) => {
@@ -247,7 +247,9 @@ function mergeById(remoteList, localList, copyFields) {
     return out;
   });
   (localList || []).forEach((item) => {
-    if (item && item.id && !seen.has(item.id)) merged.push(item);
+    if (item && item.id && !seen.has(item.id) && (!allowExtraFn || allowExtraFn(item))) {
+      merged.push(item);
+    }
   });
   return merged;
 }
@@ -257,12 +259,13 @@ function mergeCloudState(remote, local) {
   const merged = JSON.parse(JSON.stringify(remote));
 
   const localDaysByDate = Object.fromEntries(((local.study_plan && local.study_plan.days) || []).map((d) => [d.date, d]));
+  const isManualBlock = (item) => /^sp-\d{10,}$/.test(String(item.id || ""));
   const seenDates = new Set();
   const mergedDays = ((merged.study_plan && merged.study_plan.days) || []).map((rd) => {
     seenDates.add(rd.date);
     const ld = localDaysByDate[rd.date];
     if (!ld) return rd;
-    return { ...rd, blocks: mergeById(rd.blocks, ld.blocks, ["done"]) };
+    return { ...rd, blocks: mergeById(rd.blocks, ld.blocks, ["done"], isManualBlock) };
   });
   ((local.study_plan && local.study_plan.days) || []).forEach((ld) => {
     if (ld && ld.date && !seenDates.has(ld.date)) mergedDays.push(ld);
