@@ -117,10 +117,22 @@ function mergePzCloudState(remote, local) {
   });
 
   const remoteCaseById = Object.fromEntries((merged.cases || []).map((c) => [c.id, c]));
+  const remoteBacklogById = Object.fromEntries((merged.backlog_cases || []).map((c) => [c.id, c]));
   (local.cases || []).forEach((lc) => {
     if (!lc || !lc.id) return;
     const rc = remoteCaseById[lc.id];
     if (!rc) {
+      const bc = remoteBacklogById[lc.id];
+      if (bc) {
+        if (typeof lc.personal_notes === "string" && lc.personal_notes.trim()) {
+          if (!bc.personal_notes || !bc.personal_notes.trim()) {
+            bc.personal_notes = lc.personal_notes;
+          } else if (bc.personal_notes.trim() !== lc.personal_notes.trim() && !bc.personal_notes.includes(lc.personal_notes.trim())) {
+            bc.personal_notes = `${bc.personal_notes.trim()}\n\n${lc.personal_notes.trim()}`;
+          }
+        }
+        return;
+      }
       merged.cases = merged.cases || [];
       merged.cases.push(lc);
       return;
@@ -148,6 +160,9 @@ function mergePzCloudState(remote, local) {
 
   if (!Array.isArray(merged.backlog_cases)) {
     merged.backlog_cases = Array.isArray(local.backlog_cases) ? local.backlog_cases : [];
+  }
+  if (Array.isArray(merged.cases)) {
+    merged.cases.sort((a, b) => caseChronoKey(a).localeCompare(caseChronoKey(b)));
   }
   return merged;
 }
