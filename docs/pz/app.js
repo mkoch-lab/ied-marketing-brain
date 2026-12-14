@@ -891,8 +891,20 @@ function renderAct73(main) {
               (s) => `
         <article class="card">
           <h3 style="margin:0 0 4px;">${esc(s.name)}</h3>
-          ${s.role ? `<div class="badge-row" style="margin-bottom:6px;"><span class="badge">${esc(s.role)}</span></div>` : ""}
+          ${
+            s.role || s.dates
+              ? `<div class="badge-row" style="margin-bottom:6px;">
+                  ${s.dates ? `<span class="badge law">${esc(s.dates)}</span>` : ""}
+                  ${s.role ? `<span class="badge">${esc(s.role)}</span>` : ""}
+                </div>`
+              : ""
+          }
           <p style="margin:0 0 6px; font-size:14.5px; line-height:1.5;">${esc(s.story || "")}</p>
+          ${
+            s.family_story
+              ? `<div class="family-box"><strong>Famiglia e parenti documentati:</strong> ${esc(s.family_story)}</div>`
+              : ""
+          }
           <div class="links-list">${renderSourceLinks(s.sources)}</div>
         </article>`
             )

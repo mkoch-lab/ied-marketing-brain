@@ -852,6 +852,16 @@ body.pz-vault-locked .nav-tabs {
   font-size: 12px;
   color: var(--muted);
 }
+.family-box {
+  background: #f8fafc;
+  border-left: 3px solid var(--law);
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 8px 0;
+  color: #1e293b;
+}
 
 @media (max-width: 640px) {
   .shell {
