@@ -1061,7 +1061,7 @@ body.pz-vault-locked .nav-tabs {
 .sphere-canvas {
   display: block;
   width: 100%;
-  height: 540px;
+  height: 580px;
   touch-action: none;
   cursor: grab;
 }
@@ -1070,8 +1070,10 @@ body.pz-vault-locked .nav-tabs {
   top: 12px;
   right: 12px;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
-  z-index: 2;
+  z-index: 3;
 }
 .sphere-hud .btn.btn-xs {
   background: rgba(28, 25, 23, 0.85);
@@ -1277,6 +1279,75 @@ body.pz-vault-locked .nav-tabs {
 }
 @media (max-width: 640px) {
   .sphere-canvas {
-    height: 390px;
+    height: 420px;
   }
 }
+.sphere-tooltip {
+  position: absolute;
+  z-index: 4;
+  max-width: 240px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(15, 14, 13, 0.90);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fafaf9;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.sphere-tooltip.hidden {
+  display: none;
+}
+.sphere-tooltip .tip-kind {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+.sphere-tooltip .tip-kind.law { color: #93c5fd; }
+.sphere-tooltip .tip-kind.flower { color: #EFFF00; }
+.sphere-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  margin: 0;
+  padding: 14px;
+  background: #070709;
+  overflow: auto;
+}
+.sphere-shell.is-fullscreen .sphere-toolbar {
+  color: #fafaf9;
+}
+.sphere-shell.is-fullscreen .sphere-layout {
+  height: calc(100vh - 82px);
+}
+.sphere-shell.is-fullscreen .sphere-canvas {
+  height: calc(100vh - 150px);
+  min-height: 440px;
+}
+.sphere-shell.is-fullscreen .sphere-panel {
+  max-height: calc(100vh - 90px);
+  background: rgba(28, 25, 23, 0.92);
+  color: #fafaf9;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.sphere-shell.is-fullscreen .sphere-panel-head h3,
+.sphere-shell.is-fullscreen .sphere-panel-head p,
+.sphere-shell.is-fullscreen .sphere-summary,
+.sphere-shell.is-fullscreen .sphere-outcome,
+.sphere-shell.is-fullscreen .sphere-jump-pill {
+  color: #fafaf9;
+}
+.sphere-shell.is-fullscreen .sphere-panel-stats > div,
+.sphere-shell.is-fullscreen .sphere-jump-pill.flower,
+.sphere-shell.is-fullscreen .sphere-legend {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e7e5e4;
+}
+
