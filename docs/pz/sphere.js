@@ -1,11 +1,51 @@
-/* Sfera Olografica Botanica 3D + Mappa Connessioni (Three.js) · Normativa <-> Realta per pz (v25) */
+/* Sfera Olografica Botanica 3D + Mappa Connessioni (Three.js) · Normativa <-> Realta per pz (v26) */
 import * as THREE from "./three.module.min.js";
 
 const FLOWER_SPECIES = {
+  garofano: {
+    id: "garofano",
+    label: "Garofano · Morto in istituto",
+    shortLabel: "Garofano",
+    desc: "Morti in istituto, in contenzione o in OPG",
+    petalColor: "#ffccd5",
+    strokeColor: "#e11d48",
+    coreColor: "#881337",
+    dotColor: "#fff1f2",
+    innerHex: 0x9f1239,
+    rimHex: 0xfda4af,
+    glowHex: 0xfff1f2,
+  },
+  tulipano: {
+    id: "tulipano",
+    label: "Tulipano · Contenuto",
+    shortLabel: "Tulipano",
+    desc: "Contenzione fisica o farmacologica, cinghie, legature e museruola",
+    petalColor: "#c084fc",
+    strokeColor: "#7e22ce",
+    coreColor: "#3b0764",
+    dotColor: "#f3e8ff",
+    innerHex: 0x6b21a8,
+    rimHex: 0xd8b4fe,
+    glowHex: 0xf3e8ff,
+  },
+  papavero: {
+    id: "papavero",
+    label: "Papavero · Torturato",
+    shortLabel: "Papavero",
+    desc: "Elettroshock, elettromassaggi, LSD coatto, sevizie e maltrattamenti",
+    petalColor: "#ff2e63",
+    strokeColor: "#be123c",
+    coreColor: "#3b0712",
+    dotColor: "#efff00",
+    innerHex: 0x9f1239,
+    rimHex: 0xff2e63,
+    glowHex: 0xffb3c6,
+  },
   giallo: {
     id: "giallo",
-    label: "Loto / Fiore d'Apertura",
-    desc: "Aperture, dimissioni e liberazione",
+    label: "Loto · Apertura",
+    shortLabel: "Loto",
+    desc: "Aperture, dimissioni e liberazioni",
     petalColor: "#efff00",
     strokeColor: "#ca8a04",
     coreColor: "#292524",
@@ -14,22 +54,11 @@ const FLOWER_SPECIES = {
     rimHex: 0xefff00,
     glowHex: 0xfef9c3,
   },
-  anemone: {
-    id: "anemone",
-    label: "Anemone di Cristallo",
-    desc: "Manicomi Giudiziari, OPG e REMS",
-    petalColor: "#c084fc",
-    strokeColor: "#7e22ce",
-    coreColor: "#2e1065",
-    dotColor: "#efff00",
-    innerHex: 0x7e22ce,
-    rimHex: 0xd8b4fe,
-    glowHex: 0xf5d0fe,
-  },
   giglio: {
     id: "giglio",
-    label: "Giglio di Ghiaccio",
-    desc: "Minori, reparti speciali e ricoveri coatti",
+    label: "Giglio · Internato",
+    shortLabel: "Giglio",
+    desc: "Internamenti, ricorsi e segregazioni",
     petalColor: "#7dd3fc",
     strokeColor: "#0284c7",
     coreColor: "#0c4a6e",
@@ -37,18 +66,6 @@ const FLOWER_SPECIES = {
     innerHex: 0x0284c7,
     rimHex: 0x38bdf8,
     glowHex: 0xe0f2fe,
-  },
-  papavero: {
-    id: "papavero",
-    label: "Papavero di Vetro",
-    desc: "Manicomi civili e internamenti ordinari",
-    petalColor: "#fb7185",
-    strokeColor: "#be123c",
-    coreColor: "#3b0712",
-    dotColor: "#efff00",
-    innerHex: 0xbe123c,
-    rimHex: 0xff2e63,
-    glowHex: 0xffb3c6,
   },
 };
 
@@ -145,29 +162,59 @@ function shortCaseTitle(c) {
 }
 
 function classifyFlower(c) {
+  const cid = String(c.id || "");
   const st = String(c.structure_type || "");
-  const text = `${c.name || ""} ${c.summary || ""}`;
-  if (/comunitaria/i.test(st) || /Marco Cavallo|CLU|dimessi|Fattoria di Vigheffio|Coleman|Rosetta Lojacono|Terza Unità|Adriano Pallotta/i.test(text)) {
+  const nameSum = `${c.name || ""} ${c.summary || ""}`;
+  const txt = `${nameSum} ${c.outcome || ""} ${c.legal_gap_note || ""}`;
+
+  // 1. Garofano: morti in istituto / in contenzione / morti sospette
+  if (
+    /antonia-bernardini|aldo-trivini-aversa/i.test(cid) ||
+    /mort[iea]\s+sospett|mort[oa]\s+(?:in\s+istituto|in\s+reparto|in\s+manicomio|in\s+opg|in\s+spdc|immobilizzat|legat)|decesso\s+dopo|decedut[oa]\s+in|ustioni\s+gravissime|muore\s+il\s+\d+.*(?:cardarelli|reparto|ospedale|istituto)/i.test(
+      txt
+    )
+  ) {
+    return FLOWER_SPECIES.garofano;
+  }
+
+  // 2. Loto: aperture, dimissioni e liberazioni (\bCLU\b con word boundary)
+  if (
+    /comunitaria/i.test(st) ||
+    /Marco Cavallo|\bCLU\b|dimessi\s+del\s+San\s+Giovanni|Fattoria di Vigheffio|Ornette\s+Coleman|Rosetta Lojacono|Terza Unità|Adriano Pallotta/i.test(
+      nameSum
+    )
+  ) {
     return FLOWER_SPECIES.giallo;
   }
-  if (/Giudiziario|\bOPG\b|\bREMS\b/i.test(st)) {
-    return FLOWER_SPECIES.anemone;
+
+  // 3. Tulipano: contenuti (legati, cinghie, museruola, contenzione fisica/farmacologica)
+  if (
+    /teresa-baiardi|vittoria-bianca-italo-luciano|colorno-paolo-angelo-marco/i.test(cid) ||
+    /legat[oaie]\s+(?:mani|al\s+letto|a\s+un\s+letto)|museruola|cinghie|contenzion[ei]\s+fisic|letto\s+di\s+contenzione|camicia\s+di\s+forza/i.test(
+      txt
+    )
+  ) {
+    return FLOWER_SPECIES.tulipano;
   }
-  if (/Procedimento|Clinica/i.test(st) || /bambini|Sante De Sanctis|Villa Azzurra/i.test(text)) {
-    return FLOWER_SPECIES.giglio;
+
+  // 4. Papavero: torturati (elettroshock, elettromassaggi, sevizie, LSD, corrente elettrica, maltrattamenti)
+  if (/elettroshock|elettromassagg|sevizie|tortur|\bLSD\b|maltrattament|corrente\s+elettrica/i.test(txt)) {
+    return FLOWER_SPECIES.papavero;
   }
-  return FLOWER_SPECIES.papavero;
+
+  // 5. Giglio: altri internamenti, ricorsi e segregazioni
+  return FLOWER_SPECIES.giglio;
 }
 
 function classifyLinkType(c) {
-  const sp = classifyFlower(c);
-  if (sp.id === "giallo") return LINK_TYPES.apertura;
   if (
-    sp.id === "anemone" ||
-    /Procedimento/i.test(c.structure_type || "") ||
+    /Giudiziario|\bOPG\b|\bREMS\b|Procedimento/i.test(c.structure_type || "") ||
     /buzzoni|ruelle|giannini/i.test(c.id || "")
   ) {
     return LINK_TYPES.giudiziario;
+  }
+  if (classifyFlower(c).id === "giallo") {
+    return LINK_TYPES.apertura;
   }
   return LINK_TYPES.frattura;
 }
@@ -177,15 +224,26 @@ function flowerSvg(speciesId, size = 24) {
   const cx = 16;
   const cy = 16;
   let petals = "";
-  if (sp.id === "giallo") {
+  if (sp.id === "garofano") {
+    for (let i = 0; i < 12; i++) {
+      const deg = i * 30;
+      petals += `<path d="M16,16 C13.2,10.5 12.6,5.0 14.4,3.4 L16,4.8 L17.6,3.4 C19.4,5.0 18.8,10.5 16,16 Z" fill="${sp.petalColor}" stroke="${sp.strokeColor}" stroke-width="0.65" transform="rotate(${deg} ${cx} ${cy})" />`;
+    }
+    for (let i = 0; i < 8; i++) {
+      const deg = i * 45 + 15;
+      petals += `<ellipse cx="16" cy="9.2" rx="2.0" ry="4.4" fill="${sp.strokeColor}" fill-opacity="0.72" transform="rotate(${deg} ${cx} ${cy})" />`;
+    }
+  } else if (sp.id === "tulipano") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16,4 C12,9 12,17 16,22 C20,17 20,9 16,4 Z" fill="${sp.glowHex}" stroke="${sp.strokeColor}" stroke-width="0.9" />
+      <path d="M16,23 C9.5,21.5 7.5,14 9.5,6.5 C12.5,9.5 14.5,14.5 16,23 Z" fill="${sp.petalColor}" stroke="${sp.strokeColor}" stroke-width="0.9" />
+      <path d="M16,23 C22.5,21.5 24.5,14 22.5,6.5 C19.5,9.5 17.5,14.5 16,23 Z" fill="${sp.petalColor}" stroke="${sp.strokeColor}" stroke-width="0.9" />
+      <path d="M14.2,23 L17.8,23 L16,28.5 Z" fill="#4c1d95" stroke="${sp.strokeColor}" stroke-width="0.7" />
+    </svg>`;
+  } else if (sp.id === "giallo") {
     for (let i = 0; i < 10; i++) {
       const deg = i * 36;
       petals += `<ellipse cx="16" cy="6.2" rx="2.3" ry="6.2" fill="${sp.petalColor}" stroke="${sp.strokeColor}" stroke-width="0.6" transform="rotate(${deg} ${cx} ${cy})" />`;
-    }
-  } else if (sp.id === "anemone") {
-    for (let i = 0; i < 6; i++) {
-      const deg = i * 60;
-      petals += `<path d="M16,16 C12.5,11 12.8,5.2 16,3.2 C19.2,5.2 19.5,11 16,16 Z" fill="${sp.petalColor}" stroke="${sp.strokeColor}" stroke-width="0.8" transform="rotate(${deg} ${cx} ${cy})" />`;
     }
   } else if (sp.id === "giglio") {
     for (let i = 0; i < 6; i++) {
@@ -410,12 +468,103 @@ function buildCuppedPetalGeo(width, length, cupDepth, arch, tipSharpness = 0.55)
   return geo;
 }
 
+function buildRuffledPetalGeo(width, length, cupDepth, arch) {
+  const segU = 14;
+  const segV = 14;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let iv = 0; iv <= segV; iv++) {
+    const v = iv / segV;
+    const widen = Math.pow(Math.sin(Math.min(1, v * 0.85 + 0.08) * Math.PI), 0.62);
+    const halfW = width * 0.5 * widen;
+
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = iu / segU;
+      const su = u * 2 - 1;
+      const x = su * halfW;
+      const cup = (1 - su * su) * cupDepth * Math.sin(v * Math.PI);
+      const ruffleZ = v > 0.52 ? Math.sin(u * Math.PI * 7.0) * Math.pow(v, 2.0) * 0.055 : 0;
+      const ruffleY = v > 0.55 ? Math.abs(Math.sin(u * Math.PI * 5.0)) * Math.pow(v, 3.0) * 0.032 : 0;
+      const y = v * length - Math.pow(v, 2.2) * arch * 0.42 + ruffleY;
+      const z = Math.pow(v, 1.32) * arch - cup + ruffleZ;
+      positions.push(x, y, z);
+      uvs.push(u, v);
+    }
+  }
+
+  for (let iv = 0; iv < segV; iv++) {
+    for (let iu = 0; iu < segU; iu++) {
+      const a = iv * (segU + 1) + iu;
+      const b = a + 1;
+      const c = (iv + 1) * (segU + 1) + iu;
+      const d = c + 1;
+      indices.push(a, b, d, a, d, c);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function buildTulipPetalGeo(width, length, cupDepth) {
+  const segU = 10;
+  const segV = 14;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let iv = 0; iv <= segV; iv++) {
+    const v = iv / segV;
+    const widen = Math.sin(Math.min(1, v * 0.85 + 0.12) * Math.PI);
+    const taper = v > 0.72 ? Math.pow(1 - (v - 0.72) / 0.28, 0.55) : 1.0;
+    const halfW = width * 0.5 * Math.pow(Math.max(0.05, widen), 0.72) * taper;
+
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = iu / segU;
+      const su = u * 2 - 1;
+      const x = su * halfW;
+      const cup = (1 - su * su) * cupDepth * Math.sin(v * Math.PI);
+      const y = v * length;
+      // Curve outward in mid-belly then curve gently inward at top like a tulip goblet
+      const z = Math.sin(v * Math.PI * 0.92) * 0.14 - cup;
+      positions.push(x, y, z);
+      uvs.push(u, v);
+    }
+  }
+
+  for (let iv = 0; iv < segV; iv++) {
+    for (let iu = 0; iu < segU; iu++) {
+      const a = iv * (segU + 1) + iu;
+      const b = a + 1;
+      const c = (iv + 1) * (segU + 1) + iu;
+      const d = c + 1;
+      indices.push(a, b, d, a, d, c);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function buildSharedGeometries() {
   const S = 1.85;
   const geos = {
     poppyPetal: buildCuppedPetalGeo(0.24 * S, 0.30 * S, 0.06 * S, 0.16 * S, 0.35),
-    anemonePetalOuter: buildCuppedPetalGeo(0.14 * S, 0.32 * S, 0.04 * S, 0.14 * S, 1.15),
-    anemonePetalInner: buildCuppedPetalGeo(0.11 * S, 0.24 * S, 0.035 * S, 0.09 * S, 1.25),
+    carnationInner: buildRuffledPetalGeo(0.20 * S, 0.24 * S, 0.05 * S, 0.06 * S),
+    carnationMid: buildRuffledPetalGeo(0.23 * S, 0.29 * S, 0.055 * S, 0.14 * S),
+    carnationOuter: buildRuffledPetalGeo(0.24 * S, 0.32 * S, 0.05 * S, 0.23 * S),
+    tulipInner: buildTulipPetalGeo(0.20 * S, 0.34 * S, 0.075 * S),
+    tulipOuter: buildTulipPetalGeo(0.22 * S, 0.36 * S, 0.070 * S),
     lotusInner: buildCuppedPetalGeo(0.12 * S, 0.22 * S, 0.045 * S, 0.07 * S, 0.85),
     lotusMid: buildCuppedPetalGeo(0.14 * S, 0.27 * S, 0.045 * S, 0.13 * S, 0.75),
     lotusOuter: buildCuppedPetalGeo(0.15 * S, 0.31 * S, 0.04 * S, 0.21 * S, 0.70),
@@ -531,13 +680,17 @@ function build3DFlowerMesh(species, geos, phase, haloTex, registerMat) {
     }
   };
 
-  if (species.id === "giallo") {
+  if (species.id === "garofano") {
+    addWhorl(6, geos.carnationInner, 0.24, 0, 0.04);
+    addWhorl(8, geos.carnationMid, 0.62, Math.PI / 8, 0.025);
+    addWhorl(10, geos.carnationOuter, 1.02, 0.15, 0.012);
+  } else if (species.id === "tulipano") {
+    addWhorl(3, geos.tulipInner, 0.18, 0, 0.02);
+    addWhorl(3, geos.tulipOuter, 0.30, Math.PI / 3, 0.012);
+  } else if (species.id === "giallo") {
     addWhorl(6, geos.lotusInner, 0.28, 0, 0.036);
     addWhorl(6, geos.lotusMid, 0.62, Math.PI / 6, 0.026);
     addWhorl(6, geos.lotusOuter, 0.98, 0.12, 0.015);
-  } else if (species.id === "anemone") {
-    addWhorl(6, geos.anemonePetalInner, 0.44, 0, 0.036);
-    addWhorl(6, geos.anemonePetalOuter, 0.88, Math.PI / 6, 0.018);
   } else if (species.id === "giglio") {
     addWhorl(6, geos.lilyPetal, 0.72, 0, 0.026);
     for (let i = 0; i < 5; i++) {
@@ -2219,7 +2372,7 @@ window.renderPzSphere = function (container, archiveData) {
             <span class="holo-corner br" aria-hidden="true"></span>
 
             <div class="sphere-telemetry">
-              <span class="tele-tag">PZ // HOLO-SPHERE v2.5</span>
+              <span class="tele-tag">PZ // HOLO-SPHERE v2.6</span>
               <span class="tele-counts" id="sphere-telemetry-counts">--</span>
             </div>
 
@@ -2238,10 +2391,14 @@ window.renderPzSphere = function (container, archiveData) {
           </div>
 
           <div class="sphere-legend">
-            <div class="legend-item"><span class="lf-dot frattura"></span> <span><strong>Rosso:</strong> Frattura (legge smentita)</span></div>
-            <div class="legend-item"><span class="lf-dot apertura"></span> <span><strong>Giallo:</strong> Apertura / liberazione</span></div>
-            <div class="legend-item"><span class="lf-dot giudiziario"></span> <span><strong>Viola:</strong> Scontro OPG / Tribunale</span></div>
-            <div class="legend-item">${lawSealSvg(18)} <span><strong>Ciano:</strong> Norma</span></div>
+            <div class="legend-item">${flowerSvg("garofano", 18)} <span><strong>Garofano:</strong> Morti in istituto</span></div>
+            <div class="legend-item">${flowerSvg("tulipano", 18)} <span><strong>Tulipano:</strong> Contenuti</span></div>
+            <div class="legend-item">${flowerSvg("papavero", 18)} <span><strong>Papavero:</strong> Torturati</span></div>
+            <div class="legend-item">${flowerSvg("giallo", 18)} <span><strong>Loto:</strong> Aperture</span></div>
+            <div class="legend-item">${flowerSvg("giglio", 18)} <span><strong>Giglio:</strong> Internati</span></div>
+            <div class="legend-item"><span class="lf-dot frattura"></span> <span><strong>Rosso:</strong> Frattura</span></div>
+            <div class="legend-item"><span class="lf-dot apertura"></span> <span><strong>Giallo:</strong> Apertura</span></div>
+            <div class="legend-item"><span class="lf-dot giudiziario"></span> <span><strong>Viola:</strong> OPG / Trib.</span></div>
           </div>
         </div>
 
