@@ -989,3 +989,294 @@ body.pz-vault-locked .nav-tabs {
     min-height: 34px;
   }
 }
+
+
+/* ✿ Sfera Botanica 3D · Normativa <-> Realta */
+.sphere-shell {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sphere-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sphere-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sphere-filter-btn {
+  background: var(--surface);
+  border: 1px solid #d6d3d1;
+  color: var(--ink);
+  font-size: 12.5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sphere-filter-btn.active {
+  background: #1c1917;
+  color: #EFFF00;
+  border-color: #1c1917;
+  font-weight: 700;
+}
+.sphere-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.sphere-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+.sphere-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sphere-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #292524;
+  background: #0b0a09;
+  box-shadow: 0 10px 28px rgba(28, 25, 23, 0.16);
+}
+.sphere-canvas {
+  display: block;
+  width: 100%;
+  height: 540px;
+  touch-action: none;
+  cursor: grab;
+}
+.sphere-hud {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.sphere-hud .btn.btn-xs {
+  background: rgba(28, 25, 23, 0.85);
+  color: #fafaf9;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 10px;
+  font-size: 12px;
+  min-height: 28px;
+}
+.sphere-tip {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  color: rgba(250, 250, 249, 0.72);
+  background: rgba(11, 10, 9, 0.72);
+  padding: 4px 9px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.sphere-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  color: #44403c;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sphere-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 605px;
+  overflow-y: auto;
+}
+.sphere-panel-head h3 {
+  margin: 6px 0 4px;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.sphere-panel-head p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #44403c;
+}
+.sphere-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.sphere-meta-line {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.sphere-case-photo {
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.sphere-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sphere-panel-stats > div {
+  background: #fafaf9;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.sphere-panel-stats strong {
+  display: block;
+  font-size: 20px;
+  color: var(--ink);
+}
+.sphere-panel-stats span {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+}
+.fracture-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.fracture-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.fracture-box.law {
+  background: var(--law-soft);
+  border: 1px solid #bfdbfe;
+}
+.fracture-box.real {
+  background: var(--accent-soft);
+  border: 1px solid #fecdd3;
+}
+.fracture-label {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.fracture-box.law .fracture-label { color: var(--law); }
+.fracture-box.real .fracture-label { color: var(--accent); }
+.fracture-box p { margin: 0; }
+.sphere-summary, .sphere-outcome {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--ink);
+}
+.sphere-quick-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.sphere-sublabel {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.sphere-jump-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sphere-jump-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fafaf9;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sphere-jump-pill:hover {
+  border-color: #1c1917;
+  background: #f5f5f4;
+}
+.sphere-jump-pill.law {
+  background: var(--law-soft);
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+.sphere-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sphere-empty-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+@media (max-width: 960px) {
+  .sphere-layout {
+    grid-template-columns: 1fr;
+  }
+  .sphere-panel {
+    max-height: none;
+  }
+}
+@media (max-width: 640px) {
+  .sphere-canvas {
+    height: 390px;
+  }
+}
