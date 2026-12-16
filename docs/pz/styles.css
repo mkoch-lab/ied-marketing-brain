@@ -991,7 +991,7 @@ body.pz-vault-locked .nav-tabs {
 }
 
 
-/* ✿ Sfera Botanica 3D · Normativa <-> Realta */
+/* ✿ Sfera Olografica Botanica 3D · Normativa <-> Realta (v24) */
 .sphere-shell {
   margin-top: 16px;
   display: flex;
@@ -1020,9 +1020,10 @@ body.pz-vault-locked .nav-tabs {
   cursor: pointer;
 }
 .sphere-filter-btn.active {
-  background: #1c1917;
-  color: #EFFF00;
-  border-color: #1c1917;
+  background: #061326;
+  color: #67e8f9;
+  border-color: #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
   font-weight: 700;
 }
 .sphere-toggle {
@@ -1041,7 +1042,7 @@ body.pz-vault-locked .nav-tabs {
 }
 .sphere-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  grid-template-columns: minmax(0, 1.42fr) minmax(300px, 0.92fr);
   gap: 16px;
   align-items: start;
 }
@@ -1052,49 +1053,392 @@ body.pz-vault-locked .nav-tabs {
 }
 .sphere-stage {
   position: relative;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #292524;
-  background: #0b0a09;
-  box-shadow: 0 10px 28px rgba(28, 25, 23, 0.16);
+  border: 1px solid rgba(0, 240, 255, 0.34);
+  background: radial-gradient(ellipse at 50% 44%, #0d1f42 0%, #060d1f 52%, #02050d 100%);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42), inset 0 0 36px rgba(0, 240, 255, 0.08);
+}
+.sphere-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 240, 255, 0.025) 0px,
+    rgba(0, 240, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
 }
 .sphere-canvas {
   display: block;
   width: 100%;
-  height: 580px;
+  height: 620px;
   touch-action: none;
   cursor: grab;
+  position: relative;
+  z-index: 1;
 }
+
+/* Sci-Fi HUD Corner Brackets */
+.holo-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 4;
+  pointer-events: none;
+  border-color: rgba(0, 240, 255, 0.72);
+  border-style: solid;
+}
+.holo-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+.holo-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+.holo-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+.holo-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+/* Top-Left Telemetry Readout */
+.sphere-telemetry {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.tele-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #00f0ff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.55);
+}
+.tele-counts {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(224, 242, 254, 0.78);
+}
+
+/* Top-Right HUD Controls */
 .sphere-hud {
   position: absolute;
   top: 12px;
-  right: 12px;
+  right: 14px;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px;
-  z-index: 3;
+  gap: 5px;
+  z-index: 5;
 }
 .sphere-hud .btn.btn-xs {
-  background: rgba(28, 25, 23, 0.85);
-  color: #fafaf9;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 5px 10px;
-  font-size: 12px;
-  min-height: 28px;
-}
-.sphere-tip {
-  position: absolute;
-  left: 12px;
-  bottom: 10px;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: rgba(4, 15, 34, 0.78);
+  backdrop-filter: blur(8px);
+  color: #e0f2fe;
+  border: 1px solid rgba(0, 240, 255, 0.34);
+  padding: 5px 9px;
   font-size: 11.5px;
-  color: rgba(250, 250, 249, 0.72);
-  background: rgba(11, 10, 9, 0.72);
+  min-height: 27px;
+  border-radius: 8px;
+}
+.sphere-hud .btn.btn-xs:hover {
+  border-color: #00f0ff;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+/* 60fps 2D Projected Holographic Overlay Labels */
+.sphere-labels-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.holo-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 9px;
   border-radius: 999px;
-  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: opacity 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  will-change: transform;
 }
+.holo-tag.is-hidden,
+.holo-beam-badge.is-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate3d(-9999px, -9999px, 0) !important;
+}
+.holo-tag.law {
+  background: rgba(4, 18, 38, 0.84);
+  border: 1px solid rgba(0, 240, 255, 0.62);
+  color: #cffafe;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
+}
+.holo-tag.flower {
+  background: rgba(11, 10, 22, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 3px solid var(--sp-color, #fb7185);
+  color: #f8fafc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.holo-tag.is-active {
+  border-color: #efff00 !important;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(239, 255, 0, 0.48), 0 0 10px rgba(0, 240, 255, 0.35);
+  z-index: 6;
+}
+.holo-tag.is-connected {
+  border-color: rgba(0, 240, 255, 0.9);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.34);
+}
+.holo-tag.is-depth-dim {
+  opacity: 0.62;
+}
+.holo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 7px;
+}
+.holo-dot.law {
+  background: #00f0ff;
+  box-shadow: 0 0 7px #00f0ff;
+}
+.holo-dot.flower {
+  background: var(--sp-color, #fb7185);
+  box-shadow: 0 0 7px var(--sp-color, #fb7185);
+}
+.holo-text strong {
+  font-weight: 800;
+  color: #ffffff;
+}
+.holo-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #efff00;
+  color: #061326;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* Mid-Beam Floating Relationship Badge */
+.holo-beam-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: rgba(6, 15, 32, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid #efff00;
+  box-shadow: 0 0 20px rgba(239, 255, 0, 0.35), 0 0 10px rgba(0, 240, 255, 0.25);
+  color: #fafaf9;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+  z-index: 6;
+  white-space: nowrap;
+}
+.beam-badge-top {
+  font-size: 11px;
+  font-weight: 800;
+  color: #efff00;
+}
+.beam-badge-sub {
+  font-size: 10px;
+  color: #a5f3fc;
+}
+
+/* Bottom Interactive Connection HUD Bar */
+.sphere-conn-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  background: rgba(5, 14, 30, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.36);
+  border-radius: 12px;
+  padding: 7px 10px;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.conn-overview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.conn-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #67e8f9;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.conn-chips-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+.conn-chips-scroll::-webkit-scrollbar { display: none; }
+.conn-law-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 240, 255, 0.10);
+  border: 1px solid rgba(0, 240, 255, 0.38);
+  color: #e0f2fe;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.conn-law-chip:hover {
+  background: rgba(0, 240, 255, 0.22);
+  border-color: #00f0ff;
+}
+.conn-yr {
+  font-weight: 800;
+  color: #67e8f9;
+}
+.conn-cnt {
+  background: #efff00;
+  color: #061326;
+  font-weight: 900;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+.conn-tour-btn {
+  background: #efff00;
+  color: #061326;
+  border: 0;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.conn-active {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.conn-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+}
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.conn-pill.law {
+  background: rgba(8, 145, 178, 0.28);
+  border-color: rgba(0, 240, 255, 0.65);
+  color: #cffafe;
+}
+.conn-pill.law.clickable {
+  cursor: pointer;
+}
+.conn-pill.law.clickable:hover {
+  background: rgba(0, 240, 255, 0.35);
+}
+.conn-pill.flower {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: var(--sp-color, #fb7185);
+  color: #ffffff;
+}
+.conn-pill.count {
+  background: rgba(239, 255, 0, 0.14);
+  border-color: rgba(239, 255, 0, 0.55);
+  color: #fef08a;
+}
+.conn-beam-arrow {
+  color: #efff00;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 8px rgba(239, 255, 0, 0.55);
+}
+.conn-explore-btn {
+  background: #efff00;
+  color: #061326;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.conn-right-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.conn-nav-btn {
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.42);
+  color: #cffafe;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.conn-nav-btn:hover {
+  background: rgba(0, 240, 255, 0.25);
+  border-color: #00f0ff;
+}
+
 .sphere-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1120,7 +1464,7 @@ body.pz-vault-locked .nav-tabs {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: 605px;
+  max-height: 675px;
   overflow-y: auto;
 }
 .sphere-panel-head h3 {
@@ -1150,6 +1494,55 @@ body.pz-vault-locked .nav-tabs {
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 12.5px;
   color: var(--muted);
+}
+.sphere-conn-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #071429;
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  color: #f8fafc;
+}
+.conn-banner-law {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(0, 240, 255, 0.14);
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  color: #cffafe;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.conn-banner-law:hover {
+  background: rgba(0, 240, 255, 0.25);
+}
+.conn-banner-arrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: #efff00;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+.conn-banner-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.pill-count {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--law);
 }
 .sphere-case-photo {
   width: 100%;
@@ -1279,45 +1672,22 @@ body.pz-vault-locked .nav-tabs {
 }
 @media (max-width: 640px) {
   .sphere-canvas {
-    height: 420px;
+    height: 460px;
+  }
+  .conn-prompt {
+    display: none;
+  }
+  .sphere-telemetry {
+    display: none;
   }
 }
-.sphere-tooltip {
-  position: absolute;
-  z-index: 4;
-  max-width: 240px;
-  padding: 8px 11px;
-  border-radius: 10px;
-  background: rgba(15, 14, 13, 0.90);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #fafaf9;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
-  line-height: 1.35;
-  pointer-events: none;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-}
-.sphere-tooltip.hidden {
-  display: none;
-}
-.sphere-tooltip .tip-kind {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 2px;
-}
-.sphere-tooltip .tip-kind.law { color: #93c5fd; }
-.sphere-tooltip .tip-kind.flower { color: #EFFF00; }
 .sphere-shell.is-fullscreen {
   position: fixed;
   inset: 0;
   z-index: 9999;
   margin: 0;
   padding: 14px;
-  background: #070709;
+  background: #030712;
   overflow: auto;
 }
 .sphere-shell.is-fullscreen .sphere-toolbar {
@@ -1328,13 +1698,13 @@ body.pz-vault-locked .nav-tabs {
 }
 .sphere-shell.is-fullscreen .sphere-canvas {
   height: calc(100vh - 150px);
-  min-height: 440px;
+  min-height: 460px;
 }
 .sphere-shell.is-fullscreen .sphere-panel {
   max-height: calc(100vh - 90px);
-  background: rgba(28, 25, 23, 0.92);
+  background: rgba(6, 15, 32, 0.94);
   color: #fafaf9;
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(0, 240, 255, 0.25);
 }
 .sphere-shell.is-fullscreen .sphere-panel-head h3,
 .sphere-shell.is-fullscreen .sphere-panel-head p,
@@ -1347,7 +1717,11 @@ body.pz-vault-locked .nav-tabs {
 .sphere-shell.is-fullscreen .sphere-jump-pill.flower,
 .sphere-shell.is-fullscreen .sphere-legend {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #e7e5e4;
+  border-color: rgba(0, 240, 255, 0.22);
+  color: #e2e8f0;
+}
+.sphere-shell.is-fullscreen .fracture-box.law,
+.sphere-shell.is-fullscreen .fracture-box.real {
+  color: #0f172a;
 }
 

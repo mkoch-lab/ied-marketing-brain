@@ -1,11 +1,11 @@
-const CACHE_NAME = "pz-pages-v23";
+const CACHE_NAME = "pz-pages-v24";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=23",
+  "./styles.css?v=24",
   "./three.module.min.js",
-  "./sphere.js?v=23",
-  "./app.js?v=23",
+  "./sphere.js?v=24",
+  "./app.js?v=24",
   "./manifest.json?v=4",
   "./pz-vault.enc.json",
   "./icon.svg?v=4",
