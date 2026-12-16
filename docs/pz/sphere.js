@@ -1,4 +1,4 @@
-/* Sfera Olografica Botanica 3D WebGL (Three.js) · Normativa <-> Realta per pz (v24) */
+/* Sfera Olografica Botanica 3D + Mappa Connessioni (Three.js) · Normativa <-> Realta per pz (v25) */
 import * as THREE from "./three.module.min.js";
 
 const FLOWER_SPECIES = {
@@ -52,6 +52,36 @@ const FLOWER_SPECIES = {
   },
 };
 
+const LINK_TYPES = {
+  frattura: {
+    id: "frattura",
+    label: "Frattura / Legge smentita",
+    shortLabel: "Frattura",
+    pluralLabel: "Fratture",
+    colorCss: "#ff2e63",
+    hex: 0xff2e63,
+    badgeText: "FRATTURA · LEGGE SMENTITA",
+  },
+  apertura: {
+    id: "apertura",
+    label: "Apertura / Liberazione",
+    shortLabel: "Apertura",
+    pluralLabel: "Aperture",
+    colorCss: "#efff00",
+    hex: 0xefff00,
+    badgeText: "APERTURA · LEGGE APPLICATA",
+  },
+  giudiziario: {
+    id: "giudiziario",
+    label: "Scontro OPG / Tribunale",
+    shortLabel: "Tribunale / OPG",
+    pluralLabel: "OPG / Tribunali",
+    colorCss: "#c084fc",
+    hex: 0xc084fc,
+    badgeText: "SCONTRO GIUDIZIARIO / OPG",
+  },
+};
+
 let sceneState = null;
 
 function escapeHtml(str) {
@@ -71,6 +101,15 @@ function cleanTrim(str, maxLen = 28) {
   return (lastSpace > maxLen * 0.55 ? cut.slice(0, lastSpace) : cut).trim() + "…";
 }
 
+function shortSentence(text, maxLen = 132) {
+  const s = String(text || "").trim().replace(/\s+/g, " ");
+  if (!s) return "";
+  if (s.length <= maxLen) return s;
+  const dot = s.indexOf(". ");
+  if (dot > 36 && dot <= maxLen) return s.slice(0, dot + 1);
+  return cleanTrim(s, maxLen);
+}
+
 function shortLawTitle(m) {
   const raw = String((m && m.title) || (m && m.id) || "").trim();
   const id = String((m && m.id) || "");
@@ -86,7 +125,7 @@ function shortLawTitle(m) {
   if (id === "law-1974-ord-livorno-roma" || /Tribunale di Livorno/i.test(raw)) return "Ord. Livorno e Roma";
   if (id === "law-1974-lr-toscana-50-er-51" || /Toscana 50/i.test(raw)) return "L.R. Toscana 50 & ER 51";
 
-  let s = raw
+  const s = raw
     .replace(/\([^)]*\)/g, "")
     .replace(/^Sentenza Corte Costituzionale/i, "Corte Cost.")
     .replace(/^Ordinanza Corte Costituzionale/i, "Ord. Corte Cost.")
@@ -118,6 +157,19 @@ function classifyFlower(c) {
     return FLOWER_SPECIES.giglio;
   }
   return FLOWER_SPECIES.papavero;
+}
+
+function classifyLinkType(c) {
+  const sp = classifyFlower(c);
+  if (sp.id === "giallo") return LINK_TYPES.apertura;
+  if (
+    sp.id === "anemone" ||
+    /Procedimento/i.test(c.structure_type || "") ||
+    /buzzoni|ruelle|giannini/i.test(c.id || "")
+  ) {
+    return LINK_TYPES.giudiziario;
+  }
+  return LINK_TYPES.frattura;
 }
 
 function flowerSvg(speciesId, size = 24) {
@@ -153,7 +205,7 @@ function lawSealSvg(size = 22) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 25.9,6.1 30,16 25.9,25.9 16,30 6.1,25.9 2,16 6.1,6.1" fill="#0891b2" stroke="#67e8f9" stroke-width="1.5" /><circle cx="16" cy="16" r="6.2" fill="none" stroke="#cffafe" stroke-width="1.3" /><circle cx="16" cy="16" r="2.2" fill="#ecfeff" /></svg>`;
 }
 
-/* ---------- GLSL Shaders: Futuristic Iridescent Holographic Glass & Energy Conduits ---------- */
+/* ---------- GLSL Shaders: Futuristic Iridescent Holographic Glass & Laser Conduits ---------- */
 
 const HOLO_GLASS_VERT = `
   uniform float uTime;
@@ -196,15 +248,12 @@ const HOLO_GLASS_FRAG = `
     float ndv = abs(dot(N, V));
     float fresnel = pow(clamp(1.0 - ndv, 0.0, 1.0), 1.85);
 
-    // Moving holographic scanlines across world height
     float scan = 0.5 + 0.5 * sin(vWorldPos.y * 34.0 - uTime * 3.2);
     float scanBoost = smoothstep(0.65, 1.0, scan) * 0.22;
 
-    // Botanical glowing veins along petal length
     float veinMask = sin(clamp(vUv.y, 0.0, 1.0) * 3.14159);
     float veins = pow(clamp(0.5 + 0.5 * sin(vUv.x * 28.0), 0.0, 1.0), 3.6) * veinMask;
 
-    // Chromatic holographic rim iridescence
     vec3 irid = mix(vec3(0.0, 0.94, 1.0), vec3(0.75, 0.52, 0.99), 0.5 + 0.5 * sin(vUv.y * 5.0 + uTime));
     vec3 baseCol = mix(uInnerColor, uRimColor, clamp(vUv.y * 0.8 + fresnel * 0.65, 0.0, 1.0));
     vec3 col = baseCol * (0.48 + 1.05 * fresnel)
@@ -236,21 +285,19 @@ const BEAM_FRAG = `
   varying vec2 vUv;
 
   void main() {
-    // TubeGeometry uv.x runs 0.0 (Law Core) -> 1.0 (Flower)
     float u = clamp(vUv.x, 0.0, 1.0);
-    vec3 col = u < 0.5
-      ? mix(uStartColor, uMidColor, u * 2.0)
-      : mix(uMidColor, uEndColor, (u - 0.5) * 2.0);
+    vec3 col = u < 0.22
+      ? mix(uStartColor, uMidColor, u / 0.22)
+      : mix(uMidColor, uEndColor, (u - 0.22) / 0.78);
 
-    // Directional flowing plasma pulse from Law -> Flower
-    float flow = sin((u * 3.0 - uTime * 1.15 + uPhase) * 6.28318);
-    float pulse = pow(clamp(0.5 + 0.5 * flow, 0.0, 1.0), 5.0);
+    float flow = sin((u * 3.2 - uTime * 1.3 + uPhase) * 6.28318);
+    float pulse = pow(clamp(0.5 + 0.5 * flow, 0.0, 1.0), 4.5);
     float core = 1.0 - abs(vUv.y - 0.5) * 2.0;
     core = pow(clamp(core, 0.0, 1.0), 0.75);
 
-    vec3 outCol = col * (0.65 + 0.65 * uActive + pulse * (0.85 + 1.1 * uActive));
-    outCol += vec3(1.0) * pulse * (0.38 * uActive);
-    float alpha = clamp((0.36 + 0.58 * uActive + pulse * 0.36) * uOpacity * (0.55 + 0.45 * core), 0.0, 0.98);
+    vec3 outCol = col * (0.7 + 0.75 * uActive + pulse * (0.9 + 1.2 * uActive));
+    outCol += vec3(1.0) * pulse * (0.45 * uActive);
+    float alpha = clamp((0.38 + 0.60 * uActive + pulse * 0.36) * uOpacity * (0.58 + 0.42 * core), 0.0, 0.99);
     gl_FragColor = vec4(outCol, alpha);
   }
 `;
@@ -273,7 +320,7 @@ const SHELL_FRAG = `
   void main() {
     float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
     float rim = pow(clamp(1.0 - ndv, 0.0, 1.0), 3.2);
-    gl_FragColor = vec4(uColor * (0.55 + rim * 1.3), rim * 0.24);
+    gl_FragColor = vec4(uColor * (0.55 + rim * 1.3), rim * 0.22);
   }
 `;
 
@@ -303,7 +350,7 @@ function createBeamMaterial(startHex, midHex, endHex, phase = 0) {
     uniforms: {
       uTime: { value: 0 },
       uPhase: { value: phase },
-      uActive: { value: 0.45 },
+      uActive: { value: 0.42 },
       uOpacity: { value: 1.0 },
       uStartColor: { value: new THREE.Color(startHex) },
       uMidColor: { value: new THREE.Color(midHex) },
@@ -318,7 +365,7 @@ function createBeamMaterial(startHex, midHex, endHex, phase = 0) {
   });
 }
 
-/* ---------- 3D Parametric Sculpted Botanical Geometries (~1.85x dramatic scale) ---------- */
+/* ---------- 3D Parametric Sculpted Botanical Geometries (~1.85x scale) ---------- */
 
 function buildCuppedPetalGeo(width, length, cupDepth, arch, tipSharpness = 0.55) {
   const segU = 10;
@@ -379,7 +426,7 @@ function buildSharedGeometries() {
     lawOcta: new THREE.OctahedronGeometry(0.30, 0),
     lawRing: new THREE.TorusGeometry(0.42, 0.014, 8, 44),
     lawRingOuter: new THREE.TorusGeometry(0.50, 0.009, 8, 48),
-    hitSphere: new THREE.SphereGeometry(0.58, 12, 12),
+    hitSphere: new THREE.SphereGeometry(0.62, 12, 12),
   };
   geos.lawEdges = new THREE.EdgesGeometry(geos.lawOcta);
   return geos;
@@ -456,7 +503,7 @@ function build3DFlowerMesh(species, geos, phase, haloTex, registerMat) {
   });
   registerMat(haloMat);
   const haloSprite = new THREE.Sprite(haloMat);
-  haloSprite.scale.set(1.38, 1.38, 1);
+  haloSprite.scale.set(1.42, 1.42, 1);
   haloSprite.position.y = 0.08;
   group.add(haloSprite);
 
@@ -519,15 +566,19 @@ function build3DFlowerMesh(species, geos, phase, haloTex, registerMat) {
   return { group, glassMats: [petalMat], wireMat, coreMats: [coreMat, stamenMat], haloMat };
 }
 
-/* ---------- Clustered Orbital Constellation Graph Layout ---------- */
+/* ---------- Clustered Orbital Constellation Graph Layout (wide R separation) ---------- */
 
-function computeGraphData(archiveData, filterMode, showStructureLinks) {
+function computeGraphData(archiveData, filterMode, showStructureLinks, linkFilter = "all") {
   const allCases = Array.isArray(archiveData.cases) ? archiveData.cases : [];
   const allLaws = Array.isArray(archiveData.legal_milestones) ? archiveData.legal_milestones : [];
 
   let cases = allCases.slice();
   if (filterMode === "1973") cases = cases.filter((c) => Number(c.year) === 1973);
   else if (filterMode === "1974") cases = cases.filter((c) => Number(c.year) === 1974);
+
+  if (linkFilter && linkFilter !== "all") {
+    cases = cases.filter((c) => classifyLinkType(c).id === linkFilter);
+  }
 
   const casesByLawId = new Map();
   cases.forEach((c) => {
@@ -538,7 +589,7 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
   });
 
   let laws = allLaws.slice();
-  if (filterMode === "connected") {
+  if (filterMode === "connected" || (linkFilter && linkFilter !== "all")) {
     laws = laws.filter((m) => casesByLawId.has(m.id));
   } else if (filterMode === "1973") {
     laws = laws.filter((m) => Number(m.year) === 1973 || casesByLawId.has(m.id));
@@ -549,7 +600,6 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
   const connectedLaws = laws.filter((m) => (casesByLawId.get(m.id) || []).length > 0);
   const unconnectedLaws = laws.filter((m) => (casesByLawId.get(m.id) || []).length === 0);
 
-  // Sort by connected bouquet size desc and interleave so top 2 biggest sit opposite
   connectedLaws.sort((a, b) => {
     const ca = (casesByLawId.get(a.id) || []).length;
     const cb = (casesByLawId.get(b.id) || []).length;
@@ -575,8 +625,8 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
   const orderedLawUids = [];
   const orderedCaseUids = [];
 
-  // Place connected Law Cores on an equatorial staggered dual-tier ring (R_LAW = 2.05)
-  const R_LAW = 2.05;
+  // Widen Law Core ring (R_LAW = 1.65) vs outer Flower halo (R = 4.15) so lasers span clearly
+  const R_LAW = 1.65;
   interleaved.forEach((m, slot) => {
     if (!m) return;
     const az = (slot * Math.PI * 2) / Math.max(1, nConn) + 0.35;
@@ -589,6 +639,12 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
     );
     const linked = (casesByLawId.get(m.id) || []).slice().sort((a, b) => Number(a.year || 0) - Number(b.year || 0));
     const connectedCaseUids = linked.map((c) => `case:${c.id}`);
+    const linkCounts = { frattura: 0, apertura: 0, giudiziario: 0 };
+    linked.forEach((c) => {
+      const lt = classifyLinkType(c);
+      linkCounts[lt.id] = (linkCounts[lt.id] || 0) + 1;
+    });
+
     const node = {
       uid: `law:${m.id}`,
       kind: "law",
@@ -602,12 +658,12 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
       phase: slot * 0.67,
       connectedCaseUids,
       caseCount: linked.length,
+      linkCounts,
     };
     nodes.push(node);
     nodeById.set(node.uid, node);
     orderedLawUids.push(node.uid);
 
-    // Arrange this Law's connected Flowers in a bright Orbital Bouquet Halo around `u`
     const u = pos.clone().normalize();
     const helper = Math.abs(u.y) < 0.88 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
     const t1 = new THREE.Vector3().crossVectors(helper, u).normalize();
@@ -628,25 +684,25 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
     linked.forEach((c, idx) => {
       let cPos;
       if (K === 1) {
-        cPos = placeAroundLaw(slot * 0.9, 0.16, 3.85);
+        cPos = placeAroundLaw(slot * 0.9, 0.16, 4.15);
       } else if (K <= 6) {
-        const cone = K <= 3 ? 0.30 : 0.44;
+        const cone = K <= 3 ? 0.28 : 0.42;
         const ang = (idx * Math.PI * 2) / K + slot * 0.45;
-        cPos = placeAroundLaw(ang, cone, 3.85);
+        cPos = placeAroundLaw(ang, cone, 4.15);
       } else {
-        // Inner 4-flower halo + outer ring for remaining cases
         if (idx < 4) {
           const ang = (idx * Math.PI * 2) / 4 + 0.3;
-          cPos = placeAroundLaw(ang, 0.33, 3.68);
+          cPos = placeAroundLaw(ang, 0.32, 3.85);
         } else {
           const outCount = K - 4;
           const outIdx = idx - 4;
           const ang = (outIdx * Math.PI * 2) / outCount + Math.PI / outCount;
-          cPos = placeAroundLaw(ang, 0.62, 4.18);
+          cPos = placeAroundLaw(ang, 0.60, 4.35);
         }
       }
 
       const species = classifyFlower(c);
+      const linkType = classifyLinkType(c);
       const caseNode = {
         uid: `case:${c.id}`,
         kind: "case",
@@ -656,6 +712,7 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
         title: c.name || c.id,
         year: c.year,
         species,
+        linkType,
         raw: c,
         pos: cPos,
         lawUid: node.uid,
@@ -667,7 +724,6 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
     });
   });
 
-  // Unconnected laws go cleanly onto upper/lower polar rings when "all" is active
   if (unconnectedLaws.length > 0) {
     const rHoriz = 1.75;
     unconnectedLaws.forEach((m, idx) => {
@@ -689,18 +745,19 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
         phase: (idx + 12) * 0.59,
         connectedCaseUids: [],
         caseCount: 0,
+        linkCounts: { frattura: 0, apertura: 0, giudiziario: 0 },
       };
       nodes.push(node);
       nodeById.set(node.uid, node);
     });
   }
 
-  // Fallback for any case without a matching legal milestone in the current filter
   const orphans = cases.filter((c) => !nodeById.has(`case:${c.id}`));
   orphans.forEach((c, idx) => {
     const ang = (idx * Math.PI * 2) / Math.max(1, orphans.length);
-    const pos = new THREE.Vector3(Math.cos(ang) * 3.8, ((idx % 3) - 1) * 0.9, Math.sin(ang) * 3.8);
+    const pos = new THREE.Vector3(Math.cos(ang) * 4.15, ((idx % 3) - 1) * 0.9, Math.sin(ang) * 4.15);
     const species = classifyFlower(c);
+    const linkType = classifyLinkType(c);
     const caseNode = {
       uid: `case:${c.id}`,
       kind: "case",
@@ -710,6 +767,7 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
       title: c.name || c.id,
       year: c.year,
       species,
+      linkType,
       raw: c,
       pos,
       lawUid: c.legal_milestone_id ? `law:${c.legal_milestone_id}` : null,
@@ -726,7 +784,8 @@ function computeGraphData(archiveData, filterMode, showStructureLinks) {
     const lUid = `law:${c.legal_milestone_id}`;
     const cUid = `case:${c.id}`;
     if (c.legal_milestone_id && nodeById.has(lUid) && nodeById.has(cUid)) {
-      const edge = { kind: "law-link", from: lUid, to: cUid };
+      const linkType = classifyLinkType(c);
+      const edge = { kind: "law-link", from: lUid, to: cUid, linkType };
       edges.push(edge);
       primaryEdgeByCaseUid.set(cUid, edge);
     }
@@ -777,7 +836,6 @@ function disposeDynamicGroup() {
   sceneState.edgeVisualByCaseUid = new Map();
   sceneState.hitMeshes = [];
   sceneState.labelEls = new Map();
-  sceneState.beamBadgeEl = null;
 }
 
 function populateSceneFromGraph() {
@@ -791,7 +849,6 @@ function populateSceneFromGraph() {
   };
   const upVec = new THREE.Vector3(0, 1, 0);
 
-  // Build Law Cores & Giant Translucent Holographic Flowers + HUD DOM Label Pool
   graph.nodes.forEach((node) => {
     const holder = new THREE.Group();
     holder.position.copy(node.pos);
@@ -895,7 +952,7 @@ function populateSceneFromGraph() {
 
     dynamicGroup.add(holder);
 
-    // Pooled 2D holographic callout button in overlay layer
+    // Pooled 2D holographic callout button in overlay layer (NO mid-beam occlusion)
     const tag = document.createElement("button");
     tag.type = "button";
     tag.dataset.uid = node.uid;
@@ -908,9 +965,12 @@ function populateSceneFromGraph() {
     } else {
       tag.className = "holo-tag flower is-hidden";
       tag.style.setProperty("--sp-color", node.species.petalColor);
+      tag.style.setProperty("--link-color", node.linkType.colorCss);
       tag.innerHTML = `<span class="holo-dot flower"></span><span class="holo-text"><strong>${escapeHtml(
         String(node.year || "")
-      )}</strong> · ${escapeHtml(node.shortTitle)}</span>`;
+      )}</strong> · ${escapeHtml(node.shortTitle)}</span><span class="holo-link-pill">${escapeHtml(
+        node.linkType.shortLabel
+      )}</span>`;
     }
     tag.addEventListener("click", (ev) => {
       ev.stopPropagation();
@@ -932,40 +992,28 @@ function populateSceneFromGraph() {
     sceneState.labelEls.set(node.uid, tag);
   });
 
-  // Pooled mid-beam relationship badge shown when a connection is focused
-  const beamBadge = document.createElement("button");
-  beamBadge.type = "button";
-  beamBadge.className = "holo-beam-badge is-hidden";
-  beamBadge.addEventListener("click", (ev) => {
-    ev.stopPropagation();
-    const targetLaw = beamBadge.dataset.lawUid;
-    if (targetLaw) focusNode(targetLaw);
-  });
-  labelsLayerEl.appendChild(beamBadge);
-  sceneState.beamBadgeEl = beamBadge;
-
-  // Build Volumetric 3D Energy Conduit Tubes + Traveling Plasma Comets
+  // Semantic Color-Coded 3D Energy Conduit Tubes + Dual Traveling Plasma Comets
   graph.edges.forEach((e, idx) => {
     const a = graph.nodeById.get(e.from);
     const b = graph.nodeById.get(e.to);
     if (!a || !b) return;
 
     const mid = a.pos.clone().add(b.pos).multiplyScalar(0.5);
-    mid.multiplyScalar(e.kind === "law-link" ? 1.16 : 1.09);
+    mid.multiplyScalar(e.kind === "law-link" ? 1.18 : 1.09);
     const curve = new THREE.QuadraticBezierCurve3(a.pos.clone(), mid, b.pos.clone());
     const isStruct = e.kind === "structure-link";
-    const radius = isStruct ? 0.011 : 0.024;
-    const tubeGeo = register(new THREE.TubeGeometry(curve, 28, radius, 6, false));
+    const radius = isStruct ? 0.011 : 0.028;
+    const tubeGeo = register(new THREE.TubeGeometry(curve, 32, radius, 6, false));
 
-    const endColor = isStruct ? 0xfb7185 : b.species ? b.species.rimHex : 0xefff00;
-    const beamMat = register(
-      createBeamMaterial(isStruct ? 0xfb7185 : 0x00f0ff, isStruct ? 0xfda4af : 0xefff00, endColor, idx * 0.21)
-    );
+    const linkHex = isStruct ? 0x64748b : e.linkType ? e.linkType.hex : 0xff2e63;
+    const beamMat = register(createBeamMaterial(isStruct ? 0x94a3b8 : 0x00f0ff, linkHex, linkHex, idx * 0.21));
     const tubeMesh = new THREE.Mesh(tubeGeo, beamMat);
     dynamicGroup.add(tubeMesh);
 
     let spark = null;
     let sparkMat = null;
+    let spark2 = null;
+    let spark2Mat = null;
     if (!isStruct) {
       sparkMat = register(
         new THREE.SpriteMaterial({
@@ -978,23 +1026,38 @@ function populateSceneFromGraph() {
         })
       );
       spark = new THREE.Sprite(sparkMat);
-      spark.scale.set(0.26, 0.26, 1);
+      spark.scale.set(0.30, 0.30, 1);
       spark.visible = false;
       dynamicGroup.add(spark);
+
+      spark2Mat = register(
+        new THREE.SpriteMaterial({
+          map: haloTex,
+          color: linkHex,
+          transparent: true,
+          opacity: 0.0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      spark2 = new THREE.Sprite(spark2Mat);
+      spark2.scale.set(0.26, 0.26, 1);
+      spark2.visible = false;
+      dynamicGroup.add(spark2);
     }
 
-    const evObj = { edge: e, curve, beamMat, tubeMesh, spark, sparkMat };
+    const evObj = { edge: e, curve, beamMat, tubeMesh, spark, sparkMat, spark2, spark2Mat };
     sceneState.edgeVisuals.push(evObj);
     if (!isStruct) sceneState.edgeVisualByCaseUid.set(e.to, evObj);
   });
 
-  // Update top-left HUD telemetry counter
   const telemetry = sceneState.root.querySelector("#sphere-telemetry-counts");
   if (telemetry) {
     telemetry.textContent = `${graph.lawCount} NORME · ${graph.caseCount} FIORI · ${graph.linkCount} LINK`;
   }
 
   applySelectionVisuals();
+  renderConnectionMap();
   renderConnectionBar();
 }
 
@@ -1011,19 +1074,39 @@ function getConnectedSet(uid, edges) {
 
 function applySelectionVisuals() {
   if (!sceneState) return;
-  const { selectedUid, hoveredUid, graph, nodeVisuals, edgeVisuals } = sceneState;
-  const activeUid = selectedUid && graph.nodeById.has(selectedUid) ? selectedUid : hoveredUid;
+  const {
+    selectedUid,
+    hoveredUid,
+    graph,
+    nodeVisuals,
+    edgeVisuals,
+    coreMesh,
+    coreCageMat,
+    coreHaloMat,
+  } = sceneState;
+  const activeUid =
+    hoveredUid && graph.nodeById.has(hoveredUid)
+      ? hoveredUid
+      : selectedUid && graph.nodeById.has(selectedUid)
+      ? selectedUid
+      : null;
   const hasActive = Boolean(activeUid && graph.nodeById.has(activeUid));
   const connected = getConnectedSet(activeUid, graph.edges);
+
+  // True Isolation Mode dims even the central reactor orb so the active connection glows unmistakably
+  if (coreMesh) coreMesh.material.uniforms.uOpacity.value = hasActive ? 0.08 : 0.95;
+  if (coreCageMat) coreCageMat.opacity = hasActive ? 0.05 : 0.35;
+  if (coreHaloMat) coreHaloMat.opacity = hasActive ? 0.04 : 0.24;
 
   nodeVisuals.forEach((vis, uid) => {
     const isSel = uid === selectedUid;
     const isHov = uid === hoveredUid;
     const isConn = hasActive && connected.has(uid);
+    const keepLit = !hasActive || isSel || isHov || isConn;
 
-    const targetScale = isSel ? 1.48 : isHov ? 1.28 : isConn ? 1.22 : hasActive ? 0.86 : 1.0;
-    const opacity = !hasActive ? 0.92 : isSel || isHov || isConn ? 1.0 : 0.25;
-    const highlight = isSel ? 1.0 : isHov || isConn ? 0.62 : 0.0;
+    const targetScale = isSel ? 1.48 : isHov ? 1.32 : isConn ? 1.26 : hasActive ? 0.72 : 1.0;
+    const opacity = !hasActive ? 0.90 : keepLit ? 1.0 : 0.04;
+    const highlight = isSel ? 1.0 : isHov || isConn ? 0.72 : 0.0;
 
     vis.targetScale = targetScale;
     vis.glassMats.forEach((gm) => {
@@ -1031,13 +1114,23 @@ function applySelectionVisuals() {
       gm.uniforms.uHighlight.value = highlight;
     });
     vis.coreMats.forEach((cm) => {
-      cm.opacity = Math.min(0.98, 0.92 * opacity + highlight * 0.15);
+      cm.opacity = !hasActive ? 0.92 : keepLit ? 0.98 : 0.03;
     });
-    if (vis.wireMat) vis.wireMat.opacity = (vis.node.kind === "law" ? 0.85 : 0.2) * opacity + highlight * 0.22;
-    if (vis.ringMat) vis.ringMat.opacity = 0.65 * opacity + highlight * 0.3;
-    if (vis.ring2Mat) vis.ring2Mat.opacity = 0.34 * opacity + highlight * 0.3;
+    if (vis.wireMat) {
+      vis.wireMat.opacity = !hasActive
+        ? vis.node.kind === "law"
+          ? 0.85
+          : 0.16
+        : keepLit
+        ? vis.node.kind === "law"
+          ? 0.95
+          : 0.34
+        : 0.04;
+    }
+    if (vis.ringMat) vis.ringMat.opacity = !hasActive ? 0.65 : keepLit ? 0.88 : 0.03;
+    if (vis.ring2Mat) vis.ring2Mat.opacity = !hasActive ? 0.34 : keepLit ? 0.68 : 0.02;
     if (vis.haloMat) {
-      vis.haloMat.opacity = !hasActive ? 0.56 : isSel ? 0.92 : isConn || isHov ? 0.78 : 0.12;
+      vis.haloMat.opacity = !hasActive ? 0.56 : isSel ? 0.95 : isConn || isHov ? 0.82 : 0.0;
     }
   });
 
@@ -1045,36 +1138,44 @@ function applySelectionVisuals() {
     const isHit = hasActive && (ev.edge.from === activeUid || ev.edge.to === activeUid);
     const isStruct = ev.edge.kind === "structure-link";
     if (!hasActive) {
-      ev.beamMat.uniforms.uActive.value = isStruct ? 0.25 : 0.45;
-      ev.beamMat.uniforms.uOpacity.value = isStruct ? 0.45 : 0.62;
+      ev.beamMat.uniforms.uActive.value = isStruct ? 0.22 : 0.44;
+      ev.beamMat.uniforms.uOpacity.value = isStruct ? 0.35 : 0.62;
     } else if (isHit) {
       ev.beamMat.uniforms.uActive.value = 1.0;
       ev.beamMat.uniforms.uOpacity.value = 1.0;
     } else {
-      ev.beamMat.uniforms.uActive.value = 0.05;
-      ev.beamMat.uniforms.uOpacity.value = 0.10;
+      ev.beamMat.uniforms.uActive.value = 0.0;
+      ev.beamMat.uniforms.uOpacity.value = 0.02;
     }
     if (ev.spark) {
       ev.spark.visible = !isStruct && (!hasActive || isHit);
-      if (ev.sparkMat) ev.sparkMat.opacity = isHit ? 0.95 : hasActive ? 0.0 : 0.48;
+      if (ev.sparkMat) ev.sparkMat.opacity = isHit ? 0.98 : hasActive ? 0.0 : 0.42;
+    }
+    if (ev.spark2) {
+      ev.spark2.visible = !isStruct && isHit;
+      if (ev.spark2Mat) ev.spark2Mat.opacity = isHit ? 0.95 : 0.0;
     }
   });
+
+  syncMapHighlightState();
 }
 
-function focusNode(uid) {
+function focusNode(uid, switchTo3D = false) {
   if (!sceneState || !sceneState.graph) return;
   const node = sceneState.graph.nodeById.get(uid);
   if (!node) return;
   sceneState.selectedUid = uid;
+  if (switchTo3D && sceneState.viewMode !== "3d") {
+    setViewMode("3d");
+  }
 
-  // Cinematic fly-in: if flower has a linked law, frame weighted midpoint so both + beam shine together
   const aimPos = node.pos.clone();
   if (node.kind === "case" && node.lawUid && sceneState.graph.nodeById.has(node.lawUid)) {
     const lawNode = sceneState.graph.nodeById.get(node.lawUid);
     aimPos.multiplyScalar(0.58).addScaledVector(lawNode.pos, 0.42);
-    sceneState.targetCamRadius = 8.2;
+    sceneState.targetCamRadius = 8.4;
   } else {
-    sceneState.targetCamRadius = 8.8;
+    sceneState.targetCamRadius = 9.0;
   }
 
   sceneState.targetLookAt.copy(aimPos).multiplyScalar(0.38);
@@ -1086,8 +1187,30 @@ function focusNode(uid) {
   sceneState.vPhi = 0;
 
   applySelectionVisuals();
+  if (sceneState.viewMode === "map") {
+    scrollMapSelectionIntoView(node);
+  }
   renderConnectionBar();
   renderInspectionPanel();
+}
+
+function scrollMapSelectionIntoView(node) {
+  if (!sceneState || !node) return;
+  const colL = sceneState.root.querySelector("#map-col-laws");
+  const colC = sceneState.root.querySelector("#map-col-cases");
+  if (!colL || !colC) return;
+
+  if (node.kind === "law") {
+    const firstCaseUid = node.connectedCaseUids && node.connectedCaseUids[0];
+    if (firstCaseUid) {
+      const target = colC.querySelector(`[data-map-uid="${CSS.escape(firstCaseUid)}"]`);
+      if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  } else if (node.kind === "case" && node.lawUid) {
+    const targetLaw = colL.querySelector(`[data-map-uid="${CSS.escape(node.lawUid)}"]`);
+    if (targetLaw) targetLaw.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+  requestAnimationFrame(updateMapSvgPaths);
 }
 
 function clearSelection() {
@@ -1114,23 +1237,46 @@ function stepNavigation(delta) {
     const list = graph.orderedLawUids;
     if (!list.length) return;
     const idx = list.indexOf(sel.uid);
-    const next = list[(idx + delta + list.length) % list.length];
-    focusNode(next);
+    focusNode(list[(idx + delta + list.length) % list.length]);
     return;
   }
 
   const list = graph.orderedCaseUids;
   if (!list.length) return;
   const idx = list.indexOf(sel.uid);
-  const next = list[(idx + delta + list.length) % list.length];
-  focusNode(next);
+  focusNode(list[(idx + delta + list.length) % list.length]);
 }
+
+function setViewMode(mode) {
+  if (!sceneState) return;
+  sceneState.viewMode = mode === "map" ? "map" : "3d";
+  const isMap = sceneState.viewMode === "map";
+  const mapView = sceneState.root.querySelector("#sphere-map-view");
+  const labelsLayer = sceneState.root.querySelector("#sphere-labels-layer");
+  const hud = sceneState.root.querySelector(".sphere-hud");
+  sceneState.root.querySelectorAll(".mode-switch-btn").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-view") === sceneState.viewMode);
+  });
+  if (mapView) mapView.classList.toggle("hidden", !isMap);
+  if (labelsLayer) labelsLayer.classList.toggle("is-map-hidden", isMap);
+  if (hud) hud.classList.toggle("is-map-hidden", isMap);
+  if (isMap) {
+    if (sceneState.selectedUid && sceneState.graph) {
+      const sn = sceneState.graph.nodeById.get(sceneState.selectedUid);
+      if (sn) scrollMapSelectionIntoView(sn);
+    }
+    requestAnimationFrame(updateMapSvgPaths);
+  }
+  renderConnectionBar();
+}
+
+/* ---------- Bottom Crystal-Clear Connection HUD Dock ---------- */
 
 function renderConnectionBar() {
   if (!sceneState) return;
   const bar = sceneState.root.querySelector("#sphere-conn-bar");
   if (!bar) return;
-  const { graph, selectedUid } = sceneState;
+  const { graph, selectedUid, viewMode } = sceneState;
   const node = selectedUid ? graph.nodeById.get(selectedUid) : null;
 
   if (!node) {
@@ -1147,7 +1293,7 @@ function renderConnectionBar() {
       .join("");
     bar.innerHTML = `
       <div class="conn-overview">
-        <span class="conn-prompt">SELEZIONA UNA NORMA PER ACCENDERE I SUOI FIORI:</span>
+        <span class="conn-prompt">PASSA IL MOUSE O CLICCA UNA NORMA PER ISOLARE I LEGAMI:</span>
         <div class="conn-chips-scroll">${chips}</div>
         <button class="conn-tour-btn" id="conn-start-tour" type="button">&#x25B6; Tour guidato</button>
       </div>
@@ -1162,34 +1308,51 @@ function renderConnectionBar() {
 
   if (node.kind === "law") {
     const firstFlower = node.connectedCaseUids && node.connectedCaseUids[0];
+    const counts = node.linkCounts || {};
+    const breakdown = [
+      counts.frattura ? `<span class="conn-type-chip frattura">${counts.frattura} Fratture</span>` : "",
+      counts.apertura ? `<span class="conn-type-chip apertura">${counts.apertura} Aperture</span>` : "",
+      counts.giudiziario ? `<span class="conn-type-chip giudiziario">${counts.giudiziario} OPG/Trib.</span>` : "",
+    ]
+      .filter(Boolean)
+      .join("");
+    const lawWhy = shortSentence(node.raw.on_paper || node.raw.real_gap || node.raw.title, 138);
+
     bar.innerHTML = `
       <div class="conn-active">
         <button class="conn-nav-btn" id="conn-prev" type="button" title="Norma precedente">&#x25C0;</button>
         <div class="conn-flow">
           <span class="conn-pill law">${lawSealSvg(16)} <span>${escapeHtml(node.label)}</span></span>
-          <span class="conn-beam-arrow">&#x2501;&#x2501;&#x26A1;&#x2501;&#x2501;&#x25B6;</span>
-          <span class="conn-pill count">${node.caseCount} ${node.caseCount === 1 ? "fiore collegato" : "fiori collegati"}</span>
+          <span class="conn-beam-arrow">&rarr;</span>
+          <div class="conn-breakdown">${breakdown || `<span class="conn-pill count">${node.caseCount} casi</span>`}</div>
           ${
             firstFlower
               ? `<button class="conn-explore-btn" id="conn-first-flower" type="button">Esplora i fiori &rarr;</button>`
               : ""
           }
+          ${viewMode === "map" ? `<button class="conn-nav-btn accent" id="conn-to-3d" type="button">Vedi in 3D</button>` : ""}
         </div>
         <div class="conn-right-btns">
-          <button class="conn-nav-btn" id="conn-clear" type="button" title="Torna alla vista globale">Globale</button>
+          <button class="conn-nav-btn" id="conn-clear" type="button">Globale</button>
           <button class="conn-nav-btn" id="conn-next" type="button" title="Norma successiva">&#x25B6;</button>
         </div>
       </div>
+      ${lawWhy ? `<div class="conn-why-line"><strong>Cosa dice la norma:</strong> ${escapeHtml(lawWhy)}</div>` : ""}
     `;
     bar.querySelector("#conn-prev").addEventListener("click", () => stepNavigation(-1));
     bar.querySelector("#conn-next").addEventListener("click", () => stepNavigation(1));
     bar.querySelector("#conn-clear").addEventListener("click", clearSelection);
     const ff = bar.querySelector("#conn-first-flower");
     if (ff && firstFlower) ff.addEventListener("click", () => focusNode(firstFlower));
+    const to3d = bar.querySelector("#conn-to-3d");
+    if (to3d) to3d.addEventListener("click", () => focusNode(node.uid, true));
     return;
   }
 
   const lawNode = node.lawUid ? graph.nodeById.get(node.lawUid) : null;
+  const lt = node.linkType || LINK_TYPES.frattura;
+  const whyText = shortSentence(node.raw.legal_gap_note || node.raw.summary, 140);
+
   bar.innerHTML = `
     <div class="conn-active">
       <button class="conn-nav-btn" id="conn-prev" type="button" title="Fiore precedente">&#x25C0;</button>
@@ -1201,24 +1364,195 @@ function renderConnectionBar() {
               )}</span></button>`
             : `<span class="conn-pill law">Normativa di contesto</span>`
         }
-        <span class="conn-beam-arrow">&#x2501;&#x2501;&#x26A1;&#x2501;&#x2501;&#x25B6;</span>
+        <span class="conn-type-badge ${escapeHtml(lt.id)}">${escapeHtml(lt.badgeText)}</span>
         <span class="conn-pill flower" style="--sp-color:${escapeHtml(node.species.petalColor)}">${flowerSvg(
     node.species.id,
     16
   )} <span>${escapeHtml(String(node.year || ""))} · ${escapeHtml(node.shortTitle)}</span></span>
+        ${viewMode === "map" ? `<button class="conn-nav-btn accent" id="conn-to-3d" type="button">Vedi in 3D</button>` : ""}
       </div>
       <div class="conn-right-btns">
-        <button class="conn-nav-btn" id="conn-clear" type="button" title="Torna alla vista globale">Globale</button>
+        <button class="conn-nav-btn" id="conn-clear" type="button">Globale</button>
         <button class="conn-nav-btn" id="conn-next" type="button" title="Fiore successivo">&#x25B6;</button>
       </div>
     </div>
+    ${
+      whyText
+        ? `<div class="conn-why-line"><strong>Perché sono collegati:</strong> ${escapeHtml(whyText)}</div>`
+        : ""
+    }
   `;
   bar.querySelector("#conn-prev").addEventListener("click", () => stepNavigation(-1));
   bar.querySelector("#conn-next").addEventListener("click", () => stepNavigation(1));
   bar.querySelector("#conn-clear").addEventListener("click", clearSelection);
   const jl = bar.querySelector("#conn-jump-law");
   if (jl && lawNode) jl.addEventListener("click", () => focusNode(lawNode.uid));
+  const to3d = bar.querySelector("#conn-to-3d");
+  if (to3d) to3d.addEventListener("click", () => focusNode(node.uid, true));
 }
+
+/* ---------- Synchronized 2D Connection Map View (Left Laws -> Center Lasers -> Right Flowers) ---------- */
+
+function renderConnectionMap() {
+  if (!sceneState) return;
+  const mapView = sceneState.root.querySelector("#sphere-map-view");
+  if (!mapView) return;
+  const { graph } = sceneState;
+
+  const lawNodes = graph.orderedLawUids.map((u) => graph.nodeById.get(u)).filter(Boolean);
+  const caseNodes = graph.orderedCaseUids.map((u) => graph.nodeById.get(u)).filter(Boolean);
+
+  const lawCardsHtml = lawNodes
+    .map((ln) => {
+      const c = ln.linkCounts || {};
+      const dots = [
+        c.frattura ? `<span class="map-dot frattura" title="${c.frattura} Fratture">${c.frattura}</span>` : "",
+        c.apertura ? `<span class="map-dot apertura" title="${c.apertura} Aperture">${c.apertura}</span>` : "",
+        c.giudiziario ? `<span class="map-dot giudiziario" title="${c.giudiziario} OPG/Trib.">${c.giudiziario}</span>` : "",
+      ]
+        .filter(Boolean)
+        .join("");
+      return `<button class="map-card law" data-map-uid="${escapeHtml(ln.uid)}" type="button">
+        <span class="map-card-main">
+          <span class="map-yr">${escapeHtml(String(ln.year || ""))}</span>
+          <span class="map-name">${escapeHtml(ln.shortTitle)}</span>
+        </span>
+        <span class="map-dots">${dots}</span>
+      </button>`;
+    })
+    .join("");
+
+  const caseCardsHtml = caseNodes
+    .map((cn) => {
+      const lt = cn.linkType || LINK_TYPES.frattura;
+      return `<button class="map-card flower" data-map-uid="${escapeHtml(cn.uid)}" style="--sp-color:${escapeHtml(
+        cn.species.petalColor
+      )}" type="button">
+        <span class="map-card-main">
+          ${flowerSvg(cn.species.id, 16)}
+          <span class="map-name"><strong>${escapeHtml(String(cn.year || ""))}</strong> · ${escapeHtml(
+        cn.shortTitle
+      )}</span>
+        </span>
+        <span class="map-link-tag ${escapeHtml(lt.id)}">${escapeHtml(lt.shortLabel)}</span>
+      </button>`;
+    })
+    .join("");
+
+  mapView.innerHTML = `
+    <div class="map-head">
+      <span>NORMATIVA (LEGGI)</span>
+      <span>FASCI DI RELAZIONE</span>
+      <span>REALTÀ (I DIMENTICATI)</span>
+    </div>
+    <div class="map-grid-wrap" id="sphere-map-wrap">
+      <div class="map-col map-col-laws" id="map-col-laws">${lawCardsHtml}</div>
+      <div class="map-spacer"></div>
+      <div class="map-col map-col-cases" id="map-col-cases">${caseCardsHtml}</div>
+      <svg class="map-svg" id="sphere-map-svg"></svg>
+    </div>
+  `;
+
+  mapView.querySelectorAll("[data-map-uid]").forEach((btn) => {
+    const uid = btn.getAttribute("data-map-uid");
+    btn.addEventListener("pointerenter", () => {
+      if (!sceneState) return;
+      sceneState.hoveredUid = uid;
+      applySelectionVisuals();
+    });
+    btn.addEventListener("pointerleave", () => {
+      if (!sceneState) return;
+      if (sceneState.hoveredUid === uid) {
+        sceneState.hoveredUid = null;
+        applySelectionVisuals();
+      }
+    });
+    btn.addEventListener("click", () => focusNode(uid, false));
+  });
+
+  const colL = mapView.querySelector("#map-col-laws");
+  const colC = mapView.querySelector("#map-col-cases");
+  const schedulePaths = () => requestAnimationFrame(updateMapSvgPaths);
+  if (colL) colL.addEventListener("scroll", schedulePaths, { passive: true });
+  if (colC) colC.addEventListener("scroll", schedulePaths, { passive: true });
+
+  syncMapHighlightState();
+  schedulePaths();
+}
+
+function updateMapSvgPaths() {
+  if (!sceneState || sceneState.viewMode !== "map") return;
+  const wrap = sceneState.root.querySelector("#sphere-map-wrap");
+  const svg = sceneState.root.querySelector("#sphere-map-svg");
+  if (!wrap || !svg) return;
+
+  const wRect = wrap.getBoundingClientRect();
+  if (!wRect.width || !wRect.height) return;
+  svg.setAttribute("viewBox", `0 0 ${wRect.width} ${wRect.height}`);
+
+  const cardByUid = new Map();
+  wrap.querySelectorAll("[data-map-uid]").forEach((el) => {
+    cardByUid.set(el.getAttribute("data-map-uid"), el);
+  });
+
+  const lawEdges = sceneState.graph.edges.filter((e) => e.kind === "law-link");
+  const pathsHtml = lawEdges
+    .map((e) => {
+      const fromEl = cardByUid.get(e.from);
+      const toEl = cardByUid.get(e.to);
+      if (!fromEl || !toEl) return "";
+      const r1 = fromEl.getBoundingClientRect();
+      const r2 = toEl.getBoundingClientRect();
+      const x1 = r1.right - wRect.left;
+      const y1 = r1.top + r1.height * 0.5 - wRect.top;
+      const x2 = r2.left - wRect.left;
+      const y2 = r2.top + r2.height * 0.5 - wRect.top;
+      const dx = Math.max(40, (x2 - x1) * 0.52);
+      const col = e.linkType ? e.linkType.colorCss : "#ff2e63";
+      return `<path class="map-curve" data-from="${escapeHtml(e.from)}" data-to="${escapeHtml(
+        e.to
+      )}" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(
+        1
+      )} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" />`;
+    })
+    .join("");
+
+  svg.innerHTML = pathsHtml;
+  syncMapHighlightState();
+}
+
+function syncMapHighlightState() {
+  if (!sceneState) return;
+  const mapView = sceneState.root.querySelector("#sphere-map-view");
+  if (!mapView) return;
+  const { selectedUid, hoveredUid, graph } = sceneState;
+  const activeUid =
+    hoveredUid && graph.nodeById.has(hoveredUid)
+      ? hoveredUid
+      : selectedUid && graph.nodeById.has(selectedUid)
+      ? selectedUid
+      : null;
+  const hasActive = Boolean(activeUid);
+  const connected = hasActive ? getConnectedSet(activeUid, graph.edges) : null;
+
+  mapView.querySelectorAll("[data-map-uid]").forEach((el) => {
+    const uid = el.getAttribute("data-map-uid");
+    const hot = hasActive && (uid === activeUid || connected.has(uid));
+    el.classList.toggle("is-hot", hot);
+    el.classList.toggle("is-selected", uid === selectedUid);
+    el.classList.toggle("is-dimmed", hasActive && !hot);
+  });
+
+  mapView.querySelectorAll(".map-curve").forEach((path) => {
+    const f = path.getAttribute("data-from");
+    const t = path.getAttribute("data-to");
+    const hot = hasActive && (f === activeUid || t === activeUid);
+    path.classList.toggle("is-hot", hot);
+    path.classList.toggle("is-dimmed", hasActive && !hot);
+  });
+}
+
+/* ---------- Right-Side Inspection Panel ---------- */
 
 function renderSourceLinksHtml(sources) {
   const list = Array.isArray(sources) ? sources : [];
@@ -1256,17 +1590,17 @@ function renderInspectionPanel() {
 
     panel.innerHTML = `
       <div class="sphere-panel-head">
-        <div class="sphere-badge-row">${lawSealSvg(22)} <span>Mappa Olografica Normativa &harr; Realtà</span></div>
-        <h3>Costellazioni Legge &rarr; Fiore</h3>
-        <p>Ogni <strong>cristallo ciano interno</strong> genera la sua costellazione di <strong>fiori di vetro traslucidi</strong> collegati da fasci di energia. Tocca una norma o un fiore per leggere la frattura tra legge scritta e vita reale.</p>
+        <div class="sphere-badge-row">${lawSealSvg(22)} <span>Mappa Relazionale Normativa &harr; Realtà</span></div>
+        <h3>3 tipi di legame tra Legge e Realtà</h3>
+        <p>Ogni filo luminoso ha un significato preciso: <strong style="color:#be123c;">Rosso = Frattura</strong> (la legge resta smentita), <strong style="color:#a16207;">Giallo = Apertura</strong> (diritti conquistati), <strong style="color:#7e22ce;">Viola = OPG / Tribunale</strong>. Passa il mouse o clicca per isolare subito la coppia.</p>
       </div>
       <div class="sphere-panel-stats">
         <div><strong>${graph.lawCount}</strong><span>Norme</span></div>
         <div><strong>${graph.caseCount}</strong><span>Fiori 3D</span></div>
-        <div><strong>${graph.linkCount}</strong><span>Fasci attivi</span></div>
+        <div><strong>${graph.linkCount}</strong><span>Legami attivi</span></div>
       </div>
       <div class="sphere-quick-block">
-        <div class="sphere-sublabel">Costellazioni pronte da esplorare:</div>
+        <div class="sphere-sublabel">Norme pronte da isolare:</div>
         <div class="sphere-jump-list">${lawButtons}</div>
       </div>
     `;
@@ -1278,6 +1612,7 @@ function renderInspectionPanel() {
   if (node.kind === "case") {
     const c = node.raw;
     const sp = node.species;
+    const lt = node.linkType || LINK_TYPES.frattura;
     const linkedLaw = (archiveData.legal_milestones || []).find((m) => m.id === c.legal_milestone_id);
     const photoHtml = c.photo_url
       ? `<img class="sphere-case-photo" src="${escapeHtml(c.photo_url)}" alt="${escapeHtml(c.name)}" loading="lazy" />`
@@ -1289,7 +1624,7 @@ function renderInspectionPanel() {
           shortLawTitle(linkedLaw)
         )}</span>
           </button>
-          <span class="conn-banner-arrow">&darr; genera il legame con &darr;</span>
+          <span class="conn-banner-semantic ${escapeHtml(lt.id)}">&darr; ${escapeHtml(lt.badgeText)} &darr;</span>
           <div class="conn-banner-case">${flowerSvg(sp.id, 18)} <span>${escapeHtml(c.name)}</span></div>
         </div>`
       : "";
@@ -1312,7 +1647,7 @@ function renderInspectionPanel() {
           <p>${escapeHtml(linkedLaw ? linkedLaw.on_paper || linkedLaw.title : "Norma di riferimento del periodo.")}</p>
         </div>
         <div class="fracture-box real">
-          <div class="fracture-label">La Realtà dei corpi</div>
+          <div class="fracture-label">Perché sono collegati (realtà)</div>
           <p>${escapeHtml(c.legal_gap_note || "")}</p>
         </div>
       </div>
@@ -1332,7 +1667,8 @@ function renderInspectionPanel() {
           (cn) =>
             `<button class="sphere-jump-pill flower" data-focus-uid="${escapeHtml(cn.uid)}" type="button">
               ${flowerSvg(cn.species.id, 18)}
-              <span><strong>${escapeHtml(String(cn.year || ""))}</strong> · ${escapeHtml(cn.title)}</span>
+              <span class="jump-main"><strong>${escapeHtml(String(cn.year || ""))}</strong> · ${escapeHtml(cn.title)}</span>
+              <span class="map-link-tag ${escapeHtml(cn.linkType.id)}">${escapeHtml(cn.linkType.shortLabel)}</span>
             </button>`
         )
         .join("")
@@ -1356,7 +1692,7 @@ function renderInspectionPanel() {
       </div>
     </div>
     <div class="sphere-quick-block">
-      <div class="sphere-sublabel">Fiori nella costellazione di questa norma (${connectedCases.length}):</div>
+      <div class="sphere-sublabel">Fiori collegati a questa norma (${connectedCases.length}):</div>
       <div class="sphere-jump-list">${flowerButtons}</div>
     </div>
     ${renderSourceLinksHtml(m.sources)}
@@ -1372,10 +1708,9 @@ function bindPanelClicks(panel) {
   });
 }
 
-/* ---------- 60fps 2D Projected Holographic Labels + AABB Collision Avoidance ---------- */
+/* ---------- 60fps Unobstructed 2D Projected Holographic Labels ---------- */
 
 const _projVec = new THREE.Vector3();
-const _midVec = new THREE.Vector3();
 
 function updateProjectedLabels() {
   if (!sceneState || !sceneState.graph || !sceneState.labelEls) return;
@@ -1384,24 +1719,24 @@ function updateProjectedLabels() {
     camera,
     graph,
     labelEls,
-    beamBadgeEl,
-    edgeVisualByCaseUid,
     selectedUid,
     hoveredUid,
     labelMode,
+    viewMode,
   } = sceneState;
+
+  if (viewMode === "map") return;
 
   const w = stageEl.clientWidth || 720;
   const h = stageEl.clientHeight || 620;
   const focusUid =
-    selectedUid && graph.nodeById.has(selectedUid)
-      ? selectedUid
-      : hoveredUid && graph.nodeById.has(hoveredUid)
+    hoveredUid && graph.nodeById.has(hoveredUid)
       ? hoveredUid
+      : selectedUid && graph.nodeById.has(selectedUid)
+      ? selectedUid
       : null;
   const connected = focusUid ? getConnectedSet(focusUid, graph.edges) : null;
 
-  // Hide everything first, then selectively reveal resolved labels
   labelEls.forEach((el) => {
     el.classList.add("is-hidden");
     el.classList.remove("is-active", "is-connected", "is-depth-dim");
@@ -1418,59 +1753,44 @@ function updateProjectedLabels() {
       if (focusUid) {
         if (!isFocus && !isConn) return;
       } else {
-        if (labelMode === "smart" && node.kind === "case" && !node.species) return;
+        // Clean overview: show only front-facing Laws in Smart mode so sphere never clutters
+        if (labelMode === "smart" && node.kind === "case") return;
       }
 
-      // Project world coordinate (+ subtle vertical offset above flower/crystal)
       _projVec.copy(node.pos);
-      if (node.kind === "law") _projVec.y -= 0.42;
-      else _projVec.y += 0.40;
+      if (node.kind === "law") _projVec.y -= 0.60;
+      else _projVec.y += 0.60;
       const dist = _projVec.distanceTo(camPos);
       _projVec.project(camera);
 
-      // Behind camera or clipped far off-plane
       if (_projVec.z > 1.0) return;
 
-      // In overview mode, filter back-facing hemisphere nodes so labels stay clean on front face
       if (!focusUid && labelMode !== "all") {
-        const dotFront = node.pos.dot(camPos);
-        if (dotFront < -0.5) return;
+        if (node.pos.dot(camPos) < -0.4) return;
       }
 
       const px = (_projVec.x * 0.5 + 0.5) * w;
       const py = (-_projVec.y * 0.5 + 0.5) * h;
 
-      if (!focusUid && (px < 24 || px > w - 24 || py < 50 || py > h - 76)) return;
+      if (!focusUid && (px < 24 || px > w - 24 || py < 50 || py > h - 88)) return;
 
       const el = labelEls.get(node.uid);
       if (!el) return;
 
-      const estW = Math.min(220, Math.max(108, el.textContent.length * 6.9 + 34));
+      const estW = Math.min(255, Math.max(115, el.textContent.length * 6.8 + 42));
       const estH = 26;
       const priority = isFocus ? 0 : isConn ? 1 : node.kind === "law" ? 2 : 3;
 
-      candidates.push({
-        node,
-        el,
-        px,
-        py,
-        dist,
-        priority,
-        isFocus,
-        isConn,
-        estW,
-        estH,
-      });
+      candidates.push({ node, el, px, py, dist, priority, isFocus, isConn, estW, estH });
     });
 
-    // Sort by semantic priority first, then closer to camera
     candidates.sort((a, b) => {
       if (a.priority !== b.priority) return a.priority - b.priority;
       return a.dist - b.dist;
     });
 
     const placedBoxes = [];
-    let overviewCaseCount = 0;
+    const safeBottom = h - 88;
 
     const overlaps = (box) =>
       placedBoxes.some(
@@ -1483,12 +1803,8 @@ function updateProjectedLabels() {
 
     for (let i = 0; i < candidates.length; i++) {
       const c = candidates[i];
-      if (!focusUid && labelMode === "smart" && c.node.kind === "case") {
-        if (overviewCaseCount >= 5) continue;
-      }
-
       let x = Math.max(c.estW * 0.5 + 10, Math.min(w - c.estW * 0.5 - 10, c.px));
-      let y = Math.max(54, Math.min(h - 76, c.py));
+      let y = Math.max(54, Math.min(safeBottom, c.py));
 
       let box = {
         left: x - c.estW * 0.5,
@@ -1498,25 +1814,14 @@ function updateProjectedLabels() {
       };
 
       if (overlaps(box)) {
-        // Try a single gentle upward or downward nudge before skipping
-        const altYDown = Math.min(h - 76, y + 28);
-        const boxDown = {
-          left: box.left,
-          right: box.right,
-          top: altYDown - c.estH * 0.5,
-          bottom: altYDown + c.estH * 0.5,
-        };
+        const altYDown = Math.min(safeBottom, y + 30);
+        const boxDown = { ...box, top: altYDown - c.estH * 0.5, bottom: altYDown + c.estH * 0.5 };
         if (!overlaps(boxDown)) {
           y = altYDown;
           box = boxDown;
         } else {
-          const altYUp = Math.max(54, y - 28);
-          const boxUp = {
-            left: box.left,
-            right: box.right,
-            top: altYUp - c.estH * 0.5,
-            bottom: altYUp + c.estH * 0.5,
-          };
+          const altYUp = Math.max(54, y - 30);
+          const boxUp = { ...box, top: altYUp - c.estH * 0.5, bottom: altYUp + c.estH * 0.5 };
           if (!overlaps(boxUp)) {
             y = altYUp;
             box = boxUp;
@@ -1527,47 +1832,11 @@ function updateProjectedLabels() {
       }
 
       placedBoxes.push(box);
-      if (!focusUid && c.node.kind === "case") overviewCaseCount++;
-
       c.el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) translate(-50%, -50%)`;
       c.el.classList.remove("is-hidden");
       if (c.isFocus) c.el.classList.add("is-active");
       else if (c.isConn) c.el.classList.add("is-connected");
       if (!focusUid && c.dist > 11.4) c.el.classList.add("is-depth-dim");
-    }
-  }
-
-  // Position glowing mid-beam relationship badge when focusing a Flower
-  if (beamBadgeEl) {
-    const focusNodeObj = focusUid ? graph.nodeById.get(focusUid) : null;
-    if (focusNodeObj && focusNodeObj.kind === "case") {
-      const ev = edgeVisualByCaseUid.get(focusNodeObj.uid);
-      const lawNode = focusNodeObj.lawUid ? graph.nodeById.get(focusNodeObj.lawUid) : null;
-      if (ev && lawNode) {
-        ev.curve.getPoint(0.5, _midVec);
-        _midVec.project(camera);
-        if (_midVec.z <= 1.0) {
-          const bx = Math.max(120, Math.min(w - 120, (_midVec.x * 0.5 + 0.5) * w));
-          const by = Math.max(62, Math.min(h - 86, (-_midVec.y * 0.5 + 0.5) * h));
-          const ctxNote = cleanTrim(focusNodeObj.raw.city || focusNodeObj.raw.structure_type || "Scarto reale", 24);
-          beamBadgeEl.dataset.lawUid = lawNode.uid;
-          beamBadgeEl.innerHTML = `<span class="beam-badge-top">&#x26A1; ${escapeHtml(
-            lawNode.shortTitle
-          )} &rarr; ${escapeHtml(focusNodeObj.shortTitle)}</span><span class="beam-badge-sub">${escapeHtml(
-            ctxNote
-          )}</span>`;
-          beamBadgeEl.style.transform = `translate3d(${Math.round(bx)}px, ${Math.round(
-            by
-          )}px, 0) translate(-50%, -50%)`;
-          beamBadgeEl.classList.remove("is-hidden");
-        } else {
-          beamBadgeEl.classList.add("is-hidden");
-        }
-      } else {
-        beamBadgeEl.classList.add("is-hidden");
-      }
-    } else {
-      beamBadgeEl.classList.add("is-hidden");
     }
   }
 }
@@ -1591,71 +1860,76 @@ function animate(ts) {
     gimbalRing3,
     pollenPoints,
     dragging,
+    viewMode,
   } = sceneState;
 
-  if (sceneState.focusAnim > 0) {
-    let dTheta = sceneState.targetTheta - sceneState.theta;
-    while (dTheta > Math.PI) dTheta -= Math.PI * 2;
-    while (dTheta < -Math.PI) dTheta += Math.PI * 2;
-    sceneState.theta += dTheta * 0.11;
-    sceneState.phi += (sceneState.targetPhi - sceneState.phi) * 0.11;
-    sceneState.focusAnim -= 0.022;
-    if (sceneState.focusAnim < 0) sceneState.focusAnim = 0;
-  } else if (!dragging) {
-    sceneState.theta += sceneState.vTheta + (sceneState.autoRotate ? 0.0022 : 0);
-    sceneState.phi = Math.max(0.22, Math.min(Math.PI - 0.22, sceneState.phi + sceneState.vPhi));
-    sceneState.vTheta *= 0.92;
-    sceneState.vPhi *= 0.92;
-  }
-
-  // Smooth cinematic zoom and lookAt easing
-  sceneState.camRadius += (sceneState.targetCamRadius - sceneState.camRadius) * 0.085;
-  sceneState.curLookAt.lerp(sceneState.targetLookAt, 0.085);
-
-  const r = sceneState.camRadius;
-  const sinPhi = Math.sin(sceneState.phi);
-  camera.position.set(
-    sceneState.curLookAt.x + r * sinPhi * Math.sin(sceneState.theta),
-    sceneState.curLookAt.y + r * Math.cos(sceneState.phi),
-    sceneState.curLookAt.z + r * sinPhi * Math.cos(sceneState.theta)
-  );
-  camera.lookAt(sceneState.curLookAt);
-
-  nodeVisuals.forEach((vis) => {
-    const cur = vis.holder.scale.x;
-    const tgt = vis.targetScale || 1.0;
-    const nxt = cur + (tgt - cur) * 0.14;
-    vis.holder.scale.setScalar(nxt);
-    vis.glassMats.forEach((gm) => {
-      gm.uniforms.uTime.value = t;
-    });
-    if (vis.spinTarget) vis.spinTarget.rotation.y = t * 0.5 + vis.node.phase;
-    if (vis.ring) vis.ring.rotation.z = t * 0.42 + vis.node.phase;
-    if (vis.ring2) vis.ring2.rotation.x = -t * 0.31 + vis.node.phase;
-  });
-
-  const pulseBase = (t * 0.36) % 1;
-  edgeVisuals.forEach((ev, idx) => {
-    ev.beamMat.uniforms.uTime.value = t;
-    if (ev.spark && ev.spark.visible) {
-      const u = (pulseBase + idx * 0.11) % 1;
-      ev.spark.position.copy(ev.curve.getPoint(u));
+  if (viewMode !== "map") {
+    if (sceneState.focusAnim > 0) {
+      let dTheta = sceneState.targetTheta - sceneState.theta;
+      while (dTheta > Math.PI) dTheta -= Math.PI * 2;
+      while (dTheta < -Math.PI) dTheta += Math.PI * 2;
+      sceneState.theta += dTheta * 0.11;
+      sceneState.phi += (sceneState.targetPhi - sceneState.phi) * 0.11;
+      sceneState.focusAnim -= 0.022;
+      if (sceneState.focusAnim < 0) sceneState.focusAnim = 0;
+    } else if (!dragging) {
+      sceneState.theta += sceneState.vTheta + (sceneState.autoRotate ? 0.0022 : 0);
+      sceneState.phi = Math.max(0.22, Math.min(Math.PI - 0.22, sceneState.phi + sceneState.vPhi));
+      sceneState.vTheta *= 0.92;
+      sceneState.vPhi *= 0.92;
     }
-  });
 
-  if (coreMesh) {
-    coreMesh.material.uniforms.uTime.value = t;
-    coreMesh.rotation.y = -t * 0.25;
+    sceneState.camRadius += (sceneState.targetCamRadius - sceneState.camRadius) * 0.085;
+    sceneState.curLookAt.lerp(sceneState.targetLookAt, 0.085);
+
+    const r = sceneState.camRadius;
+    const sinPhi = Math.sin(sceneState.phi);
+    camera.position.set(
+      sceneState.curLookAt.x + r * sinPhi * Math.sin(sceneState.theta),
+      sceneState.curLookAt.y + r * Math.cos(sceneState.phi),
+      sceneState.curLookAt.z + r * sinPhi * Math.cos(sceneState.theta)
+    );
+    camera.lookAt(sceneState.curLookAt);
+
+    nodeVisuals.forEach((vis) => {
+      const cur = vis.holder.scale.x;
+      const tgt = vis.targetScale || 1.0;
+      vis.holder.scale.setScalar(cur + (tgt - cur) * 0.14);
+      vis.glassMats.forEach((gm) => {
+        gm.uniforms.uTime.value = t;
+      });
+      if (vis.spinTarget) vis.spinTarget.rotation.y = t * 0.5 + vis.node.phase;
+      if (vis.ring) vis.ring.rotation.z = t * 0.42 + vis.node.phase;
+      if (vis.ring2) vis.ring2.rotation.x = -t * 0.31 + vis.node.phase;
+    });
+
+    const pulseBase = (t * 0.36) % 1;
+    edgeVisuals.forEach((ev, idx) => {
+      ev.beamMat.uniforms.uTime.value = t;
+      if (ev.spark && ev.spark.visible) {
+        const u = (pulseBase + idx * 0.11) % 1;
+        ev.spark.position.copy(ev.curve.getPoint(u));
+      }
+      if (ev.spark2 && ev.spark2.visible) {
+        const u2 = (pulseBase + idx * 0.11 + 0.5) % 1;
+        ev.spark2.position.copy(ev.curve.getPoint(u2));
+      }
+    });
+
+    if (coreMesh) {
+      coreMesh.material.uniforms.uTime.value = t;
+      coreMesh.rotation.y = -t * 0.25;
+    }
+    if (coreCage) coreCage.rotation.y = t * 0.35;
+    if (gimbalRing1) gimbalRing1.rotation.y = t * 0.14;
+    if (gimbalRing2) gimbalRing2.rotation.z = -t * 0.11;
+    if (gimbalRing3) gimbalRing3.rotation.x = t * 0.16;
+    if (outerShellMesh) outerShellMesh.rotation.y = t * 0.025;
+    if (pollenPoints) pollenPoints.rotation.y = -t * 0.035;
+
+    renderer.render(scene, camera);
+    updateProjectedLabels();
   }
-  if (coreCage) coreCage.rotation.y = t * 0.35;
-  if (gimbalRing1) gimbalRing1.rotation.y = t * 0.14;
-  if (gimbalRing2) gimbalRing2.rotation.z = -t * 0.11;
-  if (gimbalRing3) gimbalRing3.rotation.x = t * 0.16;
-  if (outerShellMesh) outerShellMesh.rotation.y = t * 0.025;
-  if (pollenPoints) pollenPoints.rotation.y = -t * 0.035;
-
-  renderer.render(scene, camera);
-  updateProjectedLabels();
 
   sceneState.rafId = requestAnimationFrame(animate);
 }
@@ -1690,15 +1964,14 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
     return d;
   };
 
-  // Central Glowing Reactor Core (0,0,0)
-  const coreGeo = reg(new THREE.SphereGeometry(0.52, 24, 18));
+  const coreGeo = reg(new THREE.SphereGeometry(0.50, 24, 18));
   const coreMat = reg(createGlassMaterial(0x0284c7, 0x00f0ff, 0xe0f2fe, 0, 0.01));
   const coreMesh = new THREE.Mesh(coreGeo, coreMat);
   scene.add(coreMesh);
 
-  const cageGeo = reg(new THREE.IcosahedronGeometry(0.72, 1));
+  const cageGeo = reg(new THREE.IcosahedronGeometry(0.68, 1));
   const cageEdges = reg(new THREE.EdgesGeometry(cageGeo));
-  const cageMat = reg(
+  const coreCageMat = reg(
     new THREE.LineBasicMaterial({
       color: 0x00f0ff,
       transparent: true,
@@ -1707,7 +1980,7 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
       depthWrite: false,
     })
   );
-  const coreCage = new THREE.LineSegments(cageEdges, cageMat);
+  const coreCage = new THREE.LineSegments(cageEdges, coreCageMat);
   scene.add(coreCage);
 
   const coreHaloMat = reg(
@@ -1724,13 +1997,12 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   coreHalo.scale.set(2.2, 2.2, 1);
   scene.add(coreHalo);
 
-  // Gimbal Ring 1: Equatorial Cyan Telemetry Ring + 72 radial tick marks
-  const ring1Geo = reg(new THREE.TorusGeometry(4.65, 0.014, 8, 96));
+  const ring1Geo = reg(new THREE.TorusGeometry(4.85, 0.014, 8, 96));
   const ring1Mat = reg(
     new THREE.MeshBasicMaterial({
       color: 0x00f0ff,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.30,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -1743,8 +2015,8 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   const tickPts = [];
   for (let i = 0; i < 72; i++) {
     const a = (i * Math.PI * 2) / 72;
-    const rIn = i % 6 === 0 ? 4.46 : 4.56;
-    const rOut = 4.66;
+    const rIn = i % 6 === 0 ? 4.66 : 4.76;
+    const rOut = 4.86;
     tickPts.push(new THREE.Vector3(Math.cos(a) * rIn, 0, Math.sin(a) * rIn));
     tickPts.push(new THREE.Vector3(Math.cos(a) * rOut, 0, Math.sin(a) * rOut));
   }
@@ -1753,7 +2025,7 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
     new THREE.LineBasicMaterial({
       color: 0x67e8f9,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.32,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -1762,13 +2034,12 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   gimbalRing1.rotation.z = 0.08;
   scene.add(gimbalRing1);
 
-  // Gimbal Ring 2: Tilted Electric Yellow Orbital Ring
-  const ring2Geo = reg(new THREE.TorusGeometry(4.82, 0.010, 8, 96));
+  const ring2Geo = reg(new THREE.TorusGeometry(5.02, 0.010, 8, 96));
   const ring2Mat = reg(
     new THREE.MeshBasicMaterial({
       color: 0xefff00,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.20,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -1777,13 +2048,12 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   gimbalRing2.rotation.set(Math.PI * 0.34, 0.2, 0);
   scene.add(gimbalRing2);
 
-  // Gimbal Ring 3: Meridian Ring
   const ring3Geo = reg(new THREE.TorusGeometry(3.25, 0.009, 8, 80));
   const ring3Mat = reg(
     new THREE.MeshBasicMaterial({
       color: 0x38bdf8,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.16,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -1792,17 +2062,16 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   gimbalRing3.rotation.set(0.4, Math.PI * 0.42, 0);
   scene.add(gimbalRing3);
 
-  // Holodeck Radar Floor beneath sphere (y = -4.55)
   const floorGroup = new THREE.Group();
-  floorGroup.position.y = -4.55;
-  [1.6, 2.8, 4.1, 5.4].forEach((rad, idx) => {
+  floorGroup.position.y = -4.75;
+  [1.6, 2.9, 4.3, 5.6].forEach((rad, idx) => {
     const fGeo = reg(new THREE.RingGeometry(rad - 0.015, rad + 0.015, 72));
     const fMat = reg(
       new THREE.MeshBasicMaterial({
         color: 0x00f0ff,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.24 - idx * 0.035,
+        opacity: 0.22 - idx * 0.035,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       })
@@ -1815,14 +2084,14 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI * 2) / 8;
     rayPts.push(new THREE.Vector3(Math.cos(a) * 1.1, 0, Math.sin(a) * 1.1));
-    rayPts.push(new THREE.Vector3(Math.cos(a) * 5.6, 0, Math.sin(a) * 5.6));
+    rayPts.push(new THREE.Vector3(Math.cos(a) * 5.8, 0, Math.sin(a) * 5.8));
   }
   const rayGeo = reg(new THREE.BufferGeometry().setFromPoints(rayPts));
   const rayMat = reg(
     new THREE.LineBasicMaterial({
       color: 0x00f0ff,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.15,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -1830,8 +2099,7 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   floorGroup.add(new THREE.LineSegments(rayGeo, rayMat));
   scene.add(floorGroup);
 
-  // Outer Containment Fresnel Rim + faint geodesic wireframe
-  const shellGeo = reg(new THREE.SphereGeometry(4.55, 48, 32));
+  const shellGeo = reg(new THREE.SphereGeometry(4.75, 48, 32));
   const shellMat = reg(
     new THREE.ShaderMaterial({
       uniforms: { uColor: { value: new THREE.Color(0x00f0ff) } },
@@ -1844,13 +2112,13 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
     })
   );
   const outerShellMesh = new THREE.Mesh(shellGeo, shellMat);
-  const wireSphereGeo = reg(new THREE.IcosahedronGeometry(4.50, 2));
+  const wireSphereGeo = reg(new THREE.IcosahedronGeometry(4.70, 2));
   const wireEdgesGeo = reg(new THREE.EdgesGeometry(wireSphereGeo));
   const wireMat = reg(
     new THREE.LineBasicMaterial({
       color: 0x00f0ff,
       transparent: true,
-      opacity: 0.055,
+      opacity: 0.05,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -1858,7 +2126,6 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   outerShellMesh.add(new THREE.LineSegments(wireEdgesGeo, wireMat));
   scene.add(outerShellMesh);
 
-  // Two-layer Cosmic Bioluminescent Pollen & Starfield (460 particles)
   const pCount = 460;
   const pPos = new Float32Array(pCount * 3);
   const pCol = new Float32Array(pCount * 3);
@@ -1867,7 +2134,7 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   const cWhite = new THREE.Color(0xe0f2fe);
 
   for (let i = 0; i < pCount; i++) {
-    const rad = i < 280 ? 1.8 + Math.random() * 3.4 : 6.0 + Math.random() * 5.0;
+    const rad = i < 280 ? 1.8 + Math.random() * 3.6 : 6.2 + Math.random() * 5.0;
     const th = Math.random() * Math.PI * 2;
     const ph = Math.acos(2 * Math.random() - 1);
     pPos[i * 3] = rad * Math.sin(ph) * Math.cos(th);
@@ -1888,7 +2155,7 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
       map: pollenTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.70,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -1896,7 +2163,17 @@ function buildHolodeckEnvironment(scene, haloTex, staticDisposables) {
   const pollenPoints = new THREE.Points(pollenGeo, pollenMat);
   scene.add(pollenPoints);
 
-  return { outerShellMesh, coreMesh, coreCage, gimbalRing1, gimbalRing2, gimbalRing3, pollenPoints };
+  return {
+    outerShellMesh,
+    coreMesh,
+    coreCage,
+    coreCageMat,
+    coreHaloMat,
+    gimbalRing1,
+    gimbalRing2,
+    gimbalRing3,
+    pollenPoints,
+  };
 }
 
 /* ---------- Public Entrypoint ---------- */
@@ -1907,16 +2184,28 @@ window.renderPzSphere = function (container, archiveData) {
   container.innerHTML = `
     <section class="sphere-shell" id="sphere-shell">
       <div class="sphere-toolbar">
-        <div class="sphere-filters" role="group" aria-label="Filtri sfera">
-          <button class="btn sphere-filter-btn active" data-mode="connected" type="button">Norma &harr; Realtà (connessi)</button>
-          <button class="btn sphere-filter-btn" data-mode="all" type="button">Tutta la sfera (tutte le norme)</button>
-          <button class="btn sphere-filter-btn" data-mode="1973" type="button">Solo 1973</button>
-          <button class="btn sphere-filter-btn" data-mode="1974" type="button">Solo 1974</button>
+        <div class="sphere-mode-switch" role="group" aria-label="Modalita vista">
+          <button class="mode-switch-btn active" data-view="3d" type="button">&#x25C9; Sfera 3D</button>
+          <button class="mode-switch-btn" data-view="map" type="button">&#x21C4; Mappa Connessioni</button>
         </div>
-        <label class="sphere-toggle">
-          <input type="checkbox" id="sphere-struct-toggle" />
-          <span>Legami per struttura</span>
-        </label>
+
+        <div class="sphere-link-filters" role="group" aria-label="Tipo di legame">
+          <button class="link-filter-btn active" data-link-filter="all" type="button">Tutti i legami</button>
+          <button class="link-filter-btn" data-link-filter="frattura" type="button"><span class="lf-dot frattura"></span>Fratture</button>
+          <button class="link-filter-btn" data-link-filter="apertura" type="button"><span class="lf-dot apertura"></span>Aperture</button>
+          <button class="link-filter-btn" data-link-filter="giudiziario" type="button"><span class="lf-dot giudiziario"></span>Tribunali / OPG</button>
+        </div>
+
+        <div class="sphere-filters" role="group" aria-label="Filtri periodo">
+          <button class="btn sphere-filter-btn active" data-mode="connected" type="button">Connessi</button>
+          <button class="btn sphere-filter-btn" data-mode="all" type="button">Tutte le norme</button>
+          <button class="btn sphere-filter-btn" data-mode="1973" type="button">1973</button>
+          <button class="btn sphere-filter-btn" data-mode="1974" type="button">1974</button>
+          <label class="sphere-toggle">
+            <input type="checkbox" id="sphere-struct-toggle" />
+            <span>Stessa struttura</span>
+          </label>
+        </div>
       </div>
 
       <div class="sphere-layout">
@@ -1930,7 +2219,7 @@ window.renderPzSphere = function (container, archiveData) {
             <span class="holo-corner br" aria-hidden="true"></span>
 
             <div class="sphere-telemetry">
-              <span class="tele-tag">PZ // HOLO-SPHERE v2.4</span>
+              <span class="tele-tag">PZ // HOLO-SPHERE v2.5</span>
               <span class="tele-counts" id="sphere-telemetry-counts">--</span>
             </div>
 
@@ -1944,15 +2233,15 @@ window.renderPzSphere = function (container, archiveData) {
             </div>
 
             <div class="sphere-labels-layer" id="sphere-labels-layer"></div>
+            <div class="sphere-map-view hidden" id="sphere-map-view"></div>
             <div class="sphere-conn-bar" id="sphere-conn-bar"></div>
           </div>
 
           <div class="sphere-legend">
-            <div class="legend-item">${lawSealSvg(20)} <span><strong>Cristallo Ciano:</strong> Normativa</span></div>
-            <div class="legend-item">${flowerSvg("papavero", 20)} <span><strong>Papavero:</strong> Manicomi civili</span></div>
-            <div class="legend-item">${flowerSvg("anemone", 20)} <span><strong>Anemone:</strong> OPG / Giudiziari</span></div>
-            <div class="legend-item">${flowerSvg("giallo", 20)} <span><strong>Loto:</strong> Aperture &amp; liberazione</span></div>
-            <div class="legend-item">${flowerSvg("giglio", 20)} <span><strong>Giglio:</strong> Minori &amp; coatti</span></div>
+            <div class="legend-item"><span class="lf-dot frattura"></span> <span><strong>Rosso:</strong> Frattura (legge smentita)</span></div>
+            <div class="legend-item"><span class="lf-dot apertura"></span> <span><strong>Giallo:</strong> Apertura / liberazione</span></div>
+            <div class="legend-item"><span class="lf-dot giudiziario"></span> <span><strong>Viola:</strong> Scontro OPG / Tribunale</span></div>
+            <div class="legend-item">${lawSealSvg(18)} <span><strong>Ciano:</strong> Norma</span></div>
           </div>
         </div>
 
@@ -2008,20 +2297,23 @@ window.renderPzSphere = function (container, archiveData) {
     outerShellMesh: env.outerShellMesh,
     coreMesh: env.coreMesh,
     coreCage: env.coreCage,
+    coreCageMat: env.coreCageMat,
+    coreHaloMat: env.coreHaloMat,
     gimbalRing1: env.gimbalRing1,
     gimbalRing2: env.gimbalRing2,
     gimbalRing3: env.gimbalRing3,
     pollenPoints: env.pollenPoints,
     filterMode: "connected",
+    linkFilter: "all",
     showStructureLinks: false,
     labelMode: "smart",
+    viewMode: "3d",
     graph: null,
     nodeVisuals: new Map(),
     edgeVisuals: [],
     edgeVisualByCaseUid: new Map(),
     hitMeshes: [],
     labelEls: new Map(),
-    beamBadgeEl: null,
     selectedUid: null,
     hoveredUid: null,
     theta: 0.45,
@@ -2051,18 +2343,36 @@ window.renderPzSphere = function (container, archiveData) {
     if (!sceneState) return;
     const rect = stageEl.getBoundingClientRect();
     const w = Math.max(280, Math.round(rect.width));
-    const h = Math.max(340, Math.round(rect.height));
+    const h = Math.max(360, Math.round(rect.height));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (sceneState.viewMode === "map") {
+      requestAnimationFrame(updateMapSvgPaths);
+    }
   }
   syncSize();
   sceneState.resizeObs = new ResizeObserver(syncSize);
   sceneState.resizeObs.observe(stageEl);
 
-  sceneState.graph = computeGraphData(archiveData, sceneState.filterMode, sceneState.showStructureLinks);
-  populateSceneFromGraph();
-  renderInspectionPanel();
+  function rebuildGraph() {
+    if (!sceneState) return;
+    sceneState.graph = computeGraphData(
+      archiveData,
+      sceneState.filterMode,
+      sceneState.showStructureLinks,
+      sceneState.linkFilter
+    );
+    if (sceneState.selectedUid && !sceneState.graph.nodeById.has(sceneState.selectedUid)) {
+      sceneState.selectedUid = null;
+      sceneState.targetCamRadius = 11.2;
+      sceneState.targetLookAt.set(0, 0, 0);
+    }
+    populateSceneFromGraph();
+    renderInspectionPanel();
+  }
+
+  rebuildGraph();
 
   function pickHit(clientX, clientY) {
     if (!sceneState || !sceneState.hitMeshes.length) return null;
@@ -2075,7 +2385,7 @@ window.renderPzSphere = function (container, archiveData) {
   }
 
   canvas.addEventListener("pointerdown", (ev) => {
-    if (!sceneState) return;
+    if (!sceneState || sceneState.viewMode === "map") return;
     canvas.setPointerCapture(ev.pointerId);
     sceneState.dragging = true;
     sceneState.focusAnim = 0;
@@ -2085,7 +2395,7 @@ window.renderPzSphere = function (container, archiveData) {
   });
 
   canvas.addEventListener("pointermove", (ev) => {
-    if (!sceneState) return;
+    if (!sceneState || sceneState.viewMode === "map") return;
     if (sceneState.dragging) {
       const dx = ev.clientX - sceneState.lastX;
       const dy = ev.clientY - sceneState.lastY;
@@ -2115,7 +2425,7 @@ window.renderPzSphere = function (container, archiveData) {
   });
 
   canvas.addEventListener("pointerup", (ev) => {
-    if (!sceneState) return;
+    if (!sceneState || sceneState.viewMode === "map") return;
     sceneState.dragging = false;
     try {
       canvas.releasePointerCapture(ev.pointerId);
@@ -2133,7 +2443,7 @@ window.renderPzSphere = function (container, archiveData) {
   canvas.addEventListener(
     "wheel",
     (ev) => {
-      if (!sceneState) return;
+      if (!sceneState || sceneState.viewMode === "map") return;
       ev.preventDefault();
       const nextR = Math.max(5.5, Math.min(15.5, sceneState.targetCamRadius + (ev.deltaY > 0 ? 0.55 : -0.55)));
       sceneState.targetCamRadius = nextR;
@@ -2142,27 +2452,36 @@ window.renderPzSphere = function (container, archiveData) {
     { passive: false }
   );
 
+  container.querySelectorAll(".mode-switch-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setViewMode(btn.getAttribute("data-view"));
+    });
+  });
+
+  container.querySelectorAll(".link-filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!sceneState) return;
+      container.querySelectorAll(".link-filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      sceneState.linkFilter = btn.getAttribute("data-link-filter");
+      rebuildGraph();
+    });
+  });
+
   container.querySelectorAll(".sphere-filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!sceneState) return;
       container.querySelectorAll(".sphere-filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       sceneState.filterMode = btn.getAttribute("data-mode");
-      sceneState.graph = computeGraphData(archiveData, sceneState.filterMode, sceneState.showStructureLinks);
-      if (sceneState.selectedUid && !sceneState.graph.nodeById.has(sceneState.selectedUid)) {
-        sceneState.selectedUid = null;
-        sceneState.targetCamRadius = 11.2;
-      }
-      populateSceneFromGraph();
-      renderInspectionPanel();
+      rebuildGraph();
     });
   });
 
   container.querySelector("#sphere-struct-toggle").addEventListener("change", (ev) => {
     if (!sceneState) return;
     sceneState.showStructureLinks = Boolean(ev.target.checked);
-    sceneState.graph = computeGraphData(archiveData, sceneState.filterMode, sceneState.showStructureLinks);
-    populateSceneFromGraph();
+    rebuildGraph();
   });
 
   const labelsBtn = container.querySelector("#sphere-labels-btn");
