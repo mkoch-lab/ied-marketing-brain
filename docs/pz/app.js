@@ -1,7 +1,35 @@
 const IS_CLOUD = Boolean(window.PZ_CLOUD_MODE);
 const LS_PZ_STATE_KEY = "pz_cloud_state_v1";
 const LS_PZ_PASS_KEY = "pz_vault_pass_v1";
+const LS_PZ_IGNORE_ANALYTICS = "pz_ignore_analytics";
 let sessionPzPass = null;
+let pzUnlockTracked = false;
+
+function isAnalyticsIgnored() {
+  try {
+    return localStorage.getItem(LS_PZ_IGNORE_ANALYTICS) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function trackPzUnlockEvent() {
+  if (!IS_CLOUD || pzUnlockTracked || isAnalyticsIgnored()) return;
+  pzUnlockTracked = true;
+  let tries = 0;
+  const send = () => {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path: "/pz/sbloccato",
+        title: "pz · Archivio sbloccato",
+        event: true,
+      });
+      return;
+    }
+    if (tries++ < 20) setTimeout(send, 300);
+  };
+  send();
+}
 
 let archive = null;
 let activeTab = "timeline";
@@ -259,6 +287,7 @@ function renderPzLockScreen(errorMsg = "") {
       archive = cached ? mergePzCloudState(remote, cached) : remote;
       savePzCloudCache(archive);
       document.body.classList.remove("pz-vault-locked");
+      trackPzUnlockEvent();
       render();
     } catch (err) {
       errEl.textContent = err && err.message === "Password errata" ? "Password errata, riprova." : "Password errata o rete assente.";
@@ -485,6 +514,7 @@ async function fetchArchive() {
       }
       archive = cached ? mergePzCloudState(remote, cached) : remote;
       savePzCloudCache(archive);
+      trackPzUnlockEvent();
       render();
     } catch (e) {
       if (!archive) {
@@ -1572,7 +1602,17 @@ function openShareSyncModal() {
         <div id="sync-import-msg" style="font-size:12.5px; font-weight:700;"></div>
         <button class="btn primary" type="submit" style="padding:10px;">Unisci all’archivio</button>
       </form>
-    </div>`
+    </div>` +
+    (IS_CLOUD
+      ? `<div class="sync-section">
+          <h3>3. Statistiche visite (questo dispositivo)</h3>
+          <p id="sync-analytics-status" style="margin:0 0 8px; font-size:12.5px; color:#57534e;"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button class="btn" id="sync-toggle-analytics" type="button"></button>
+            <a class="btn" href="https://micol.goatcounter.com/" target="_blank" rel="noopener noreferrer">Apri GoatCounter</a>
+          </div>
+        </div>`
+      : "")
   );
 
   const expMsg = document.getElementById("sync-export-msg");
@@ -1644,6 +1684,32 @@ function openShareSyncModal() {
       impMsg.textContent = "Testo o file JSON non valido.";
     }
   };
+
+  if (IS_CLOUD) {
+    const statusEl = document.getElementById("sync-analytics-status");
+    const toggleBtn = document.getElementById("sync-toggle-analytics");
+    const syncAnalyticsUi = () => {
+      const ignored = isAnalyticsIgnored();
+      if (statusEl) {
+        statusEl.textContent = ignored
+          ? "Questo dispositivo è escluso dal contatore: le tue aperture non vengono conteggiate."
+          : "Questo dispositivo viene contato nelle statistiche (escludilo su Mac e iPhone per vedere solo gli accessi esterni).";
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = ignored ? "Includi di nuovo questo dispositivo" : "Escludi questo dispositivo";
+      }
+    };
+    syncAnalyticsUi();
+    if (toggleBtn) {
+      toggleBtn.onclick = () => {
+        try {
+          if (isAnalyticsIgnored()) localStorage.removeItem(LS_PZ_IGNORE_ANALYTICS);
+          else localStorage.setItem(LS_PZ_IGNORE_ANALYTICS, "1");
+        } catch (err) {}
+        syncAnalyticsUi();
+      };
+    }
+  }
 }
 
 function openAddLawModal() {

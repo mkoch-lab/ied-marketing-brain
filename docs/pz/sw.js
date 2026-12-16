@@ -1,9 +1,9 @@
-const CACHE_NAME = "pz-pages-v27";
+const CACHE_NAME = "pz-pages-v28";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=27",
-  "./app.js?v=27",
+  "./styles.css?v=28",
+  "./app.js?v=28",
   "./manifest.json?v=4",
   "./pz-vault.enc.json",
   "./icon.svg?v=4",
@@ -46,6 +46,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     fetchWithFastTimeout(event.request, 2000)
       .then((resp) => {
