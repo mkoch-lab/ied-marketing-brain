@@ -1,3 +1,4 @@
+const IS_PUBLIC = Boolean(window.PZ_PUBLIC_MODE);
 const IS_CLOUD = Boolean(window.PZ_CLOUD_MODE);
 const LS_PZ_STATE_KEY = "pz_cloud_state_v1";
 const LS_PZ_PASS_KEY = "pz_vault_pass_v1";
@@ -485,6 +486,14 @@ function bindCaseInteractions(container) {
 }
 
 async function fetchArchive() {
+  if (IS_PUBLIC) {
+    document.body.classList.remove("pz-vault-locked");
+    document.body.classList.add("pz-public-mode");
+    const res = await fetch("./pz-public.json?t=" + Date.now(), { cache: "no-store" });
+    archive = await res.json();
+    render();
+    return;
+  }
   if (IS_CLOUD) {
     const pass = getSavedPzPass();
     if (!pass) {
@@ -575,7 +584,8 @@ function updateStats() {
       ? `${Math.min(...yrs)}`
       : `${Math.min(...yrs)}-${Math.max(...yrs)}`
     : `${archive.current_year_cursor || 1973}`;
-  el.textContent = `Scavo cronologico: ${rangeLabel} · ${cases} casi reali · ${laws} snodi giuridici · ${notesCount} appunti · ${sigs} firmatari ’73 · ${reps} report${backlog ? ` · ${backlog} casi futuri in attesa` : ""}`;
+  const notesPart = IS_PUBLIC ? "" : ` · ${notesCount} appunti`;
+  el.textContent = `Scavo cronologico: ${rangeLabel} · ${cases} casi reali · ${laws} snodi giuridici${notesPart} · ${sigs} firmatari ’73 · ${reps} report${backlog ? ` · ${backlog} casi futuri in attesa` : ""}`;
 }
 
 function render() {
@@ -1855,8 +1865,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   const shareBtn = document.getElementById("btn-share-sync");
   if (shareBtn) shareBtn.onclick = openShareSyncModal;
-  document.getElementById("btn-add-law").onclick = openAddLawModal;
-  document.getElementById("btn-add-case").onclick = openAddCaseModal;
+  const addLawBtn = document.getElementById("btn-add-law");
+  if (addLawBtn) addLawBtn.onclick = openAddLawModal;
+  const addCaseBtn = document.getElementById("btn-add-case");
+  if (addCaseBtn) addCaseBtn.onclick = openAddCaseModal;
   document.getElementById("modal-close").onclick = closeModal;
   document.getElementById("modal-backdrop").onclick = (e) => {
     if (e.target.id === "modal-backdrop") closeModal();

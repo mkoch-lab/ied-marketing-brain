@@ -4,9 +4,9 @@
 >
 > App mobile e desktop nata da questo Second Brain a `0` token LLM a runtime, con calendario IED sincronizzato via Cineca, presenze, sbobinature, libri con doppia spunta (comprato/schematizzato), consegne, sezione Mémoire con archivio traguardi (consegne con esito Bene/Medio/Male, sbobine finite, libri schematizzati e compiti) e piano di studio giorno per giorno.
 >
-> **App Web / PWA «pz · Archivio I Dimenticati» (Project Work Salute Mentale · accesso riservato con password di gruppo):** https://mkoch-lab.github.io/ied-marketing-brain/pz/
+> **App Web / PWA «pz · Archivio I Dimenticati» (Project Work Salute Mentale · accesso pubblico aperto):** https://mkoch-lab.github.io/ied-marketing-brain/pz/
 >
-> Archivio storico e giuridico del Project Work di gruppo con linea del tempo comparata dal 1973 a oggi (*La Legge sulla carta* vs *La Realtà dei corpi*), 16 snodi normativi con articoli originali e fonti ufficiali (Normattiva, Gazzetta Ufficiale, Corte Costituzionale, CNB), collage fotografici d'archivio, schede matricola per i casi privi di immagine pubblica, sezione appunti e condivisione tra il gruppo di lavoro.
+> Archivio storico e giuridico del Project Work di gruppo con linea del tempo comparata dal 1973 a oggi (*La Legge sulla carta* vs *La Realtà dei corpi*), 32 snodi normativi e 38 casi reali documentati con articoli originali, fonti ufficiali (Normattiva, Gazzetta Ufficiale, Corte Costituzionale, CNB), fotografie d'archivio e report cronologici.
 
 Questo workspace è un **Second Brain** costruito secondo l'architettura **LLM Wiki** teorizzata da Andrej Karpathy, progettato per accompagnarti durante tutto il Master in Marketing allo IED.
 

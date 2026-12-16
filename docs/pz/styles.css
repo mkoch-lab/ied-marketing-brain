@@ -989,3 +989,12 @@ body.pz-vault-locked .nav-tabs {
     min-height: 34px;
   }
 }
+
+body.pz-public-mode .case-notes-box,
+body.pz-public-mode [data-edit-photo],
+body.pz-public-mode [data-edit-case],
+body.pz-public-mode [data-del-case],
+body.pz-public-mode [data-edit-law],
+body.pz-public-mode [data-del-law] {
+  display: none !important;
+}
