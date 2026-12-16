@@ -555,12 +555,8 @@ function render() {
     b.classList.toggle("active", b.dataset.tab === activeTab);
   });
   const main = document.getElementById("main-view");
-  if (activeTab !== "sphere" && typeof window.destroyPzSphere === "function") {
-    window.destroyPzSphere();
-  }
   if (activeTab === "timeline") renderTimeline(main);
   else if (activeTab === "cases") renderCases(main);
-  else if (activeTab === "sphere" && typeof window.renderPzSphere === "function") window.renderPzSphere(main, archive);
   else if (activeTab === "notes") renderNotes(main);
   else if (activeTab === "act73") renderAct73(main);
   else if (activeTab === "reports") renderReports(main);
