@@ -255,6 +255,7 @@ html, body {
 .badge.ok { background: #f0fdf4; color: var(--ok); border-color: #bbf7d0; }
 .badge.obbg { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
 .badge.piac { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+.badge.pdf { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
 .badge.clickable { cursor: pointer; }
 
 .seg-bar {

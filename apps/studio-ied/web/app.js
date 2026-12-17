@@ -981,6 +981,7 @@ function renderLibri(main) {
             <div class="badge-row">
               ${showSubjBadge ? `<span class="badge">${esc(s.label)}</span>` : ""}
               <span class="badge ${catClass}">${catLabel}</span>
+              ${(b.format || "").toLowerCase() === "pdf" ? '<span class="badge pdf">PDF</span>' : ""}
               <span class="badge ${esc(prioKey)} clickable" data-bprio="${esc(b.id)}">${esc(PRIORITY_LABEL[prioKey])}</span>
             </div>
             <h3 class="card-title" style="margin-top:6px">${esc(b.title)}</h3>
