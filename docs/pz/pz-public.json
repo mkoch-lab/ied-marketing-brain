@@ -1,6 +1,6 @@
 {
   "current_year_cursor": 1975,
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-17",
   "project_notes": "",
   "notes_entries": [],
   "legal_milestones": [
@@ -625,6 +625,281 @@
         }
       ],
       "full_text_excerpt": "Legge 26 luglio 1975, n. 354 (Norme sull’ordinamento penitenziario e sulla esecuzione delle misure privative e limitative della libertà), G.U. n. 212 del 9 agosto 1975.\n\nArt. 1 (Trattamento e rieducazione): «Il trattamento penitenziario deve essere conforme a umanità e deve assicurare il rispetto della dignità della persona...»\n\nArt. 41 (Impiego della forza fisica e uso dei mezzi di coercizione): «Non è consentito l’impiego della forza fisica nei confronti dei detenuti e degli internati se non sia indispensabile per prevenire o impedire atti di violenza, per impedire tentativi di evasione o per vincere la resistenza, anche passiva, all’esecuzione degli ordini impartiti.»"
+    },
+    {
+      "id": "law-1975-lr-lombardia-5",
+      "year": 1975,
+      "title": "Legge Regionale Lombardia 15 gennaio 1975, n. 5 (Disciplina dell'assistenza ospedaliera)",
+      "type": "Legge Regionale",
+      "on_paper": "B.U. Lombardia n. 3 del 17 gennaio 1975: la Regione assume direttamente le funzioni dell'assistenza ospedaliera con prestazioni uniformi senza limiti di durata e istituisce il ruolo regionale gratuito per i non abbienti (artt. 1-5, 18, 24).",
+      "real_gap": "Disciplina gli enti ospedalieri ordinari ex L. 132/1968 lasciando invariato il regime custodialistico provinciale dei manicomi di Mombello e Paolo Pini e dell'istituto giudiziario di Castiglione delle Stiviere.",
+      "official_label": "Edizioni Europee · L.R. Lombardia 15 gennaio 1975, n. 5",
+      "official_url": "https://www.edizionieuropee.it/law/html/121/lo2_01_009.html",
+      "sources": [
+        {
+          "label": "Edizioni Europee · Testo completo L.R. Lombardia 15 gennaio 1975, n. 5",
+          "url": "https://www.edizionieuropee.it/law/html/121/lo2_01_009.html"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Art. 1 · Funzioni della regione",
+          "text": "«La regione esercita le funzioni in materia di assistenza ospedaliera anteriormente svolte dagli enti ed istituti anche previdenziali che gestiscono forme di assistenza contro le malattie e gli infortuni...»"
+        },
+        {
+          "ref": "Art. 4 · Misura delle prestazioni",
+          "text": "«La regione eroga attraverso gli enti ospedalieri e gli enti ed istituti convenzionati le prestazioni ospedaliere senza limiti di durata ed in modo uniforme qualunque sia il titolo di assistenza.»"
+        },
+        {
+          "ref": "Art. 24 · Assistenza ai non abbienti",
+          "text": "«I non abbienti di cui alla lettera c) del precedente articolo 2, residenti nei comuni della regione sono iscritti d'ufficio gratuitamente nel ruolo regionale...»"
+        }
+      ],
+      "full_text_excerpt": "LEGGE REGIONALE LOMBARDIA 15 gennaio 1975, n. 5 (Disciplina dell'assistenza ospedaliera, B.U. 17 gennaio 1975, n. 3, suppl.).\nArt. 1 (Funzioni della regione): La regione esercita le funzioni in materia di assistenza ospedaliera anteriormente svolte dagli enti ed istituti anche previdenziali e casse mutue secondo il D.L. 8 luglio 1974, n. 264 convertito nella L. 17 agosto 1974, n. 386.\nArt. 4: Le prestazioni ospedaliere sono erogate senza limiti di durata ed in modo uniforme qualunque sia il titolo di assistenza.\nArt. 11: Il ricovero è disposto quando non sia possibile provvedere alle cure del paziente mediante prestazioni ambulatoriali o domiciliari.\nArt. 24: I non abbienti residenti nei comuni della regione sono iscritti d'ufficio gratuitamente nel ruolo regionale."
+    },
+    {
+      "id": "law-1975-senato-pozzuoli-1402",
+      "year": 1975,
+      "title": "Senato della Repubblica · Seduta del 14 febbraio 1975 (Interrogazione sui manicomi giudiziari e Pozzuoli)",
+      "type": "Atti Parlamentari e Ispezione Ministeriale",
+      "on_paper": "VI Legislatura, pp. 18852-18853: interrogazione dei senatori Papa, Petrella, Lugnano, Giglia Tedesco, Sabadini, Petrone e Fermariello sulle condizioni dei reclusi nei manicomi giudiziari; il Sottosegretario Dell'Andro dichiara che l'indirizzo ministeriale tende alla loro abolizione.",
+      "real_gap": "Lo stesso Dell'Andro ammette in Aula che la riforma penitenziaria in itinere «non ha per il momento del tutto eliminati i manicomi giudiziari. Li ha chiamati diversamente ma non li ha eliminati». Pozzuoli chiude nel marzo 1975 trasferendo però le internate a Castiglione delle Stiviere.",
+      "official_label": "Senato della Repubblica · Resoconto Seduta 14 febbraio 1975 (PDF)",
+      "official_url": "https://www.senato.it/service/PDF/PDFServer/BGT/331354.pdf",
+      "sources": [
+        {
+          "label": "Senato della Repubblica · Resoconto stenografico VI Legislatura (14 febbraio 1975, PDF)",
+          "url": "https://www.senato.it/service/PDF/PDFServer/BGT/331354.pdf"
+        },
+        {
+          "label": "Senato della Repubblica · Atti parlamentari sui manicomi giudiziari (PDF)",
+          "url": "https://www.senato.it/service/PDF/PDFServer/BGT/331679.pdf"
+        },
+        {
+          "label": "Università di Padova · Ricerca documentaria sugli atti del 14 febbraio 1975 (PDF)",
+          "url": "https://thesis.unipd.it/retrieve/b583560c-e7a0-4429-b1f4-58da04df6d88/Barbarisi_Teresa.pdf"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Interrogazione Papa, Petrella, Giglia Tedesco e altri (Senato, 14 febbraio 1975, p. 18852)",
+          "text": "Chiede al Ministro di grazia e giustizia «dettagliate informazioni sulle condizioni in cui versano i reclusi nei manicomi giudiziari, in relazione alle allarmanti notizie su metodi e necessità» sollecitando «rimedi efficienti per eliminare una situazione non più tollerabile»."
+        },
+        {
+          "ref": "Risposta Sottosegretario Renato Dell'Andro (Senato, 14 febbraio 1975, p. 18853)",
+          "text": "«Bisogna aggiungere che, certo, tendenzialmente occorre perseguire la politica di abolizione dei manicomi giudiziari... Devo però onestamente aggiungere che anche la riforma penitenziaria non ha per il momento del tutto eliminati i manicomi giudiziari. Li ha chiamati diversamente ma non li ha eliminati.»"
+        }
+      ],
+      "full_text_excerpt": "SENATO DELLA REPUBBLICA · VI LEGISLATURA · SEDUTA PUBBLICA DEL 14 FEBBRAIO 1975 (PP. 18852-18853)\nInterrogazione dei senatori Papa, Petrella, Lugnano, Giglia Tedesco, Sabadini, Petrone, Fermariello al Ministro di grazia e giustizia sulle condizioni dei reclusi nei manicomi giudiziari a seguito dei decessi nel Manicomio Giudiziario femminile di Pozzuoli (Antonia Bernardini, Liliana Godini, Carol Lobravico).\nRisposta del Sottosegretario alla Grazia e Giustizia Renato Dell'Andro: «Bisogna aggiungere che, certo, tendenzialmente occorre perseguire la politica di abolizione dei manicomi giudiziari. E questo in base al principio che o si è normali e si è internati negli istituti penitenziari o si è incapaci di intendere e di volere e allora si deve essere internati negli ospedali psichiatrici civili. Questa è infatti la direttiva data dal Ministero; e su questa linea ci si muove. Devo però onestamente aggiungere che anche la riforma penitenziaria non ha per il momento del tutto eliminati i manicomi giudiziari. Li ha chiamati diversamente ma non li ha eliminati.»"
+    },
+    {
+      "id": "law-1975-camera-pdl-3501",
+      "year": 1975,
+      "title": "Camera dei Deputati · Proposta di legge n. 3501 del 21 febbraio 1975 (Mariotti ed altri)",
+      "type": "Proposta di Legge Parlamentare",
+      "on_paper": "Presentata alla Camera dei Deputati il 21 febbraio 1975: «Riforma dei servizi per la sanità mentale». Propone l'affidamento dell'assistenza psichiatrica alle Regioni e l'istituzione di dispensari, ambulatori e servizi territoriali.",
+      "real_gap": "Rimane bloccata nei lavori parlamentari della VI Legislatura senza giungere ad approvazione prima dello scioglimento anticipato del 1976, lasciando in vigore l'impianto della Legge 36/1904.",
+      "official_label": "Ministero della Giustizia · Rassegna penitenziaria sull'iter di riforma psichiatrica (PDF)",
+      "official_url": "https://rassegnapenitenziaria.giustizia.it/raspenitenziaria/cmsresources/cms/documents/30350.pdf",
+      "sources": [
+        {
+          "label": "Ministero della Giustizia · Rassegna penitenziaria, schede proposte di legge 1975 (PDF)",
+          "url": "https://rassegnapenitenziaria.giustizia.it/raspenitenziaria/cmsresources/cms/documents/30350.pdf"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Camera dei Deputati, VI Legislatura, PDL n. 3501 (21 febbraio 1975)",
+          "text": "Progetto di legge d'iniziativa Mariotti ed altri recante «Riforma dei servizi per la sanità mentale», volto al decentramento regionale e alla creazione di presidi ambulatoriali e territoriali in alternativa al manicomio."
+        }
+      ],
+      "full_text_excerpt": "CAMERA DEI DEPUTATI · VI LEGISLATURA · PROPOSTA DI LEGGE N. 3501 (21 FEBBRAIO 1975)\nIniziativa parlamentare dei deputati Mariotti ed altri: «Riforma dei servizi per la sanità mentale». Prevede il trasferimento alle Regioni delle funzioni in materia psichiatrica, finora gestite dalle province secondo la Legge 36/1904, e lo sviluppo di presidi territoriali (dispensari, ambulatori, laboratori di igiene mentale) per superare la centralità del ricovero asilare. La proposta non completerà l'iter parlamentare nella VI Legislatura."
+    },
+    {
+      "id": "law-1975-lr-umbria-15",
+      "year": 1975,
+      "title": "Legge Regionale Umbria 21 marzo 1975, n. 15 (Definizione dell'assistenza ospedaliera)",
+      "type": "Legge Regionale",
+      "on_paper": "Sancisce che l'assistenza ospedaliera regionale va attuata «in ambienti di ricovero nei quali siano assicurate decorose condizioni di vita» (art. 1), abolisce le classi delle camere e garantisce uniformità e gratuità di trattamento (artt. 4, 7).",
+      "real_gap": "Mentre a Perugia i CIM territoriali svuotano dall'esterno il manicomio «Santa Margherita», la legge regionale sugli enti ospedalieri non può superare la disciplina statale manicomiale del 1904.",
+      "official_label": "Consiglio Regionale dell'Umbria · L.R. 21 marzo 1975, n. 15",
+      "official_url": "https://leggi.alumbria.it/mostra_atto_stampabile.php?&file=lr1975-15.xml&datafine=19750327",
+      "sources": [
+        {
+          "label": "Consiglio Regionale dell'Umbria · Testo integrale L.R. 21 marzo 1975, n. 15",
+          "url": "https://leggi.alumbria.it/mostra_atto_stampabile.php?&file=lr1975-15.xml&datafine=19750327"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Art. 1 · Definizione dell'assistenza ospedaliera",
+          "text": "«L'assistenza ospedaliera gestita dalla Regione consiste nella somministrazione di cure mediche chirurgiche e farmacologiche... da attuarsi in ambienti di ricovero nei quali siano assicurate decorose condizioni di vita.»"
+        },
+        {
+          "ref": "Art. 7 · Uniformità di prestazioni",
+          "text": "«Gli Enti ospedalieri assicurano l'uniformità del trattamento sanitario nonchè delle altre condizioni previste dall'art. 1 per quanto concerne l'idoneità ambientale e la decorosità dei trattamenti di conforto. Sono abolite le classificazioni delle camere di degenza.»"
+        }
+      ],
+      "full_text_excerpt": "LEGGE REGIONALE UMBRIA 21 marzo 1975, n. 15 (Definizione dell'assistenza ospedaliera).\nArt. 1: L'assistenza ospedaliera gestita dalla Regione consiste nella somministrazione di cure mediche chirurgiche e farmacologiche e nell'esecuzione degli accertamenti diagnostici, da attuarsi in ambienti di ricovero nei quali siano assicurate decorose condizioni di vita.\nArt. 2: I cittadini italiani presenti nel territorio dell'Umbria hanno diritto di accedere all'assistenza gestita dalla Regione.\nArt. 4: Le prestazioni ospedaliere sono gratuite per tutti gli aventi diritto.\nArt. 7: Gli Enti ospedalieri assicurano l'uniformità del trattamento sanitario nonché l'idoneità ambientale e la decorosità dei trattamenti di conforto; sono abolite le classificazioni delle camere di degenza."
+    },
+    {
+      "id": "law-1975-lr-er-35",
+      "year": 1975,
+      "title": "Legge Regionale Emilia-Romagna 28 maggio 1975, n. 35 (Edilizia ospedaliera e psichiatrica)",
+      "type": "Legge Regionale",
+      "on_paper": "B.U.R. Emilia-Romagna n. 85 del 30 maggio 1975: autorizza le amministrazioni provinciali e gli enti ospedalieri a contrarre mutui trentacinquennali con contributo regionale fino al 100% per opere di edilizia ospedaliera e psichiatrica (impegno 2,723 miliardi di lire).",
+      "real_gap": "Nonostante le esperienze avanzate di Colorno, Reggio Emilia, Bologna e Imola verso i servizi esterni, lo strumento finanziario regionale del 1975 sostiene ancora investimenti edilizi sulle strutture psichiatriche provinciali.",
+      "official_label": "Assemblea Legislativa Emilia-Romagna · L.R. 28 maggio 1975, n. 35",
+      "official_url": "https://demetra.regione.emilia-romagna.it/al/articolo?urn=urn:nir:regione.emilia.romagna:legge:1975-05-28;35&dl=LR/1/1975/LR_1975_35_s1/LR_1975_35_s1_v1.xml&dl_db=y&dl_t=text/xml&dl_a=y&dl_id=10&pr=idx,0;artic,1;articparziale,0",
+      "sources": [
+        {
+          "label": "Assemblea Legislativa Emilia-Romagna Demetra · Testo integrale L.R. 28 maggio 1975, n. 35",
+          "url": "https://demetra.regione.emilia-romagna.it/al/articolo?urn=urn:nir:regione.emilia.romagna:legge:1975-05-28;35&dl=LR/1/1975/LR_1975_35_s1/LR_1975_35_s1_v1.xml&dl_db=y&dl_t=text/xml&dl_a=y&dl_id=10&pr=idx,0;artic,1;articparziale,0"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Art. 1, comma 2 · Mutui per opere di edilizia psichiatrica",
+          "text": "«Alle stesse condizioni è autorizzata la contrazione di mutui da parte dei comuni proprietari di immobili destinati in atto all'assistenza ospedaliera... nonchè delle amministrazioni provinciali indicate nello stesso allegato per il finanziamento di opere di edilizia psichiatrica.»"
+        },
+        {
+          "ref": "Art. 3, comma 2 · Contributo regionale fino al 100%",
+          "text": "«La Regione contribuisce altresì... al finanziamento delle opere di edilizia psichiatrica di cui in allegato, fino ad un massimo del cento per cento della rata di ammortamento dei mutui contratti dalle amministrazioni provinciali.»"
+        }
+      ],
+      "full_text_excerpt": "LEGGE REGIONALE EMILIA-ROMAGNA 28 maggio 1975, n. 35 (Interventi per il finanziamento di opere di edilizia ospedaliera e psichiatrica sul territorio dell'Emilia-Romagna, B.U.R. n. 85 del 30 maggio 1975).\nArt. 1: Autorizza gli enti ospedalieri, i comuni proprietari di immobili ospedalieri e le amministrazioni provinciali indicate in allegato a contrarre mutui trentacinquennali al tasso massimo del 13% per il finanziamento di opere ospedaliere e di edilizia psichiatrica.\nArt. 3: La Regione concede contributi annui costanti fino a un massimo del 100% della rata di ammortamento dei mutui contratti dalle amministrazioni provinciali per le opere di edilizia psichiatrica.\nArt. 7: Stabilisce per l'esercizio finanziario 1975 un limite d'impegno di L. 2.723.000.000 sul cap. 65120."
+    },
+    {
+      "id": "law-1975-corte-cost-146",
+      "year": 1975,
+      "title": "Corte Costituzionale · Sentenza n. 146 del 6/19 giugno 1975 (Illegittimità art. 148 c.p., caso Antonio Negozio)",
+      "type": "Sentenza della Corte Costituzionale",
+      "on_paper": "Dichiara l'illegittimità costituzionale dell'art. 148 c.p. (violazione art. 3 Cost.) nella parte in cui imponeva la sospensione della pena detentiva durante il ricovero del condannato in manicomio giudiziario, casa di cura e custodia o manicomio comune.",
+      "real_gap": "Pone fine alla sospensione sine die della pena per i detenuti colpiti da infermità psichica, ma dichiara non fondata la censura sull'assenza di difesa prima del provvedimento coattivo (art. 24 Cost.) e lascia intatti i manicomi giudiziari.",
+      "official_label": "GiurCost / Consulta OnLine · Sentenza Corte Cost. n. 146/1975",
+      "official_url": "https://giurcost.org/decisioni/1975/0146s-75.html",
+      "sources": [
+        {
+          "label": "GiurCost / Consulta OnLine · Testo integrale Sentenza Corte Cost. n. 146/1975",
+          "url": "https://giurcost.org/decisioni/1975/0146s-75.html"
+        },
+        {
+          "label": "Corte Costituzionale · Scheda pronuncia ECLI:IT:COST:1975:146",
+          "url": "https://www.cortecostituzionale.it/actionSchedaPronuncia.do?param_ecli=ECLI:IT:COST:1975:146"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Dispositivo, capo 1 · Manicomio giudiziario",
+          "text": "«1) dichiara l'illegittimità costituzionale dell'art. 148 del codice penale, nella parte in cui prevede che il giudice, nel disporre il ricovero in manicomio giudiziario del condannato caduto in stato d'infermità psichica durante l'esecuzione di pena restrittiva della libertà personale, ordini che la pena medesima sia sospesa;»"
+        },
+        {
+          "ref": "Dispositivo, capo 2 · Estensione al manicomio comune",
+          "text": "«2) in applicazione dell'art. 27 della legge 11 marzo 1953, n. 87, dichiara altresì l'illegittimità costituzionale dello stesso art. 148 del codice penale, nella parte in cui prevede che il giudice ordini la sospensione della pena anche nel caso in cui il condannato sia ricoverato in una casa di cura e di custodia ovvero in un manicomio comune (ospedale psichiatrico);»"
+        },
+        {
+          "ref": "Dispositivo, capo 3 · Diritto di difesa respinto",
+          "text": "«3) dichiara non fondata, nei sensi di cui in motivazione, in riferimento all'art. 24, comma secondo, della Costituzione, la questione di legittimità costituzionale del predetto art. 148 del codice penale...»"
+        }
+      ],
+      "full_text_excerpt": "SENTENZA N. 146 ANNO 1975 (decisa il 6 giugno 1975, depositata il 19 giugno 1975; Pres. Francesco Paolo Bonifacio, Rel. Nicola Reale).\nGiudizio promosso con ordinanza del 3 maggio 1973 dal giudice di sorveglianza presso il Tribunale di Firenze sulla richiesta di sospensione della pena inflitta a Negozio Antonio (Reg. ord. n. 235/1973, G.U. n. 205 dell'8 agosto 1973).\nLa Corte rileva la violazione dell'art. 3 Cost. poiché per l'imputato in attesa di giudizio il ricovero in manicomio giudiziario è computato nella custodia preventiva ex art. 137 c.p., mentre per il condannato l'art. 148 c.p. sospendeva la pena privandolo della detrazione del tempo già scontato.\nPER QUESTI MOTIVI LA CORTE COSTITUZIONALE: 1) dichiara l'illegittimità costituzionale dell'art. 148 c.p. nella parte in cui ordina la sospensione della pena in caso di ricovero in manicomio giudiziario; 2) estende l'illegittimità al ricovero in casa di cura e custodia o manicomio comune; 3) dichiara non fondata la questione in riferimento all'art. 24, comma secondo, Cost."
+    },
+    {
+      "id": "law-1975-lr-fvg-38",
+      "year": 1975,
+      "title": "Legge Regionale Friuli-Venezia Giulia 19 giugno 1975, n. 38 (Rifinanziamento assistenza psichiatrica)",
+      "type": "Legge Regionale",
+      "on_paper": "B.U.R. FVG n. 42 del 23 giugno 1975: rifinanzia e modifica al Capo I le leggi regionali sull'assistenza psichiatrica e di igiene mentale (L.R. 11/1968, 32/1971, 9/1973) e al Capo VII le misure per i minorati fisici e psichici.",
+      "real_gap": "Mentre a Trieste i fondi sostengono l'avvio dei primi Centri di Salute Mentale territoriali (Aurisina maggio 1975, Barcola luglio 1975), nella stessa regione il manicomio di Udine «Sant'Osvaldo» continua l'internamento tradizionale.",
+      "official_label": "Consiglio Regionale FVG Lexview · L.R. 19 giugno 1975, n. 38",
+      "official_url": "https://lexview-int.regione.fvg.it/fontinormative/DettLegge.aspx?ID=3332",
+      "sources": [
+        {
+          "label": "Consiglio Regionale FVG Lexview · Scheda L.R. 19 giugno 1975, n. 38",
+          "url": "https://lexview-int.regione.fvg.it/fontinormative/DettLegge.aspx?ID=3332"
+        },
+        {
+          "label": "Consiglio Regionale FVG Lexview · Testo L.R. 38/1975 (xmlLex)",
+          "url": "https://lexview-int.regione.fvg.it/fontinormative/xml/xmlLex.aspx?anno=1975&legge=38&fx=lex&db=DBC"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Capo I · Sviluppo dei servizi di assistenza psichiatrica",
+          "text": "Rifinanziamento, con modifiche, della L.R. 7 marzo 1968, n. 11 (già modificata dalle L.R. 3 agosto 1971, n. 32 e 26 gennaio 1973, n. 9) «sullo sviluppo dei servizi sanitari e delle istituzioni per l'assistenza psichiatrica e di igiene mentale»."
+        },
+        {
+          "ref": "Capo VII · Minorati fisici e psichici",
+          "text": "Modifica del Capo VII della L.R. 24 dicembre 1969, n. 44 concernente gli interventi a favore dei minorati fisici e psichici e dell'assistenza sanitaria regionale."
+        }
+      ],
+      "full_text_excerpt": "LEGGE REGIONALE FRIULI-VENEZIA GIULIA 19 giugno 1975, n. 38 (B.U.R. 23 giugno 1975, n. 42, entrata in vigore 8 luglio 1975).\nCapo I: Rifinanziamento, con modifiche, della L.R. 7 marzo 1968, n. 11 sullo sviluppo dei servizi sanitari e delle istituzioni per l'assistenza psichiatrica e di igiene mentale.\nCapo VII: Modifica delle disposizioni per i minorati fisici e psichici della L.R. 24 dicembre 1969, n. 44."
+    },
+    {
+      "id": "law-1975-405",
+      "year": 1975,
+      "title": "Legge 29 luglio 1975, n. 405 (Istituzione dei consultori familiari)",
+      "type": "Legge dello Stato",
+      "on_paper": "G.U. n. 227 del 27 agosto 1975: istituisce i consultori di assistenza alla famiglia e alla maternità presso i comuni o consorzi con assistenza psicologica, sociale e sanitaria affidata a medici, psicologi, pedagogisti e assistenti sociali (artt. 1-3, 5).",
+      "real_gap": "Apre un presidio pubblico territoriale di supporto psicologico per donne e minori, ma l'attuazione lenta lascia scoperte molte aree dove povertà e disagi familiari continuano a produrre internamenti psichiatrici.",
+      "official_label": "Normattiva · Legge 29 luglio 1975, n. 405",
+      "official_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-07-29;405!vig=1975-09-11",
+      "sources": [
+        {
+          "label": "Normattiva · Legge 29 luglio 1975, n. 405 (testo vigente al 1975)",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-07-29;405!vig=1975-09-11"
+        },
+        {
+          "label": "ASFO Sanità FVG · Scheda normativa L. 405/1975 (PDF)",
+          "url": "https://asfo.sanita.fvg.it/export/sites/aas5/it/amministrazione_trasparente/allegati/L-29-luglio-1974-n-405.pdf"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Art. 1, lett. a) · Assistenza psicologica e sociale",
+          "text": "«Il servizio di assistenza alla famiglia e alla maternità ha come scopi: a) l'assistenza psicologica e sociale per la preparazione alla maternità ed alla paternità responsabile e per i problemi della coppia e della famiglia, anche in ordine alla problematica minorile...»"
+        },
+        {
+          "ref": "Art. 3 · Équipe multidisciplinare",
+          "text": "«Il personale di consulenza e di assistenza addetto ai consultori deve essere in possesso di titoli specifici in una delle seguenti discipline: medicina, psicologia, pedagogia ed assistenza sociale...»"
+        },
+        {
+          "ref": "Art. 5 · Stanziamento statale",
+          "text": "«Lo Stato assegna alle regioni 5 miliardi di lire per l'anno finanziario 1975 e 10 miliardi negli anni successivi per finanziare il servizio previsto dalla presente legge.»"
+        }
+      ],
+      "full_text_excerpt": "LEGGE 29 luglio 1975, n. 405 (Istituzione dei consultori familiari, G.U. n. 227 del 27 agosto 1975).\nArt. 1: Il servizio di assistenza alla famiglia e alla maternità ha come scopi: a) l'assistenza psicologica e sociale per la preparazione alla maternità ed alla paternità responsabile e per i problemi della coppia e della famiglia, anche in ordine alla problematica minorile; b) la somministrazione dei mezzi necessari per la procreazione responsabile; c) la tutela della salute della donna e del prodotto del concepimento; d) la divulgazione delle informazioni idonee.\nArt. 2: La regione fissa i criteri per la programmazione e il funzionamento dei consultori istituiti da comuni o consorzi.\nArt. 3: Personale con titoli in medicina, psicologia, pedagogia e assistenza sociale.\nArt. 5: Assegna alle regioni 5 miliardi per il 1975 e 10 miliardi negli anni successivi."
+    },
+    {
+      "id": "law-1975-685",
+      "year": 1975,
+      "title": "Legge 22 dicembre 1975, n. 685 (Disciplina stupefacenti ed esclusione degli ospedali psichiatrici)",
+      "type": "Legge dello Stato",
+      "on_paper": "G.U. n. 342 del 30 dicembre 1975 (artt. 90, 96, 98, 99, 100, 108): abroga la Legge 1041/1954 che prevedeva il ricovero coatto in manicomio e stabilisce che cura e ricovero ospedaliero delle tossicodipendenze avvengano nei normali presidi «con esclusione degli ospedali psichiatrici».",
+      "real_gap": "Prima esclusione legale esplicita dei manicomi dalla sanità repubblicana, ma nei grandi ospedali psichiatrici restano aperti reparti speciali per tossicodipendenti e alcolisti e l'assenza di centri medici territoriali lascia spesso solo il carcere.",
+      "official_label": "Normattiva · Legge 22 dicembre 1975, n. 685 (testo originario)",
+      "official_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-12-22;685!vig=1976-01-15",
+      "sources": [
+        {
+          "label": "Normattiva · Legge 22 dicembre 1975, n. 685 (testo originario al 1976)",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-12-22;685!vig=1976-01-15"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Art. 90, comma 1 · Esclusione degli ospedali psichiatrici",
+          "text": "«La cura e la riabilitazione dei soggetti che fanno uso non terapeutico di sostanze stupefacenti o psicotrope sono affidate ai normali presidii ospedalieri, ambulatoriali, medici e sociali localizzati nella regione, con esclusione degli ospedali psichiatrici.»"
+        },
+        {
+          "ref": "Art. 100, comma 2 · Divieto di ricovero coattivo in manicomio",
+          "text": "«L'autorità giudiziaria... qualora ravvisi la necessità del trattamento medico ed assistenziale, dispone con suo decreto il ricovero ospedaliero, con esclusione degli ospedali psichiatrici, se assolutamente necessario, o le opportune cure ambulatoriali o domiciliari.»"
+        },
+        {
+          "ref": "Art. 108, comma 1 · Abrogazione L. 1041/1954",
+          "text": "«Sono abrogati la legge 22 ottobre 1954, n. 1041, ad eccezione dell'articolo 1 per quanto concerne l'ufficio centrale stupefacenti, gli articoli 446, 447 e 729 del codice penale e ogni altra norma in contrasto con la presente legge.»"
+        }
+      ],
+      "full_text_excerpt": "LEGGE 22 dicembre 1975, n. 685 (Disciplina degli stupefacenti e sostanze psicotrope. Prevenzione, cura e riabilitazione dei relativi stati di tossicodipendenza, G.U. n. 342 del 30 dicembre 1975).\nArt. 90: «La cura e la riabilitazione dei soggetti che fanno uso non terapeutico di sostanze stupefacenti o psicotrope sono affidate ai normali presidii ospedalieri, ambulatoriali, medici e sociali localizzati nella regione, con esclusione degli ospedali psichiatrici.»\nArt. 99: Provvedimenti d'urgenza del pretore mediante decreto motivato comunicato all'interessato.\nArt. 100: Il tribunale dispone «il ricovero ospedaliero, con esclusione degli ospedali psichiatrici, se assolutamente necessario, o le opportune cure ambulatoriali o domiciliari».\nArt. 108: «Sono abrogati la legge 22 ottobre 1954, n. 1041... e ogni altra norma in contrasto con la presente legge.»"
     },
     {
       "id": "law-1978-180",
@@ -2659,6 +2934,433 @@
         }
       ],
       "date": "1974-12-27"
+    },
+    {
+      "id": "case-1975-paolo-pini-milano",
+      "name": "I ricoverati dell'Ospedale Psichiatrico «Paolo Pini» tra fine dell'elettroshock e apertura scolastica dei padiglioni",
+      "author": "Report 07:00",
+      "age": "Non indicata nelle fonti verificate (degenti ordinari ad Affori)",
+      "year": 1975,
+      "date": "1975",
+      "structure_type": "Manicomio civile",
+      "structure_name": "Ospedale Psichiatrico Provinciale «Paolo Pini» (Affori)",
+      "city": "Milano",
+      "legal_milestone_id": "law-1975-lr-lombardia-5",
+      "summary": "Come documentato nelle ricerche storico-architettoniche sul complesso di Affori (Politecnico di Milano e Lombardia Beni Culturali), nel 1975 l'Ospedale Psichiatrico Provinciale «Paolo Pini» di via Ippocrate sancisce formalmente la dismissione ufficiale dell'elettroshock, già progressivamente accantonato nella pratica interna rispetto alle stagioni dello shock insulinico e delle 150 leucotomie e lobotomie eseguite nell'ex Grande Astanteria. Nel medesimo 1975, per fronteggiare la carenza di edifici scolastici nell'area milanese, la Provincia di Milano destina alcuni padiglioni manicomiali del Paolo Pini e di Garbagnate a complessi scolastici, avviando forme inedite di convivenza e integrazione quotidiana tra studenti e degenti.",
+      "legal_gap_note": "Mentre la L.R. Lombardia 5/1975 riorganizza gli ospedali generali senza limiti di durata, dentro i manicomi provinciali milanesi l'uscita dalla segregazione procede per riadattamento edilizio e iniziative locali senza alcuna riforma della Legge 36/1904.",
+      "outcome": "Graduale apertura del comprensorio di Affori alla città fino alla riconversione post-180 (oggi sede dell'impresa sociale Olinda).",
+      "photos": [
+        {
+          "url": "https://www.milanomeravigliosa.it/wp-content/uploads/2025/05/foto-3--936x720.jpg",
+          "credit": "Padiglioni dell'ex Ospedale Psichiatrico «Paolo Pini» di Affori, Milano (Milano Meravigliosa)"
+        },
+        {
+          "url": "https://www.milanomeravigliosa.it/wp-content/uploads/2025/05/foto-2-.jpg",
+          "credit": "Parco e viali dell'ex Manicomio «Paolo Pini», Milano (Milano Meravigliosa)"
+        }
+      ],
+      "photo_url": "https://www.milanomeravigliosa.it/wp-content/uploads/2025/05/foto-3--936x720.jpg",
+      "photo_credit": "Padiglioni dell'ex Ospedale Psichiatrico «Paolo Pini» di Affori, Milano (Milano Meravigliosa)",
+      "sources": [
+        {
+          "label": "Politecnico di Milano · Zanzottera, L'Ospedale Psichiatrico Paolo Pini (PDF)",
+          "url": "https://re.public.polimi.it/retrieve/982b61d3-147f-4228-8f5b-c65289030c59/L%E2%80%99Ospedale%20Psichiatrico%20Paolo%20Pini%20Zanzottera.pdf"
+        },
+        {
+          "label": "Lombardia Beni Culturali · Scheda architettonica Ospedale Psichiatrico Paolo Pini",
+          "url": "https://www.lombardiabeniculturali.it/architetture/schede-complete/MI220-00053/"
+        },
+        {
+          "label": "Università Milano-Bicocca Aspi · Fondo archivistico Ospedale Paolo Pini",
+          "url": "https://www.aspi.unimib.it/"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-volterra-pellicano-reparti",
+      "name": "I lungodegenti dell'Ospedale Psichiatrico di Volterra nella svolta anti-custodialistica di Carmelo Pellicanò",
+      "author": "Report 07:00",
+      "age": "Non indicata nelle fonti verificate (quasi mille ricoverati effettivi a metà anni Settanta)",
+      "year": 1975,
+      "date": "1975",
+      "structure_type": "Manicomio civile",
+      "structure_name": "Ospedale Psichiatrico di Volterra (padiglioni civili e sezione Biffi)",
+      "city": "Volterra (Pisa)",
+      "legal_milestone_id": "law-1975-camera-pdl-3501",
+      "summary": "Nel 1975 assume la direzione sanitaria dell'Ospedale Psichiatrico di Volterra lo psichiatra Carmelo Pellicanò (in carica fino al 1980), esponente di Psichiatria Democratica. Dentro una cittadella manicomiale ancora abitata da poco meno di mille ricoverati (dopo i 1.946 censiti nel 1970) e segnata da decenni di isolamento tra i reparti civili e la sezione giudiziaria Ferri, Pellicanò e gli operatori democratici abbattono cancellate e muri divisori interni, accelerano le dimissioni assistite in raccordo con i comuni e i servizi sociali territoriali e consolidano le attività aperte nel padiglione femminile «Biffi».",
+      "legal_gap_note": "Mentre la proposta di legge n. 3501 presentata alla Camera il 21 febbraio 1975 rimane bloccata in Parlamento, la trasformazione di Volterra da manicomio chiuso a comunità aperta poggia sulla scelta dell'équipe medica e del consorzio provinciale.",
+      "outcome": "Svuotamento progressivo dei padiglioni dal 1975 fino all'attuazione della Legge 180/1978.",
+      "photos": [
+        {
+          "url": "https://www.manicomiodivolterra.it/wp-content/uploads/2024/12/DJI_0245-marco-balducci-massi-x-home-2.jpg",
+          "credit": "Veduta d'insieme dell'ex Ospedale Psichiatrico di Volterra (foto Marco Balducci, ManicomioDiVolterra.it)"
+        },
+        {
+          "url": "https://www.manicomiodivolterra.it/wp-content/uploads/2025/03/Pazzagli-tutte-33-1974.jpg",
+          "credit": "Fotografia storica d'archivio dell'Ospedale Psichiatrico di Volterra negli anni Settanta (ManicomioDiVolterra.it)"
+        },
+        {
+          "url": "https://www.manicomiodivolterra.it/wp-content/uploads/2023/03/La-musica-e-una-terapia-di-rottura-1024x723.jpg",
+          "credit": "Intervento espressivo e apertura dei reparti al padiglione Biffi di Volterra (ManicomioDiVolterra.it)"
+        }
+      ],
+      "photo_url": "https://www.manicomiodivolterra.it/wp-content/uploads/2024/12/DJI_0245-marco-balducci-massi-x-home-2.jpg",
+      "photo_credit": "Veduta d'insieme dell'ex Ospedale Psichiatrico di Volterra (foto Marco Balducci, ManicomioDiVolterra.it)",
+      "sources": [
+        {
+          "label": "ManicomioDiVolterra.it · Gli anni 70 e la direzione di Carmelo Pellicanò (1975)",
+          "url": "https://www.manicomiodivolterra.it/storia/anni-70-ospedale-psichiatrico-volterra/"
+        },
+        {
+          "label": "Ministero della Giustizia · Proposta di legge 3501/1975 e riforma psichiatrica (PDF)",
+          "url": "https://rassegnapenitenziaria.giustizia.it/raspenitenziaria/cmsresources/cms/documents/30350.pdf"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-pozzuoli-internate-castiglione",
+      "name": "Le internate della sezione «agitate e coercite» di Pozzuoli trasferite a Castiglione delle Stiviere",
+      "author": "Report 07:00",
+      "age": "Non indicata nelle fonti verificate (donne detenute e prosciolte in misura di sicurezza)",
+      "year": 1975,
+      "date": "1975-03",
+      "structure_type": "Manicomio Giudiziario",
+      "structure_name": "Ex Manicomio Giudiziario femminile di Pozzuoli / Manicomio Giudiziario di Castiglione delle Stiviere",
+      "city": "Pozzuoli (Napoli) / Castiglione delle Stiviere (Mantova)",
+      "legal_milestone_id": "law-1975-senato-pozzuoli-1402",
+      "summary": "All'indomani delle denunce pubblicate su «il manifesto» da Luigi Pintor il 7 gennaio 1975, su «l'Unità» e sul «Corriere della Sera» da Franco Basaglia dopo il rogo di Antonia Bernardini, la seduta del Senato del 14 febbraio 1975 (pp. 18852-18853) accende i riflettori parlamentari sulle morti e sui metodi coercitivi del Manicomio Giudiziario femminile di Pozzuoli, richiamando anche i precedenti decessi di Carol Lobravico e Liliana Godini. Nel marzo 1975 un comunicato ministeriale dispone la chiusura del manicomio giudiziario di Pozzuoli e la riconversione dell'edificio in carcere comune femminile. Le donne internate non vengono però restituite alla cura territoriale o civile, bensì trasferite al manicomio giudiziario di Castiglione delle Stiviere (Mantova), rimasto l'unico istituto giudiziario femminile d'Italia.",
+      "legal_gap_note": "Come ammette lo stesso Sottosegretario Dell'Andro in Senato il 14 febbraio 1975, la riforma penitenziaria cambia denominazione alle strutture senza sopprimere i manicomi giudiziari: la chiusura di Pozzuoli nel marzo 1975 sposta le internate in un'altra istituzione totale.",
+      "outcome": "Chiusura dell'istituto psichiatrico giudiziario femminile di Pozzuoli nel marzo 1975 e concentrazione delle donne internate a Castiglione delle Stiviere.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Rione_Terra_%28Pozzuoli%29_01.jpg/960px-Rione_Terra_%28Pozzuoli%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Veduta di Pozzuoli, sede del Manicomio Giudiziario femminile chiuso nel marzo 1975 (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Castiglione_delle_Stiviere-Basilica_dal_castello.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "credit": "Castiglione delle Stiviere (Mantova), sede dell'unico OPG femminile italiano dopo la chiusura di Pozzuoli (Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Castiglione_delle_Stiviere%2C_chiesa_del_Convento_Cappuccini.jpg/960px-Castiglione_delle_Stiviere%2C_chiesa_del_Convento_Cappuccini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Scorcio storico di Castiglione delle Stiviere, dove furono trasferite le internate nel 1975 (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Rione_Terra_%28Pozzuoli%29_01.jpg/960px-Rione_Terra_%28Pozzuoli%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "photo_credit": "Veduta di Pozzuoli, sede del Manicomio Giudiziario femminile chiuso nel marzo 1975 (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Senato della Repubblica · Seduta pubblica del 14 febbraio 1975 su Pozzuoli (PDF)",
+          "url": "https://www.senato.it/service/PDF/PDFServer/BGT/331354.pdf"
+        },
+        {
+          "label": "Università di Padova · Ricerca su Pozzuoli marzo 1975 e atti del Senato (PDF)",
+          "url": "https://thesis.unipd.it/retrieve/b583560c-e7a0-4429-b1f4-58da04df6d88/Barbarisi_Teresa.pdf"
+        },
+        {
+          "label": "OperaViva Magazine · Editoriale di Luigi Pintor del 7 gennaio 1975",
+          "url": "https://operavivamagazine.org/morire-di-classe/"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-aurisina-primi-dimessi",
+      "name": "Gli undici cittadini dimessi dall'OPP «San Giovanni» accolti ad Aurisina e Barcola",
+      "author": "Report 07:00",
+      "age": "Uomini e donne adulti del comprensorio carsico triestino",
+      "year": 1975,
+      "date": "1975-05-01",
+      "structure_type": "Centro di Salute Mentale territoriale / ex Manicomio",
+      "structure_name": "Centro di Salute Mentale di Aurisina (e Barcola) · Ospedale Psichiatrico Provinciale «San Giovanni»",
+      "city": "Duino-Aurisina / Trieste",
+      "legal_milestone_id": "law-1975-lr-fvg-38",
+      "summary": "All'inizio del 1975 nell'Ospedale Psichiatrico Provinciale «San Giovanni» di Trieste restano circa 800 ricoverati, mentre circa un terzo dei precedenti internati è già stato accolto all'esterno tra famiglie, gruppi appartamento e case popolari senza trasferimenti in altri istituti. Il 1° maggio 1975 apre ad Aurisina (Duino-Aurisina) il primo Centro di Salute Mentale territoriale in Italia: operatori, infermieri, obiettori di coscienza e volontari dell'équipe di Franco Basaglia escono dalle mura manicomiali per seguire direttamente sul Carso le prime 11 persone (uomini e donne) provenienti dall'area e dimesse dal «San Giovanni». Nel luglio 1975 segue l'apertura del secondo centro territoriale a Barcola.",
+      "legal_gap_note": "In assenza di una riforma statale della Legge 36/1904 e mentre la Regione FVG rifinanzia l'assistenza psichiatrica con L.R. 38/1975, Trieste costruisce servizi territoriali sostitutivi del manicomio dovendo però reggere contemporaneamente ospedale aperto e presidi esterni.",
+      "outcome": "Consolidamento della rete dei Centri di Salute Mentale territoriali fino allo svuotamento completo del San Giovanni (1980).",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/San_giovanni_0374-1024x683.jpg",
+          "credit": "Comprensorio dell'ex Ospedale Psichiatrico «San Giovanni» di Trieste (Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/MarcoCavallo_mod-1024x683.jpg/960px-MarcoCavallo_mod-1024x683.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Marco Cavallo, simbolo dell'uscita dal San Giovanni verso la città (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Franco_Basaglia_1968.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "credit": "Franco Basaglia fotografato da Carla Cerati (Wikimedia Commons, pubblico dominio)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/San_giovanni_0374-1024x683.jpg",
+      "photo_credit": "Comprensorio dell'ex Ospedale Psichiatrico «San Giovanni» di Trieste (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "180Gradi / Trieste Salute Mentale · La comunità terapeutica allargata (inizio 1975)",
+          "url": "https://180gradi.org/salute-mentale/180gradi/la-comunita-terapeutica-allargata-storia-di-una-rivoluzione"
+        },
+        {
+          "label": "Conferenza Basaglia · Pensare al presente, apertura dei centri territoriali 1975 (PDF)",
+          "url": "https://www.confbasaglia.org/wp-content/uploads/2025/12/pensare-al-presente-3.pdf"
+        },
+        {
+          "label": "Consiglio Regionale FVG · L.R. 19 giugno 1975, n. 38",
+          "url": "https://lexview-int.regione.fvg.it/fontinormative/DettLegge.aspx?ID=3332"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-giovanni-taras-aversa",
+      "name": "Giovanni Taras e gli ottocento reclusi del Manicomio Giudiziario «Filippo Saporito»",
+      "author": "Report 07:00",
+      "age": "22 anni",
+      "year": 1975,
+      "date": "1975-05-30",
+      "structure_type": "Manicomio Giudiziario",
+      "structure_name": "Manicomio Giudiziario «Filippo Saporito» (dal luglio 1975 OPG)",
+      "city": "Aversa (Caserta)",
+      "legal_milestone_id": "law-1975-354",
+      "summary": "Giovanni Taras (detto Gianpiero), operaio ventiduenne nato a Torino e residente a Milano, militante dei Nuclei Armati Proletari (NAP, nucleo «Sergio Romeo»), intorno alle 2:30 del 30 maggio 1975 sale sul tetto del Manicomio Giudiziario «Filippo Saporito» di Aversa per collocare altoparlanti, un registratore e un ordigno volti a diffondere messaggi di denuncia e solidarietà verso i circa ottocento internati. Come documentato nelle cronache coeve («Il Mattino», «Lotta Continua»), dentro Aversa erano ammassati insieme pazienti psichiatrici prosciolti, imputati in attesa di giudizio e detenuti puniti trasferiti dal carcere comune, esposti a contenzione e terapie d'urto. L'ordigno deflagra prematuramente uccidendo il giovane sul colpo; il corpo viene rinvenuto la mattina dal personale di custodia.",
+      "legal_gap_note": "Due mesi prima che la Legge 354/1975 ribattezzasse i manicomi giudiziari in OPG promettendo finalità terapeutiche, Aversa restava un reclusorio promiscuo segnato da violenza disciplinare e isolamento.",
+      "outcome": "Morte di Giovanni Taras il 30 maggio 1975 sul tetto dell'istituto; la struttura di Aversa rimarrà aperta fino alla chiusura degli OPG nel 2015.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg/960px-Aversa_-_Gianfranco_Vitolo_258.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Ex Manicomio Giudiziario «Filippo Saporito» di Aversa (Gianfranco Vitolo, Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Aversa_-_Gianfranco_Vitolo_259.jpg/960px-Aversa_-_Gianfranco_Vitolo_259.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Cortili e mura perimetrali dell'ex OPG di Aversa (Gianfranco Vitolo, Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Chiesa_di_San_Francesco_d%27Assisi._Aversa_%28CE%29.jpg/960px-Chiesa_di_San_Francesco_d%27Assisi._Aversa_%28CE%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Complesso storico di San Francesco ad Aversa, storico nucleo dell'istituto giudiziario (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg/960px-Aversa_-_Gianfranco_Vitolo_258.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "photo_credit": "Ex Manicomio Giudiziario «Filippo Saporito» di Aversa (Gianfranco Vitolo, Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Senti le rane che cantano · Cronologia 1975 (30 maggio 1975, Giovanni Taras ad Aversa)",
+          "url": "https://sentileranechecantano.net/1975-2/"
+        },
+        {
+          "label": "Infoaut · Storia di classe: 30 maggio 1975 Giovanni Taras e gli ottocento di Aversa",
+          "url": "https://www.infoaut.org/storiadiclasse/30-maggio-1975-giovanni-taras-militante-dei-nap"
+        },
+        {
+          "label": "Il Fatto Quotidiano · Viaggio nell'OPG di Aversa (29 gennaio 2012)",
+          "url": "https://www.ilfattoquotidiano.it/2012/01/29/daversa-viaggio-manicomi-criminali-antichi-deuropa/187252/"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-antonio-negozio-firenze",
+      "name": "Antonio Negozio (detenuto a Firenze contro la sospensione della pena in manicomio giudiziario)",
+      "author": "Report 07:00",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1975,
+      "date": "1975-06-19",
+      "structure_type": "Manicomio Giudiziario / Giudizio costituzionale",
+      "structure_name": "Giudice di sorveglianza presso il Tribunale di Firenze · Corte Costituzionale",
+      "city": "Firenze / Roma",
+      "legal_milestone_id": "law-1975-corte-cost-146",
+      "summary": "Condannato a una pena della reclusione superiore a tre anni e colpito da infermità psichica sopravvenuta durante l'esecuzione della pena, Antonio Negozio (Negozio Antonio negli atti ufficiali) vede la propria vicenda portata il 3 maggio 1973 dal Giudice di sorveglianza di Firenze davanti alla Corte Costituzionale (Reg. ord. n. 235/1973, G.U. n. 205 dell'8 agosto 1973). Per effetto automatico dell'articolo 148 del codice penale, il giudice che disponeva il ricovero del condannato in manicomio giudiziario doveva ordinare la sospensione della pena detentiva: il tempo trascorso rinchiuso in manicomio non valeva come espiazione, creando il rischio di una detenzione psichiatrica sine die. Con la Sentenza n. 146 del 6/19 giugno 1975 (relatore Nicola Reale), la Consulta accoglie la censura ex art. 3 della Costituzione.",
+      "legal_gap_note": "Per quarantacinque anni il combinato dell'art. 148 c.p. aveva annullato il conteggio della pena durante l'internamento; anche con la sentenza 146/1975 la Corte rigetta tuttavia l'eccezione sull'assenza di difesa dell'interessato prima del ricovero coattivo (art. 24 Cost.).",
+      "outcome": "Illegittimità costituzionale dell'art. 148 c.p. nella parte in cui sospendeva la pena durante il ricovero in manicomio giudiziario o civile.",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Palazzo_della_Consulta_%28Rome%29.jpg/960px-Palazzo_della_Consulta_%28Rome%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Palazzo della Consulta a Roma, sede della Corte Costituzionale (Sentenza n. 146/1975, Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Constitutional.court.of.italy.in.rome.arp.jpg/960px-Constitutional.court.of.italy.in.rome.arp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Facciata di Palazzo della Consulta, Corte Costituzionale, Roma (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Palazzo_della_Consulta_%28Rome%29.jpg/960px-Palazzo_della_Consulta_%28Rome%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "photo_credit": "Palazzo della Consulta a Roma, sede della Corte Costituzionale (Sentenza n. 146/1975, Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "GiurCost / Consulta OnLine · Sentenza Corte Cost. n. 146/1975 (caso Antonio Negozio)",
+          "url": "https://giurcost.org/decisioni/1975/0146s-75.html"
+        },
+        {
+          "label": "Corte Costituzionale · Scheda ufficiale ECLI:IT:COST:1975:146",
+          "url": "https://www.cortecostituzionale.it/actionSchedaPronuncia.do?param_ecli=ECLI:IT:COST:1975:146"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-via-giulio-collegno-donne",
+      "name": "Le ex internate di via Carlo Ignazio Giulio 22 tra il trasferimento a Collegno e la caduta dei muri di cinta",
+      "author": "Report 07:00",
+      "age": "Centinaia di donne internate per povertà o emarginazione",
+      "year": 1975,
+      "date": "1975-07",
+      "structure_type": "Manicomio civile femminile",
+      "structure_name": "Ex Manicomio femminile di via Carlo Ignazio Giulio 22 / Certosa di Collegno",
+      "city": "Torino / Collegno",
+      "legal_milestone_id": "law-1975-camera-pdl-3501",
+      "summary": "Svuotato nel 1973 con l'uscita e il trasferimento verso Collegno delle circa 800 donne rimaste nell'antico manicomio femminile torinese di via Giulio 22 (spesso internate semplicemente perché povere, sole o considerate «fuori dalle norme»), il complesso passa formalmente di proprietà al Comune di Torino nel 1975. Nel luglio 1975 inizia l'abbattimento materiale dei muri di cinta dell'edificio, documentato dalle fotografie storiche di Michele Nazzaro conservate all'Archivio PCI / Fondo Giuseppe Garelli (Polo del '900) con la nota d'epoca: «Si è abbattuto il muro del vecchio manicomio di via Giulio, Torino luglio 1975».",
+      "legal_gap_note": "Mentre a Torino cade simbolicamente il muro dell'ex asilo femminile urbano e in Parlamento ristagna la PDL 3501/1975, la grande popolazione internata continua a gravitare sugli stabilimenti provinciali di Collegno e Grugliasco sotto la Legge 36/1904.",
+      "outcome": "Demolizione dei muri di via Giulio nel luglio 1975 (poi occupazione femminista del marzo 1979 e attuale Anagrafe Centrale); Collegno chiuderà soltanto nel 1998-1999.",
+      "photos": [
+        {
+          "url": "https://archivi.polodel900.it/backend/media/polodel900/images/1/7/3/40977_ca_object_representations_media_17328_large.jpg",
+          "credit": "Si è abbattuto il muro del vecchio manicomio di via Giulio, Torino luglio 1975 (foto Michele Nazzaro, Archivio PCI / Polo del '900)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Certosa_Collegno.JPG/960px-Certosa_Collegno.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Certosa Reale di Collegno, ex Ospedale Psichiatrico dove confluirono le degenti torinesi (Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Collegno_Ex_Manicomio.jpg/960px-Collegno_Ex_Manicomio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Viali e padiglioni dell'ex Manicomio di Collegno (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://archivi.polodel900.it/backend/media/polodel900/images/1/7/3/40977_ca_object_representations_media_17328_large.jpg",
+      "photo_credit": "Si è abbattuto il muro del vecchio manicomio di via Giulio, Torino luglio 1975 (foto Michele Nazzaro, Archivio PCI / Polo del '900)",
+      "sources": [
+        {
+          "label": "Polo del '900 · Scheda fotografica via Giulio luglio 1975 (Fondo Garelli)",
+          "url": "https://archivi.polodel900.it/scheda/oai:polo900.it:133557_si-e-abbattuto-il-muro-del-vecchio-manicomio-di-via-giulio-torino-luglio-1975"
+        },
+        {
+          "label": "CittAgorà Torino · Oltre il manicomio: via Carlo Ignazio Giulio 22",
+          "url": "https://www.cittagora.it/altre-notizie/oltre-il-manicomio-per-contrastare-stigma-e-marginalita.html/"
+        },
+        {
+          "label": "TorinoClick · Sigillo civico ad Annibale Crosignani per la chiusura di via Giulio",
+          "url": "https://www.torinoclick.it/incomune/sigillo-civico-allo-psichiatra-annibale-crosignani-protagonista-della-chiusura-del-manicomio-di-via-giulio/"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-padiglione-25-roma",
+      "name": "I degenti «difficili» del Padiglione XXII autogestiti dagli infermieri al Padiglione XXV al «Santa Maria della Pietà»",
+      "author": "Report 07:00",
+      "age": "Non indicata nelle fonti verificate (circa 20-40 ospiti adulti ritenuti gravi e lungodegenti)",
+      "year": 1975,
+      "date": "1975-08-01",
+      "structure_type": "Manicomio civile",
+      "structure_name": "Ospedale Psichiatrico Provinciale «Santa Maria della Pietà» (Padiglioni XXII e XXV)",
+      "city": "Roma",
+      "legal_milestone_id": "law-1975-405",
+      "summary": "Il 1° agosto 1975 otto infermieri provenienti dal Padiglione XXII (poi diventati quattordici, tra cui Vincenzo Boatta, Pino Antonucci e Stefano Zugaro, insieme a Tommaso Losavio e Maria Grazia Giannichedda) occupano e avviano l'autogestione del Padiglione XXV al «Santa Maria della Pietà» di Roma. Come racconta Vincenzo Boatta nell'archivio orale del Museo Laboratorio della Mente, la direzione divisionale di Antonino Iaria assegna al reparto circa 20-40 pazienti scelti fra i casi considerati più gravi e oligofrenici per ostacolare la riuscita. Gli infermieri tolgono le sbarre dalle finestre, allontanano la suora che chiudeva a chiave la dispensa dei viveri extra, aboliscono contenzione meccanica e farmacologica, reintroducono posate, sapone e vestiti civili, aprono le cartelle cliniche per rintracciare famiglie e pensioni, sostituiscono il registro disciplinare con un diario di bordo di 12 mesi e avviano corsi di licenza media a Torrevecchia e lavori retribuiti nelle trattorie. Nello stesso comprensorio vivono intanto storie di reclusione infantile permanente come quella di Gianfranco Baieri (entrato a 7 anni nel 1946 e mai più uscito fino al 1999).",
+      "legal_gap_note": "Mentre i regolamenti asilari vietavano perfino carta, penna o rapporti diretti fra personale e ricoverati, il Padiglione XXV sperimenta la libertà dal basso urtando però contro l'ostilità delle famiglie che rifiutano di riprendere i congiunti a casa.",
+      "outcome": "Esperienza proseguita per un anno (agosto 1975 - agosto 1976) e documentata nel volume-diario e docu-film «Padiglione 25».",
+      "photos": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Entrata_principale_del_Santa_Maria_della_Piet%C3%A0.jpg/960px-Entrata_principale_del_Santa_Maria_della_Piet%C3%A0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Ingresso principale dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma (Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Manicomio_Santa_Maria_della_piet%C3%A0.jpg/960px-Manicomio_Santa_Maria_della_piet%C3%A0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Padiglioni dell'ex Santa Maria della Pietà a Monte Mario, Roma (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Veduta_aerea_dell%27area_ospitante_l%27ospedale_psichiatrico_di_Santa_Maria_della_Piet%C3%A0_%28Roma%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "credit": "Veduta storica dell'area dell'Ospedale Psichiatrico Santa Maria della Pietà (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Entrata_principale_del_Santa_Maria_della_Piet%C3%A0.jpg/960px-Entrata_principale_del_Santa_Maria_della_Piet%C3%A0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "photo_credit": "Ingresso principale dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Ti racconto la storia MiC · Intervista integrale a Vincenzo Boatta sul Padiglione XXV",
+          "url": "https://tiraccontolastoria.cultura.gov.it/index.php?page=View.ObjectContent&id=mdm%3Aboatta"
+        },
+        {
+          "label": "Conferenza Basaglia · Padiglione 25, il manicomio occupato dagli infermieri nel 1975",
+          "url": "https://www.confbasaglia.org/padiglione-25-la-storia-del-manicomio-occupato-dagli-infermieri-nel-1975/"
+        },
+        {
+          "label": "Galleria Nel Bosco di Bistorco · Scheda biografica di Gianfranco Baieri (1938-1999)",
+          "url": "http://galleria.nelboscodibistorco.it/gianfranco-baieri/index.html"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-giordano-savarin-trieste",
+      "name": "Giordano Savarin e il processo di Trieste del 24 novembre 1975 contro l'apertura manicomiale",
+      "author": "Report 07:00",
+      "age": "43 anni alla dimissione sperimentale descritta nelle fonti",
+      "year": 1975,
+      "date": "1975-11-24",
+      "structure_type": "Manicomio civile / OPG",
+      "structure_name": "OPP «San Giovanni» (Trieste) · CIM di Muggia · OPG di Reggio Emilia",
+      "city": "Trieste / Muggia / Reggio Emilia",
+      "legal_milestone_id": "law-1975-lr-fvg-38",
+      "summary": "Internato dal 1970 nell'Ospedale Psichiatrico Provinciale «San Giovanni» di Trieste, Giordano Savarin viene dimesso in via sperimentale nel 1972 a 43 anni presso l'abitazione della madre analfabeta e del compagno di lei ad Aquilinia (Muggia) con continuità terapeutica domiciliare. Alcuni mesi dopo, in una crisi acuta, uccide entrambi con un coltello; riconsegnato all'ospedale e processato, Savarin viene recluso con lunga condanna nell'Ospedale Psichiatrico Giudiziario di Reggio Emilia. Il 24 novembre 1975 si chiude in primo grado a Trieste il processo intentato contro Franco Basaglia (difeso da Nereo Battello) ed Edoardo De Michelini, responsabile del CIM di Muggia: la stampa conservatrice usa la tragedia per mettere sotto accusa l'intero metodo basagliano. Basaglia è assolto perché il fatto non sussiste, mentre De Michelini viene condannato a 1 anno e 4 mesi con sospensione condizionale.",
+      "legal_gap_note": "In vigenza della Legge 36/1904 che addossa al medico la responsabilità custodiale sulla presunta «pericolosità», ogni uscita dal manicomio espone gli operatori al rischio penale invece di costruire reti sociali e sanitarie adeguate.",
+      "outcome": "Basaglia assolto il 24 novembre 1975; condanna di De Michelini poi riformata in appello nel 1977; Savarin internato all'OPG di Reggio Emilia.",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Franco_Basaglia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "credit": "Franco Basaglia, processato e assolto a Trieste il 24 novembre 1975 sul caso Savarin (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/San_giovanni_0374-1024x683.jpg",
+          "credit": "Ex Ospedale Psichiatrico «San Giovanni» di Trieste (Wikimedia Commons)"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/1979_-_BasagliaFoto800.jpg/960px-1979_-_BasagliaFoto800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "credit": "Franco Basaglia durante un incontro pubblico sulla riforma psichiatrica (Harald Bischoff, Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Franco_Basaglia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "photo_credit": "Franco Basaglia, processato e assolto a Trieste il 24 novembre 1975 sul caso Savarin (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Senti le rane che cantano · Cronologia 1975 (sentenza 24 novembre 1975 a Trieste)",
+          "url": "https://sentileranechecantano.net/1975-2/"
+        },
+        {
+          "label": "Oltreilgiardino · Scheda documentaria Caso Savarin",
+          "url": "https://www.oltreilgiardino.info/index.php?title=%22Caso%22_Savarin"
+        },
+        {
+          "label": "Radio Fragola · Ritratto dell'avvocato difensore Nereo Battello",
+          "url": "https://www.radiofragola.com/ritratti-nereo-battello/"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
+      "id": "case-1975-frullone-bianchi-napoli",
+      "name": "I ricoverati degli Ospedali Psichiatrici «Leonardo Bianchi» e «Frullone» nel passaggio di Sergio Piro a Napoli",
+      "author": "Report 07:00",
+      "age": "Non indicata nelle fonti verificate (degenti ordinari napoletani e campani)",
+      "year": 1975,
+      "date": "1975-12",
+      "structure_type": "Manicomio civile",
+      "structure_name": "Ospedali Psichiatrici Provinciali «Leonardo Bianchi» (Capodichino) e «Frullone»",
+      "city": "Napoli",
+      "legal_milestone_id": "law-1975-685",
+      "summary": "Dopo essere stato licenziato dal «Materdomini» di Nocera Superiore nel 1969, lo psichiatra Sergio Piro dirige tra il 1974 e il 1975 l'Ospedale Psichiatrico Provinciale «Leonardo Bianchi» di Napoli (Capodichino) e nel dicembre 1975 assume la direzione dell'Ospedale Psichiatrico «Frullone». Nei grandi padiglioni napoletani centinaia di ricoverati comuni provenienti dalle periferie urbane e dalle province interne scontano ancora lungodegenza e isolamento sociale sotto l'impianto della Legge 36/1904, mentre le inchieste giornalistiche di Ciro Paglia su «Il Mattino» portano alla luce il contrasto tra custodialismo e tentativi di deistituzionalizzazione.",
+      "legal_gap_note": "Mentre a fine dicembre 1975 la Legge 685/1975 esclude formalmente gli ospedali psichiatrici dal circuito delle tossicodipendenze, nei manicomi civili napoletani l'apertura dei reparti resta affidata alle iniziative delle équipe riformatrici.",
+      "outcome": "Prosieguo della battaglia antimanicomiale di Piro e degli operatori napoletani al «Frullone» fino alla Legge 180/1978.",
+      "photos": [],
+      "photo_url": "",
+      "photo_credit": "",
+      "sources": [
+        {
+          "label": "Ministero della Cultura · Oltre il manicomio: la ricerca di Sergio Piro e le lotte in Campania",
+          "url": "https://cultura.gov.it/comunicato/oltre-il-manicomio-la-ricerca-di-sergio-piro-e-le-lotte-in-campania-mostra-fotografica-e-documentaria"
+        },
+        {
+          "label": "Normattiva · Legge 22 dicembre 1975, n. 685 (esclusione ospedali psichiatrici)",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-12-22;685!vig=1976-01-15"
+        }
+      ],
+      "report_file": "report-giornalieri/2026-12-17-dimenticati-1975.md"
     }
   ],
   "backlog_cases": [
@@ -2880,6 +3582,10 @@
   ],
   "reports": [
     {
+      "name": "2026-12-17-dimenticati-1975.md",
+      "path": "report-giornalieri/2026-12-17-dimenticati-1975.md"
+    },
+    {
       "name": "2026-12-16-dimenticati-1974.md",
       "path": "report-giornalieri/2026-12-16-dimenticati-1974.md"
     },
@@ -2903,6 +3609,10 @@
     }
   ],
   "reports_map": {
+    "report-giornalieri/2026-12-17-dimenticati-1975.md": {
+      "title": "2026-12-17-dimenticati-1975",
+      "content": "# Report I Dimenticati · 17 dicembre 2026 · Scavo storico-giuridico sull'anno 1975 (Parte 1)\n\n**Anno di studio:** 1975 (Parte 1 · scavo multi-archivio su norme statali, atti parlamentari, sentenze costituzionali, leggi regionali e casi reali dal Nord al Mezzogiorno; il cursore `current_year_cursor` resta su **`1975`** per completare l'anno nella sessione successiva).\n**Metodo:** Doppio binario *La Legge sulla carta vs La Realtà dei corpi* · Collegamento ai 6 assi del Project Work:\n1. Condizioni materiali nei reparti (sovraffollamento, abbandono, carcerizzazione interna ai manicomi criminali e civili)\n2. Consapevolezza e consenso terapeutico (assenza di difesa effettiva nell'internamento coattivo e sospensione indefinita della pena)\n3. Contrasto a contenzione e costrizione (abolizione di fasce, sbarre, camicie di forza, elettroshock e sezioni punitive)\n4. Funzionamento reale dei servizi territoriali (decentramento sanitario regionale, primi Centri di Salute Mentale, consultori familiari)\n5. Riabilitazione sociale e lavorativa (passaggio dall'ergoterapia al lavoro retribuito, istruzione e gruppi appartamento)\n6. Cambio culturale e rottura dello stigma (diari autogestiti dagli infermieri, processi pubblici ai metodi antirepressivi, caduta dei muri di cinta)\n\n---\n\n## A) Quadro completo di leggi, emendamenti, circolari, delibere, proposte e sentenze dell'anno 1975\n\nOltre alla già censita **Legge 26 luglio 1975, n. 354** (`law-1975-354`, Ordinamento penitenziario e ridenominazione formale dei manicomi giudiziari in OPG), lo scavo odierno aggiunge **9 atti ufficiali e snodi normativi verificati** lungo tutto l'arco del 1975, ricostruendo lo scontro tra riforme sulla carta e tenuta del dispositivo custodialistico.\n\n### 1. Legge Regionale Lombardia 15 gennaio 1975, n. 5 (`law-1975-lr-lombardia-5`)\n* **Titolo ufficiale:** *Disciplina dell'assistenza ospedaliera* (B.U.R. Lombardia n. 3 del 17 gennaio 1975, suppl.).\n* **Sulla carta:** In attuazione del D.L. 264/1974 convertito nella Legge 386/1974, la Regione Lombardia assume direttamente le funzioni in materia di assistenza ospedaliera (Art. 1), eroga prestazioni senza limiti di durata e in forma uniforme tramite gli enti ospedalieri e le strutture convenzionate (Artt. 3-5) e istituisce il ruolo regionale per l'assistenza diretta anche ai non abbienti iscritti d'ufficio gratuitamente dai comuni (Artt. 18 e 24).\n* **Sul piano reale:** La riforma riguarda gli ospedali generali classificati ai sensi della Legge 132/1968, mentre i grandi manicomi provinciali lombardi (Mombello a Limbiate e «Paolo Pini» a Milano Affori, oltre all'istituto giudiziario di Castiglione delle Stiviere) restano separati sotto la Legge 36/1904 e la gestione provinciale.\n* **Assi di riferimento:** Assi 1, 4.\n* **Fonte ufficiale:** [Edizioni Europee · Testo completo L.R. Lombardia 15 gennaio 1975, n. 5](https://www.edizionieuropee.it/law/html/121/lo2_01_009.html).\n\n### 2. Senato della Repubblica · Seduta pubblica del 14 febbraio 1975 su Pozzuoli e i manicomi giudiziari (`law-1975-senato-pozzuoli-1402`)\n* **Estremi ufficiali:** VI Legislatura, Assemblea del Senato della Repubblica, seduta pubblica del 14 febbraio 1975, pp. 18852-18853 (Interrogazione dei senatori Papa, Petrella, Lugnano, Giglia Tedesco, Sabadini, Petrone, Fermariello al Ministro di grazia e giustizia; risposta del Sottosegretario Renato Dell'Andro).\n* **Sulla carta:** Dopo lo scandalo seguito al rogo mortale di Antonia Bernardini e agli altri decessi nel Manicomio Giudiziario femminile di Pozzuoli (tra cui Liliana Godini e Carol Lobravico), i senatori comunisti chiedono «dettagliate informazioni sulle condizioni in cui versano i reclusi nei manicomi giudiziari, in relazione alle allarmanti notizie su metodi e necessità». Nella risposta ufficiale (p. 18853), il Sottosegretario Dell'Andro dichiara che la direttiva governativa tende all'abolizione («o si è normali e si è internati negli istituti penitenziari o si è incapaci di intendere e di volere e allora si deve essere internati negli ospedali psichiatrici civili»), ma ammette apertamente: «Devo però onestamente aggiungere che anche la riforma penitenziaria non ha per il momento del tutto eliminati i manicomi giudiziari. Li ha chiamati diversamente ma non li ha eliminati».\n* **Sul piano reale:** Poche settimane dopo (marzo 1975) un comunicato ministeriale dispone la chiusura del Manicomio Giudiziario di Pozzuoli e la sua riconversione in carcere comune femminile; tuttavia, invece di superare l'internamento giudiziario, le donne vengono trasferite al manicomio giudiziario di Castiglione delle Stiviere, mentre la Legge 354/1975 si limita a cambiare la sigla in OPG.\n* **Assi di riferimento:** Assi 1, 2, 3, 6.\n* **Fonti ufficiali:** [Senato della Repubblica · Resoconto stenografico 14 febbraio 1975 (PDF)](https://www.senato.it/service/PDF/PDFServer/BGT/331354.pdf) · [Senato della Repubblica · Atti parlamentari VI Legislatura (PDF)](https://www.senato.it/service/PDF/PDFServer/BGT/331679.pdf) · [Università di Padova · Ricerca sui manicomi giudiziari (PDF)](https://thesis.unipd.it/retrieve/b583560c-e7a0-4429-b1f4-58da04df6d88/Barbarisi_Teresa.pdf).\n\n### 3. Camera dei Deputati · Proposta di legge n. 3501 del 21 febbraio 1975 (`law-1975-camera-pdl-3501`)\n* **Estremi ufficiali:** VI Legislatura, Camera dei Deputati, Proposta di legge n. 3501 presentata il 21 febbraio 1975, d'iniziativa degli onorevoli Mariotti ed altri (*Riforma dei servizi per la sanità mentale*).\n* **Sulla carta:** La proposta disegna il trasferimento alle Regioni delle competenze in materia psichiatrica e la sostituzione graduale dell'asse ospedaliero con servizi territoriali (dispensari, ambulatori e laboratori di igiene mentale), tentando di raccordare l'assistenza psichiatrica alla riforma sanitaria decentrata.\n* **Sul piano reale:** Come accade a tutte le iniziative di riforma psichiatrica presentate nella VI Legislatura prima dello scioglimento anticipato delle Camere nel 1976, la PDL 3501 resta arenata in Parlamento mentre nei manicomi civili vige ancora integralmente la Legge 14 febbraio 1904, n. 36.\n* **Assi di riferimento:** Assi 4, 6.\n* **Fonte ufficiale:** [Ministero della Giustizia · Rassegna penitenziaria, iter parlamentare salute mentale (PDF)](https://rassegnapenitenziaria.giustizia.it/raspenitenziaria/cmsresources/cms/documents/30350.pdf).\n\n### 4. Legge Regionale Umbria 21 marzo 1975, n. 15 (`law-1975-lr-umbria-15`)\n* **Titolo ufficiale:** *Definizione dell'assistenza ospedaliera* (Regione Umbria, pubblicata nel B.U.R. Umbria nel marzo 1975).\n* **Sulla carta:** Definisce l'assistenza ospedaliera regionale come erogazione di cure «da attuarsi in ambienti di ricovero nei quali siano assicurate decorose condizioni di vita» (Art. 1), sancisce l'accesso universale dei cittadini e stranieri alle prestazioni gratuite (Artt. 2 e 4), abolisce la classificazione delle camere di degenza imponendo «l'uniformità del trattamento sanitario nonchè delle altre condizioni» di idoneità ambientale e conforto (Art. 7).\n* **Sul piano reale:** Pur mentre a Perugia l'esperienza territoriale dei CIM avviata dalla Provincia e dal «Santa Margherita» prova a svuotare il manicomio dal basso, la disciplina ospedaliera ordinaria regionale non può abrogare la Legge statale 36/1904 né chiudere formalmente gli ospedali psichiatrici provinciali.\n* **Assi di riferimento:** Assi 1, 4.\n* **Fonte ufficiale:** [Consiglio Regionale dell'Umbria · Testo L.R. 21 marzo 1975, n. 15](https://leggi.alumbria.it/mostra_atto_stampabile.php?&file=lr1975-15.xml&datafine=19750327).\n\n### 5. Legge Regionale Emilia-Romagna 28 maggio 1975, n. 35 (`law-1975-lr-er-35`)\n* **Titolo ufficiale:** *Interventi per il finanziamento di opere di edilizia ospedaliera e psichiatrica sul territorio dell'Emilia-Romagna* (B.U.R. Emilia-Romagna n. 85 del 30 maggio 1975).\n* **Sulla carta:** Autorizza gli enti ospedalieri, i comuni e le amministrazioni provinciali indicate in allegato a contrarre mutui trentacinquennali con contributo regionale annuo costante fino al 100% della rata di ammortamento per opere ospedaliere e di «edilizia psichiatrica» (Artt. 1 e 3), istituendo per l'esercizio 1975 un limite d'impegno pari a 2 miliardi e 723 milioni di lire sul cap. 65120 (Artt. 7 e 9).\n* **Sul piano reale:** In una regione in cui Colorno, Imola, Reggio Emilia e Bologna stavano spingendo verso il superamento dell'ospedale chiuso, il legislatore regionale continua ancora nel 1975 a finanziare interventi edilizi e mutui sulle strutture psichiatriche provinciali.\n* **Assi di riferimento:** Assi 1, 4.\n* **Fonte ufficiale:** [Assemblea Legislativa Emilia-Romagna Demetra · Testo integrale L.R. 28 maggio 1975, n. 35](https://demetra.regione.emilia-romagna.it/al/articolo?urn=urn:nir:regione.emilia.romagna:legge:1975-05-28;35&dl=LR/1/1975/LR_1975_35_s1/LR_1975_35_s1_v1.xml&dl_db=y&dl_t=text/xml&dl_a=y&dl_id=10&pr=idx,0;artic,1;articparziale,0).\n\n### 6. Corte Costituzionale · Sentenza n. 146 del 6/19 giugno 1975 (`law-1975-corte-cost-146`)\n* **Estremi ufficiali:** Sentenza n. 146 del 1975 (decisa il 6 giugno 1975, depositata il 19 giugno 1975; Presidente Francesco Paolo Bonifacio, giudice relatore Nicola Reale), su ordinanza del 3 maggio 1973 del Giudice di sorveglianza di Firenze nel procedimento per la sospensione della pena inflitta ad Antonio Negozio (Reg. ord. n. 235/1973, G.U. n. 205 dell'8 agosto 1973).\n* **Sulla carta:** Dichiara l'illegittimità costituzionale dell'articolo 148 del codice penale per violazione dell'art. 3 della Costituzione (principio di uguaglianza) nella parte in cui imponeva al giudice, disponendo il ricovero in manicomio giudiziario (e, in via consequenziale ex art. 27 L. 87/1953, in casa di cura e custodia o manicomio comune) del condannato colpito da infermità psichica sopravvenuta, di ordinare la sospensione della pena detentiva. Da questo momento i giorni trascorsi in manicomio giudiziario devono valere come espiazione di pena.\n* **Sul piano reale:** Pur eliminando il meccanismo che trasformava la malattia psichica sopravvenuta in prigionia potenzialmente perpetua, la Consulta respinge come «non fondata» la censura sulla violazione del diritto di difesa (art. 24, comma 2, Cost.) prima del provvedimento di ricovero coattivo e non scalfisce l'esistenza materiale dei manicomi giudiziari né il doppio binario delle misure di sicurezza prorogabili per presunta pericolosità sociale.\n* **Assi di riferimento:** Assi 1, 2, 3.\n* **Fonti ufficiali:** [GiurCost / Consulta OnLine · Testo integrale Sentenza Corte Cost. n. 146/1975](https://giurcost.org/decisioni/1975/0146s-75.html) · [Corte Costituzionale · Scheda ECLI:IT:COST:1975:146](https://www.cortecostituzionale.it/actionSchedaPronuncia.do?param_ecli=ECLI:IT:COST:1975:146).\n\n### 7. Legge Regionale Friuli-Venezia Giulia 19 giugno 1975, n. 38 (`law-1975-lr-fvg-38`)\n* **Titolo ufficiale:** *Rifinanziamento, con modifiche, della L.R. 7 marzo 1968, n. 11 (...) e modifica del Capo VII della L.R. 24 dicembre 1969, n. 44* (B.U.R. Friuli-Venezia Giulia n. 42 del 23 giugno 1975, in vigore dall'8 luglio 1975).\n* **Sulla carta:** Rifinanzia e aggiorna al Capo I gli stanziamenti regionali per lo sviluppo dei servizi sanitari e delle istituzioni per l'assistenza psichiatrica e di igiene mentale (già avviati con L.R. 11/1968, L.R. 32/1971 e L.R. 9/1973) e interviene al Capo VII sulle norme a favore dei minorati fisici e psichici.\n* **Sul piano reale:** A Trieste tali risorse affiancano l'apertura dei primi Centri di Salute Mentale territoriali ad Aurisina (1 maggio 1975) e Barcola (luglio 1975), mentre nella stessa regione il grande manicomio provinciale «Sant'Osvaldo» di Udine continua a trattenere centinaia di pazienti in regime manicomiale tradizionale.\n* **Assi di riferimento:** Assi 4, 5.\n* **Fonte ufficiale:** [Consiglio Regionale Friuli-Venezia Giulia Lexview · L.R. 19 giugno 1975, n. 38](https://lexview-int.regione.fvg.it/fontinormative/DettLegge.aspx?ID=3332).\n\n### 8. Legge 26 luglio 1975, n. 354 (`law-1975-354`, già censita in archivio)\n* Già presente in `legal_milestones` con il testo sugli artt. 1, 11, 20, 41, 61 e 62 (G.U. n. 212 del 9 agosto 1975), che ridenomina i manicomi giudiziari in Ospedali Psichiatrici Giudiziari (OPG) senza abolire celle di isolamento e letti di contenzione.\n\n### 9. Legge 29 luglio 1975, n. 405 (`law-1975-405`)\n* **Titolo ufficiale:** *Istituzione dei consultori familiari* (G.U. n. 227 del 27 agosto 1975, in vigore dall'11 settembre 1975).\n* **Sulla carta:** Istituisce il servizio di assistenza alla famiglia e alla maternità affidato ai comuni e loro consorzi come organismi operativi territoriali, con compiti di assistenza psicologica e sociale anche per la problematica minorile e di tutela della salute della donna (Art. 1), servito da medici, psicologi, pedagogisti e assistenti sociali (Art. 3) con finanziamento statale di 5 miliardi di lire per il 1975 e 10 miliardi annui successivi (Art. 5).\n* **Sul piano reale:** Crea il primo presidio pubblico territoriale di ascolto psicologico e sociale per donne e famiglie fuori dal circuito asilare, ma la copertura reale resta lenta e disomogenea nelle regioni prive di rete ambulatoriale, dove povertà, conflitti coniugali e depressione post-partum avevano storicamente alimentato gli internamenti femminili.\n* **Assi di riferimento:** Assi 4, 5, 6.\n* **Fonti ufficiali:** [Normattiva · Legge 29 luglio 1975, n. 405 (testo vigente al 1975)](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-07-29;405!vig=1975-09-11) · [ASFO Sanità FVG · Scheda L. 405/1975 (PDF)](https://asfo.sanita.fvg.it/export/sites/aas5/it/amministrazione_trasparente/allegati/L-29-luglio-1974-n-405.pdf).\n\n### 10. Legge 22 dicembre 1975, n. 685 (`law-1975-685`)\n* **Titolo ufficiale:** *Disciplina degli stupefacenti e sostanze psicotrope. Prevenzione, cura e riabilitazione dei relativi stati di tossicodipendenza* (G.U. n. 342 del 30 dicembre 1975).\n* **Sulla carta:** Abroga integralmente la Legge 22 ottobre 1954, n. 1041 (e gli artt. 446, 447 e 729 c.p., Art. 108) che consentiva al pretore di ordinare il ricovero coatto nei manicomi. Stabilisce esplicitamente all'articolo 90 che «la cura e la riabilitazione dei soggetti che fanno uso non terapeutico di sostanze stupefacenti o psicotrope sono affidate ai normali presidii ospedalieri, ambulatoriali, medici e sociali localizzati nella regione, **con esclusione degli ospedali psichiatrici**», ribadendo all'articolo 100 il divieto di disporre il ricovero forzato in ospedale psichiatrico.\n* **Sul piano reale:** Pur segnando la prima esclusione legislativa esplicita degli ospedali psichiatrici nella storia repubblicana (tre anni prima della Legge 180/1978), nei manicomi civili e giudiziari restano attivi interi reparti misti destinati a tossicodipendenti e alcolisti (come il Padiglione XVIII del Santa Maria della Pietà a Roma), e l'assenza di immediati presidi territoriali espone i consumatori al circuito carcerario e psichiatrico.\n* **Assi di riferimento:** Assi 2, 3, 4.\n* **Fonte ufficiale:** [Normattiva · Legge 22 dicembre 1975, n. 685 (testo originario Titoli X-XII)](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1975-12-22;685!vig=1976-01-15).\n\n---\n\n## B) Schede estese di tutti i casi reali scavati oggi (in rigoroso ordine cronologico, 1975)\n\n### 1. 1975-03 · Le internate della sezione «agitate e coercite» di Pozzuoli trasferite a Castiglione delle Stiviere (Pozzuoli / Castiglione delle Stiviere)\n* **Struttura:** Ex Manicomio Giudiziario femminile di Pozzuoli e Manicomio Giudiziario (poi OPG) di Castiglione delle Stiviere.\n* **Storia documentata:** Sulla scia dello scandalo nazionale scatenato dalle denunce su *il manifesto* (Luigi Pintor, 7 gennaio 1975), *l'Unità* e *Corriere della Sera* e culminato nella seduta pubblica del Senato del 14 febbraio 1975 (pp. 18852-18853), in cui i senatori Papa, Giglia Tedesco e colleghi richiamano i metodi di contenzione e i precedenti decessi avvenuti dentro Pozzuoli (tra cui Carol Lobravico e Liliana Godini, oltre ad Antonia Bernardini), nel marzo 1975 un comunicato ministeriale dispone la chiusura del manicomio giudiziario femminile di Pozzuoli e la conversione dell'edificio in carcere comune femminile. Le donne internate e ancora sottoposte a misure di sicurezza o contenzione non vengono però avviate a percorsi territoriali né a ospedali civili, bensì trasferite al Manicomio Giudiziario di Castiglione delle Stiviere (Mantova), che diviene così l'unica struttura giudiziaria psichiatrica femminile rimasta attiva sull'intero territorio nazionale.\n* **Scarto Legge vs Realtà (`law-1975-senato-pozzuoli-1402`):** Lo stesso Sottosegretario Dell'Andro ammette al Senato il 14 febbraio 1975 che la riforma penitenziaria cambia denominazione alle strutture ma non elimina i manicomi giudiziari; la chiusura di Pozzuoli nel marzo 1975 sposta geograficamente le internate senza spezzare la logica della segregazione giudiziaria (Assi 1, 2, 3).\n* **Esito:** Chiusura formale del manicomio giudiziario di Pozzuoli nel marzo 1975 e concentrazione delle internate giudiziarie italiane a Castiglione delle Stiviere fino al definitivo superamento degli OPG.\n\n### 2. 1975-05-01 · Gli undici cittadini dimessi dall'OPP «San Giovanni» accolti ad Aurisina e Barcola (Duino-Aurisina / Trieste)\n* **Struttura:** Ospedale Psichiatrico Provinciale «San Giovanni» e Centri di Salute Mentale territoriali di Aurisina e Barcola.\n* **Storia documentata:** All'inizio del 1975 l'Ospedale Psichiatrico Provinciale «San Giovanni» di Trieste conta ancora circa 800 ricoverati, mentre circa un terzo dei degenti ha trovato collocazione esterna tra famiglie, gruppi appartamento e case popolari senza alcun trasferimento verso altri istituti. Il 1 maggio 1975 viene aperto ad Aurisina (Duino-Aurisina, sul Carso triestino) il primo Centro di Salute Mentale territoriale in Italia: operatori, infermieri, medici dell'équipe di Franco Basaglia, obiettori di coscienza e volontari escono dal manicomio per accogliere sul territorio le prime 11 persone (uomini e donne) provenienti dall'area carsica e dimesse dal «San Giovanni», accompagnandone il reinserimento nella comunità di origine. Nel luglio 1975 l'esperienza si consolida con l'apertura del secondo presidio territoriale a Barcola.\n* **Scarto Legge vs Realtà (`law-1975-lr-fvg-38`):** Mentre la Legge 36/1904 resta pienamente vigente in Italia e la Regione Friuli-Venezia Giulia interviene sul piano finanziario con la L.R. 38/1975, Trieste costruisce dal basso una rete di centri territoriali sostitutivi del manicomio, pur vivendo la tensione di dover tenere attivi contemporaneamente i nuovi servizi esterni e l'organizzazione manicomiale interna per gli oltre settecento ancora presenti (Assi 3, 4, 5).\n* **Esito:** Aurisina e Barcola inaugurano la rete dei Centri di Salute Mentale territoriali che renderà possibile lo svuotamento completo del San Giovanni e la delibera di chiusura del 21 aprile 1980.\n\n### 3. 1975-05-30 · Giovanni Taras e gli ottocento reclusi del Manicomio Giudiziario «Filippo Saporito» (Aversa)\n* **Struttura:** Manicomio Giudiziario «Filippo Saporito» (dal luglio 1975 OPG), Manicomio Giudiziario.\n* **Età:** 22 anni.\n* **Storia documentata:** Giovanni Taras (detto Gianpiero), giovane operaio ventiduenne nato a Torino e residente a Milano, militante dei Nuclei Armati Proletari (NAP, nucleo «Sergio Romeo»), nella notte del 30 maggio 1975 intorno alle ore 2:30 sale sulla copertura del Manicomio Giudiziario «Filippo Saporito» di Aversa insieme ad altri compagni (che riescono ad allontanarsi). L'azione mira a installare un registratore con altoparlanti e un ordigno per diffondere all'interno dei cortili messaggi di solidarietà agli internati e denunciare pubblicamente le condizioni di vita nel «lager sanitario» campano, dove sono recluse circa 800 persone tra infermi di mente, imputati in attesa di giudizio e detenuti puniti trasferiti dalle carceri ordinarie. La carica esplosiva deflagra prematuramente tra le mani di Taras, dilaniandolo; il corpo viene scoperto la mattina seguente dal personale di custodia accanto a una bandiera rossa con la scritta «NAP Sergio Romeo».\n* **Scarto Legge vs Realtà (`law-1975-354`):** A due mesi dall'approvazione della Legge 354/1975 che ribattezza gli istituti in OPG promettendo finalità terapeutiche, le cronache e inchieste coeve (*Il Mattino*, *Lotta Continua*) documentano ad Aversa ottocento uomini sottoposti a promiscuità carceraria, elettroshock e contenzione meccanica (Assi 1, 3, 6).\n* **Esito:** Decesso immediato di Giovanni Taras il 30 maggio 1975 sul tetto dell'istituto; la struttura di Aversa rimarrà operativa come OPG per altri quarant'anni fino al 2015.\n\n### 4. 1975-06-19 · Antonio Negozio (detenuto a Firenze contro la sospensione a tempo indeterminato della pena in manicomio giudiziario)\n* **Struttura:** Manicomio giudiziario / Giudice di sorveglianza presso il Tribunale di Firenze (giudizio dinanzi alla Corte Costituzionale).\n* **Età:** Non indicata nelle fonti verificate.\n* **Storia documentata:** Antonio Negozio, detenuto condannato a una pena della reclusione superiore a tre anni e colpito da infermità psichica sopravvenuta durante l'espiazione della pena, è il cittadino comune al centro dell'ordinanza emessa il 3 maggio 1973 dal Giudice di sorveglianza presso il Tribunale di Firenze (iscritta al n. 235 del Reg. Ord. 1973, G.U. n. 205 dell'8 agosto 1973). Per effetto automatico dell'articolo 148 del codice penale, il giudice chiamato a disporre il ricovero in manicomio giudiziario doveva ordinare anche la sospensione della pena detentiva: di conseguenza gli anni trascorsi in internamento psichiatrico non venivano scomputati dalla condanna residua, trasformando di fatto una pena a termine in privazione della libertà potenzialmente perpetua, diversamente da quanto già garantito agli imputati in custodia preventiva. Con la Sentenza n. 146 decisa il 6 giugno e depositata il 19 giugno 1975 (relatore Nicola Reale), la Corte Costituzionale riconosce la palese violazione dell'articolo 3 della Costituzione ed elimina la sospensione automatica della pena sia per i ricoveri in manicomio giudiziario sia, in via consequenziale, in casa di cura e custodia o manicomio comune.\n* **Scarto Legge vs Realtà (`law-1975-corte-cost-146`):** Per quarantacinque anni sotto il Codice Rocco (art. 148 c.p.) i detenuti colpiti da sofferenza psichica durante la pena hanno subito l'azzeramento del conteggio detentivo durante la reclusione in manicomio; anche con la Sentenza 146/1975 la Corte tuttavia non riconosce la violazione del diritto di difesa prima del provvedimento di trasferimento (art. 24 Cost.) (Assi 1, 2).\n* **Esito:** Dichiarazione di illegittimità costituzionale parziale dell'art. 148 c.p. il 19 giugno 1975, con decorrenza effettiva della pena durante il periodo di ricovero psichiatrico giudiziario.\n\n### 5. 1975-07 · Le ex internate di via Carlo Ignazio Giulio 22 tra il trasferimento a Collegno e l'abbattimento dei muri di cinta (Torino / Collegno)\n* **Struttura:** Ex Manicomio femminile di via Carlo Ignazio Giulio 22 («Albergo dei due pini») e Ospedale Psichiatrico di Collegno.\n* **Storia documentata:** L'antico ospedale psichiatrico di via Carlo Ignazio Giulio 22 nel cuore di Torino, destinato sin dall'Ottocento esclusivamente all'internamento femminile dove finivano recluse centinaia di donne povere, sole o giudicate «fuori dalle norme», era stato svuotato nel 1973 grazie all'azione riformatrice guidata dallo psichiatra Annibale Crosignani, con il trasferimento delle circa 800 donne allora ricoverate verso Collegno e altri padiglioni provinciali. Nel luglio 1975 l'immobile passa formalmente di proprietà al Comune di Torino e viene avviato l'abbattimento materiale dei muri di cinta, immortalato nel luglio 1975 dalle fotografie di Michele Nazzaro per l'Archivio del Partito Comunista Italiano (Fondo Giuseppe Garelli, Polo del '900) con la scritta d'epoca: *«Si è abbattuto il muro del vecchio manicomio di via Giulio»*.\n* **Scarto Legge vs Realtà (`law-1975-camera-pdl-3501`):** Se il muro urbano di via Giulio cade fisicamente nel luglio 1975 preludendo poi al riuso civile (e all'occupazione femminista del marzo 1979), le centinaia di donne ex internate restano in larga parte assorbite nei grandi complessi provinciali come Collegno in attesa di una legge nazionale (Assi 1, 3, 6).\n* **Esito:** Passaggio al Comune e demolizione dei muri di cinta nel luglio 1975; progressivo smantellamento di Collegno completato soltanto nel 1998-1999.\n\n### 6. 1975-08-01 · I degenti «difficili» del Padiglione XXII autogestiti al Padiglione XXV al «Santa Maria della Pietà» (Roma)\n* **Struttura:** Ospedale Psichiatrico Provinciale «Santa Maria della Pietà» (Padiglioni XXII e XXV).\n* **Storia documentata:** Il 1 agosto 1975 otto infermieri del Padiglione XXII del «Santa Maria della Pietà» (poi cresciuti fino a quattordici, tra cui Vincenzo Boatta, Giuseppe «Pino» Antonucci e Stefano Zugaro, insieme a medici come Tommaso Losavio e ricercatrici come Maria Grazia Giannichedda) occupano e avviano l'autogestione del Padiglione XXV. Come ricostruito parola per parola nella testimonianza orale di Vincenzo Boatta presso il Museo Laboratorio della Mente, la direzione divisionale (prof. Antonino Iaria) assegna deliberatamente al reparto circa 20 fino a 40 pazienti tra i più gravi, oligofrenici e «difficili da reintegrare». Gli infermieri sopprimono le sbarre alle finestre, allontanano la suora custode che teneva chiusa a chiave la dispensa dei viveri extra, aboliscono contenzioni fisiche e farmacologiche, introducono la consegna collettiva e un «diario giornaliero» in sostituzione della vecchia *vacchetta*, restituiscono abiti civili, sapone e posate, ottengono l'accesso alle cartelle cliniche per ricostruire storie di vita ed eventuali pensioni, accompagnano alcuni degenti a lavorare come lavapiatti nelle trattorie o a seguire corsi di licenza media a Torrevecchia. Al fianco delle storie collettive del Padiglione XXV, nello stesso comprensorio romano sopravvivono esistenze segnate dall'internamento infantile pluridecennale, come quella di Gianfranco Baieri (entrato a sette anni nel gennaio 1946 nel reparto bambini e mai più uscito fino alla morte nel 1999).\n* **Scarto Legge vs Realtà (`law-1975-405`):** A fronte di un regolamento interno che fino ad allora vietava persino carta, penna o rapporti umani tra infermiere e ricoverato, l'occupazione di agosto 1975 dimostra nella pratica la possibilità di smontare la custodia dall'interno, scontrandosi però con il muro delle famiglie che rifiutano il rientro a casa dei congiunti (Assi 2, 3, 5, 6).\n* **Esito:** Autogestione proseguita fino all'agosto 1976 e raccontata nel volume-diario *Padiglione 25. Autogestione in manicomio (1975-1976)* e nell'omonimo film documentario.\n\n### 7. 1975-11-24 · Giordano Savarin e il processo di Trieste sull'uscita dal manicomio (Trieste / Muggia / OPG Reggio Emilia)\n* **Struttura:** Ospedale Psichiatrico Provinciale «San Giovanni» (Trieste), Centro di Igiene Mentale di Muggia e OPG di Reggio Emilia.\n* **Età:** 43 anni (alla dimissione sperimentale descritta dalle fonti).\n* **Storia documentata:** Giordano Savarin, cittadino triestino internato dal 1970 nell'OPP «San Giovanni» di Trieste, viene inserito nel febbraio 1972 in un percorso sperimentale di dimissione con continuità terapeutica domiciliare presso l'abitazione della madre e del compagno di lei nel rione di Aquilinia a Muggia. Alcuni mesi dopo, nel giugno 1972, durante un grave scompenso, Savarin uccide entrambi con un coltello. Ricoverato nuovamente e poi condannato a lunga detenzione presso l'Ospedale Psichiatrico Giudiziario di Reggio Emilia, Savarin diviene suo malgrado il centro dello scontro giudiziario e mediatico contro la psichiatria triestina: la Procura incrimina sia Franco Basaglia, direttore dell'OPP (difeso dall'avvocato Nereo Battello), sia Edoardo De Michelini, medico psichiatra del Centro di Igiene Mentale di Muggia, imputati per le scelte di dimissione e controllo domiciliare affidato a familiari giudicati incapaci di gestire la terapia. Il 24 novembre 1975 il Tribunale di Trieste assolve Franco Basaglia in primo grado (perché il fatto non sussiste) e condanna Edoardo De Michelini a 1 anno e 4 mesi con sospensione condizionale della pena.\n* **Scarto Legge vs Realtà (`law-1975-lr-fvg-38`):** Sotto il peso della Legge 36/1904 che scarica sul direttore e sugli psichiatri la responsabilità penale della «pericolosità sociale», il processo del 24 novembre 1975 viene trasformato dalla stampa conservatrice locale in un processo politico contro i metodi antirepressivi e l'apertura dei reparti (Assi 2, 4, 6).\n* **Esito:** Basaglia assolto il 24 novembre 1975 e condanna di De Michelini poi riformata nei successivi gradi di appello del 1977; Savarin recluso all'OPG di Reggio Emilia.\n\n### 8. 1975-12 · I degenti degli Ospedali Psichiatrici «Leonardo Bianchi» e «Frullone» nel passaggio di Sergio Piro a Napoli (Napoli)\n* **Struttura:** Ospedali Psichiatrici Provinciali «Leonardo Bianchi» (Capodichino) e «Frullone», Manicomi civili.\n* **Storia documentata:** Dopo il licenziamento subito nel 1969 al «Materdomini» di Nocera Superiore dove aveva creato la seconda comunità terapeutica italiana dopo Gorizia, lo psichiatra Sergio Piro assume tra il 1974 e il 1975 la direzione dell'Ospedale Psichiatrico Provinciale «Leonardo Bianchi» di Napoli (Capodichino) e nel dicembre 1975 passa alla direzione dell'Ospedale Psichiatrico «Frullone». In entrambi gli istituti napoletani centinaia di ricoverati comuni provenienti dalle fasce più povere del Mezzogiorno si trovano ancora esposti a sovraffollamento, isolamento asilare e resistenze istituzionali, mentre Piro e la sua équipe riprendono dall'interno la campagna di denuncia e smantellamento sostenuta sulle colonne de *Il Mattino* dalle inchieste del giornalista Ciro Paglia.\n* **Scarto Legge vs Realtà (`law-1975-685`):** Mentre nel Mezzogiorno campano si consumano nello stesso 1975 gli strascichi giudiziari sugli istituti di Sant'Eframo, Pozzuoli e Aversa e la legge statale mantiene in piedi la custodia ex L. 36/1904, l'azione riformatrice nei manicomi civili napoletani resta affidata alla tenuta individuale di équipes e mobilitazioni locali (Assi 1, 3, 6).\n* **Esito:** Avvio del percorso antimanicomiale al «Frullone» dal dicembre 1975 fino all'approvazione della Legge 180/1978.\n\n### 9. 1975 · I ricoverati dell'Ospedale Psichiatrico «Paolo Pini» tra fine formale dell'elettroshock e apertura scolastica dei padiglioni (Milano / Affori)\n* **Struttura:** Ospedale Psichiatrico Provinciale «Paolo Pini» (Affori, via Ippocrate), Manicomio civile.\n* **Storia documentata:** Come ricostruito negli studi storico-architettonici sul comprensorio di Affori (Politecnico di Milano / Lombardia Beni Culturali), nel 1975 l'Ospedale Psichiatrico «Paolo Pini» di Milano sancisce formalmente la dismissione ufficiale dell'elettroshock (già progressivamente accantonato nella pratica interna rispetto alle stagioni passate di shock insulinico e interventi neurochirurgici che avevano contato 150 tra leucotomie e lobotomie). Nello stesso 1975, di fronte alla grave carenza di edifici scolastici nell'area metropolitana, la Provincia di Milano destina alcuni padiglioni manicomiali dell'istituto «Paolo Pini» e di Garbagnate a complessi scolastici, introducendo una convivenza inedita tra studenti cittadini e pazienti ricoverati dentro il recinto dell'ospedale.\n* **Scarto Legge vs Realtà (`law-1975-lr-lombardia-5`):** Nello stesso anno in cui la L.R. Lombardia 5/1975 riordina la sanità ospedaliera ordinaria garantendo prestazioni uniformi senza limiti di durata, dentro i manicomi provinciali milanesi il superamento della segregazione procede in modo parziale attraverso l'ibridazione degli spazi edilizi anziché tramite la chiusura dei reparti (Assi 1, 3, 5, 6).\n* **Esito:** Apertura graduale del comprensorio di Affori al quartiere e alle scuole fino alla riconversione post-180 (oggi sede anche dell'impresa sociale Olinda).\n\n### 10. 1975 · I lungodegenti dell'Ospedale Psichiatrico di Volterra nella direzione di Carmelo Pellicanò (Volterra)\n* **Struttura:** Ospedale Psichiatrico di Volterra (padiglioni civili e sezioni storiche quali Biffi e Ferri), Manicomio civile.\n* **Storia documentata:** Nel 1975 la direzione sanitaria dell'Ospedale Psichiatrico di Volterra, uno dei più vasti manicomi italiani ancora abitato a metà degli anni Settanta da poco meno di mille ricoverati effettivi, passa allo psichiatra Carmelo Pellicanò (esponente di *Psichiatria Democratica*, in carica dal 1975 al 1980). Sotto la sua guida vengono abbattute cancellate e muri divisori interni che separavano i padiglioni, accelerate le dimissioni assistite in raccordo con comuni e servizi sociali locali e consolidati nei reparti (a partire dal padiglione femminile «Biffi») i laboratori espressivi e di musica elettronica già avviati a fine 1974 come rottura della routine asilare.\n* **Scarto Legge vs Realtà (`law-1975-camera-pdl-3501`):** Pur mentre in Parlamento le proposte di riforma psichiatrica restano bloccate e permane la separazione tra strutture civili e sezione giudiziaria «Ferri», la direzione riformatrice toscana avvia la trasformazione del frenocomio in comunità aperta e prepara lo svuotamento (Assi 1, 3, 4, 6).\n* **Esito:** Riduzione costante della popolazione degente dal 1975 fino all'attuazione della Legge 180/1978 e alla progressiva dismissione dell'ospedale.\n\n---\n\n*Nota di avanzamento: L'anno 1975 resta aperto (`current_year_cursor: 1975`) per la Parte 2 nella prossima sessione mattutina, dedicata al completamento dello scavo sugli archivi del Mezzogiorno e delle Isole (Palermo, Nocera Inferiore, Bisceglie, Teramo, Cagliari), sulle delibere provinciali (Arezzo, Parma, Reggio Emilia, Perugia) e su ulteriori storie individuali di cittadini dimenticati del 1975.*\n"
+    },
     "report-giornalieri/2026-12-16-dimenticati-1974.md": {
       "title": "2026-12-16-dimenticati-1974",
       "content": "# Report I Dimenticati · 16 dicembre 2026 · Scavo storico-giuridico sull'anno 1974 (Parte 2 e chiusura)\n\n**Anno di studio:** 1974 (Parte 2 di completamento da Nord a Sud e Isole; avanzamento di `current_year_cursor` a **`1975`**, verificato che `backlog_cases` contiene solo casi 1977-1994 e nessuno del 1975).\n**Metodo:** Doppio binario *La Legge sulla carta vs La Realtà dei corpi* · Collegamento ai 6 assi del Project Work:\n1. Condizioni materiali nei reparti (sovraffollamento, abbandono strutturale, cronicizzazione, opere pie non amministrate)\n2. Consapevolezza e consenso terapeutico (assenza di difesa e delega custodialistica ex L. 36/1904)\n3. Contrasto a contenzione e costrizione (smantellamento delle recinzioni, reparti aperti, uscita dei minori dalle cittadelle manicomiali)\n4. Funzionamento reale dei servizi territoriali (Centri di Igiene Mentale, Comitati regionali di programmazione e controllo, consorzi socio-sanitari)\n5. Riabilitazione sociale e lavorativa (case famiglia, gruppi appartamento, lavoro salariato in cooperativa CLU al posto dell'ergoterapia)\n6. Cambio culturale e rottura dello stigma (convegno nazionale di Psichiatria Democratica, dossier sindacali di base, obiettori di coscienza e mobilitazioni cittadine)\n\n---\n\n## A) Quadro completo di leggi, emendamenti, circolari, delibere, proposte e sentenze dell'anno 1974 (Parte 2 integrativa)\n\nQuesta seconda sessione integra i 6 snodi normativi del 1974 già censiti il 15 dicembre 2026 (`law-1974-110`, `law-1974-lr-er-12`, `law-1974-dl-264-l-386`, `law-1974-ord-livorno-roma`, `law-1974-lr-toscana-50-er-51`, `law-1974-711`), portando il quadro giuridico e istituzionale del **1974** a **10 atti complessivi** dal Nord al Mezzogiorno e alle Isole.\n\n### 1. I Convegno Nazionale di Psichiatria Democratica a Gorizia (22-23 giugno 1974 · «La pratica della follia») e documento programmatico del CIM Perugia-San Sisto (`law-1974-gorizia-convegno-pd`)\n* **Estremi ufficiali:**\n  * *I Convegno Nazionale di Psichiatria Democratica* («La pratica della follia»), Gorizia, 22-23 giugno 1974 (atti raccolti poi nel 1975; materiali preparatori e verbali conservati nell'Archivio Agostino Pirella, Serie XIII, Busta 1).\n  * *Centro di Igiene Mentale di Perugia-San Sisto*, documento programmatico *«Per la costruzione di un servizio psichiatrico alternativo»* (redatto nel 1974, pubblicato su *Animazione Sociale* n. 14, aprile-giugno 1975).\n* **Sulla carta:** A Gorizia migliaia di operatori sanitari, infermieri, amministratori, sindacalisti e magistrati aderenti a Magistratura Democratica definiscono la piattaforma nazionale per il superamento politico e clinico dell'istituzione manicomiale. Nello stesso anno il CIM di Perugia-San Sisto formalizza il modello operativo di un servizio territoriale pubblico capace di «rispondere ai bisogni, manifesti e nascosti, e non semplicemente alle richieste» nei luoghi di vita dei cittadini, evitando l'internamento al «Santa Margherita».\n* **Sul piano reale:** Mentre il movimento e i primi CIM territoriali dimostrano sul campo la fattibilità della cura fuori dalle mura, la legislazione statale mantiene integralmente la Legge 36/1904 e con la Legge 711/1974 continua a finanziare i posti letto convenzionati nei manicomi sovraffollati.\n* **Assi di riferimento:** Assi 4, 5, 6.\n* **Fonti ufficiali:** [Psichiatria Democratica · Storia e I Convegno di Gorizia](https://www.psichiatriademocratica.org/about-us/) · [Gruppo Solidarietà / Animazione Sociale · Documento CIM Perugia-San Sisto 1974 (PDF)](https://www.grusol.it/informazioni/29-07-09bis.PDF) · [Soprintendenza Archivistica Toscana · Inventario Archivio Pirella (PDF)](https://sab-toscana.cultura.gov.it/fileadmin/risorse/inventari/INVENTARIO-PIRELLA-no-pazienti_conAGGIUNTE_.pdf).\n\n### 2. Legge Regionale Veneto 28 giugno 1974, n. 35 (`law-1974-lr-veneto-35`)\n* **Titolo ufficiale:** *Funzionamento degli Organi di controllo* (B.U.R. Veneto n. 28/1974, poi abrogata dall'art. 36 della L.R. 30 luglio 1991, n. 19).\n* **Sulla carta:** L'articolo 2 (*Competenze del Comitato e della Sezione di controllo*), in attuazione dell'art. 130 della Costituzione, stabilisce: «Il Comitato regionale di controllo esercita l'attività di controllo su tutti gli atti delle Province, compresi quelli relativi agli ospedali psichiatrici provinciali, e dei Consorzi a partecipazione provinciale».\n* **Sul piano reale:** La norma conferma la permanenza degli ospedali psichiatrici veneti (tra cui San Servolo e San Clemente a Venezia) sotto la gestione amministrativa provinciale anziché nel sistema ospedaliero ordinario, sottoponendoli a un controllo formale di legittimità e merito esterno che non intacca il regime custodialistico interno.\n* **Assi di riferimento:** Assi 1, 4.\n* **Fonte ufficiale:** [Consiglio Regionale del Veneto · L.R. 28 giugno 1974, n. 35](https://www.consiglioveneto.it/web/crv/dettaglio-legge?catStruttura=LR&anno=1974&numero=35&tab=vigente).\n\n### 3. Legge Regionale Campania 4 settembre 1974, n. 50 (`law-1974-lr-campania-50`)\n* **Titolo ufficiale:** *Misure di salvaguardia per il piano ospedaliero della Regione Campania per il quinquennio 1974-1978* (B.U.R. Campania n. 63 del 10 settembre 1974, integrata con L.R. 4 gennaio 1978, n. 3 e abrogata dall'art. 2 L.R. 9 ottobre 2012, n. 29).\n* **Sulla carta:** Dispone misure urgenti di blocco e salvaguardia edilizia e organizzativa per l'attuazione del piano ospedaliero regionale nel passaggio delle competenze sanitarie dallo Stato alle Regioni previsto dal D.L. 264/1974 conv. L. 386/1974.\n* **Sul piano reale:** Le misure di programmazione e salvaguardia riguardano gli enti ospedalieri ordinari disciplinati dalla Legge 132/1968, lasciando giuridicamente separati i grandi manicomi civili campani (Leonardo Bianchi a Napoli, Vittorio Emanuele II a Nocera Inferiore) e gli istituti giudiziari di Aversa e Pozzuoli, dove nel medesimo 1974 esplodono le denunce di Aldo Trivini e si consuma la morte di Antonia Bernardini.\n* **Assi di riferimento:** Assi 1, 4.\n* **Fonte ufficiale:** [Regione Campania · Normativa L.R. 4 settembre 1974, n. 50](https://www.regione.campania.it/normativa/item.php?b79f7d70f28fffc18af20b3afb0a87ac=aa1360bffab6e955f4d6a78793b1203e&pgCode=G19I231R1249&id_doc_type=1&id_tema=26&refresh=on).\n\n### 4. Assemblea Regionale Siciliana · Seduta n. 269 dell'8 ottobre 1974 (`law-1974-ars-sicilia-269`)\n* **Estremi ufficiali:** VII Legislatura, Resoconti parlamentari ARS, CCLXIX Seduta dell'8 ottobre 1974, pp. 1616-1618 e 1626 (Interrogazioni n. 819 Virga-Seminara-Tricoli, n. 837 Grillo, n. 838 Barcellona-Arnone-Cagnes-Ammavuta-Careri-Orlando sul Manicomio «Pietro Pisani» di Palermo; Interrogazione n. 827 sull'inattuazione della L.R. Sicilia 28 giugno 1973, n. 27).\n* **Sulla carta:** L'Assessore alla Sanità Gulotta riconosce in Aula che «volere continuare con la realtà manicomiale addirittura triste e misera come quella che ci è dato di vedere oggi nei manicomi, è un discorso che secondo il parere del Governo deve finire», promettendo lo «smantellamento completo» nell'ambito del piano ospedaliero regionale e del Comitato di programmazione sanitaria previsto dalla L.R. 27/1973.\n* **Sul piano reale:** Gli stessi atti parlamentari ufficiali svelano una doppia paralisi istituzionale: da un lato l'art. 1 della Legge 132/1968 ha escluso gli ospedali psichiatrici dagli enti ospedalieri, e il «Pietro Pisani» di Palermo (circa 2.500 ricoverati) non è nemmeno gestito dalla Provincia bensì come «opera pia autonoma» il cui Consiglio di amministrazione «non si è mai insediato»; dall'altro lato, a distanza di oltre un anno dalla L.R. 27/1973, il Comitato regionale di programmazione sanitaria non è stato ancora istituito. Nella replica (p. 1617), l'on. Barcellona respinge la risposta governativa («non possiamo dichiararci soddisfatti di aver appreso che il Governo pensa»).\n* **Assi di riferimento:** Assi 1, 4, 6.\n* **Fonti ufficiali:** [Assemblea Regionale Siciliana · Resoconto Stenografico Seduta n. 269 dell'8 ottobre 1974 (PDF)](https://dati.ars.sicilia.it/bd/resoconti/file/07_1974_10_08_269_D.pdf?id=e2a68827-b4ce-49aa-a923-3e02d054e22d) · [Rai Storia / Ufficio Stampa Rai · Fuori i matti! Il Mezzogiorno e il manicomio Pisani](https://www.rai.it/ufficiostampa/assets/template/us-articolo.html?ssiPath=/articoli/2023/04/Storie-Contemporanee-49f1fb83-689b-44cd-811b-b0b8ecbb02c9-ssi.html).\n\n---\n\n## B) Schede estese di tutti i casi reali scavati oggi (in rigoroso ordine cronologico, 1974)\n\n### 1. 1974-01-15 · I ricoverati di Quarto e Cogoleto nel «Dossier bianco sui manicomi genovesi» (Genova / Cogoleto)\n* **Struttura:** Ospedali Psichiatrici Provinciali di Quarto e Cogoleto, Manicomio civile.\n* **Storia documentata:** Nel gennaio 1974 le organizzazioni sindacali di base della federazione unitaria CGIL-CISL-UIL degli Ospedali Psichiatrici Provinciali di Quarto e Cogoleto pubblicano un rapporto-denuncia illustrato di 69 pagine (stampato dalla tipografia A.T.A. di Genova con fotografie di Giorgio Bergami, oggi integralmente digitalizzato nell'archivio IMFI). Frutto di assemblee di base di infermieri e operatori, il dossier si articola in tre sezioni: l'analisi delle radici sociali dell'emarginazione (immigrazione interna, sfruttamento operaio e povertà urbana a Genova), la denuncia delle condizioni materiali degradanti, della cronicità e della violenza custodialistica dentro i reparti di Quarto e Cogoleto, e un pacchetto di proposte operative a breve e lungo termine per scardinare il manicomio.\n* **Scarto Legge vs Realtà (`law-1974-gorizia-convegno-pd`):** Mentre la Legge 36/1904 e la Legge 431/1968 lasciano intatto il mandato di esclusione sociale degli istituti provinciali liguri, sono gli stessi lavoratori sanitari a rompere l'omertà dall'interno (Assi 1, 3, 6).\n* **Esito:** La mobilitazione innescata nel gennaio 1974 aprì il percorso sfociato nel 1978 nell'arrivo di Antonio Slavich a Genova e nella nascita del Museo Attivo delle Forme Inconsapevoli (MAdFI) a Quarto.\n\n### 2. 1974-03 · I minori della Colonia-Scuola «Antonio Marro» (Scuola-Convitto «Sante De Sanctis») al San Lazzaro (Reggio Emilia)\n* **Struttura:** Ospedale Psichiatrico «San Lazzaro» (Colonia-Scuola «Antonio Marro» / Scuola-Convitto «Sante De Sanctis»), Reparto minorile manicomiale.\n* **Storia documentata:** Istituita nel 1921 dal direttore Guicciardi per accogliere fanciulli considerati «deficienti e anormali» e affidata alla guida pedagogica di Maria Del Rio Bertolani (ideatrice del laboratorio di artigianato artistico «Ars Canusina», arrivato fino a circa cento bambini internati), la sezione minorile del San Lazzaro, trasformata poi in Scuola-Convitto «Sante De Sanctis», proseguì l'internamento dei minori fino ai primi anni Settanta. Intorno al 1974 la Provincia e gli enti locali emiliani completano la fase risolutiva di svuotamento della sezione trasferendo i bambini in strutture aperte e scuole esterne, mentre negli archivi storici censiti su *Carte da legare* il 1974 segna la chiusura di intere serie documentarie di reparto.\n* **Scarto Legge vs Realtà (`law-1974-lr-er-12`):** Senza attendere una legge statale sui reparti infantili psichiatrici, l'Emilia-Romagna inquadra il collegamento tra ospedali per lungodegenti e servizi territoriali nella L.R. 6 marzo 1974, n. 12 (Assi 1, 4, 5).\n* **Esito:** Svuotamento progressivo della sezione minorile tra il 1974 e il 1975; documentazione esposta oggi al Museo di Storia della Psichiatria di Reggio Emilia.\n\n### 3. 1974-04-01 · I ricoverati censiti al «San Salvi» (1 aprile 1974) e i minori trasferiti a Diacceto (Firenze / Pelago)\n* **Struttura:** Ospedale Psichiatrico Provinciale di «San Salvi» e Centro per minori di Diacceto (Pelago), Manicomio civile e centro minorile esterno.\n* **Storia documentata:** Alla data del 1 aprile 1974 l'Ufficio studi e ricerche medico-sociali dell'Amministrazione Provinciale di Firenze realizza il *«Censimento dei ricoverati presenti nell'Ospedale psichiatrico di San Salvi alla data 1-4-1974»* (pubblicato dalla Provincia di Firenze nel 1975 e schedato nel Portale culturale della Regione Toscana), rilevazione statistica che documenta il peso della lungodegenza interna. Parallelamente, fino al 1974 resta attivo il centro per minori di Diacceto nel comune di Pelago (Val di Sieve), dove medici, infermieri e assistenti sociali seguono i ragazzi trasferiti fuori dal perimetro manicomiale dopo la chiusura della sezione minorile di San Salvi.\n* **Scarto Legge vs Realtà (`law-1974-lr-toscana-50-er-51`):** Il censimento dell'aprile 1974 fotografa la persistenza di centinaia di vite istituzionalizzate sotto la Legge 36/1904 proprio mentre la Toscana vara la L.R. 50/1974 sui consorzi socio-sanitari territoriali (Assi 1, 4).\n* **Esito:** Il manicomio di San Salvi proseguirà un lungo e difficile percorso di chiusura terminato soltanto alla fine degli anni Novanta.\n\n### 4. 1974-05 · I bambini non autosufficienti del Reparto «Ferrus» al «San Niccolò» sotto la direzione di Lydia D'Argenio (Siena)\n* **Struttura:** Ospedale Psichiatrico «San Niccolò» (ex Reparto «Ferrus» / Istituto medico-psicopedagogico), Reparto minorile manicomiale.\n* **Storia documentata:** Nel 1974 assume la direzione del complesso senese del «San Niccolò» la psichiatra Lydia D'Argenio, prima e unica donna direttrice dell'istituto (in carica fino al 1992). Nell'anno del suo insediamento, dentro le mura di Porta Romana permane ancora la sezione erede del Reparto «Ferrus» (aperto nel 1879 per bambini etichettati come «idioti» e «imbecilli» o consegnati per miseria familiare, riorganizzato nel 1932 come Istituto medico-psicopedagogico): come ricostruito dal Sistema Museale Universitario Senese (SIMUS), nel 1974 i minori ancora presenti sono soprattutto bambini e ragazzi non autosufficienti con gravi disabilità psichiche o autismo, verso i quali si avvia il passaggio graduale a soluzioni socializzanti e case famiglia.\n* **Scarto Legge vs Realtà (`law-1974-lr-toscana-50-er-51`):** Anche in presenza delle riforme regionali toscane del 1974, i minori con disabilità gravi prive di sostegno familiare restano gli ultimi a potere uscire dalla cittadella manicomiale fino al trasferimento all'USL nel 1980 (Assi 1, 4, 5).\n* **Esito:** Progressiva dismissione della sezione minorile verso case famiglia e servizi territoriali sotto la direzione D'Argenio.\n\n### 5. 1974-06-22 · I degenti dei primi gruppi appartamento e i primi obiettori di coscienza al «San Giovanni» (Trieste)\n* **Struttura:** Ospedale Psichiatrico Provinciale «San Giovanni» e primi gruppi appartamento urbani, Manicomio civile e residenzialità territoriale.\n* **Storia documentata:** Nel 1974, mentre nella vicina Gorizia si svolge il I Convegno Nazionale di Psichiatria Democratica (22-23 giugno 1974), al manicomio San Giovanni di Trieste diretto da Franco Basaglia giungono i primi contingenti di giovani obiettori di coscienza in servizio civile (studenti, tecnici e volontari). Insieme ai pazienti soci della Cooperativa Lavoratori Uniti (CLU), nata per sostituire il lavoro manicomiale gratuito dell'ergoterapia con un salario vero, gli obiettori collaborano direttamente all'uscita materiale degli internati dai padiglioni e alla gestione dei primi gruppi appartamento e case famiglia nei quartieri della città.\n* **Scarto Legge vs Realtà (`law-1974-gorizia-convegno-pd`):** Mentre la Legge 711/1974 continua a finanziare le convenzioni sui posti letto per carenza di ricoveri, a Trieste l'alleanza tra ex internati salariati nella CLU e obiettori di coscienza realizza abitazioni libere nella città (Assi 4, 5, 6).\n* **Esito:** La rete esterna rese possibile la chiusura formale dell'Ospedale Psichiatrico San Giovanni deliberata dalla Provincia di Trieste il 21 aprile 1980.\n\n### 6. 1974-08 · I ricoverati del manicomio del Pionta («Tetti rossi») nel documento «L'uomo ritorna · Arezzo 1974» (Arezzo) · *[Scheda Matricola #EFFF00]*\n* **Struttura:** Ospedale Neuropsichiatrico Provinciale di Arezzo (Colle del Pionta), Manicomio civile.\n* **Storia documentata:** Nel 1974 dentro l'ospedale neuropsichiatrico aretino sul colle del Pionta (diretto dal 1971 da Agostino Pirella), si costituiscono formalmente il gruppo ospedaliero e i gruppi di salute mentale integrati nei consorzi socio-sanitari istituiti dalla Regione Toscana (L.R. 20 agosto 1974, n. 50). Il filmato d'archivio intitolato *«L'uomo ritorna · Arezzo 1974»* (inventariato dalla Soprintendenza Archivistica della Toscana nell'Archivio Agostino Pirella, Serie XIX, Busta 2, unità 7, presso l'Università di Siena) documenta le assemblee e l'uscita dei degenti aretini verso i comuni e le prime case famiglia del territorio.\n* **Scarto Legge vs Realtà (`law-1974-lr-toscana-50-er-51`):** Pur nella vigenza formale della Legge 36/1904, l'integrazione tra operatori ospedalieri e consorzi socio-sanitari smantella sul territorio i reparti chiusi (Assi 3, 4, 6).\n* **Esito:** Svuotamento progressivo dei padiglioni del Pionta e radicamento delle case famiglia aretine (come Cortona). Scheda Matricola gialla `#EFFF00` in assenza di immagini pubbliche verificate dell'istituto nel 1974.\n\n### 7. 1974-10 · I degenti del Manicomio «Francesco Roncati» e l'apertura del parco di Sant'Isaia 90 (Bologna)\n* **Struttura:** Ospedale Psichiatrico Provinciale «Francesco Roncati» (via Sant'Isaia 90), Manicomio civile.\n* **Storia documentata:** Nel 1974 l'Ospedale Psichiatrico Provinciale «Francesco Roncati» di via Sant'Isaia 90 apre il proprio parco interno alla cittadinanza bolognese, abbattendo la separazione fisica dal quartiere. Attraversato dal confronto con Psichiatria Democratica e con lo psicologo Gian Franco Minguzzi (docente universitario a Bologna e segretario nazionale del movimento), il Roncati sviluppa laboratori espressivi e forme di autogestione dei pazienti nel percorso verso i Centri di Igiene Mentale territoriali.\n* **Scarto Legge vs Realtà (`law-1974-lr-toscana-50-er-51`):** In contrasto con l'isolamento edilizio imposto dal regolamento manicomiale R.D. 615/1909, l'apertura del parco e la legislazione regionale emiliana del 1974 (L.R. 12/1974 e L.R. 51/1974) anticipano la restituzione urbana degli spazi e dei cittadini internati (Assi 3, 4, 6).\n* **Esito:** Chiusura definitiva dell'ospedale il 31 dicembre 1980 e nascita nella sede di via Sant'Isaia dei servizi territoriali e dell'Archivio e Centro di documentazione poi intitolato a Gian Franco Minguzzi.\n\n### 8. 1974-10-08 · I 2.500 ricoverati del Manicomio «Pietro Pisani» (Vignicella) nelle denunce all'Assemblea Regionale Siciliana (Palermo) · *[Scheda Matricola #EFFF00]*\n* **Struttura:** Ospedale Psichiatrico «Pietro Pisani» (Via Pindemonte / ex Vignicella), Opera pia autonoma (Manicomio civile).\n* **Storia documentata:** Nella seduta n. 269 dell'8 ottobre 1974 dell'Assemblea Regionale Siciliana (Resoconti parlamentari, pp. 1616-1618), tre interrogazioni parlamentari (n. 819 Virga-Seminara-Tricoli, n. 837 Grillo e n. 838 Barcellona-Arnone-Cagnes-Ammavuta-Careri-Orlando) denunciano in Aula «la situazione disastrosa nella quale versa il manicomio di Palermo», un complesso con circa 2.500 ricoverati contestato dal 1974 nelle piazze e nelle ricerche storiche di Manoela Patti come «struttura-lager» destinata agli strati poveri («il manicomio è solo per i più poveri»). L'Assessore alla Sanità Gulotta ammette ufficialmente che l'istituto è «opera pia autonoma» con un Consiglio di amministrazione che «non si è mai insediato», dove anziani e pazienti con disabilità convivono «abbandonati a se stessi» in una «realtà manicomiale addirittura triste e misera».\n* **Scarto Legge vs Realtà (`law-1974-ars-sicilia-269`):** L'art. 1 L. 132/1968 sottrae il manicomio alla riforma ospedaliera, l'opera pia non ha amministrazione insediata e la Regione non ha costituito il Comitato di programmazione previsto dalla L.R. 27/1973: l'abbandono dei 2.500 ricoverati è strutturale (Assi 1, 4, 6).\n* **Esito:** L'on. Barcellona respinge la risposta evasiva del governo regionale; la lotta per superare il «Pietro Pisani» proseguirà tra forti resistenze anche dopo la Legge 180. Scheda Matricola gialla `#EFFF00` in assenza di immagini pubbliche verificate del 1974.\n\n### 9. 1974-11-15 · Gli assistiti del CIM Perugia-San Sisto e le prime case famiglia alternative al «Santa Margherita» (Perugia) · *[Scheda Matricola #EFFF00]*\n* **Struttura:** Centro di Igiene Mentale Perugia-San Sisto / Ospedale Neuropsichiatrico «Santa Margherita», Servizio territoriale e case famiglia.\n* **Storia documentata:** Nel 1974 il gruppo di lavoro del Centro di Igiene Mentale di Perugia-San Sisto (istituito dall'Amministrazione provinciale di Perugia dentro la rete dei poli di Centro, San Sisto e Pontevalleceppi) elabora il documento *«Per la costruzione di un servizio psichiatrico alternativo»* (pubblicato su *Animazione Sociale* n. 14/1975). Nello stesso 1974 nascono sul territorio le prime case famiglia e gli appartamenti protetti per accogliere pazienti e lavoratori (inclusi casi di disagio sociale e alcolismo legati alle fabbriche locali) evitando il ricovero nel manicomio «Santa Margherita» di Monteluce, sul principio operativo che un servizio alternativo deve «rispondere ai bisogni, manifesti e nascosti, e non semplicemente alle richieste».\n* **Scarto Legge vs Realtà (`law-1974-gorizia-convegno-pd`):** Mentre in Parlamento il d.d.l. C. 3207 si arena in Commissione, il servizio provinciale umbro dimostra nel 1974 che la presa in carico territoriale abbatte drasticamente le degenze manicomiali (Assi 4, 5, 6).\n* **Esito:** Calo progressivo dei ricoveri al «Santa Margherita» fino alla chiusura definitiva nei primi anni Ottanta. Scheda Matricola gialla `#EFFF00` in assenza di immagini pubbliche verificate del CIM San Sisto nel 1974.\n"
