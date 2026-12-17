@@ -1,9 +1,9 @@
-const CACHE_NAME = "memoire-ied-v2.57";
+const CACHE_NAME = "memoire-ied-v2.58";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
-  "/styles.css?v=2.57",
-  "/app.js?v=2.57",
+  "/styles.css?v=2.58",
+  "/app.js?v=2.58",
   "/manifest.json",
   "/icon.svg",
   "/apple-touch-icon.png",

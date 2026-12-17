@@ -118,6 +118,7 @@ def build_demo() -> Path:
     # Ricostruisce /docs da zero in modo pulito
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    (DOCS_DIR / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
 
     for name in STATIC_FILES:
         src = WEB_DIR / name
@@ -137,6 +138,10 @@ def build_demo() -> Path:
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     for asset in ('manifest.json', 'icon.svg', 'apple-touch-icon.png', 'styles.css', 'app.js'):
         html = html.replace(f'/{asset}', f'./{asset}')
+    html = html.replace(
+        '<meta charset="utf-8" />',
+        '<meta charset="utf-8" />\n  <meta name="robots" content="noindex, nofollow, noarchive" />',
+    )
     html = html.replace('Pronta · 0 token', 'Accesso privato')
     html = re.sub(
         r'(<script\s+src="\./app\.js[^"]*"></script>)',
@@ -145,13 +150,18 @@ def build_demo() -> Path:
     )
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
+    m_ver = re.search(r"app\.js\?v=([0-9.]+)", html)
+    if not m_ver:
+        raise ValueError("Versione asset mancante in index.html")
+    asset_ver = m_ver.group(1)
+
     # Service worker relativo per uso offline 24/7 su iPhone anche senza segnale
-    sw_code = """const CACHE_NAME = "memoire-ied-pages-v2.43";
+    sw_code = """const CACHE_NAME = "memoire-ied-pages-v__VER__";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=2.43",
-  "./app.js?v=2.43",
+  "./styles.css?v=__VER__",
+  "./app.js?v=__VER__",
   "./manifest.json",
   "./vault.enc.json",
   "./icon.svg",
@@ -213,7 +223,7 @@ self.addEventListener("fetch", (event) => {
       })
   );
 });
-"""
+""".replace("__VER__", asset_ver)
     (DOCS_DIR / "sw.js").write_text(sw_code, encoding="utf-8")
 
     if not VAULT_PASS_PATH.is_file():
