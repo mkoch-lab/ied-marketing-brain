@@ -287,7 +287,7 @@ function mergeCloudState(remote, local) {
   const isManualPriority = (item) => /^pr-\d{10,}$/.test(String(item.id || ""));
   merged.priorities = mergeById(merged.priorities, local.priorities, ["done", "completed_at", "notes"], isManualPriority);
   merged.lessons = mergeById(merged.lessons, local.lessons, ["studied", "studied_at", "priority"]);
-  merged.books = mergeById(merged.books, local.books, ["comprato", "schematizzato", "schematizzato_at", "priority", "notes"]);
+  merged.books = mergeById(merged.books, local.books, ["comprato", "schematizzato", "schematizzato_at", "priority", "notes", "delivery"]);
   merged.notifications = mergeById(merged.notifications, local.notifications, ["seen"]);
 
   const localSylBySubj = Object.fromEntries((local.syllabus || []).map((s) => [s.subject, s]));
@@ -982,6 +982,7 @@ function renderLibri(main) {
               ${showSubjBadge ? `<span class="badge">${esc(s.label)}</span>` : ""}
               <span class="badge ${catClass}">${catLabel}</span>
               ${(b.format || "").toLowerCase() === "pdf" ? '<span class="badge pdf">PDF</span>' : ""}
+              ${b.delivery === "arrivato" ? `<span class="badge ok clickable" data-bdeliv="${esc(b.id)}">Arrivato ✓</span>` : b.delivery === "in_arrivo" ? `<span class="badge media clickable" data-bdeliv="${esc(b.id)}">In arrivo</span>` : ""}
               <span class="badge ${esc(prioKey)} clickable" data-bprio="${esc(b.id)}">${esc(PRIORITY_LABEL[prioKey])}</span>
             </div>
             <h3 class="card-title" style="margin-top:6px">${esc(b.title)}</h3>
@@ -1033,6 +1034,15 @@ function renderLibri(main) {
       const b = appState.books.find((x) => x.id === btn.dataset.bprio);
       if (b) {
         b.priority = PRIORITY_NEXT[b.priority || ""];
+        persistState();
+      }
+    };
+  });
+  main.querySelectorAll("[data-bdeliv]").forEach((btn) => {
+    btn.onclick = () => {
+      const b = appState.books.find((x) => x.id === btn.dataset.bdeliv);
+      if (b) {
+        b.delivery = b.delivery === "arrivato" ? "in_arrivo" : "arrivato";
         persistState();
       }
     };
