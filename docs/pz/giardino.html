@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#02040a" />
+  <title>pz · Giardino Botanico 3D</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
+  <link rel="stylesheet" href="./giardino.css?v=3" />
+</head>
+<body>
+  <div id="ambient-glow" aria-hidden="true"></div>
+  <canvas id="scene-canvas" aria-label="Osservatorio botanico 3D I Dimenticati"></canvas>
+  <div id="labels-layer" aria-hidden="true"></div>
+
+  <header class="hud-top">
+    <div class="hud-brand" id="hud-brand">
+      <button class="back-pill hidden" id="btn-back-themes" type="button" aria-label="Torna ai 12 fiori">
+        <span class="arrow">←</span>
+        <span>12 fiori</span>
+      </button>
+      <div class="brand-lockup" id="brand-lockup">
+        <span class="pz-dot" id="brand-dot" aria-hidden="true">pz</span>
+        <div class="brand-text">
+          <div class="brand-title" id="brand-title">I DIMENTICATI</div>
+          <div class="brand-sub" id="brand-sub">CARICAMENTO ARCHIVIO…</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mode-switch" id="mode-switch" aria-label="Modalità osservatorio">
+      <button class="mode-btn active" data-mode="themes" type="button">12 Temi</button>
+      <button class="mode-btn" data-mode="laws" type="button">Solo Leggi</button>
+      <button class="mode-btn" data-mode="network" type="button">Rete</button>
+    </nav>
+
+    <div class="hud-actions">
+      <button class="icon-pill" id="btn-search" type="button" title="Cerca (⌘K)" aria-label="Cerca">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="9" cy="9" r="5.8"></circle>
+          <path d="M13.5 13.5L17.2 17.2" stroke-linecap="round"></path>
+        </svg>
+        <span class="hide-sm">Cerca</span>
+      </button>
+      <button class="icon-pill" id="btn-spin" type="button" title="Pausa / riprendi rotazione" aria-label="Rotazione automatica">
+        <span id="spin-icon">❚❚</span>
+      </button>
+      <a class="icon-pill" href="./" title="Torna all'archivio pz">← pz</a>
+    </div>
+  </header>
+
+  <div class="hover-tooltip hidden" id="hover-tooltip" role="status" aria-live="polite"></div>
+
+  <div class="hud-bottom" id="hud-bottom">
+    <div class="hint-pill" id="hint-pill">Trascina per orbitare · Scorri per zoomare · Clicca un fiore per sbocciarlo</div>
+    <div class="focus-dock hidden" id="focus-dock">
+      <div class="dock-years" id="dock-years"></div>
+      <div class="dock-sep"></div>
+      <div class="dock-layers">
+        <button class="layer-chip active" data-layer="laws" type="button">
+          <span class="chip-gem" aria-hidden="true"></span>
+          <span id="count-laws-chip">0 norme</span>
+        </button>
+        <button class="layer-chip active" data-layer="cases" type="button">
+          <span class="chip-dot" id="cases-chip-dot" aria-hidden="true"></span>
+          <span id="count-cases-chip">0 casi</span>
+        </button>
+        <button class="layer-chip" id="btn-toggle-labels" type="button" title="Mostra o nascondi tutte le etichette">Etichette</button>
+      </div>
+      <div class="dock-sep hide-sm"></div>
+      <div class="dock-step hide-sm">
+        <button class="step-btn" id="btn-prev-item" type="button" aria-label="Elemento precedente">‹</button>
+        <button class="step-btn" id="btn-next-item" type="button" aria-label="Elemento successivo">›</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="detail-drawer hidden" id="detail-drawer" aria-label="Scheda di dettaglio">
+    <div class="drawer-head">
+      <div class="drawer-eyebrow" id="drawer-eyebrow"></div>
+      <button class="drawer-close" id="btn-close-drawer" type="button" aria-label="Chiudi scheda">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="drawer-nav">
+        <button class="foot-btn" id="drawer-prev" type="button">‹ Precedente</button>
+        <button class="foot-btn" id="drawer-next" type="button">Successivo ›</button>
+      </div>
+      <a class="foot-btn accent hidden" id="drawer-obsidian" href="#">Obsidian ↗</a>
+    </div>
+  </aside>
+
+  <div class="search-overlay hidden" id="search-overlay" role="dialog" aria-modal="true" aria-label="Cerca nell'archivio">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="9" cy="9" r="5.8"></circle>
+          <path d="M13.5 13.5L17.2 17.2" stroke-linecap="round"></path>
+        </svg>
+        <input id="search-input" type="search" placeholder="Cerca un tema, una persona, un anno, una legge…" autocomplete="off" />
+        <button class="search-esc" id="btn-close-search" type="button">ESC</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="error-banner hidden" id="error-banner" role="alert"></div>
+
+  <script type="module" src="./giardino.js?v=4"></script>
+</body>
+</html>

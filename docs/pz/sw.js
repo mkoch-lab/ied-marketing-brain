@@ -1,8 +1,8 @@
-const CACHE_NAME = "pz-pages-v29";
+const CACHE_NAME = "pz-pages-v30";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=29",
+  "./styles.css?v=30",
   "./app.js?v=29",
   "./manifest.json?v=4",
   "./pz-public.json",
@@ -46,7 +46,9 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  if (new URL(event.request.url).origin !== self.location.origin) return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes("giardino") || url.pathname.endsWith("garden-data.json") || url.pathname.endsWith("three.module.min.js")) return;
   event.respondWith(
     fetchWithFastTimeout(event.request, 2000)
       .then((resp) => {
