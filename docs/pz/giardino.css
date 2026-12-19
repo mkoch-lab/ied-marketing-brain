@@ -79,7 +79,7 @@ body {
   white-space: nowrap;
   pointer-events: none;
   will-change: transform, opacity;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.12s ease;
 }
 
 .node-label.theme-label {

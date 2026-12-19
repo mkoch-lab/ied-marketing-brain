@@ -1635,16 +1635,21 @@ async function init() {
   const railOuterGlow = makeOpenArcLine(ASTRO_R + 0.34, ASTRO_START_ANG, ASTRO_ARC_SPAN, 140, "#38bdf8", 0.16);
   astroRingGroup.add(railOuterGlow);
 
-  // Highlighted explored archive arc (1973 -> 1975 in warm acid-emerald, 1975 -> 2022 in luminous sapphire)
-  const arc7375Span = yearToAngle(1975) - yearToAngle(1973);
-  const exploredArcCases = makeOpenArcTube(ASTRO_R + 0.08, ASTRO_START_ANG, arc7375Span, 24, 0.042, "#efff00", 0.62, 0.02);
+  // Highlighted explored archive arcs (computed dynamically as new years are added to the archive)
+  const maxCaseYear = data.cases.reduce((mx, c) => Math.max(mx, Number(c.year) || TIMELINE_START), TIMELINE_START);
+  const maxLawYear = data.laws.reduce((mx, l) => Math.max(mx, Number(l.year) || TIMELINE_START), TIMELINE_START);
+  const caseArcSpan = Math.max(0.06, yearToAngle(maxCaseYear) - ASTRO_START_ANG);
+  const exploredArcCases = makeOpenArcTube(ASTRO_R + 0.08, ASTRO_START_ANG, caseArcSpan, Math.max(24, (maxCaseYear - TIMELINE_START) * 8), 0.042, "#efff00", 0.62, 0.02);
   exploredArcCases.renderOrder = 4;
   astroRingGroup.add(exploredArcCases);
 
-  const arc7522Span = yearToAngle(2022) - yearToAngle(1975);
-  const exploredArcLaws = makeOpenArcTube(ASTRO_R + 0.05, yearToAngle(1975), arc7522Span, 96, 0.022, "#38bdf8", 0.42, 0.01);
-  exploredArcLaws.renderOrder = 4;
-  astroRingGroup.add(exploredArcLaws);
+  if (maxLawYear > maxCaseYear) {
+    const lawArcStart = yearToAngle(maxCaseYear);
+    const lawArcSpan = yearToAngle(maxLawYear) - lawArcStart;
+    const exploredArcLaws = makeOpenArcTube(ASTRO_R + 0.05, lawArcStart, lawArcSpan, 96, 0.022, "#38bdf8", 0.42, 0.01);
+    exploredArcLaws.renderOrder = 4;
+    astroRingGroup.add(exploredArcLaws);
+  }
 
   // Fracture gap dashes bridging 2026 -> 1973 at the +Z front opening
   const gapStart = ASTRO_START_ANG + ASTRO_ARC_SPAN;
@@ -2921,6 +2926,20 @@ async function init() {
       }
     }
 
+    // Immediately clear labels of hidden nodes on mode/year switch (zero transition lag)
+    for (const tn of themeNodes) {
+      if (tn.targetOpacity < 0.25) {
+        tn.lbl.style.opacity = "0";
+        tn.lbl.classList.remove("is-hovered");
+      }
+    }
+    for (const cn of caseNodes) {
+      if (cn.targetOpacity < 0.2) cn.lbl.style.opacity = "0";
+    }
+    for (const ln of lawNodes) {
+      if (ln.targetOpacity < 0.2) ln.lbl.style.opacity = "0";
+    }
+
     renderTimelineDock();
     rebuildArcs();
   }
@@ -3770,10 +3789,12 @@ async function init() {
 
     // Update Theme Flowers & gather theme label candidates for shared AABB collision avoidance
     const placedBoxes = [];
-    const PAD = 8;
+    const PAD = 12;
     const overlaps = (x1, y1, w1, h1) =>
       placedBoxes.some((b) => Math.abs(x1 - b.x) < (w1 + b.w) * 0.5 + PAD && Math.abs(y1 - b.y) < (h1 + b.h) * 0.5 + PAD);
 
+    const drawerOpenDesktop = !dom.drawer.classList.contains("hidden") && window.innerWidth > 900;
+    const maxXBound = drawerOpenDesktop ? window.innerWidth - 426 : window.innerWidth - 10;
     const minY = 68;
     const maxY = window.innerHeight - 82;
     const themeLabelCands = [];
@@ -3832,19 +3853,19 @@ async function init() {
       const bh = Math.max(38, tn.lbl.offsetHeight || 44);
       const halfW = bw * 0.5;
       const halfH = bh * 0.5;
-      let cx = clamp(item.sx, halfW + 10, window.innerWidth - halfW - 10);
+      let cx = clamp(item.sx, halfW + 10, maxXBound - halfW);
       let cy = clamp(item.sy + halfH, minY + halfH, maxY - halfH);
 
       if (!isHero && overlaps(cx, cy, bw, bh)) {
         for (const [dx, dy] of [
-          [0, -bh - 10],
-          [0, bh + 10],
+          [0, -bh - 14],
+          [0, bh + 14],
           [-bw * 0.55, 0],
           [bw * 0.55, 0],
-          [0, -(bh + 10) * 2],
-          [0, (bh + 10) * 2],
+          [0, -(bh + 14) * 2],
+          [0, (bh + 14) * 2],
         ]) {
-          const tx = clamp(cx + dx, halfW + 10, window.innerWidth - halfW - 10);
+          const tx = clamp(cx + dx, halfW + 10, maxXBound - halfW);
           const ty = clamp(cy + dy, minY + halfH, maxY - halfH);
           if (!overlaps(tx, ty, bw, bh)) {
             cx = tx;
@@ -3925,24 +3946,24 @@ async function init() {
       const mustShow = isSel || isHov;
       const estW = Math.max(54, yn.lbl.offsetWidth || 58);
       const estH = Math.max(22, yn.lbl.offsetHeight || 24);
-      const sx = clamp(item.sx, estW * 0.5 + 8, window.innerWidth - estW * 0.5 - 8);
+      const sx = clamp(item.sx, estW * 0.5 + 8, maxXBound - estW * 0.5);
       let cy = clamp(item.sy, minY + estH * 0.5, maxY - estH * 0.5);
 
       if (overlaps(sx, cy, estW, estH)) {
         let found = false;
         for (const [dx, dy] of [
-          [0, -28],
-          [0, 28],
-          [-58, 0],
-          [58, 0],
-          [-44, -26],
-          [44, -26],
-          [-44, 26],
-          [44, 26],
-          [0, -54],
-          [0, 54],
+          [0, -30],
+          [0, 30],
+          [-62, 0],
+          [62, 0],
+          [-48, -28],
+          [48, -28],
+          [-48, 28],
+          [48, 28],
+          [0, -58],
+          [0, 58],
         ]) {
-          const tx = clamp(sx + dx, estW * 0.5 + 8, window.innerWidth - estW * 0.5 - 8);
+          const tx = clamp(sx + dx, estW * 0.5 + 8, maxXBound - estW * 0.5);
           const ty = clamp(cy + dy, minY + estH * 0.5, maxY - estH * 0.5);
           if (!overlaps(tx, ty, estW, estH)) {
             item.sx = tx;
@@ -3978,7 +3999,7 @@ async function init() {
       if (projVec.z < 1) {
         const estW = Math.max(dm.year === 2026 ? 82 : 44, dm.lbl.offsetWidth || 48);
         const estH = Math.max(18, dm.lbl.offsetHeight || 20);
-        const sx = clamp((projVec.x * 0.5 + 0.5) * window.innerWidth, estW * 0.5 + 8, window.innerWidth - estW * 0.5 - 8);
+        const sx = clamp((projVec.x * 0.5 + 0.5) * window.innerWidth, estW * 0.5 + 8, maxXBound - estW * 0.5);
         const sy = clamp((-projVec.y * 0.5 + 0.5) * window.innerHeight, minY + estH * 0.5, maxY - estH * 0.5);
         if (!overlaps(sx, sy, estW, estH)) {
           placedBoxes.push({ x: sx, y: sy, w: estW, h: estH });
@@ -4054,7 +4075,7 @@ async function init() {
       const isLaw = n.kind === "law";
       const estW = Math.max(80, n.lbl.offsetWidth || Math.min(215, 56 + (isLaw ? n.data.short_title.length : n.data.short_name.length) * 5.6));
       const estH = Math.max(24, n.lbl.offsetHeight || 26);
-      const sx = clamp(item.sx, estW * 0.5 + 10, window.innerWidth - estW * 0.5 - 10);
+      const sx = clamp(item.sx, estW * 0.5 + 10, maxXBound - estW * 0.5);
       let cy = clamp(isLaw ? item.sy - estH * 0.5 : item.sy + estH * 0.5, minY, maxY);
 
       if (!state.showAllLabels && overlaps(sx, cy, estW, estH)) {
