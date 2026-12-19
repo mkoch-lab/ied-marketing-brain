@@ -169,6 +169,62 @@ body {
   color: #ffffff;
 }
 
+/* Astrolabe Year Labels */
+.node-label.year-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(3, 7, 16, 0.56);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(186, 230, 253, 0.72);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}
+
+.node-label.year-label.is-decade {
+  background: transparent;
+  border-color: transparent;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(165, 196, 240, 0.46);
+  padding: 1px 4px;
+}
+
+.node-label.year-label.has-cases {
+  border-color: rgba(239, 255, 0, 0.28);
+  color: rgba(244, 252, 224, 0.92);
+}
+
+.node-label.year-label.is-lit {
+  background: rgba(7, 14, 30, 0.84);
+  border-color: var(--yr-c, #38bdf8);
+  color: #ffffff;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--yr-c, #38bdf8) 42%, transparent);
+}
+
+.node-label.year-label.is-selected {
+  background: rgba(10, 18, 36, 0.94);
+  border-color: var(--acid);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 3px 9px;
+  box-shadow: 0 0 22px rgba(239, 255, 0, 0.4);
+}
+
+.node-label.year-label .yr-pip {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--yr-c, #38bdf8);
+  box-shadow: 0 0 7px var(--yr-c, #38bdf8);
+  flex-shrink: 0;
+}
+
 /* Top HUD */
 .hud-top {
   position: fixed;
@@ -344,24 +400,168 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 0 20px max(18px, env(safe-area-inset-bottom));
+  padding: 0 20px max(16px, env(safe-area-inset-bottom));
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   z-index: 10;
   pointer-events: none;
 }
 
 .hint-pill {
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(6, 10, 20, 0.52);
+  background: rgba(6, 10, 20, 0.56);
   border: 1px solid var(--line-soft);
   backdrop-filter: blur(16px);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.08em;
-  color: rgba(218, 228, 248, 0.66);
-  transition: opacity 0.5s ease;
+  color: rgba(218, 228, 248, 0.68);
+  transition: opacity 0.45s ease;
+}
+
+.timeline-dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  backdrop-filter: blur(26px);
+  max-width: calc(100vw - 28px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(56, 189, 248, 0.05);
+}
+
+.tl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 0 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(186, 230, 253, 0.85);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tl-ring-ico {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid #38bdf8;
+  border-bottom-color: var(--acid);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+.tl-years {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+.tl-years::-webkit-scrollbar {
+  display: none;
+}
+
+.tl-chip {
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.tl-chip:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.tl-chip.active {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.48);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.28);
+}
+
+.tl-chip.is-case-year.active {
+  background: rgba(239, 255, 0, 0.15);
+  border-color: rgba(239, 255, 0, 0.48);
+  box-shadow: 0 0 14px rgba(239, 255, 0, 0.24);
+}
+
+.tl-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+}
+
+.tl-dot-c {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--acid);
+  box-shadow: 0 0 6px rgba(239, 255, 0, 0.7);
+}
+
+.tl-dot-l {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--law);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.75);
+}
+
+.year-stats-row {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.year-stat-box {
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-soft);
+  text-align: center;
+}
+
+.year-stat-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--st-c, #ffffff);
+  line-height: 1.1;
+}
+
+.year-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
 }
 
 .focus-dock {
@@ -949,9 +1149,12 @@ body {
     top: auto;
     left: 10px;
     right: 10px;
-    bottom: 66px;
+    bottom: 62px;
     width: auto;
-    height: 54vh;
+    height: 52vh;
     max-width: none;
+  }
+  .tl-badge {
+    display: none;
   }
 }

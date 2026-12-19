@@ -239,6 +239,58 @@ const GLASS_PRISM_FRAG = /* glsl */ `
   }
 `;
 
+const ASTRO_SPHERE_VERT = /* glsl */ `
+  varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+  varying vec3 vLocalPos;
+  void main() {
+    vLocalPos = position;
+    vec4 wp = modelMatrix * vec4(position, 1.0);
+    vWorldPos = wp.xyz;
+    vWorldNormal = normalize(mat3(modelMatrix) * normal);
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }
+`;
+
+const ASTRO_SPHERE_FRAG = /* glsl */ `
+  uniform vec3 uColor;
+  uniform vec3 uAccent;
+  uniform float uTime;
+  uniform float uOpacity;
+  varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+  varying vec3 vLocalPos;
+
+  vec3 spectralOrb(float t) {
+    return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.30, 0.64)));
+  }
+
+  void main() {
+    if (uOpacity < 0.005) discard;
+    vec3 N = normalize(vWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+    vec3 V = normalize(cameraPosition - vWorldPos);
+    float ndotv = clamp(abs(dot(N, V)), 0.0, 1.0);
+    float fresnel = pow(1.0 - ndotv, 2.35);
+    float rim = pow(1.0 - ndotv, 5.2);
+
+    vec3 pNorm = normalize(vLocalPos);
+    float lat = abs(sin(pNorm.y * 18.8495 - uTime * 0.45));
+    float latBand = pow(1.0 - lat, 10.0) * 0.32;
+    float lon = abs(sin(atan(pNorm.z, pNorm.x) * 6.0 + uTime * 0.12));
+    float lonBand = pow(1.0 - lon, 16.0) * 0.22;
+    float scan = exp(-pow(pNorm.y - sin(uTime * 0.32) * 0.78, 2.0) * 28.0) * 0.28;
+
+    vec3 irid = spectralOrb(ndotv * 1.15 + pNorm.y * 0.35 + uTime * 0.04);
+    vec3 col = mix(uColor * 0.42, uAccent, fresnel * 0.75);
+    col = mix(col, irid * 0.8 + uColor * 0.25, 0.28 * fresnel);
+    col += mix(uAccent, vec3(1.0), 0.55) * rim * 0.95;
+    col += uColor * (latBand + lonBand + scan);
+
+    float alpha = clamp((0.02 + 0.34 * fresnel + 0.32 * rim + latBand * 0.4 + lonBand * 0.35 + scan * 0.45) * uOpacity, 0.0, 0.62);
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
 const DOT_VERT = /* glsl */ `
   attribute float aSize;
   attribute float aPhase;
@@ -1372,6 +1424,8 @@ const dom = {
   spinIcon: document.getElementById("spin-icon"),
   tooltip: document.getElementById("hover-tooltip"),
   hint: document.getElementById("hint-pill"),
+  timelineDock: document.getElementById("timeline-dock"),
+  timelineYears: document.getElementById("timeline-years"),
   focusDock: document.getElementById("focus-dock"),
   dockYears: document.getElementById("dock-years"),
   countLawsChip: document.getElementById("count-laws-chip"),
@@ -1439,7 +1493,19 @@ async function init() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
 
-  // Subtle ambient cosmic guide rings + drifting bokeh pollen
+  // Subtle ambient cosmic guide rings + Central Temporal Astrolabe (1973-2026)
+  const TIMELINE_START = 1973;
+  const TIMELINE_END = 2026;
+  const TIMELINE_SPAN = TIMELINE_END - TIMELINE_START;
+  const ASTRO_R = 7.75;
+  const ASTRO_START_ANG = Math.PI * 0.60; // front-left foreground (108 deg)
+  const ASTRO_ARC_SPAN = TAU * 0.90; // 324 deg open arc, 36 deg luminous gap at +Z (90 deg)
+
+  function yearToAngle(yr) {
+    const t = clamp((yr - TIMELINE_START) / TIMELINE_SPAN, 0, 1);
+    return ASTRO_START_ANG + t * ASTRO_ARC_SPAN;
+  }
+
   const guidesGroup = new THREE.Group();
   const makeGuideCircle = (radius, opacity, color = "#7dd3fc") => {
     const pts = [];
@@ -1453,20 +1519,158 @@ async function init() {
     return new THREE.Line(geo, mat);
   };
 
-  const sphereGuides = new THREE.Group();
-  const eqRing = makeGuideCircle(12.8, 0.08, "#93c5fd");
-  eqRing.scale.set(1.18, 1, 0.88);
-  sphereGuides.add(eqRing);
-  const merA = makeGuideCircle(11.6, 0.045, "#a5b4fc");
-  merA.rotation.x = Math.PI / 2;
-  sphereGuides.add(merA);
-  const merB = makeGuideCircle(11.6, 0.045, "#5eead4");
-  merB.rotation.z = Math.PI / 2;
-  sphereGuides.add(merB);
-  const outerRing = makeGuideCircle(17.5, 0.035, "#38bdf8");
-  outerRing.rotation.x = 0.22;
-  sphereGuides.add(outerRing);
-  guidesGroup.add(sphereGuides);
+  const makeOpenArcLine = (radius, startA, spanA, segs, color, opacity, y = 0) => {
+    const pts = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = startA + (i / segs) * spanA;
+      pts.push(new THREE.Vector3(Math.cos(a) * radius, y, Math.sin(a) * radius));
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    return new THREE.Line(geo, mat);
+  };
+
+  const makeOpenArcTube = (radius, startA, spanA, segs, tubeR, color, opacity, y = 0) => {
+    const pts = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = startA + (i / segs) * spanA;
+      pts.push(new THREE.Vector3(Math.cos(a) * radius, y, Math.sin(a) * radius));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const geo = new THREE.TubeGeometry(curve, segs, tubeR, 6, false);
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(color),
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    return new THREE.Mesh(geo, mat);
+  };
+
+  // Faint outer orbital crown guide for the 12 flowers
+  const outerGuides = new THREE.Group();
+  const outerRingA = makeGuideCircle(14.8, 0.045, "#7dd3fc");
+  outerRingA.scale.set(1.08, 1, 0.82);
+  outerGuides.add(outerRingA);
+  const outerRingB = makeGuideCircle(18.6, 0.025, "#6366f1");
+  outerRingB.rotation.x = 0.2;
+  outerGuides.add(outerRingB);
+  guidesGroup.add(outerGuides);
+
+  // Central Astrolabe + Holographic Glass Sphere Core
+  const astrolabeGroup = new THREE.Group();
+  astrolabeGroup.rotation.set(0.24, 0, -0.07);
+  guidesGroup.add(astrolabeGroup);
+
+  const astroCoreGroup = new THREE.Group();
+  astrolabeGroup.add(astroCoreGroup);
+
+  const astroSphereUniforms = {
+    uColor: { value: new THREE.Color("#38bdf8") },
+    uAccent: { value: new THREE.Color("#a5b4fc") },
+    uTime: { value: 0 },
+    uOpacity: { value: 0.88 },
+  };
+  const astroSphereMat = new THREE.ShaderMaterial({
+    vertexShader: ASTRO_SPHERE_VERT,
+    fragmentShader: ASTRO_SPHERE_FRAG,
+    uniforms: astroSphereUniforms,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+  });
+  const astroSphereMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(4.15, 4), astroSphereMat);
+  astroSphereMesh.renderOrder = 2;
+  astroCoreGroup.add(astroSphereMesh);
+
+  // 3 delicate tilted armillary meridian rings inside the holographic sphere
+  const armRingA = makeGuideCircle(4.72, 0.24, "#7dd3fc");
+  armRingA.rotation.set(Math.PI / 2 - 0.22, 0.35, 0);
+  astroCoreGroup.add(armRingA);
+  const armRingB = makeGuideCircle(5.04, 0.18, "#a5b4fc");
+  armRingB.rotation.set(0.42, 0, Math.PI / 2 - 0.18);
+  astroCoreGroup.add(armRingB);
+  const armRingC = makeGuideCircle(5.32, 0.15, "#5eead4");
+  armRingC.rotation.set(1.08, 0.65, 0.25);
+  astroCoreGroup.add(armRingC);
+  const latUpper = makeGuideCircle(3.38, 0.11, "#93c5fd");
+  latUpper.position.y = 2.38;
+  astroCoreGroup.add(latUpper);
+  const latLower = makeGuideCircle(3.38, 0.11, "#93c5fd");
+  latLower.position.y = -2.38;
+  astroCoreGroup.add(latLower);
+
+  const coreHeartMat = new THREE.SpriteMaterial({
+    map: HALO_TEX,
+    color: "#7dd3fc",
+    transparent: true,
+    opacity: 0.36,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const coreHeart = new THREE.Sprite(coreHeartMat);
+  coreHeart.scale.setScalar(5.8);
+  astroCoreGroup.add(coreHeart);
+
+  // Astrolabe Timeline Ring rails (1973 -> 2026)
+  const astroRingGroup = new THREE.Group();
+  astrolabeGroup.add(astroRingGroup);
+
+  const railOuter = makeOpenArcTube(ASTRO_R, ASTRO_START_ANG, ASTRO_ARC_SPAN, 140, 0.032, "#60c5ff", 0.56);
+  railOuter.renderOrder = 3;
+  astroRingGroup.add(railOuter);
+
+  const railInner = makeOpenArcTube(ASTRO_R - 0.44, ASTRO_START_ANG, ASTRO_ARC_SPAN, 140, 0.014, "#a5b4fc", 0.28);
+  railInner.renderOrder = 3;
+  astroRingGroup.add(railInner);
+
+  const railOuterGlow = makeOpenArcLine(ASTRO_R + 0.34, ASTRO_START_ANG, ASTRO_ARC_SPAN, 140, "#38bdf8", 0.16);
+  astroRingGroup.add(railOuterGlow);
+
+  // Highlighted explored archive arc (1973 -> 1975 in warm acid-emerald, 1975 -> 2022 in luminous sapphire)
+  const arc7375Span = yearToAngle(1975) - yearToAngle(1973);
+  const exploredArcCases = makeOpenArcTube(ASTRO_R + 0.08, ASTRO_START_ANG, arc7375Span, 24, 0.042, "#efff00", 0.62, 0.02);
+  exploredArcCases.renderOrder = 4;
+  astroRingGroup.add(exploredArcCases);
+
+  const arc7522Span = yearToAngle(2022) - yearToAngle(1975);
+  const exploredArcLaws = makeOpenArcTube(ASTRO_R + 0.05, yearToAngle(1975), arc7522Span, 96, 0.022, "#38bdf8", 0.42, 0.01);
+  exploredArcLaws.renderOrder = 4;
+  astroRingGroup.add(exploredArcLaws);
+
+  // Fracture gap dashes bridging 2026 -> 1973 at the +Z front opening
+  const gapStart = ASTRO_START_ANG + ASTRO_ARC_SPAN;
+  const gapSpan = TAU - ASTRO_ARC_SPAN;
+  for (let i = 0; i < 6; i++) {
+    const g0 = gapStart + ((i + 0.22) / 6) * gapSpan;
+    const gSpan = (0.42 / 6) * gapSpan;
+    astroRingGroup.add(makeOpenArcLine(ASTRO_R - 0.18, g0, gSpan, 8, "#f472b6", 0.24));
+  }
+
+  // Start (1973) & Present Horizon (2026) end-cap beacons
+  const capGeo = new THREE.OctahedronGeometry(0.14, 0);
+  const capStart = new THREE.Mesh(
+    capGeo,
+    new THREE.MeshBasicMaterial({ color: "#efff00", transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })
+  );
+  capStart.position.set(Math.cos(ASTRO_START_ANG) * (ASTRO_R - 0.22), 0, Math.sin(ASTRO_START_ANG) * (ASTRO_R - 0.22));
+  astroRingGroup.add(capStart);
+
+  const endAng = yearToAngle(TIMELINE_END);
+  const capEnd = new THREE.Mesh(
+    capGeo,
+    new THREE.MeshBasicMaterial({ color: "#e2f2ff", transparent: true, opacity: 0.78, depthWrite: false, blending: THREE.AdditiveBlending })
+  );
+  capEnd.position.set(Math.cos(endAng) * (ASTRO_R - 0.22), 0, Math.sin(endAng) * (ASTRO_R - 0.22));
+  astroRingGroup.add(capEnd);
 
   const focusGuides = new THREE.Group();
   const lawGuideRing = makeGuideCircle(6.4, 0.2, "#38bdf8");
@@ -1521,20 +1725,90 @@ async function init() {
   });
   scene.add(new THREE.Points(dustGeo, dustMat));
 
-  // Lookup maps
+  // Lookup maps & Temporal Index (1973-2026)
   const themeById = new Map(data.themes.map((t) => [t.id, t]));
   const caseById = new Map(data.cases.map((c) => [c.id, c]));
   const lawById = new Map(data.laws.map((l) => [l.id, l]));
   const casesByLaw = new Map();
+  const yearDataMap = new Map(); // year -> { year, cases: [], laws: [], themes: Set, caseThemes: Set, lawThemes: Set }
+  const themeYearsMap = new Map(); // themeId -> Map(year -> { cases: n, laws: n })
+
+  const ensureYearRec = (yr) => {
+    if (!yearDataMap.has(yr)) {
+      yearDataMap.set(yr, {
+        year: yr,
+        cases: [],
+        laws: [],
+        themes: new Set(),
+        caseThemes: new Set(),
+        lawThemes: new Set(),
+      });
+    }
+    return yearDataMap.get(yr);
+  };
+  const touchThemeYear = (tid, yr, isCase) => {
+    if (!themeYearsMap.has(tid)) themeYearsMap.set(tid, new Map());
+    const ym = themeYearsMap.get(tid);
+    if (!ym.has(yr)) ym.set(yr, { cases: 0, laws: 0 });
+    if (isCase) ym.get(yr).cases += 1;
+    else ym.get(yr).laws += 1;
+  };
+
   for (const c of data.cases) {
-    if (!c.legal_milestone_id) continue;
-    if (!casesByLaw.has(c.legal_milestone_id)) casesByLaw.set(c.legal_milestone_id, []);
-    casesByLaw.get(c.legal_milestone_id).push(c);
+    if (c.legal_milestone_id) {
+      if (!casesByLaw.has(c.legal_milestone_id)) casesByLaw.set(c.legal_milestone_id, []);
+      casesByLaw.get(c.legal_milestone_id).push(c);
+    }
+    if (c.year) {
+      const rec = ensureYearRec(c.year);
+      rec.cases.push(c);
+      for (const tid of c.themes || []) {
+        rec.themes.add(tid);
+        rec.caseThemes.add(tid);
+        touchThemeYear(tid, c.year, true);
+      }
+    }
+  }
+  for (const l of data.laws) {
+    if (l.year) {
+      const rec = ensureYearRec(l.year);
+      rec.laws.push(l);
+      for (const tid of l.themes || []) {
+        rec.themes.add(tid);
+        rec.lawThemes.add(tid);
+        touchThemeYear(tid, l.year, false);
+      }
+    }
   }
 
-  dom.brandSub.textContent = `${data.counts.themes} TEMI · ${data.counts.cases} CASI · ${data.counts.laws} NORME`;
+  const activeYears = Array.from(yearDataMap.keys()).sort((a, b) => a - b);
+  const activeYearSet = new Set(activeYears);
+  const MAJOR_DECADE_YEARS = new Set([1973, 1978, 1980, 1990, 2000, 2010, 2015, 2020, 2026]);
 
-  // Create the 12 Theme Hero Flowers
+  // Build 54 radial vernier ticks on the Astrolabe ring (single draw call)
+  const tickPos = [];
+  for (let yr = TIMELINE_START; yr <= TIMELINE_END; yr++) {
+    const a = yearToAngle(yr);
+    const isMajor = MAJOR_DECADE_YEARS.has(yr);
+    const isActive = activeYearSet.has(yr);
+    const r0 = isMajor ? ASTRO_R - 0.62 : isActive ? ASTRO_R - 0.50 : ASTRO_R - 0.36;
+    const r1 = isMajor ? ASTRO_R + 0.42 : isActive ? ASTRO_R + 0.24 : ASTRO_R + 0.08;
+    tickPos.push(Math.cos(a) * r0, 0, Math.sin(a) * r0, Math.cos(a) * r1, 0, Math.sin(a) * r1);
+  }
+  const tickGeo = new THREE.BufferGeometry();
+  tickGeo.setAttribute("position", new THREE.Float32BufferAttribute(tickPos, 3));
+  const tickMat = new THREE.LineBasicMaterial({
+    color: "#93c5fd",
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  astroRingGroup.add(new THREE.LineSegments(tickGeo, tickMat));
+
+  dom.brandSub.textContent = `${data.counts.themes} TEMI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
+
+  // Create the 12 Theme Hero Flowers + Astrolabe Year Jewels
   const nodesRoot = new THREE.Group();
   scene.add(nodesRoot);
 
@@ -1545,9 +1819,168 @@ async function init() {
     return el;
   };
 
-  const themeNodes = [];
   const hitTargets = [];
 
+  // Group consecutive active years into clusters so close jewels stagger gracefully on stems
+  const yearClusterOffset = new Map();
+  {
+    let i = 0;
+    while (i < activeYears.length) {
+      let j = i;
+      while (j + 1 < activeYears.length && activeYears[j + 1] === activeYears[j] + 1) j++;
+      const len = j - i + 1;
+      for (let k = 0; k < len; k++) {
+        const yr = activeYears[i + k];
+        if (len >= 3) {
+          const pat = [
+            { r: -0.36, y: 0.62 },
+            { r: 0.64, y: 0.04 },
+            { r: -0.26, y: -0.56 },
+          ];
+          yearClusterOffset.set(yr, pat[k % 3]);
+        } else if (len === 2) {
+          yearClusterOffset.set(yr, k === 0 ? { r: 0.34, y: 0.36 } : { r: -0.24, y: -0.32 });
+        } else {
+          yearClusterOffset.set(yr, { r: 0, y: 0.14 });
+        }
+      }
+      i = j + 1;
+    }
+  }
+
+  const YEAR_JEWEL_GEO = new THREE.OctahedronGeometry(1, 0);
+  const YEAR_RING_GEO = new THREE.TorusGeometry(1.55, 0.06, 6, 32);
+  const yearNodes = [];
+  const yearNodeByYear = new Map();
+  const stemPos = [];
+
+  for (const yr of activeYears) {
+    const rec = yearDataMap.get(yr);
+    const hasCases = rec.cases.length > 0;
+    const total = rec.cases.length + rec.laws.length;
+    const angle = yearToAngle(yr);
+    const off = yearClusterOffset.get(yr) || { r: 0, y: 0.14 };
+    const baseR = ASTRO_R;
+    const jR = baseR + off.r;
+    const localPos = new THREE.Vector3(Math.cos(angle) * jR, off.y, Math.sin(angle) * jR);
+    const ringAnchor = new THREE.Vector3(Math.cos(angle) * baseR, 0, Math.sin(angle) * baseR);
+    stemPos.push(ringAnchor.x, ringAnchor.y, ringAnchor.z, localPos.x, localPos.y, localPos.z);
+
+    const jewelColor = hasCases ? "#efff00" : yr === 1978 ? "#00f5d4" : LAW_COLOR;
+    const jewelAccent = hasCases ? "#00f5d4" : "#bae6fd";
+    const baseScale = 0.24 + Math.min(0.24, Math.log1p(total) * 0.068);
+
+    const group = new THREE.Group();
+    group.position.copy(localPos);
+
+    const uniforms = {
+      uColor: { value: new THREE.Color(jewelColor) },
+      uAccent: { value: new THREE.Color(jewelAccent) },
+      uOpacity: { value: 0.94 },
+      uHighlight: { value: hasCases || yr === 1978 ? 0.35 : 0.08 },
+      uTime: { value: 0 },
+    };
+    const jewelMat = new THREE.ShaderMaterial({
+      vertexShader: GLASS_PRISM_VERT,
+      fragmentShader: GLASS_PRISM_FRAG,
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const jewelMesh = new THREE.Mesh(YEAR_JEWEL_GEO, jewelMat);
+    jewelMesh.scale.set(baseScale, baseScale * 1.32, baseScale);
+    jewelMesh.renderOrder = 5;
+    group.add(jewelMesh);
+
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(jewelColor),
+      transparent: true,
+      opacity: 0.25,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const selRing = new THREE.Mesh(YEAR_RING_GEO, ringMat);
+    selRing.scale.setScalar(baseScale);
+    selRing.rotation.x = Math.PI / 2;
+    group.add(selRing);
+
+    const haloMat = new THREE.SpriteMaterial({
+      map: HALO_TEX,
+      color: new THREE.Color(jewelColor),
+      transparent: true,
+      opacity: hasCases ? 0.56 : 0.34,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const halo = new THREE.Sprite(haloMat);
+    halo.scale.setScalar(baseScale * 5.6);
+    group.add(halo);
+
+    const hit = new THREE.Mesh(SHARED_HIT_GEO, SHARED_HIT_MAT);
+    hit.scale.setScalar(0.46);
+    group.add(hit);
+
+    astroRingGroup.add(group);
+
+    const lbl = makeLabelEl(`year-label${hasCases ? " has-cases" : ""}`);
+    lbl.style.setProperty("--yr-c", jewelColor);
+    lbl.innerHTML = `<span class="yr-pip"></span><span>${yr}</span>`;
+
+    const yn = {
+      kind: "year",
+      id: `year-${yr}`,
+      year: yr,
+      data: rec,
+      color: jewelColor,
+      angle,
+      localPos,
+      ringAnchor,
+      baseScale,
+      group,
+      jewelMesh,
+      selRing,
+      ringMat,
+      halo,
+      haloMat,
+      uniforms,
+      hit,
+      lbl,
+      hitActive: true,
+      curHighlight: 0,
+      curScaleMul: 1,
+    };
+    hit.userData.node = yn;
+    hitTargets.push(hit);
+    yearNodes.push(yn);
+    yearNodeByYear.set(yr, yn);
+  }
+
+  if (stemPos.length > 0) {
+    const stemGeo = new THREE.BufferGeometry();
+    stemGeo.setAttribute("position", new THREE.Float32BufferAttribute(stemPos, 3));
+    const stemMat = new THREE.LineBasicMaterial({
+      color: "#7dd3fc",
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    astroRingGroup.add(new THREE.LineSegments(stemGeo, stemMat));
+  }
+
+  // Decade marker labels for quiet milestone years not in activeYears (1980, 1990, 2000, 2010, 2020, 2026)
+  const decadeMarkers = [];
+  for (const yr of [1980, 1990, 2000, 2010, 2020, 2026]) {
+    if (yearNodeByYear.has(yr)) continue;
+    const angle = yearToAngle(yr);
+    const localPos = new THREE.Vector3(Math.cos(angle) * (ASTRO_R + 0.56), 0, Math.sin(angle) * (ASTRO_R + 0.56));
+    const lbl = makeLabelEl("year-label is-decade");
+    lbl.textContent = yr === 2026 ? "2026 · OGGI" : String(yr);
+    decadeMarkers.push({ year: yr, localPos, lbl });
+  }
+
+  const themeNodes = [];
   data.themes.forEach((t, idx) => {
     const obj = createFlowerObject(t.species, t.color, t.accent, {
       hitRadius: 1.7,
@@ -1557,21 +1990,28 @@ async function init() {
     });
     nodesRoot.add(obj.group);
 
-    // Staggered 3-tier 3D botanical globe (4 upper + 4 mid + 4 lower) optimized for zero overlap
+    // 3-tier outer orbital crown revolving around the central Astrolabe (r = 7.75)
+    // Exact 30-degree (pi/6) azimuth spacing across all 12 flowers so zero pairs ever align
     const tier = Math.floor(idx / 4); // 0 = upper, 1 = mid, 2 = lower
     const slot = idx % 4;
-    const tierAngles = [0.32, 1.28, 0.24];
-    const th = (slot / 4) * TAU + tierAngles[tier];
-    const rx = tier === 1 ? 14.5 : 12.2;
-    const rz = tier === 1 ? 8.2 : 7.4;
-    const ty = (tier === 0 ? 4.9 : tier === 1 ? 0.2 : -4.4) + Math.sin(th) * 0.95;
-    const homePos = new THREE.Vector3(Math.cos(th) * rx, ty, Math.sin(th) * rz);
+    const tierAngles = [0.22, 0.74, 1.27];
+    const baseAngle = (slot / 4) * TAU + tierAngles[tier];
+    const orbitRx = tier === 1 ? 16.4 : 14.2;
+    const orbitRz = tier === 1 ? 12.6 : 10.8;
+    const baseY = tier === 0 ? 5.6 : tier === 1 ? 0.3 : -5.0;
+    const homePos = new THREE.Vector3(
+      Math.cos(baseAngle) * orbitRx,
+      baseY + Math.sin(baseAngle) * 0.85,
+      Math.sin(baseAngle) * orbitRz
+    );
     obj.group.position.copy(homePos);
 
+    const defaultMeta = `${t.cases_count} casi · ${t.laws_count} ${t.laws_count === 1 ? "norma" : "norme"}`;
     const lbl = makeLabelEl("theme-label");
     lbl.style.setProperty("--lbl-color", t.color);
     lbl.style.setProperty("--lbl-accent", t.accent);
-    lbl.innerHTML = `<div class="lbl-species">${esc(t.species_label)}</div><div class="lbl-name">${esc(t.name)}</div><div class="lbl-meta">${t.cases_count} casi · ${t.laws_count} ${t.laws_count === 1 ? "norma" : "norme"}</div>`;
+    lbl.innerHTML = `<div class="lbl-species">${esc(t.species_label)}</div><div class="lbl-name">${esc(t.name)}</div><div class="lbl-meta">${defaultMeta}</div>`;
+    const metaEl = lbl.querySelector(".lbl-meta");
 
     const node = {
       kind: "theme",
@@ -1579,9 +2019,16 @@ async function init() {
       data: t,
       obj,
       lbl,
+      metaEl,
+      defaultMeta,
+      tier,
+      baseAngle,
+      orbitRx,
+      orbitRz,
+      baseY,
       homePos,
       targetPos: homePos.clone(),
-      targetScale: 1.38,
+      targetScale: 1.36,
       targetOpacity: 1,
       curOpacity: 1,
       targetBloom: 0.12,
@@ -1680,11 +2127,65 @@ async function init() {
   const caseNodeById = new Map(caseNodes.map((n) => [n.id, n]));
   const lawNodeById = new Map(lawNodes.map((n) => [n.id, n]));
 
+  // Precompute Solo Leggi positions anchored cleanly above each law's exact year on the Astrolabe
+  const lawAstrolabeStemPos = [];
+  function buildLawAstrolabePositions() {
+    astrolabeGroup.updateMatrixWorld(true);
+    const byYear = new Map();
+    for (const ln of lawNodes) {
+      const y = ln.data.year || 1975;
+      if (!byYear.has(y)) byYear.set(y, []);
+      byYear.get(y).push(ln);
+    }
+    const localPt = new THREE.Vector3();
+    for (const [yr, list] of byYear.entries()) {
+      list.sort((a, b) => a.data.title.localeCompare(b.data.title));
+      const baseA = yearToAngle(yr);
+      const yn = yearNodeByYear.get(yr);
+      const anchor = yn ? yn.localPos.clone() : new THREE.Vector3(Math.cos(baseA) * ASTRO_R, 0, Math.sin(baseA) * ASTRO_R);
+      const n = list.length;
+      if (n === 1) {
+        localPt.set(Math.cos(baseA) * (ASTRO_R + 0.15), 2.45, Math.sin(baseA) * (ASTRO_R + 0.15));
+        list[0].astroLocalPos = localPt.clone();
+        lawAstrolabeStemPos.push(anchor.x, anchor.y, anchor.z, localPt.x, localPt.y, localPt.z);
+      } else {
+        // Fan out multiple laws of the same year into a clean 3D crystalline bouquet rising above the ring
+        const perRow = n > 12 ? 5 : n > 7 ? 4 : 3;
+        list.forEach((ln, idx) => {
+          const row = Math.floor(idx / perRow);
+          const col = idx % perRow;
+          const rowCount = Math.min(perRow, n - row * perRow);
+          const spread = (col - (rowCount - 1) / 2) * (n > 12 ? 0.135 : 0.15);
+          const a = baseA + spread + (row % 2) * 0.035;
+          const r = ASTRO_R + 0.65 + row * 1.35 + (col % 2) * 0.25;
+          const y = 2.0 + row * 1.42 + (col % 2) * 0.28;
+          localPt.set(Math.cos(a) * r, y, Math.sin(a) * r);
+          ln.astroLocalPos = localPt.clone();
+          lawAstrolabeStemPos.push(anchor.x, anchor.y, anchor.z, localPt.x, localPt.y, localPt.z);
+        });
+      }
+    }
+  }
+  buildLawAstrolabePositions();
+
+  const lawStemsGeo = new THREE.BufferGeometry();
+  lawStemsGeo.setAttribute("position", new THREE.Float32BufferAttribute(lawAstrolabeStemPos, 3));
+  const lawStemsMat = new THREE.LineBasicMaterial({
+    color: "#38bdf8",
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const lawStemsLines = new THREE.LineSegments(lawStemsGeo, lawStemsMat);
+  lawStemsLines.visible = false;
+  astroRingGroup.add(lawStemsLines);
+
   // Dynamic Arc & Pulse Layer
   const arcsGroup = new THREE.Group();
   scene.add(arcsGroup);
   let activeArcLines = [];
-  let activePulses = []; // { curve, speed, phase, color, size }
+  let activePulses = []; // { curve, speed, phase, color }
   let pulsePoints = null;
 
   function clearArcs() {
@@ -1703,13 +2204,27 @@ async function init() {
     }
   }
 
-  function addArc(p0, p1, colorHex, opacity, bend = 2.2, pulses = 0, pulseSpeed = 0.28, tubeRadius = 0) {
-    const mid = p0.clone().add(p1).multiplyScalar(0.5);
+  function computeBezierMid(p0, p1, bend, outMid) {
+    outMid.copy(p0).add(p1).multiplyScalar(0.5);
     const dist = p0.distanceTo(p1);
-    const radial = mid.clone().normalize();
-    if (radial.lengthSq() < 0.001) radial.set(0, 1, 0);
-    mid.addScaledVector(radial, bend * clamp(dist / 10, 0.4, 1.8));
-    mid.y += bend * 0.32;
+    const rx = outMid.x;
+    const ry = outMid.y;
+    const rz = outMid.z;
+    const lenSq = rx * rx + ry * ry + rz * rz;
+    if (lenSq > 0.001) {
+      const inv = 1 / Math.sqrt(lenSq);
+      const k = bend * clamp(dist / 10, 0.4, 1.8);
+      outMid.x += rx * inv * k;
+      outMid.y += ry * inv * k + bend * 0.32;
+      outMid.z += rz * inv * k;
+    } else {
+      outMid.y += bend * 0.65;
+    }
+    return outMid;
+  }
+
+  function addArc(p0, p1, colorHex, opacity, bend = 2.2, pulses = 0, pulseSpeed = 0.28, tubeRadius = 0, liveEndpoints = null) {
+    const mid = computeBezierMid(p0, p1, bend, new THREE.Vector3());
     const curve = new THREE.QuadraticBezierCurve3(p0.clone(), mid, p1.clone());
     if (tubeRadius > 0) {
       const tGeo = new THREE.TubeGeometry(curve, 44, tubeRadius, 6, false);
@@ -1725,7 +2240,8 @@ async function init() {
       arcsGroup.add(mesh);
       activeArcLines.push(mesh);
     } else {
-      const pts = curve.getPoints(36);
+      const segs = 36;
+      const pts = curve.getPoints(segs);
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
       const mat = new THREE.LineBasicMaterial({
         color: new THREE.Color(colorHex),
@@ -1735,6 +2251,9 @@ async function init() {
         blending: THREE.AdditiveBlending,
       });
       const line = new THREE.Line(geo, mat);
+      if (liveEndpoints) {
+        line.userData.live = { ...liveEndpoints, bend, curve, segs };
+      }
       arcsGroup.add(line);
       activeArcLines.push(line);
     }
@@ -1781,36 +2300,6 @@ async function init() {
     arcsGroup.add(pulsePoints);
   }
 
-  // Helix spine for SOLO LEGGI mode
-  let lawSpineLine = null;
-  function buildLawHelixPositions() {
-    const sorted = [...lawNodes].sort((a, b) => a.data.year - b.data.year || a.data.title.localeCompare(b.data.title));
-    const pts = [];
-    const n = sorted.length;
-    sorted.forEach((ln, i) => {
-      const t = i / Math.max(1, n - 1);
-      const angle = t * TAU * 2.15 - Math.PI * 0.4;
-      const r = 8.6 + Math.sin(t * Math.PI) * 1.4;
-      const y = -6.8 + t * 13.6;
-      const p = new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r);
-      ln.helixPos = p;
-      pts.push(p);
-    });
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(220));
-    const mat = new THREE.LineBasicMaterial({
-      color: "#38bdf8",
-      transparent: true,
-      opacity: 0.22,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    lawSpineLine = new THREE.Line(geo, mat);
-    lawSpineLine.visible = false;
-    scene.add(lawSpineLine);
-  }
-  buildLawHelixPositions();
-
   /* ------------------------------------------------------------------------ */
   /*  App State & Layout Engine                                               */
   /* ------------------------------------------------------------------------ */
@@ -1818,9 +2307,10 @@ async function init() {
   const state = {
     mode: "themes", // "themes" | "laws" | "network"
     focusedThemeId: null,
+    selectedYear: null, // number | null (Astrolabe year focus in themes/laws/network)
     selectedNode: null,
     hoveredNode: null,
-    yearFilter: "all",
+    yearFilter: "all", // filter inside focusedThemeId
     showLaws: true,
     showCases: true,
     showAllLabels: false,
@@ -1828,18 +2318,38 @@ async function init() {
     interacted: false,
     stepList: [],
     linkedIds: new Set(),
+    litYears: new Map(), // year -> colorHex (lit on Astrolabe by hovered/focused theme or law)
     bridgeLawId: null,
+  };
+
+  // Live flower orbital revolution around the central Astrolabe
+  let orbitPhase = 0;
+  let orbitVelocity = 0;
+
+  function computeThemeOrbitPos(tn, phase, out) {
+    const a = tn.baseAngle + phase;
+    out.set(Math.cos(a) * tn.orbitRx, tn.baseY + Math.sin(a) * 0.85, Math.sin(a) * tn.orbitRz);
+    return out;
+  }
+
+  // Astrolabe transform targets
+  const astroAnim = {
+    targetScale: 1.0,
+    targetRotX: 0.24,
+    targetRotZ: -0.07,
+    targetCoreOpacity: 0.88,
+    curCoreOpacity: 0.88,
   };
 
   // Camera spherical coordinates
   const cam = {
-    theta: 0.14,
-    phi: 1.34,
-    radius: 35.0,
+    theta: 0.06,
+    phi: 1.24,
+    radius: 37.5,
     target: new THREE.Vector3(0, -0.35, 0),
-    curTheta: 0.14,
-    curPhi: 1.34,
-    curRadius: 38.0,
+    curTheta: 0.06,
+    curPhi: 1.24,
+    curRadius: 41.0,
     curTarget: new THREE.Vector3(0, -0.35, 0),
     drawerOffset: 0,
     targetBgTint: new THREE.Color("#1d4ed8"),
@@ -1850,14 +2360,89 @@ async function init() {
     cam.targetBgTint.set(hex);
   }
 
+  function getYearWorldPos(yn, out = new THREE.Vector3()) {
+    return yn.group.getWorldPosition(out);
+  }
+
+  function swingCameraToward(worldPos) {
+    if (worldPos.x === 0 && worldPos.z === 0) return;
+    const desired = -Math.atan2(worldPos.x, worldPos.z);
+    let diff = desired - cam.theta;
+    while (diff > Math.PI) diff -= TAU;
+    while (diff < -Math.PI) diff += TAU;
+    cam.theta += diff * 0.88;
+  }
+
+  // Render bottom Astrolabe timeline strip (1973-2026)
+  function renderTimelineDock() {
+    const pills = [
+      `<button class="tl-chip ${state.selectedYear === null ? "active" : ""}" data-tl-yr="all" type="button">Tutti</button>`,
+      ...activeYears.map((yr) => {
+        const rec = yearDataMap.get(yr);
+        const hasC = rec.cases.length > 0;
+        const hasL = rec.laws.length > 0;
+        const isAct = state.selectedYear === yr;
+        const dots = `<span class="tl-dots">${hasC ? `<span class="tl-dot-c" title="${rec.cases.length} ${rec.cases.length === 1 ? "caso" : "casi"}"></span>` : ""}${hasL ? `<span class="tl-dot-l" title="${rec.laws.length} ${rec.laws.length === 1 ? "norma" : "norme"}"></span>` : ""}</span>`;
+        return `<button class="tl-chip ${hasC ? "is-case-year" : ""} ${isAct ? "active" : ""}" data-tl-yr="${yr}" type="button">${yr}${dots}</button>`;
+      }),
+    ];
+    dom.timelineYears.innerHTML = pills.join("");
+    dom.timelineYears.querySelectorAll(".tl-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = btn.dataset.tlYr;
+        if (v === "all") {
+          clearSelectedYear();
+        } else {
+          const yr = Number(v);
+          if (state.selectedYear === yr && !dom.drawer.classList.contains("hidden")) {
+            clearSelectedYear();
+          } else {
+            selectYear(yr);
+          }
+        }
+      });
+    });
+    const activeChip = dom.timelineYears.querySelector(".tl-chip.active");
+    if (activeChip && state.selectedYear !== null) {
+      activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+
   function rebuildArcs() {
     clearArcs();
     state.linkedIds.clear();
+    state.litYears.clear();
+    astrolabeGroup.updateMatrixWorld(true);
 
     if (state.focusedThemeId) {
       const hero = themeNodeById.get(state.focusedThemeId);
       const t = hero.data;
       const center = hero.targetPos;
+
+      // Light up this theme's active years on the surrounding Astrolabe ring & project subtle radial beams
+      const ym = themeYearsMap.get(t.id);
+      if (ym) {
+        for (const [yr, cnt] of ym.entries()) {
+          const yn = yearNodeByYear.get(yr);
+          if (!yn) continue;
+          const col = cnt.cases > 0 ? t.color : LAW_COLOR;
+          state.litYears.set(yr, col);
+          const wp = getYearWorldPos(yn, new THREE.Vector3());
+          const isYrMatch =
+            state.yearFilter === String(yr) || (state.yearFilter === "1978+" && yr >= 1978);
+          addArc(
+            center,
+            wp,
+            col,
+            isYrMatch ? 0.62 : 0.14,
+            0.4,
+            isYrMatch ? 3 : 0,
+            0.22,
+            0,
+            { getA: () => hero.obj.group.position, getB: () => getYearWorldPos(yn, new THREE.Vector3()) }
+          );
+        }
+      }
 
       for (const ln of lawNodes) {
         if (ln.targetOpacity < 0.2 || ln.id === state.bridgeLawId) continue;
@@ -1885,46 +2470,181 @@ async function init() {
         for (const c of linked) {
           const cn = caseNodeById.get(c.id);
           if (cn && cn.targetOpacity > 0.2) {
-          const isOpen = c.flower === "giallo";
-          addArc(active.targetPos, cn.targetPos, isOpen ? "#efff00" : "#ff2e63", 0.62, 2.4, 6, 0.28, 0.032);
-          state.linkedIds.add(cn.id);
+            const isOpen = c.flower === "giallo";
+            addArc(active.targetPos, cn.targetPos, isOpen ? "#efff00" : "#ff2e63", 0.62, 2.4, 6, 0.28, 0.032);
+            state.linkedIds.add(cn.id);
           }
         }
-      }
-      finalizePulses();
-      return;
-    }
-
-    if (state.mode === "network" || (state.mode === "themes" && state.hoveredNode?.kind === "theme")) {
-      const focusId = state.hoveredNode?.kind === "theme" ? state.hoveredNode.id : null;
-      for (const lk of data.theme_links) {
-        if (state.mode === "themes" && lk.source !== focusId && lk.target !== focusId) continue;
-        if (state.mode === "network" && !focusId && lk.shared_cases < 3) continue;
-        if (state.mode === "network" && focusId && lk.source !== focusId && lk.target !== focusId) continue;
-        const a = themeNodeById.get(lk.source);
-        const b = themeNodeById.get(lk.target);
-        if (!a || !b) continue;
-        const strength = clamp(lk.shared_cases / 12, 0.2, 1);
-        const col = focusId === lk.source ? a.data.color : focusId === lk.target ? b.data.color : "#7dd3fc";
-        addArc(a.targetPos, b.targetPos, col, focusId ? 0.35 + strength * 0.5 : 0.14 + strength * 0.34, 1.5, focusId ? Math.max(1, Math.round(strength * 4)) : 1, 0.16);
       }
       finalizePulses();
       return;
     }
 
     if (state.mode === "laws") {
-      const active = state.selectedNode?.kind === "law" ? state.selectedNode : state.hoveredNode?.kind === "law" ? state.hoveredNode : null;
-      if (active) {
-        const myThemes = new Set(active.data.themes || []);
+      const activeLaw =
+        state.selectedNode?.kind === "law"
+          ? state.selectedNode
+          : state.hoveredNode?.kind === "law"
+          ? state.hoveredNode
+          : null;
+      if (state.selectedYear !== null) {
+        state.litYears.set(state.selectedYear, "#efff00");
+      }
+      if (activeLaw) {
+        if (activeLaw.data.year) state.litYears.set(activeLaw.data.year, LAW_COLOR);
+        const myThemes = new Set(activeLaw.data.themes || []);
         for (const other of lawNodes) {
-          if (other === active) continue;
+          if (other === activeLaw) continue;
           const shared = (other.data.themes || []).filter((tid) => myThemes.has(tid));
           if (shared.length > 0) {
             const th = themeById.get(shared[0]);
-            addArc(active.targetPos, other.targetPos, th ? th.color : LAW_COLOR, clamp(0.28 + shared.length * 0.2, 0.28, 0.85), -2.2, 2, 0.22);
+            addArc(
+              activeLaw.targetPos,
+              other.targetPos,
+              th ? th.color : LAW_COLOR,
+              clamp(0.28 + shared.length * 0.2, 0.28, 0.85),
+              -2.2,
+              2,
+              0.22
+            );
             state.linkedIds.add(other.id);
           }
         }
+      }
+      finalizePulses();
+      return;
+    }
+
+    // "themes" or "network": Year-to-Flowers OR Flower-to-Years temporal beams!
+    const focusYear =
+      state.hoveredNode?.kind === "year"
+        ? state.hoveredNode.year
+        : state.selectedYear;
+
+    if (focusYear !== null && state.hoveredNode?.kind !== "theme") {
+      const yn = yearNodeByYear.get(focusYear);
+      const rec = yearDataMap.get(focusYear);
+      if (yn && rec) {
+        state.litYears.set(focusYear, yn.color);
+        const yPos = getYearWorldPos(yn, new THREE.Vector3());
+        for (const tid of rec.themes) {
+          const tn = themeNodeById.get(tid);
+          if (!tn) continue;
+          const hasCases = rec.caseThemes.has(tid);
+          const hasLaws = rec.lawThemes.has(tid);
+          const col = hasCases ? tn.data.color : LAW_COLOR;
+          addArc(
+            yPos,
+            tn.obj.group.position,
+            col,
+            hasCases && hasLaws ? 0.72 : 0.54,
+            1.6,
+            hasCases ? 4 : 2,
+            0.26,
+            0,
+            { getA: () => getYearWorldPos(yn, new THREE.Vector3()), getB: () => tn.obj.group.position }
+          );
+          if (hasCases && hasLaws) {
+            addArc(
+              yPos,
+              tn.obj.group.position,
+              LAW_COLOR,
+              0.38,
+              -1.1,
+              2,
+              0.22,
+              0,
+              { getA: () => getYearWorldPos(yn, new THREE.Vector3()), getB: () => tn.obj.group.position }
+            );
+          }
+        }
+      }
+      finalizePulses();
+      return;
+    }
+
+    // Hovered theme flower -> shoot temporal beams directly into all of its active years on the Astrolabe!
+    if (state.hoveredNode?.kind === "theme") {
+      const tn = state.hoveredNode;
+      const ym = themeYearsMap.get(tn.id);
+      if (ym) {
+        for (const [yr, cnt] of ym.entries()) {
+          const yn = yearNodeByYear.get(yr);
+          if (!yn) continue;
+          const hasC = cnt.cases > 0;
+          const hasL = cnt.laws > 0;
+          const col = hasC ? tn.data.color : LAW_COLOR;
+          state.litYears.set(yr, col);
+          const yPos = getYearWorldPos(yn, new THREE.Vector3());
+          addArc(
+            tn.obj.group.position,
+            yPos,
+            col,
+            hasC ? 0.68 : 0.56,
+            1.5,
+            hasC ? 3 : 2,
+            0.26,
+            0,
+            { getA: () => tn.obj.group.position, getB: () => getYearWorldPos(yn, new THREE.Vector3()) }
+          );
+          if (hasC && hasL) {
+            addArc(
+              tn.obj.group.position,
+              yPos,
+              LAW_COLOR,
+              0.42,
+              -0.9,
+              1,
+              0.22,
+              0,
+              { getA: () => tn.obj.group.position, getB: () => getYearWorldPos(yn, new THREE.Vector3()) }
+            );
+          }
+        }
+      }
+      if (state.mode === "network") {
+        for (const lk of data.theme_links) {
+          if (lk.source !== tn.id && lk.target !== tn.id) continue;
+          const a = themeNodeById.get(lk.source);
+          const b = themeNodeById.get(lk.target);
+          if (!a || !b) continue;
+          const strength = clamp(lk.shared_cases / 12, 0.2, 1);
+          const col = tn.id === lk.source ? a.data.color : b.data.color;
+          addArc(
+            a.obj.group.position,
+            b.obj.group.position,
+            col,
+            0.24 + strength * 0.36,
+            1.6,
+            Math.max(1, Math.round(strength * 3)),
+            0.16,
+            0,
+            { getA: () => a.obj.group.position, getB: () => b.obj.group.position }
+          );
+        }
+      }
+      finalizePulses();
+      return;
+    }
+
+    if (state.mode === "network") {
+      for (const lk of data.theme_links) {
+        if (lk.shared_cases < 3) continue;
+        const a = themeNodeById.get(lk.source);
+        const b = themeNodeById.get(lk.target);
+        if (!a || !b) continue;
+        const strength = clamp(lk.shared_cases / 12, 0.2, 1);
+        addArc(
+          a.obj.group.position,
+          b.obj.group.position,
+          "#7dd3fc",
+          0.13 + strength * 0.3,
+          1.5,
+          1,
+          0.16,
+          0,
+          { getA: () => a.obj.group.position, getB: () => b.obj.group.position }
+        );
       }
       finalizePulses();
     }
@@ -1935,13 +2655,14 @@ async function init() {
 
     // Reset all visibility targets
     for (const tn of themeNodes) {
-      tn.targetPos.copy(tn.homePos);
-      tn.targetScale = 1.38;
+      computeThemeOrbitPos(tn, orbitPhase, tn.targetPos);
+      tn.targetScale = 1.36;
       tn.targetOpacity = state.mode === "laws" ? 0 : 1;
       tn.targetBloom = 0.14;
       tn.targetHighlight = 0;
       tn.lbl.classList.remove("is-hero");
       tn.labelOffsetY = -2.05;
+      if (tn.metaEl) tn.metaEl.textContent = tn.defaultMeta;
     }
     for (const cn of caseNodes) {
       cn.targetOpacity = 0;
@@ -1955,9 +2676,10 @@ async function init() {
       ln.targetHighlight = 0;
     }
 
-    sphereGuides.visible = !state.focusedThemeId && state.mode !== "laws";
+    outerGuides.visible = !state.focusedThemeId && state.mode !== "laws";
     focusGuides.visible = Boolean(state.focusedThemeId);
-    lawSpineLine.visible = !state.focusedThemeId && state.mode === "laws";
+    lawStemsLines.visible = !state.focusedThemeId && state.mode === "laws";
+    astrolabeGroup.visible = true;
 
     dom.modeBtns.forEach((b) => b.classList.toggle("active", !state.focusedThemeId && b.dataset.mode === state.mode));
 
@@ -1965,6 +2687,11 @@ async function init() {
       const hero = themeNodeById.get(state.focusedThemeId);
       const t = hero.data;
       setAccentColor(t.color);
+
+      astroAnim.targetScale = 1.48;
+      astroAnim.targetRotX = 0.07;
+      astroAnim.targetRotZ = 0.0;
+      astroAnim.targetCoreOpacity = 0.0;
 
       dom.backBtn.classList.remove("hidden");
       dom.brandDot.style.background = t.color;
@@ -1975,6 +2702,7 @@ async function init() {
       dom.casesChipDot.style.background = t.color;
       dom.casesChipDot.style.boxShadow = `0 0 8px ${t.color}`;
       dom.hint.classList.add("hidden");
+      dom.timelineDock.classList.add("hidden");
       dom.focusDock.classList.remove("hidden");
 
       // Push other 11 flowers softly into distant ghost field
@@ -1988,9 +2716,9 @@ async function init() {
           tn.lbl.classList.add("is-hero");
           tn.labelOffsetY = -2.95;
         } else {
-          tn.targetPos.copy(tn.homePos).multiplyScalar(2.35);
+          computeThemeOrbitPos(tn, orbitPhase, tn.targetPos).multiplyScalar(2.35);
           tn.targetScale = 0.9;
-          tn.targetOpacity = 0.04;
+          tn.targetOpacity = 0.03;
           tn.targetBloom = 0;
         }
       }
@@ -2089,52 +2817,111 @@ async function init() {
       }
     } else if (state.mode === "laws") {
       setAccentColor("#38bdf8");
+      astroAnim.targetScale = 1.0;
+      astroAnim.targetRotX = 0.24;
+      astroAnim.targetRotZ = -0.07;
+      astroAnim.targetCoreOpacity = 0.62;
+
       dom.backBtn.classList.add("hidden");
       dom.brandDot.style.background = "#38bdf8";
       dom.brandDot.style.boxShadow = "0 0 18px rgba(56,189,248,0.5)";
       dom.brandDot.textContent = "§";
-      dom.brandTitle.textContent = "SOLO LEGGI · 1973-2022";
-      dom.brandSub.textContent = `${data.counts.laws} NORME E SENTENZE · SPIRALE CRONOLOGICA`;
+      dom.brandTitle.textContent = state.selectedYear ? `SOLO LEGGI · ${state.selectedYear}` : "SOLO LEGGI · 1973-2026";
+      dom.brandSub.textContent = `${data.counts.laws} NORME E SENTENZE · ASTROLABIO CRONOLOGICO`;
       dom.focusDock.classList.add("hidden");
+      dom.timelineDock.classList.remove("hidden");
       if (!state.interacted) dom.hint.classList.remove("hidden");
-      dom.hint.textContent = "Elica cronologica 1973 -> 2022 · Clicca una legge per vederne l'evoluzione";
+      else dom.hint.classList.add("hidden");
+      dom.hint.textContent = "Norme ancorate al proprio anno sull'astrolabio 1973-2026 · Clicca una legge o un anno";
 
+      // Transform each law's astrolabe local pos into world pos under the resting astrolabe transform
+      const restMat = new THREE.Matrix4().compose(
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(astroAnim.targetRotX, 0, astroAnim.targetRotZ)),
+        new THREE.Vector3(1, 1, 1)
+      );
       for (const ln of lawNodes) {
-        ln.targetPos.copy(ln.helixPos);
+        ln.targetPos.copy(ln.astroLocalPos).applyMatrix4(restMat);
         const isSel = ln === state.selectedNode;
-        ln.targetScale = isSel ? 1.55 : ln.isLandmark ? 1.12 : 0.78;
-        ln.targetOpacity = 0.94;
-        ln.targetHighlight = isSel ? 0.95 : ln.isLandmark ? 0.25 : 0;
+        const yrMatch = state.selectedYear === null || ln.data.year === state.selectedYear;
+        ln.targetScale = isSel ? 1.52 : yrMatch ? (ln.isLandmark ? 1.08 : 0.78) : 0.56;
+        ln.targetOpacity = yrMatch ? 0.96 : 0.16;
+        ln.targetHighlight = isSel ? 0.95 : state.selectedYear !== null && yrMatch ? 0.65 : ln.isLandmark ? 0.28 : 0;
       }
       state.stepList = [...lawNodes].sort((a, b) => a.data.year - b.data.year);
       if (moveCamera) {
-        cam.phi = 1.38;
-        cam.radius = 29.0;
-        cam.target.set(0, 0, 0);
+        cam.phi = 1.18;
+        cam.radius = 29.5;
+        cam.target.set(0, 1.35, 0);
       }
     } else {
-      // "themes" or "network"
-      setAccentColor(state.mode === "network" ? "#00f5d4" : "#2563eb");
+      // "themes" or "network" around the Central Temporal Astrolabe
+      astroAnim.targetScale = 1.0;
+      astroAnim.targetRotX = 0.24;
+      astroAnim.targetRotZ = -0.07;
+      astroAnim.targetCoreOpacity = state.selectedYear !== null ? 0.98 : 0.88;
+
       dom.backBtn.classList.add("hidden");
-      dom.brandDot.style.background = "#efff00";
-      dom.brandDot.style.boxShadow = "0 0 18px rgba(239,255,0,0.36)";
-      dom.brandDot.textContent = "pz";
-      dom.brandTitle.textContent = "I DIMENTICATI";
-      dom.brandSub.textContent = `${data.counts.themes} TEMI · ${data.counts.cases} CASI · ${data.counts.laws} NORME`;
       dom.focusDock.classList.add("hidden");
+      dom.timelineDock.classList.remove("hidden");
       if (!state.interacted) dom.hint.classList.remove("hidden");
-      dom.hint.textContent =
-        state.mode === "network"
-          ? "Connessioni tra i 12 temi condivisi · Passa su un fiore per isolare i suoi legami"
-          : "Trascina per orbitare · Scorri per zoomare · Clicca un fiore per sbocciarlo";
+      else dom.hint.classList.add("hidden");
+
+      if (state.selectedYear !== null) {
+        const rec = yearDataMap.get(state.selectedYear);
+        const hasC = rec && rec.cases.length > 0;
+        setAccentColor(hasC ? "#00f5d4" : "#38bdf8");
+        dom.brandDot.style.background = hasC ? "#efff00" : "#38bdf8";
+        dom.brandDot.style.boxShadow = hasC ? "0 0 18px rgba(239,255,0,0.45)" : "0 0 18px rgba(56,189,248,0.5)";
+        dom.brandDot.textContent = String(state.selectedYear).slice(2);
+        dom.brandTitle.textContent = `ANNO ${state.selectedYear}`;
+        dom.brandSub.textContent = rec
+          ? `${rec.cases.length} ${rec.cases.length === 1 ? "CASO" : "CASI"} · ${rec.laws.length} ${rec.laws.length === 1 ? "NORMA" : "NORME"} · ${rec.themes.size} TEMI ATTIVI`
+          : "STRISCIA DEL TEMPO 1973-2026";
+
+        for (const tn of themeNodes) {
+          const ym = themeYearsMap.get(tn.id);
+          const stat = ym ? ym.get(state.selectedYear) : null;
+          if (stat && (stat.cases > 0 || stat.laws > 0)) {
+            tn.targetOpacity = 1.0;
+            tn.targetScale = 1.48;
+            tn.targetBloom = 0.56;
+            tn.targetHighlight = 0.36;
+            if (tn.metaEl) {
+              const parts = [];
+              if (stat.cases > 0) parts.push(`${stat.cases} ${stat.cases === 1 ? "caso" : "casi"}`);
+              if (stat.laws > 0) parts.push(`${stat.laws} ${stat.laws === 1 ? "norma" : "norme"}`);
+              tn.metaEl.textContent = `${parts.join(" · ")} nel ${state.selectedYear}`;
+            }
+          } else {
+            tn.targetOpacity = 0.13;
+            tn.targetScale = 1.0;
+            tn.targetBloom = 0.0;
+            tn.targetHighlight = 0.0;
+          }
+        }
+      } else {
+        setAccentColor(state.mode === "network" ? "#00f5d4" : "#2563eb");
+        dom.brandDot.style.background = "#efff00";
+        dom.brandDot.style.boxShadow = "0 0 18px rgba(239,255,0,0.36)";
+        dom.brandDot.textContent = "pz";
+        dom.brandTitle.textContent = "I DIMENTICATI";
+        dom.brandSub.textContent = `${data.counts.themes} TEMI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
+        dom.hint.textContent =
+          state.mode === "network"
+            ? "Rete tematica attorno all'astrolabio · Passa su un fiore per accendere anni e legami"
+            : "Astrolabio 1973-2026 · Clicca un fiore per sbocciarlo o un anno sull'anello";
+      }
+
       state.stepList = themeNodes;
-      if (moveCamera) {
-        cam.phi = 1.34;
-        cam.radius = 35.0;
+      if (moveCamera && state.selectedYear === null) {
+        cam.phi = 1.24;
+        cam.radius = 37.5;
         cam.target.set(0, -0.35, 0);
       }
     }
 
+    renderTimelineDock();
     rebuildArcs();
   }
 
@@ -2155,6 +2942,9 @@ async function init() {
     }
     const list = ["all", ...Array.from(yrs).sort()];
     if (hasModern) list.push("1978+");
+    if (state.yearFilter !== "all" && !list.includes(state.yearFilter)) {
+      list.push(state.yearFilter);
+    }
     dom.dockYears.innerHTML = list
       .map((y) => {
         const label = y === "all" ? "Tutti" : y;
@@ -2170,11 +2960,12 @@ async function init() {
     });
   }
 
-  function focusTheme(themeId, openCaseOrLaw = null) {
+  function focusTheme(themeId, openCaseOrLaw = null, initialYearFilter = "all") {
     if (!themeNodeById.has(themeId)) return;
     state.mode = "themes";
     state.focusedThemeId = themeId;
-    state.yearFilter = "all";
+    state.selectedYear = null;
+    state.yearFilter = initialYearFilter || "all";
     state.showLaws = true;
     state.showCases = true;
     dom.layerBtns.forEach((b) => b.classList.add("active"));
@@ -2192,39 +2983,214 @@ async function init() {
   function exitFocus() {
     state.focusedThemeId = null;
     state.selectedNode = null;
+    state.selectedYear = null;
+    closeDrawer(false);
+    applyLayout(true);
+  }
+
+  function selectYear(yr) {
+    const yn = yearNodeByYear.get(yr);
+    if (!yn) return;
+    state.interacted = true;
+    dom.hint.classList.add("hidden");
+
+    // If currently focused inside a single theme, clicking a year on the Astrolabe filters that theme!
+    if (state.focusedThemeId) {
+      const nextF = state.yearFilter === String(yr) ? "all" : String(yr);
+      state.yearFilter = nextF;
+      renderYearChips(state.focusedThemeId);
+      applyLayout(false);
+      return;
+    }
+
+    state.selectedYear = yr;
+    state.selectedNode = null;
+    applyLayout(false);
+    openYearDrawer(yr);
+
+    astrolabeGroup.updateMatrixWorld(true);
+    const wp = getYearWorldPos(yn, new THREE.Vector3());
+    swingCameraToward(wp);
+    cam.phi = 1.2;
+    cam.radius = state.mode === "laws" ? 26.5 : 32.5;
+    cam.target.set(0, state.mode === "laws" ? 1.1 : -0.25, 0);
+  }
+
+  function clearSelectedYear() {
+    if (state.selectedYear === null) return;
+    state.selectedYear = null;
     closeDrawer(false);
     applyLayout(true);
   }
 
   function selectNode(node) {
     state.interacted = true;
+    dom.hint.classList.add("hidden");
+    if (node.kind === "year") {
+      selectYear(node.year);
+      return;
+    }
     if (node.kind === "theme") {
       if (state.focusedThemeId === node.id) {
         openDrawer(node);
       } else {
-        focusTheme(node.id);
+        const carryYear = state.selectedYear ? String(state.selectedYear) : "all";
+        focusTheme(node.id, null, carryYear);
       }
       return;
     }
     state.selectedNode = node;
     applyLayout(false);
     openDrawer(node);
-    // Gently swing camera azimuth toward selected orbiting node (x = -r*sinP*sin(theta), z = r*sinP*cos(theta))
-    if (node.targetPos.x !== 0 || node.targetPos.z !== 0) {
-      const desired = -Math.atan2(node.targetPos.x, node.targetPos.z);
-      let diff = desired - cam.theta;
-      while (diff > Math.PI) diff -= TAU;
-      while (diff < -Math.PI) diff += TAU;
-      cam.theta += diff * 0.88;
-    }
+    swingCameraToward(node.targetPos);
   }
 
   /* ------------------------------------------------------------------------ */
-  /*  Detail Drawer Rendering                                                 */
+  /*  Detail Drawer Rendering (Theme / Case / Law / Astrolabe Year)           */
   /* ------------------------------------------------------------------------ */
+
+  function wireDrawerJumpButtons() {
+    dom.drawerBody.querySelectorAll("[data-jump-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const yrAttr = btn.dataset.jumpYear || "all";
+        focusTheme(btn.dataset.jumpTheme, null, yrAttr);
+      });
+    });
+    dom.drawerBody.querySelectorAll("[data-jump-law]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ln = lawNodeById.get(btn.dataset.jumpLaw);
+        if (!ln) return;
+        if (state.focusedThemeId && (ln.data.themes || []).includes(state.focusedThemeId)) {
+          state.yearFilter = "all";
+          state.showLaws = true;
+          renderYearChips(state.focusedThemeId);
+          selectNode(ln);
+        } else {
+          state.focusedThemeId = null;
+          state.selectedYear = null;
+          state.mode = "laws";
+          state.selectedNode = ln;
+          applyLayout(true);
+          openDrawer(ln);
+          swingCameraToward(ln.targetPos);
+        }
+      });
+    });
+    dom.drawerBody.querySelectorAll("[data-jump-case]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cn = caseNodeById.get(btn.dataset.jumpCase);
+        if (!cn) return;
+        const tid =
+          state.focusedThemeId && (cn.data.themes || []).includes(state.focusedThemeId)
+            ? state.focusedThemeId
+            : (cn.data.themes || [])[0] || "internamento";
+        if (state.focusedThemeId === tid) {
+          state.yearFilter = "all";
+          state.showCases = true;
+          renderYearChips(tid);
+          selectNode(cn);
+        } else {
+          focusTheme(tid, cn);
+        }
+      });
+    });
+  }
+
+  function openYearDrawer(yr) {
+    const rec = yearDataMap.get(yr);
+    if (!rec) return;
+    dom.drawer.classList.remove("hidden");
+    dom.drawerObsidian.classList.add("hidden");
+
+    const idx = activeYears.indexOf(yr);
+    const prevYr = activeYears[(idx - 1 + activeYears.length) % activeYears.length];
+    const nextYr = activeYears[(idx + 1) % activeYears.length];
+    dom.drawerPrev.textContent = `‹ ${prevYr}`;
+    dom.drawerNext.textContent = `${nextYr} ›`;
+
+    const hasCases = rec.cases.length > 0;
+    dom.drawerEyebrow.style.color = hasCases ? "#efff00" : LAW_COLOR;
+    dom.drawerEyebrow.innerHTML = `<span class="dot"></span>Anno ${yr} · Striscia del tempo`;
+
+    const sortedLaws = [...rec.laws].sort((a, b) => a.title.localeCompare(b.title));
+    const sortedCases = [...rec.cases].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const activeThemeObjs = Array.from(rec.themes)
+      .map((tid) => themeById.get(tid))
+      .filter(Boolean);
+
+    const subtitle =
+      yr === 1978
+        ? "Svolta storica: Legge 180/1978 (Legge Basaglia) e riforma psichiatrica"
+        : yr === 2014 || yr === 2015
+        ? "Chiusura degli OPG e avvio del sistema REMS"
+        : hasCases
+        ? `Confronto diretto tra norme vigenti e casi reali documentati nel ${yr}`
+        : `Tappa normativa nella striscia 1973-2026`;
+
+    const themesHtml = activeThemeObjs
+      .map(
+        (t) =>
+          `<button class="theme-pill-btn" data-jump-theme="${esc(t.id)}" data-jump-year="${yr}" style="--pill-c:${t.color}" type="button">${esc(t.name)}</button>`
+      )
+      .join("");
+
+    const lawsHtml = sortedLaws
+      .map(
+        (l) =>
+          `<button class="linked-item-btn" data-jump-law="${esc(l.id)}" type="button"><span class="ldot" style="--ld:#38bdf8"></span><span>${esc(l.title)}</span></button>`
+      )
+      .join("");
+
+    const casesHtml = sortedCases
+      .map((c) => {
+        const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
+        return `<button class="linked-item-btn" data-jump-case="${esc(c.id)}" type="button"><span class="ldot" style="--ld:${sp.color}"></span><span><strong>${esc(c.date || c.year)}</strong> · ${esc(c.name)}</span></button>`;
+      })
+      .join("");
+
+    dom.drawerBody.innerHTML = `
+      <h2 class="drawer-title">${yr}</h2>
+      <p class="drawer-place">${esc(subtitle)}</p>
+      <div class="year-stats-row">
+        <div class="year-stat-box">
+          <div class="year-stat-num" style="--st-c:#efff00">${rec.cases.length}</div>
+          <div class="year-stat-lbl">${rec.cases.length === 1 ? "Caso reale" : "Casi reali"}</div>
+        </div>
+        <div class="year-stat-box">
+          <div class="year-stat-num" style="--st-c:#38bdf8">${rec.laws.length}</div>
+          <div class="year-stat-lbl">${rec.laws.length === 1 ? "Norma" : "Norme"}</div>
+        </div>
+        <div class="year-stat-box">
+          <div class="year-stat-num" style="--st-c:#00f5d4">${activeThemeObjs.length}</div>
+          <div class="year-stat-lbl">Temi attivi</div>
+        </div>
+      </div>
+      ${themesHtml ? `<div><div class="card-kicker">Fiori accesi nel ${yr} (clicca per sbocciare)</div><div class="theme-pills">${themesHtml}</div></div>` : ""}
+      <div class="drawer-card law-card">
+        <div class="card-kicker">La Legge sulla carta nel ${yr} (${sortedLaws.length})</div>
+        <div class="linked-list">
+          ${lawsHtml || `<div class="card-text">Nessuna nuova norma registrata per questo anno.</div>`}
+        </div>
+      </div>
+      <div class="drawer-card">
+        <div class="card-kicker">Casi reali nel ${yr} (${sortedCases.length})</div>
+        <div class="linked-list">
+          ${
+            casesHtml ||
+            `<div class="card-text">Archivio casi in crescita: la ricerca cronologica procede dal 1973 in avanti e questo nodo si illuminerà appena aggiungerai i casi del ${yr}.</div>`
+          }
+        </div>
+      </div>
+    `;
+
+    wireDrawerJumpButtons();
+  }
 
   function openDrawer(node) {
     dom.drawer.classList.remove("hidden");
+    dom.drawerPrev.textContent = "‹ Precedente";
+    dom.drawerNext.textContent = "Successivo ›";
+
     const vid = data.obsidian_vault_id;
     const obsFile = node.data.obsidian_file;
     const isLocalHost = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
@@ -2369,57 +3335,29 @@ async function init() {
       `;
     }
 
-    // Wire cross-navigation inside drawer
-    dom.drawerBody.querySelectorAll("[data-jump-theme]").forEach((btn) => {
-      btn.addEventListener("click", () => focusTheme(btn.dataset.jumpTheme));
-    });
-    dom.drawerBody.querySelectorAll("[data-jump-law]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const ln = lawNodeById.get(btn.dataset.jumpLaw);
-        if (!ln) return;
-        if (state.focusedThemeId && (ln.data.themes || []).includes(state.focusedThemeId)) {
-          state.yearFilter = "all";
-          state.showLaws = true;
-          renderYearChips(state.focusedThemeId);
-          selectNode(ln);
-        } else {
-          state.focusedThemeId = null;
-          state.mode = "laws";
-          state.selectedNode = ln;
-          applyLayout(true);
-          openDrawer(ln);
-        }
-      });
-    });
-    dom.drawerBody.querySelectorAll("[data-jump-case]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const cn = caseNodeById.get(btn.dataset.jumpCase);
-        if (!cn) return;
-        const tid =
-          state.focusedThemeId && (cn.data.themes || []).includes(state.focusedThemeId)
-            ? state.focusedThemeId
-            : (cn.data.themes || [])[0] || "internamento";
-        if (state.focusedThemeId === tid) {
-          state.yearFilter = "all";
-          state.showCases = true;
-          renderYearChips(tid);
-          selectNode(cn);
-        } else {
-          focusTheme(tid, cn);
-        }
-      });
-    });
+    wireDrawerJumpButtons();
   }
 
   function closeDrawer(resetSelection = true) {
     dom.drawer.classList.add("hidden");
-    if (resetSelection && state.selectedNode) {
-      state.selectedNode = null;
-      applyLayout(false);
+    if (resetSelection) {
+      if (state.selectedNode) {
+        state.selectedNode = null;
+        applyLayout(false);
+      } else if (state.selectedYear !== null) {
+        state.selectedYear = null;
+        applyLayout(true);
+      }
     }
   }
 
   function stepSelection(dir) {
+    if (state.selectedYear !== null && !state.selectedNode && !state.focusedThemeId) {
+      const idx = activeYears.indexOf(state.selectedYear);
+      const next = activeYears[(idx + dir + activeYears.length) % activeYears.length];
+      selectYear(next);
+      return;
+    }
     const list = state.stepList;
     if (!list.length) return;
     if (!state.selectedNode) {
@@ -2436,6 +3374,18 @@ async function init() {
   /* ------------------------------------------------------------------------ */
 
   const searchIndex = [
+    ...activeYears.map((yr) => {
+      const rec = yearDataMap.get(yr);
+      return {
+        kind: "year",
+        id: String(yr),
+        title: `Anno ${yr}`,
+        sub: `${rec.cases.length} casi · ${rec.laws.length} ${rec.laws.length === 1 ? "norma" : "norme"} · ${rec.themes.size} temi`,
+        badge: "Anno",
+        color: rec.cases.length > 0 ? "#efff00" : LAW_COLOR,
+        hay: `anno ${yr} ${yr} striscia tempo`.toLowerCase(),
+      };
+    }),
     ...data.themes.map((t) => ({ kind: "theme", id: t.id, title: t.name, sub: `${t.species_label} · ${t.cases_count} casi · ${t.laws_count} norme`, badge: "Tema", color: t.color, hay: `${t.name} ${t.species_label} ${t.subtitle}`.toLowerCase() })),
     ...data.cases.map((c) => {
       const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
@@ -2446,7 +3396,9 @@ async function init() {
 
   function renderSearch(q) {
     const term = q.trim().toLowerCase();
-    const hits = term ? searchIndex.filter((it) => it.hay.includes(term)).slice(0, 18) : searchIndex.slice(0, 12);
+    const hits = term
+      ? searchIndex.filter((it) => it.hay.includes(term)).slice(0, 18)
+      : searchIndex.filter((it) => it.kind === "theme" || (it.kind === "year" && Number(it.id) <= 1978)).slice(0, 16);
     if (!hits.length) {
       dom.searchResults.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">Nessun risultato trovato.</div>`;
       return;
@@ -2467,18 +3419,24 @@ async function init() {
         const k = btn.dataset.sk;
         const id = btn.dataset.sid;
         closeSearch();
-        if (k === "theme") focusTheme(id);
-        else if (k === "case") {
+        if (k === "year") {
+          state.focusedThemeId = null;
+          selectYear(Number(id));
+        } else if (k === "theme") {
+          focusTheme(id);
+        } else if (k === "case") {
           const cn = caseNodeById.get(id);
           if (cn) focusTheme((cn.data.themes || [])[0] || "internamento", cn);
         } else if (k === "law") {
           const ln = lawNodeById.get(id);
           if (ln) {
             state.focusedThemeId = null;
+            state.selectedYear = null;
             state.mode = "laws";
             state.selectedNode = ln;
             applyLayout(true);
             openDrawer(ln);
+            swingCameraToward(ln.targetPos);
           }
         }
       });
@@ -2512,6 +3470,7 @@ async function init() {
       state.mode = btn.dataset.mode;
       state.focusedThemeId = null;
       state.selectedNode = null;
+      state.selectedYear = null;
       closeDrawer(false);
       applyLayout(true);
     });
@@ -2557,6 +3516,7 @@ async function init() {
     }
     if (e.key === "Escape") {
       if (!dom.drawer.classList.contains("hidden")) closeDrawer(true);
+      else if (state.selectedYear !== null) clearSelectedYear();
       else if (state.focusedThemeId) exitFocus();
     } else if (e.key === "ArrowRight") {
       stepSelection(1);
@@ -2585,7 +3545,10 @@ async function init() {
     const hits = raycaster.intersectObjects(hitTargets, false);
     for (const h of hits) {
       const node = h.object.userData.node;
-      if (node && node.obj.group.visible && node.targetOpacity > 0.15) {
+      if (!node) continue;
+      if (node.kind === "year") {
+        if (node.hitActive) return node;
+      } else if (node.obj.group.visible && node.targetOpacity > 0.15) {
         return node;
       }
     }
@@ -2597,7 +3560,14 @@ async function init() {
       dom.tooltip.classList.add("hidden");
       return;
     }
-    if (node.kind === "theme") {
+    if (node.kind === "year") {
+      const rec = node.data;
+      dom.tooltip.style.setProperty("--tt-color", node.color);
+      const subText = state.focusedThemeId
+        ? `Clicca per filtrare il fiore sull'anno ${node.year}`
+        : `Clicca per accendere i ${rec.themes.size} fiori e le norme del ${node.year}`;
+      dom.tooltip.innerHTML = `<div class="tt-kicker">Astrolabio · Anno ${node.year}</div><div class="tt-title">${rec.cases.length} ${rec.cases.length === 1 ? "caso reale" : "casi reali"} · ${rec.laws.length} ${rec.laws.length === 1 ? "norma" : "norme"}</div><div class="tt-sub">${esc(subText)}</div>`;
+    } else if (node.kind === "theme") {
       dom.tooltip.style.setProperty("--tt-color", node.data.color);
       dom.tooltip.innerHTML = `<div class="tt-kicker">${esc(node.data.species_label)} · Clicca per sbocciare</div><div class="tt-title">${esc(node.data.name)}</div><div class="tt-sub">${node.data.cases_count} casi reali · ${node.data.laws_count} ${node.data.laws_count === 1 ? "norma" : "norme"}</div>`;
     } else if (node.kind === "case") {
@@ -2639,7 +3609,7 @@ async function init() {
       const pts = Array.from(activePointers.values());
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       if (pinchStartDist > 10) {
-        cam.radius = clamp(pinchStartRadius * (pinchStartDist / dist), 6.0, 46);
+        cam.radius = clamp(pinchStartRadius * (pinchStartDist / dist), 6.0, 48);
       }
       return;
     }
@@ -2690,7 +3660,7 @@ async function init() {
     "wheel",
     (e) => {
       e.preventDefault();
-      cam.radius = clamp(cam.radius * (1 + Math.sign(e.deltaY) * 0.08), 6.0, 46);
+      cam.radius = clamp(cam.radius * (1 + Math.sign(e.deltaY) * 0.08), 6.0, 48);
     },
     { passive: false }
   );
@@ -2710,6 +3680,9 @@ async function init() {
   /* ------------------------------------------------------------------------ */
 
   const projVec = new THREE.Vector3();
+  const tmpVecA = new THREE.Vector3();
+  const tmpVecB = new THREE.Vector3();
+  const tmpMid = new THREE.Vector3();
   const clock = new THREE.Clock();
 
   function animate() {
@@ -2717,8 +3690,28 @@ async function init() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const elapsed = clock.elapsedTime;
 
-    if (state.autoSpin && !isDragging && activePointers.size === 0) {
-      cam.theta += (state.focusedThemeId ? 0.032 : 0.055) * dt;
+    // Revolve the 12 flowers gently around the central Astrolabe in overview modes
+    const shouldOrbitFlowers =
+      state.autoSpin &&
+      !state.focusedThemeId &&
+      state.mode !== "laws" &&
+      state.selectedYear === null &&
+      !state.hoveredNode &&
+      !isDragging &&
+      activePointers.size === 0;
+    orbitVelocity = damp(orbitVelocity, shouldOrbitFlowers ? 0.058 : 0, 4.5, dt);
+    orbitPhase += orbitVelocity * dt;
+
+    // Gentle camera spin only when focused on a single flower or exploring Solo Leggi freely
+    if (
+      state.autoSpin &&
+      (state.focusedThemeId || state.mode === "laws") &&
+      !state.selectedNode &&
+      state.selectedYear === null &&
+      !isDragging &&
+      activePointers.size === 0
+    ) {
+      cam.theta += (state.focusedThemeId ? 0.032 : 0.038) * dt;
     }
 
     cam.curTheta = damp(cam.curTheta, cam.theta, 6.5, dt);
@@ -2748,22 +3741,59 @@ async function init() {
     }
 
     dustMat.uniforms.uTime.value = elapsed;
-    sphereGuides.rotation.y = elapsed * 0.015;
+    outerGuides.rotation.y = orbitPhase * 0.5;
     heroHaloRing.rotation.z = elapsed * 0.08;
 
-    // Update Theme Flowers
+    // Animate Central Astrolabe & Holographic Sphere Core
+    const nextAstroScale = damp(astrolabeGroup.scale.x, astroAnim.targetScale, 4.8, dt);
+    astrolabeGroup.scale.setScalar(nextAstroScale);
+    astrolabeGroup.rotation.x = damp(astrolabeGroup.rotation.x, astroAnim.targetRotX, 4.8, dt);
+    astrolabeGroup.rotation.z = damp(astrolabeGroup.rotation.z, astroAnim.targetRotZ, 4.8, dt);
+    astrolabeGroup.updateMatrixWorld(true);
+
+    astroAnim.curCoreOpacity = damp(astroAnim.curCoreOpacity, astroAnim.targetCoreOpacity, 5.0, dt);
+    astroCoreGroup.visible = astroAnim.curCoreOpacity > 0.015;
+    if (astroCoreGroup.visible) {
+      astroSphereUniforms.uTime.value = elapsed;
+      astroSphereUniforms.uOpacity.value = astroAnim.curCoreOpacity;
+      astroSphereMesh.rotation.y = elapsed * 0.06;
+      armRingA.rotation.y = elapsed * 0.09;
+      armRingB.rotation.x = 0.42 + elapsed * 0.065;
+      armRingC.rotation.z = 0.25 - elapsed * 0.055;
+      armRingA.material.opacity = 0.24 * astroAnim.curCoreOpacity;
+      armRingB.material.opacity = 0.18 * astroAnim.curCoreOpacity;
+      armRingC.material.opacity = 0.15 * astroAnim.curCoreOpacity;
+      latUpper.material.opacity = 0.11 * astroAnim.curCoreOpacity;
+      latLower.material.opacity = 0.11 * astroAnim.curCoreOpacity;
+      coreHeartMat.opacity = (0.3 + 0.09 * Math.sin(elapsed * 1.4)) * astroAnim.curCoreOpacity;
+    }
+
+    // Update Theme Flowers & gather theme label candidates for shared AABB collision avoidance
+    const placedBoxes = [];
+    const PAD = 8;
+    const overlaps = (x1, y1, w1, h1) =>
+      placedBoxes.some((b) => Math.abs(x1 - b.x) < (w1 + b.w) * 0.5 + PAD && Math.abs(y1 - b.y) < (h1 + b.h) * 0.5 + PAD);
+
+    const minY = 68;
+    const maxY = window.innerHeight - 82;
+    const themeLabelCands = [];
+
     for (const tn of themeNodes) {
       const isHov = state.hoveredNode === tn;
       const isHero = state.focusedThemeId === tn.id;
+      if (!state.focusedThemeId && state.mode !== "laws") {
+        computeThemeOrbitPos(tn, orbitPhase, tn.targetPos);
+      }
+
       tn.curOpacity = damp(tn.curOpacity, tn.targetOpacity, 6.0, dt);
       tn.curBloom = damp(tn.curBloom, tn.targetBloom + (isHov ? 0.55 : 0), 5.0, dt);
       tn.curHighlight = damp(tn.curHighlight, tn.targetHighlight + (isHov ? 0.75 : 0), 7.5, dt);
 
       tn.obj.group.visible = tn.curOpacity > 0.01;
       if (tn.obj.group.visible) {
-        tn.obj.group.position.lerp(tn.targetPos, 1 - Math.exp(-5.0 * dt));
-        const bob = Math.sin(elapsed * 0.9 + tn.spinOffset) * (isHero ? 0.14 : 0.22);
-        tn.obj.group.position.y += bob * dt * 1.4;
+        tn.obj.group.position.lerp(tn.targetPos, 1 - Math.exp(-6.5 * dt));
+        const bob = Math.sin(elapsed * 0.9 + tn.spinOffset) * (isHero ? 0.14 : 0.18);
+        tn.obj.group.position.y += bob * dt * 1.1;
         const sc = damp(tn.obj.group.scale.x, tn.targetScale * (isHov ? 1.16 : 1.0), 6.5, dt);
         tn.obj.group.scale.setScalar(sc);
         tn.obj.group.rotation.y = elapsed * (isHero ? 0.16 : 0.12) + tn.spinOffset;
@@ -2777,24 +3807,187 @@ async function init() {
         }
       }
 
-      // Project label
-      if (tn.curOpacity > 0.25) {
+      // Collect visible theme labels (immediately hide when targetOpacity < 0.25)
+      if (tn.targetOpacity > 0.25 && tn.curOpacity > 0.18) {
         projVec.copy(tn.obj.group.position);
         projVec.y += tn.labelOffsetY;
         projVec.project(camera);
         if (projVec.z < 1) {
-          const sx = clamp((projVec.x * 0.5 + 0.5) * window.innerWidth, 82, window.innerWidth - 82);
-          const sy = clamp((-projVec.y * 0.5 + 0.5) * window.innerHeight, 68, window.innerHeight - (state.focusedThemeId ? 112 : 92));
-          const depthAlpha = isHero ? 1 : clamp(1.18 - projVec.z * 0.42, 0.38, 1);
-          tn.lbl.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, 0)`;
-          tn.lbl.style.opacity = String((depthAlpha * tn.curOpacity).toFixed(2));
-          tn.lbl.classList.toggle("is-hovered", isHov);
-        } else {
-          tn.lbl.style.opacity = "0";
+          const sx = (projVec.x * 0.5 + 0.5) * window.innerWidth;
+          const sy = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
+          const priority = isHero ? 2000 : isHov ? 1800 : 1000 - projVec.z * 500;
+          themeLabelCands.push({ tn, sx, sy, z: projVec.z, priority, isHero, isHov });
+          continue;
+        }
+      }
+      tn.lbl.style.opacity = "0";
+      tn.lbl.classList.remove("is-hovered");
+    }
+
+    // Place Theme labels front-to-back with real measured box widths & collision nudging
+    themeLabelCands.sort((a, b) => b.priority - a.priority);
+    for (const item of themeLabelCands) {
+      const { tn, isHero, isHov } = item;
+      const bw = Math.max(120, tn.lbl.offsetWidth || (isHero ? 210 : 175));
+      const bh = Math.max(38, tn.lbl.offsetHeight || 44);
+      const halfW = bw * 0.5;
+      const halfH = bh * 0.5;
+      let cx = clamp(item.sx, halfW + 10, window.innerWidth - halfW - 10);
+      let cy = clamp(item.sy + halfH, minY + halfH, maxY - halfH);
+
+      if (!isHero && overlaps(cx, cy, bw, bh)) {
+        for (const [dx, dy] of [
+          [0, -bh - 10],
+          [0, bh + 10],
+          [-bw * 0.55, 0],
+          [bw * 0.55, 0],
+          [0, -(bh + 10) * 2],
+          [0, (bh + 10) * 2],
+        ]) {
+          const tx = clamp(cx + dx, halfW + 10, window.innerWidth - halfW - 10);
+          const ty = clamp(cy + dy, minY + halfH, maxY - halfH);
+          if (!overlaps(tx, ty, bw, bh)) {
+            cx = tx;
+            cy = ty;
+            break;
+          }
+        }
+      }
+
+      placedBoxes.push({ x: cx, y: cy, w: bw, h: bh });
+      const depthAlpha = isHero ? 1 : clamp(1.18 - item.z * 0.42, 0.44, 1);
+      tn.lbl.style.transform = `translate3d(${cx}px, ${cy - halfH}px, 0) translate(-50%, 0)`;
+      tn.lbl.style.opacity = String((depthAlpha * tn.curOpacity).toFixed(2));
+      tn.lbl.classList.toggle("is-hovered", isHov);
+    }
+
+    // Update Astrolabe Year Jewels & project non-overlapping Year Labels
+    const yearLabelCands = [];
+    const themeLitMode = state.litYears.size > 0;
+    for (const yn of yearNodes) {
+      const isSel = state.selectedYear === yn.year || (state.focusedThemeId && state.yearFilter === String(yn.year));
+      const isHov = state.hoveredNode === yn;
+      const litColor = state.litYears.get(yn.year);
+      const isLit = Boolean(litColor);
+      const inFocus = Boolean(state.focusedThemeId);
+
+      yn.hitActive = !inFocus || isLit || isSel;
+      const wantOp = isSel || isHov ? 1.0 : isLit ? 0.96 : inFocus ? 0.14 : themeLitMode ? 0.36 : 0.9;
+      const wantHi = isSel ? 1.0 : isHov ? 0.9 : isLit ? 0.72 : 0.14;
+      const wantMul = isSel ? 1.58 : isHov ? 1.42 : isLit ? 1.24 : 1.0;
+
+      yn.curHighlight = damp(yn.curHighlight, wantHi, 7.5, dt);
+      yn.curScaleMul = damp(yn.curScaleMul, wantMul, 7.5, dt);
+
+      yn.uniforms.uTime.value = elapsed + yn.angle;
+      yn.uniforms.uOpacity.value = wantOp;
+      yn.uniforms.uHighlight.value = yn.curHighlight;
+      yn.uniforms.uColor.value.set(isSel ? "#efff00" : litColor || yn.color);
+
+      yn.jewelMesh.scale.set(yn.baseScale * yn.curScaleMul, yn.baseScale * 1.32 * yn.curScaleMul, yn.baseScale * yn.curScaleMul);
+      yn.jewelMesh.rotation.y = elapsed * 0.55 + yn.angle;
+
+      yn.selRing.scale.setScalar(yn.baseScale * (isSel ? 1.75 + Math.sin(elapsed * 3.2) * 0.14 : isHov || isLit ? 1.38 : 1.0));
+      yn.selRing.rotation.z = elapsed * 0.8 + yn.angle;
+      yn.ringMat.color.set(isSel ? "#efff00" : litColor || yn.color);
+      yn.ringMat.opacity = isSel ? 0.88 : isHov ? 0.72 : isLit ? 0.52 : inFocus ? 0.04 : 0.22;
+
+      yn.haloMat.color.set(isSel ? "#efff00" : litColor || yn.color);
+      yn.haloMat.opacity = (isSel ? 0.85 : isHov ? 0.72 : isLit ? 0.58 : inFocus ? 0.06 : 0.38) * wantOp;
+      yn.halo.scale.setScalar(yn.baseScale * (isSel ? 7.8 : isHov || isLit ? 6.4 : 4.8));
+
+      // Project Year label
+      const shouldShowLbl =
+        isSel ||
+        isHov ||
+        isLit ||
+        (!inFocus && (yn.data.cases.length > 0 || [1978, 1986, 1994, 2008, 2015, 2022].includes(yn.year)));
+
+      if (shouldShowLbl && wantOp > 0.2) {
+        getYearWorldPos(yn, projVec);
+        projVec.y += yn.localPos.y >= 0 ? 0.58 : -0.58;
+        projVec.project(camera);
+        if (projVec.z < 1) {
+          const sx = (projVec.x * 0.5 + 0.5) * window.innerWidth;
+          const sy = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
+          const priority = isSel ? 1200 : isHov ? 1100 : isLit ? 850 : yn.data.cases.length > 0 ? 600 : 300 - projVec.z;
+          yearLabelCands.push({ yn, sx, sy, z: projVec.z, priority, isSel, isHov, isLit, litColor });
+          continue;
+        }
+      }
+      yn.lbl.style.opacity = "0";
+    }
+
+    // Place active year labels cleanly without overlapping flowers or each other
+    yearLabelCands.sort((a, b) => b.priority - a.priority);
+    for (const item of yearLabelCands) {
+      const { yn, isSel, isHov, isLit, litColor } = item;
+      const mustShow = isSel || isHov;
+      const estW = Math.max(54, yn.lbl.offsetWidth || 58);
+      const estH = Math.max(22, yn.lbl.offsetHeight || 24);
+      const sx = clamp(item.sx, estW * 0.5 + 8, window.innerWidth - estW * 0.5 - 8);
+      let cy = clamp(item.sy, minY + estH * 0.5, maxY - estH * 0.5);
+
+      if (overlaps(sx, cy, estW, estH)) {
+        let found = false;
+        for (const [dx, dy] of [
+          [0, -28],
+          [0, 28],
+          [-58, 0],
+          [58, 0],
+          [-44, -26],
+          [44, -26],
+          [-44, 26],
+          [44, 26],
+          [0, -54],
+          [0, 54],
+        ]) {
+          const tx = clamp(sx + dx, estW * 0.5 + 8, window.innerWidth - estW * 0.5 - 8);
+          const ty = clamp(cy + dy, minY + estH * 0.5, maxY - estH * 0.5);
+          if (!overlaps(tx, ty, estW, estH)) {
+            item.sx = tx;
+            cy = ty;
+            found = true;
+            break;
+          }
+        }
+        if (!found && !mustShow) {
+          yn.lbl.style.opacity = "0";
+          continue;
         }
       } else {
-        tn.lbl.style.opacity = "0";
+        item.sx = sx;
       }
+
+      placedBoxes.push({ x: item.sx, y: cy, w: estW, h: estH });
+      yn.lbl.style.setProperty("--yr-c", isSel ? "#efff00" : litColor || yn.color);
+      yn.lbl.style.transform = `translate3d(${item.sx}px, ${cy}px, 0) translate(-50%, -50%)`;
+      yn.lbl.style.opacity = isSel || isHov ? "1" : isLit ? "0.94" : "0.82";
+      yn.lbl.classList.toggle("is-selected", isSel);
+      yn.lbl.classList.toggle("is-lit", (isLit || isHov) && !isSel);
+    }
+
+    // Quiet decade horizon markers (1980, 1990, 2000, 2010, 2020, 2026 · OGGI)
+    for (const dm of decadeMarkers) {
+      if (state.focusedThemeId) {
+        dm.lbl.style.opacity = "0";
+        continue;
+      }
+      projVec.copy(dm.localPos).applyMatrix4(astrolabeGroup.matrixWorld);
+      projVec.project(camera);
+      if (projVec.z < 1) {
+        const estW = Math.max(dm.year === 2026 ? 82 : 44, dm.lbl.offsetWidth || 48);
+        const estH = Math.max(18, dm.lbl.offsetHeight || 20);
+        const sx = clamp((projVec.x * 0.5 + 0.5) * window.innerWidth, estW * 0.5 + 8, window.innerWidth - estW * 0.5 - 8);
+        const sy = clamp((-projVec.y * 0.5 + 0.5) * window.innerHeight, minY + estH * 0.5, maxY - estH * 0.5);
+        if (!overlaps(sx, sy, estW, estH)) {
+          placedBoxes.push({ x: sx, y: sy, w: estW, h: estH });
+          dm.lbl.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -50%)`;
+          dm.lbl.style.opacity = dm.year === 2026 ? "0.78" : "0.52";
+          continue;
+        }
+      }
+      dm.lbl.style.opacity = "0";
     }
 
     // Update Case & Law nodes and gather orbit label candidates
@@ -2807,9 +4000,9 @@ async function init() {
       const wantOp = dimmed ? n.targetOpacity * 0.32 : n.targetOpacity;
 
       n.curOpacity = damp(n.curOpacity, wantOp, 6.5, dt);
-      n.curHighlight = damp(n.curHighlight, (isSel ? 1.0 : isHov ? 0.85 : isLinked ? 0.65 : n.targetHighlight), 7.5, dt);
+      n.curHighlight = damp(n.curHighlight, isSel ? 1.0 : isHov ? 0.85 : isLinked ? 0.65 : n.targetHighlight, 7.5, dt);
 
-      n.obj.group.visible = n.curOpacity > 0.012 && n.obj.group.scale.x > 0.005 || n.targetOpacity > 0.05;
+      n.obj.group.visible = (n.curOpacity > 0.012 && n.obj.group.scale.x > 0.005) || n.targetOpacity > 0.05;
       if (n.obj.group.visible) {
         n.obj.group.position.lerp(n.targetPos, 1 - Math.exp(-5.8 * dt));
         const sc = damp(n.obj.group.scale.x, n.targetScale * (isHov ? 1.24 : 1.0), 7.0, dt);
@@ -2830,7 +4023,7 @@ async function init() {
         if (n.curOpacity <= 0.012 && n.targetOpacity === 0) n.obj.group.visible = false;
       }
 
-      if (n.curOpacity > 0.22 && n.targetOpacity > 0.2) {
+      if (n.curOpacity > 0.08 && n.targetOpacity > 0.2) {
         projVec.copy(n.obj.group.position);
         projVec.y += n.labelOffsetY;
         projVec.project(camera);
@@ -2848,14 +4041,8 @@ async function init() {
     for (const cn of caseNodes) updateOrbitNode(cn);
     for (const ln of lawNodes) updateOrbitNode(ln);
 
-    // Show clean, non-crowded orbit labels with 2D AABB collision avoidance & safe viewport margins
+    // Show clean, non-crowded orbit labels with shared 2D AABB collision avoidance
     const maxLabels = state.showAllLabels ? 80 : state.mode === "laws" ? 12 : orbitCandidates.length <= 16 ? 16 : 12;
-    const minY = 66;
-    const maxY = window.innerHeight - (state.focusedThemeId ? 76 : 62);
-    const placedBoxes = [];
-    const overlaps = (x1, y1, w1, h1) =>
-      placedBoxes.some((b) => Math.abs(x1 - b.x) < (w1 + b.w) * 0.5 && Math.abs(y1 - b.y) < (h1 + b.h) * 0.5);
-
     orbitCandidates.sort((a, b) => b.priority - a.priority);
     orbitCandidates.forEach((item, i) => {
       const { n, isSel, isHov, isLinked } = item;
@@ -2865,8 +4052,8 @@ async function init() {
         return;
       }
       const isLaw = n.kind === "law";
-      const estW = Math.min(210, 56 + (isLaw ? n.data.short_title.length : n.data.short_name.length) * 5.2);
-      const estH = 24;
+      const estW = Math.max(80, n.lbl.offsetWidth || Math.min(215, 56 + (isLaw ? n.data.short_title.length : n.data.short_name.length) * 5.6));
+      const estH = Math.max(24, n.lbl.offsetHeight || 26);
       const sx = clamp(item.sx, estW * 0.5 + 10, window.innerWidth - estW * 0.5 - 10);
       let cy = clamp(isLaw ? item.sy - estH * 0.5 : item.sy + estH * 0.5, minY, maxY);
 
@@ -2891,6 +4078,25 @@ async function init() {
       n.lbl.classList.toggle("is-linked", isLinked && !isSel);
     });
 
+    // Keep live-attached Bezier arcs locked onto orbiting flowers & transitioning Astrolabe jewels
+    for (const ln of activeArcLines) {
+      const lv = ln.userData.live;
+      if (!lv) continue;
+      tmpVecA.copy(lv.getA());
+      tmpVecB.copy(lv.getB());
+      computeBezierMid(tmpVecA, tmpVecB, lv.bend, tmpMid);
+      lv.curve.v0.copy(tmpVecA);
+      lv.curve.v1.copy(tmpMid);
+      lv.curve.v2.copy(tmpVecB);
+      const posAttr = ln.geometry.getAttribute("position");
+      const segs = lv.segs;
+      for (let s = 0; s <= segs; s++) {
+        const pt = lv.curve.getPoint(s / segs, projVec);
+        posAttr.setXYZ(s, pt.x, pt.y, pt.z);
+      }
+      posAttr.needsUpdate = true;
+    }
+
     // Animate traveling light pulses along active Bezier arcs
     if (pulsePoints && activePulses.length > 0) {
       const posAttr = pulsePoints.geometry.getAttribute("position");
@@ -2907,11 +4113,15 @@ async function init() {
     else renderer.render(scene, camera);
   }
 
-  // Honor optional ?tema=<id> query parameter
+  // Honor optional ?tema=<id> or ?anno=<year> query parameters
   const params = new URLSearchParams(window.location.search);
   const initialTheme = params.get("tema");
+  const initialYearParam = params.get("anno");
   if (initialTheme && themeNodeById.has(initialTheme)) {
-    focusTheme(initialTheme);
+    focusTheme(initialTheme, null, initialYearParam || "all");
+  } else if (initialYearParam && yearNodeByYear.has(Number(initialYearParam))) {
+    applyLayout(true);
+    selectYear(Number(initialYearParam));
   } else {
     applyLayout(true);
   }

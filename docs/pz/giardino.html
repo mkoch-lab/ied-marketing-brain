@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#02040a" />
   <title>pz · Giardino Botanico 3D</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
-  <link rel="stylesheet" href="./giardino.css?v=3" />
+  <link rel="stylesheet" href="./giardino.css?v=5" />
 </head>
 <body>
   <div id="ambient-glow" aria-hidden="true"></div>
@@ -53,7 +53,15 @@
   <div class="hover-tooltip hidden" id="hover-tooltip" role="status" aria-live="polite"></div>
 
   <div class="hud-bottom" id="hud-bottom">
-    <div class="hint-pill" id="hint-pill">Trascina per orbitare · Scorri per zoomare · Clicca un fiore per sbocciarlo</div>
+    <div class="hint-pill" id="hint-pill">Trascina per orbitare · Clicca un fiore o un anno sull'astrolabio 1973-2026</div>
+    <div class="timeline-dock" id="timeline-dock" aria-label="Striscia del tempo 1973-2026">
+      <div class="tl-badge" title="Striscia temporale 80m · 1973-2026">
+        <span class="tl-ring-ico" aria-hidden="true"></span>
+        <span>1973-2026</span>
+      </div>
+      <div class="dock-sep"></div>
+      <div class="tl-years" id="timeline-years"></div>
+    </div>
     <div class="focus-dock hidden" id="focus-dock">
       <div class="dock-years" id="dock-years"></div>
       <div class="dock-sep"></div>
@@ -107,6 +115,6 @@
 
   <div class="error-banner hidden" id="error-banner" role="alert"></div>
 
-  <script type="module" src="./giardino.js?v=4"></script>
+  <script type="module" src="./giardino.js?v=6"></script>
 </body>
 </html>
