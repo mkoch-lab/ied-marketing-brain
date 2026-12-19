@@ -4,14 +4,6 @@ const DATA_URL = "./garden-data.json";
 const TAU = Math.PI * 2;
 const GOLDEN_ANGLE = 2.399963229728653;
 
-const CASE_SPECIES_MAP = {
-  garofano: { species: "carnation", color: "#ff2e63", accent: "#ff99b8", label: "Garofano" },
-  tulipano: { species: "tulip", color: "#b266ff", accent: "#e8d1ff", label: "Tulipano" },
-  papavero: { species: "poppy", color: "#ff1e38", accent: "#ff8599", label: "Papavero" },
-  giallo: { species: "lotus", color: "#efff00", accent: "#fff3a1", label: "Loto" },
-  giglio: { species: "lily", color: "#38bdf8", accent: "#bae6fd", label: "Giglio" },
-};
-
 const LAW_COLOR = "#38bdf8";
 const LAW_ACCENT = "#c4b5fd";
 
@@ -1085,6 +1077,8 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
     uIridescence: { value: iridescence },
   };
 
+  const ownedMats = [];
+
   if (buf.petalGeo.attributes.position) {
     const petalMat = new THREE.ShaderMaterial({
       vertexShader: PETAL_VERT,
@@ -1095,6 +1089,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
       side: THREE.DoubleSide,
       blending: THREE.NormalBlending,
     });
+    ownedMats.push(petalMat);
     const petalMesh = new THREE.Mesh(buf.petalGeo, petalMat);
     petalMesh.renderOrder = isHero ? 4 : 3;
     group.add(petalMesh);
@@ -1116,6 +1111,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
+    ownedMats.push(edgeMat);
     const edges = new THREE.LineSegments(buf.edgeGeo, edgeMat);
     edges.renderOrder = isHero ? 5 : 4;
     group.add(edges);
@@ -1130,6 +1126,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
+    ownedMats.push(stamenMat);
     group.add(new THREE.LineSegments(buf.stamenGeo, stamenMat));
   }
 
@@ -1149,6 +1146,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
+    ownedMats.push(dotMat);
     group.add(new THREE.Points(buf.dotGeo, dotMat));
   }
 
@@ -1162,6 +1160,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
+    ownedMats.push(coreMat);
     const core = new THREE.Mesh(cGeo, coreMat);
     core.scale.setScalar(buf.coreScale);
     if (buf.coreType === "torus") core.rotation.x = Math.PI / 2;
@@ -1178,6 +1177,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
+    ownedMats.push(rMat);
     constraintRing = new THREE.Mesh(SHARED_RING_GEO, rMat);
     constraintRing.rotation.x = Math.PI / 2 + 0.12;
     constraintRing.position.y = 0.08;
@@ -1192,6 +1192,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
+  ownedMats.push(haloMat);
   const halo = new THREE.Sprite(haloMat);
   halo.scale.setScalar(haloScale);
   halo.renderOrder = 1;
@@ -1210,7 +1211,11 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
     haloMat.opacity = op * ((isHero ? 0.42 : 0.26) + 0.28 * hi);
   };
 
-  return { group, hit, uniforms, constraintRing, halo, setOpacity };
+  const disposeMaterials = () => {
+    for (const m of ownedMats) m.dispose();
+  };
+
+  return { group, hit, uniforms, constraintRing, halo, setOpacity, disposeMaterials };
 }
 
 const LAW_PRISM_GEO = new THREE.CylinderGeometry(0.28, 0.28, 0.92, 6, 1, false);
@@ -2048,10 +2053,23 @@ async function init() {
     themeNodes.push(node);
   });
 
-  // Create Case mini glass flowers (reusing cached species geometries)
+  // Unified visual spec for cases: every case adopts the active theme's flower species
+  // (keeping acid-yellow glow to distinguish liberation/opening cases inside any theme)
+  function caseVisualSpec(c, activeTheme = null) {
+    const th = activeTheme || themeById.get((c.themes || [])[0]) || data.themes[0];
+    const isOpen = c.flower === "giallo";
+    return {
+      species: th ? th.species : "lily",
+      color: isOpen ? "#efff00" : th ? th.color : "#38bdf8",
+      accent: isOpen ? "#fff3a1" : th ? th.accent : "#bae6fd",
+      label: isOpen ? `${th ? th.species_label : "Loto"} · Apertura` : th ? th.species_label : "Caso",
+    };
+  }
+
+  // Create Case mini glass flowers (reusing cached species geometries; synced to opened theme)
   const caseNodes = [];
   data.cases.forEach((c, idx) => {
-    const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
+    const sp = caseVisualSpec(c);
     const obj = createFlowerObject(sp.species, sp.color, sp.accent, {
       hitRadius: 1.35,
       haloScale: 2.9,
@@ -2066,15 +2084,18 @@ async function init() {
     lbl.innerHTML = `<span class="yr">${esc(c.year)}</span><span class="txt">${esc(c.short_name)}</span>`;
     lbl.style.opacity = "0";
 
+    const hitIndex = hitTargets.length;
     const node = {
       kind: "case",
       id: c.id,
       data: c,
+      curSpecies: sp.species,
       color: sp.color,
       accent: sp.accent,
       speciesLabel: sp.label,
       obj,
       lbl,
+      hitIndex,
       targetPos: new THREE.Vector3(0, -10, 0),
       targetScale: 0.001,
       targetOpacity: 0,
@@ -2090,6 +2111,42 @@ async function init() {
     hitTargets.push(obj.hit);
     caseNodes.push(node);
   });
+
+  function syncCaseVisualForTheme(cn, theme) {
+    const sp = caseVisualSpec(cn.data, theme);
+    if (cn.curSpecies === sp.species && cn.color === sp.color && cn.accent === sp.accent) return;
+    const oldObj = cn.obj;
+    const pos = oldObj.group.position.clone();
+    const rot = oldObj.group.rotation.clone();
+    const sc = oldObj.group.scale.x;
+    const vis = oldObj.group.visible;
+
+    nodesRoot.remove(oldObj.group);
+    oldObj.disposeMaterials();
+
+    const newObj = createFlowerObject(sp.species, sp.color, sp.accent, {
+      hitRadius: 1.35,
+      haloScale: 2.9,
+      iridescence: 0.72,
+      isHero: false,
+    });
+    newObj.group.position.copy(pos);
+    newObj.group.rotation.copy(rot);
+    newObj.group.scale.setScalar(sc);
+    newObj.group.visible = vis;
+    newObj.setOpacity(cn.curOpacity, cn.curHighlight);
+    newObj.hit.userData.node = cn;
+
+    nodesRoot.add(newObj.group);
+    hitTargets[cn.hitIndex] = newObj.hit;
+
+    cn.obj = newObj;
+    cn.curSpecies = sp.species;
+    cn.color = sp.color;
+    cn.accent = sp.accent;
+    cn.speciesLabel = sp.label;
+    cn.lbl.style.setProperty("--lbl-color", sp.color);
+  }
 
   // Create Law glass steles
   const lawNodes = [];
@@ -2781,6 +2838,7 @@ async function init() {
       if (state.showCases) {
         const innerN = splitCases ? 16 : tCases.length;
         tCases.forEach((cn, i) => {
+          syncCaseVisualForTheme(cn, t);
           const isOuter = splitCases && i >= innerN;
           const idx = isOuter ? i - innerN : i;
           const total = isOuter ? tCases.length - innerN : innerN;
@@ -3162,7 +3220,7 @@ async function init() {
 
     const casesHtml = sortedCases
       .map((c) => {
-        const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
+        const sp = caseVisualSpec(c);
         return `<button class="linked-item-btn" data-jump-case="${esc(c.id)}" type="button"><span class="ldot" style="--ld:${sp.color}"></span><span><strong>${esc(c.date || c.year)}</strong> · ${esc(c.name)}</span></button>`;
       })
       .join("");
@@ -3239,7 +3297,7 @@ async function init() {
           <div class="card-kicker">Casi reali (${tCases.length})</div>
           <div class="linked-list">
             ${tCases.map((c) => {
-              const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
+              const sp = caseVisualSpec(c, t);
               return `<button class="linked-item-btn" data-jump-case="${esc(c.id)}" type="button"><span class="ldot" style="--ld:${sp.color}"></span><span><strong>${esc(c.year)}</strong> · ${esc(c.name)}</span></button>`;
             }).join("")}
           </div>
@@ -3247,13 +3305,14 @@ async function init() {
       `;
     } else if (node.kind === "case") {
       const c = node.data;
-      const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
+      const activeTh = state.focusedThemeId ? themeById.get(state.focusedThemeId) : null;
+      const sp = caseVisualSpec(c, activeTh);
       const law = c.legal_milestone_id ? lawById.get(c.legal_milestone_id) : null;
       const isOpen = c.flower === "giallo";
       const pUrl = safeUrl(c.photo_url);
 
       dom.drawerEyebrow.style.color = sp.color;
-      dom.drawerEyebrow.innerHTML = `<span class="dot"></span>${esc(c.flower_label)} · ${esc(c.date || c.year)}`;
+      dom.drawerEyebrow.innerHTML = `<span class="dot"></span>${esc(sp.label)} · ${esc(c.date || c.year)}`;
 
       const placeParts = [c.structure_name, c.city].filter(Boolean).join(" · ");
       const mediaHtml = pUrl
@@ -3330,7 +3389,8 @@ async function init() {
 
       const casesHtml = linked
         .map((c) => {
-          const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
+          const activeTh = state.focusedThemeId ? themeById.get(state.focusedThemeId) : null;
+          const sp = caseVisualSpec(c, activeTh);
           return `<button class="linked-item-btn" data-jump-case="${esc(c.id)}" type="button"><span class="ldot" style="--ld:${sp.color}"></span><span><strong>${esc(c.year)}</strong> · ${esc(c.name)}</span></button>`;
         })
         .join("");
@@ -3407,7 +3467,7 @@ async function init() {
     }),
     ...data.themes.map((t) => ({ kind: "theme", id: t.id, title: t.name, sub: `${t.species_label} · ${t.cases_count} casi · ${t.laws_count} norme`, badge: "Tema", color: t.color, hay: `${t.name} ${t.species_label} ${t.subtitle}`.toLowerCase() })),
     ...data.cases.map((c) => {
-      const sp = CASE_SPECIES_MAP[c.flower] || CASE_SPECIES_MAP.giglio;
+      const sp = caseVisualSpec(c);
       return { kind: "case", id: c.id, title: c.name, sub: `${c.year} · ${c.city || c.structure_name || "Italia"}`, badge: sp.label, color: sp.color, hay: `${c.name} ${c.year} ${c.city} ${c.structure_name} ${c.summary}`.toLowerCase() };
     }),
     ...data.laws.map((l) => ({ kind: "law", id: l.id, title: l.title, sub: `${l.year} · ${l.type}`, badge: "Norma", color: LAW_COLOR, hay: `${l.title} ${l.year} ${l.type} ${l.on_paper}`.toLowerCase() })),
