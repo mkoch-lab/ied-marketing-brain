@@ -1,6 +1,6 @@
 {
-  "current_year_cursor": 1979,
-  "last_updated": "2026-12-26",
+  "current_year_cursor": 1980,
+  "last_updated": "2026-12-27",
   "project_notes": "",
   "notes_entries": [],
   "legal_milestones": [
@@ -2793,6 +2793,192 @@
         }
       ],
       "full_text_excerpt": "Corte Costituzionale, sentenza n. 22 del 27 gennaio 2022 (red. Viganò).\n\nPur dichiarando inammissibili le questioni sollevate dal GIP di Tivoli per rispetto della discrezionalità legislativa, la Corte documenta 670-750 persone in lista d’attesa REMS (con attese medie di circa 10 mesi spesso trascorse in carcere) e intima a Parlamento, Governo e Regioni una riforma organica per garantire posti letto, risorse e alternative territoriali."
+    },
+    {
+      "id": "law-1979-convegno-opg-perugia-interrogazioni",
+      "year": 1979,
+      "title": "Iniziative parlamentari, Convegno di Perugia sugli OPG e progetto interministeriale sulle «sezioni ospedaliere» (giugno - novembre 1979)",
+      "type": "Disegni di legge e atti parlamentari",
+      "on_paper": "Tra giugno e novembre 1979 parlamentari, magistrati, amministratori umbri e una commissione interministeriale Grazia e Giustizia / Sanità tentano di superare l'esclusione degli OPG dalla Legge 180: interpellanza alla Camera dei deputati Scaramucci-Ciuffini-Bartolini-Conti (giugno), convegno di Perugia sull'«ergastolo bianco» (4 agosto), interrogazione al Senato sul sovraffollamento di Reggio Emilia (ottobre) e bozza di disegno di legge per trasformare gli OPG in «sezioni ospedaliere» riducendo gli internati del 50% (6 novembre).",
+      "real_gap": "Nessuna riforma viene approvata: nella risposta al Senato il sottosegretario alla Giustizia Raffaele Costa ammette carenze ambientali e sanitarie a Reggio Emilia (passato da 90 internati nel 1977 a circa 207 nel 1979) ma imputa morti ed evasioni al fatto che i reclusi siano «matti». Negli OPG restano letti di contenzione, scarsissimi psichiatri (a Montelupo uno per tre ore al giorno su 186-200 degenti) e circa 100.000 persone ancora ricoverate nei manicomi civili al mese di agosto.",
+      "official_label": "Archivio L'Unità · Cronache parlamentari e inchieste OPG giugno-novembre 1979",
+      "official_url": "https://archivio.unita.news/assets/main/1979/11/07/page_005.pdf",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · Interpellanza Camera sul caso Capitanucci (29 giugno 1979, p. 24)",
+          "url": "https://archivio.unita.news/assets/main/1979/06/29/page_024.pdf"
+        },
+        {
+          "label": "Archivio L'Unità · Convegno di Perugia sugli OPG «Ergastolo bianco» (7 agosto 1979, p. 2)",
+          "url": "https://archivio.unita.news/assets/main/1979/08/07/page_002.pdf"
+        },
+        {
+          "label": "Archivio L'Unità · Interrogazione al Senato su OPG Reggio Emilia e risposta Costa (1° novembre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/01/page_005.pdf"
+        },
+        {
+          "label": "Archivio L'Unità · Bozza interministeriale sulle «sezioni ospedaliere» (7 novembre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/07/page_005.pdf"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Interpellanza Camera dei Deputati (giugno 1979 · dep. Scaramucci, Ciuffini, Bartolini, Conti)",
+          "text": "I quattro deputati comunisti chiedono al ministro di Grazia e giustizia se è a conoscenza di quanto avvenuto a Capitanucci, seguito dal Centro di igiene mentale di Assisi ed internato in data 10 giugno a Montelupo in base ad un'ordinanza del giudice istruttore presso il tribunale di Perugia, ponendo il quesito se sia legittima l'esistenza di manicomi giudiziari."
+        },
+        {
+          "ref": "Convegno nazionale di Perugia sugli OPG (4 agosto 1979)",
+          "text": "Una volta «dentro», si può non uscirne più: basta che una perizia psichiatrica continui a giudicare il soggetto «pericoloso a sé e agli altri». Si tratta, come ha voluto definirlo il dott. Raponi nel corso del convegno, «di un ergastolo in bianco». E' toccato poi a Fabrizio Ciappi ricordare che in Italia continuano ad esistere ancora dentro i manicomi civili circa 100 mila ricoverati."
+        },
+        {
+          "ref": "Progetto interministeriale Grazia e Giustizia / Sanità (annunciato il 6 novembre 1979)",
+          "text": "Gli attuali ospedali psichiatrici giudiziari verrebbero trasformati in «sezioni ospedaliere» con infermieri specializzati. La presenza degli agenti di custodia sarebbe spostata all'esterno di queste strutture. Le perizie psichiatriche e le «osservazioni» sui detenuti in attesa di giudizio non saranno più di competenza delle «sezioni ospedaliere», ma verranno compiute direttamente all'interno dei carceri. Questa diversa distribuzione di funzioni dovrebbe diminuire di circa il 50 per cento la popolazione presente attualmente negli ospedali psichiatrici giudiziari."
+        }
+      ],
+      "full_text_excerpt": "RICOGNIZIONE DOCUMENTALE SUGLI ATTI PARLAMENTARI E INTERMINISTERIALI DEL 1979 SUGLI OPG\n\n1) Interpellanza alla Camera dei Deputati (29 giugno 1979): i deputati Alba Scaramucci, Fabio Maria Ciuffini, Mario Bartolini e Pietro Conti chiedono conto dell'internamento di Giuseppe Capitanucci a Montelupo Fiorentino e sollevano la questione di legittimità dei manicomi giudiziari dopo la Legge 180.\n\n2) Convegno di Perugia, Sala Consiliare della Provincia (4 agosto 1979): magistrati, amministratori e psichiatri denunciano il manicomio giudiziario come «ergastolo in bianco» (dott. Raponi) e Alberto Manacorda indica la strategia di «tagliare i rifornimenti» mediante servizi territoriali e abolizione delle misure di sicurezza.\n\n3) Interrogazione al Senato su OPG Reggio Emilia (fine ottobre 1979, resoconto 1° novembre): i senatori comunisti (sen. Renzo Bonazzi) denunciano un suicidio, un omicidio, un tentato suicidio e due tentate evasioni nell'istituto emiliano; il sottosegretario Raffaele Costa conferma carenze di personale, ambientali e sanitarie ma nega il nesso causale riducendo gli episodi al fatto che i detenuti sono «matti». Bonazzi contesta i numeri: da 90 internati nel 1977 si è risaliti a circa 207.\n\n4) Bozza di disegno di legge interministeriale Grazia e Giustizia / Sanità (6 novembre 1979): presentata a Montelupo dall'ispettore ministeriale Giuseppe Falcone e inviata ai giudici di sorveglianza, ipotizza la trasformazione degli OPG in «sezioni ospedaliere» solo per i prosciolti ex art. 222 c.p., con spostamento all'esterno della custodia penitenziaria e perizie effettuate nei carceri ordinari."
+    },
+    {
+      "id": "law-1979-basaglia-lazio-trieste",
+      "year": 1979,
+      "title": "Regione Lazio · Chiamata di Franco Basaglia al coordinamento dei servizi psichiatrici regionali e indagine CNR (agosto - novembre 1979)",
+      "type": "Incarico regionale e programma attuativo",
+      "on_paper": "Nell'agosto 1979 la Regione Lazio chiama Franco Basaglia (che in autunno passa la direzione di Trieste a Franco Rotelli) a coordinare l'attuazione della riforma psichiatrica regionale, mentre il CNR insieme alle Province avvia una ricerca nazionale sullo stato della Legge 180. Basaglia fissa il programma: coinvolgere personale e sindacati nella mobilità, aprire Centri di Igiene Mentale territoriali collegati anche al disagio da tossicodipendenza e intervenire contro le cliniche private convenzionate che praticano ancora l'elettroshock.",
+      "real_gap": "Al momento dell'incarico nel Lazio persistono sei manicomi pubblici e diciotto cliniche private con circa cinquemila degenti complessivi e soli 327 operatori territoriali nei CIM romani per 11.000 pazienti, come mostrano proprio nell'estate 1979 i casi mortali nei padiglioni del Santa Maria della Pietà. La malattia di Basaglia nella primavera 1980 interromperà prematuramente questo passaggio.",
+      "official_label": "Archivio L'Unità · Intervista a Franco Basaglia sul mandato nella Regione Lazio (28 agosto 1979)",
+      "official_url": "https://archivio.unita.news/assets/main/1979/08/28/page_003.pdf",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · Franco Basaglia chiamato a dirigere i servizi psichiatrici del Lazio (28 agosto 1979, p. 3)",
+          "url": "https://archivio.unita.news/assets/main/1979/08/28/page_003.pdf"
+        },
+        {
+          "label": "EdScuola · Legge Regionale Lazio 6 dicembre 1979, n. 93 (Istituzione USL)",
+          "url": "https://www.edscuola.it/archivio/norme/leggi/lrlazio93_79.html"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Dichiarazione di Franco Basaglia sul passaggio al Lazio (28 agosto 1979)",
+          "text": "Da goriziana Trieste, a Roma, ad una regione con sei manicomi e diciotto cliniche private (per un totale di cinquemila degenti). Come un funambolo: prima senza rete e con un rischio enorme. Adesso c'è la legge. Il rischio è diminuito, ma la prova può fallire ugualmente."
+        },
+        {
+          "ref": "Linee programmatiche per Roma e indagine CNR (28 agosto 1979)",
+          "text": "Infatti la legge 180 (ma anche il testo di riforma sanitaria che la contiene) non ratifica soltanto diritti umani, ma indica come controllare il controllore. Lavoreremo nei confronti del personale medico e paramedico coinvolgendo il sindacato sui temi della mobilità; nel territorio perché la gente si interessi in prima persona della costruzione dei CIM, anche per il dramma della droga; dovremo intervenire contro quelle cliniche convenzionate in cui si fanno ancora elettroshok. Il CNR in collaborazione con alcune amministrazioni provinciali sta realizzando su tutto il territorio nazionale una ricerca sull'applicazione della legge."
+        }
+      ],
+      "full_text_excerpt": "TESTIMONIANZA PROGRAMMATICA DI FRANCO BASAGLIA PER I SERVIZI PSICHIATRICI DEL LAZIO (TRIESTE, 28 AGOSTO 1979)\n\n«Il bilancio di questo primo anno mi pare positivo, anche se tutto è ancora da realizzare. Positivo perché si va facendo strada la coscienza che i manicomi vanno aboliti, che il modello medico deve prevalere su quello \"carcerario\", che la psichiatria deve essere assimilata nel più generale sistema sanitario. Non sono aumentati nemmeno i suicidi, come paventavano gli psichiatri. E questi sono fatti, non paure».\n\n«Il mio obiettivo è quello di costruire un movimento agile, dai tempi lunghi, ma incisivo, fatto di programmi, in cui tutti possano misurarsi: utenti, operatori, amministratori, forze politiche. Bisogna trovare uno stile di lavoro nuovo che responsabilizzi, che spezzi la \"delega\" al superiore. Lavoreremo nei confronti del personale medico e paramedico coinvolgendo il sindacato sui temi della mobilità e della qualificazione professionale; nel territorio perché la gente si interessi in prima persona della costruzione dei CIM, anche per il dramma della droga, la cui devianza ci chiama in causa ogni giorno; dovremo intervenire contro quelle cliniche convenzionate in cui si fanno ancora elettroshok»."
+    },
+    {
+      "id": "law-1979-cortecost-131",
+      "year": 1979,
+      "title": "Corte Costituzionale · Sentenza n. 131/1979 (Artt. 136 c.p. e 586 co. 4 c.p.p. · Illegittimità della conversione delle pene pecuniarie in carcere per i poveri)",
+      "type": "Sentenza della Corte Costituzionale",
+      "on_paper": "Decisa il 16 novembre e depositata il 21 novembre 1979 (relatore Alberto Malagugini, ordinanza del Pretore di Napoli-Barra), dichiara l'illegittimità costituzionale degli artt. 136 c.p. e 586 co. 4 c.p.p.: la conversione automatica delle multe e ammende in pena detentiva per insolvibilità viola l'art. 3 Cost. perché trasforma la povertà del nullatenente in privazione della libertà personale, constatando inoltre l'inattuazione pratica delle alternative previste dalla L. 354/1975.",
+      "real_gap": "Mentre la Consulta cancella la conversione detentiva automatica della pena pecuniaria a carico degli indigenti, nel circuito delle misure di sicurezza psichiatriche gli artt. 206 e 222 c.p. continuano a privare della libertà personale per almeno due anni o senza termine definito proprio le persone più povere, isolate e prive di rete difensiva ed esterna.",
+      "official_label": "Corte Costituzionale · Sentenza n. 131/1979 (Consulta OnLine)",
+      "official_url": "https://www.giurcost.org/decisioni/1979/0131s-79.html",
+      "sources": [
+        {
+          "label": "Corte Costituzionale · Testo integrale Sentenza n. 131/1979 su Consulta OnLine",
+          "url": "https://www.giurcost.org/decisioni/1979/0131s-79.html"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Considerato in diritto § 8 · Divieto di discriminazione economica",
+          "text": "La conversione della pena pecuniaria in detentiva alla stregua della normativa vigente, finisce infatti per attuarsi soltanto a carico dei nullatenenti, dei soggetti, cioé, costretti alla solitudine di una miseria che preclude anche ogni solidarietà economica, e reca, perciò, l'impronta inconfondibile di una discriminazione basata sulle condizioni personali e sociali, la cui illegittimità é apertamente, letteralmente, proclamata dall'art. 3 della Costituzione."
+        },
+        {
+          "ref": "Dispositivo · Illegittimità artt. 136 c.p. e 586 co. 4 c.p.p.",
+          "text": "LA CORTE COSTITUZIONALE a) dichiara l'illegittimità costituzionale dell'art. 136 del codice penale; b) dichiara - in applicazione dell'art. 27 della legge 11 marzo 1953, n. 87 -, l'illegittimità costituzionale dell'art. 586, quarto comma, del codice di procedura penale. Depositata in cancelleria il 21 novembre 1979."
+        }
+      ],
+      "full_text_excerpt": "SENTENZA N. 131 ANNO 1979 · CORTE COSTITUZIONALE (16-21 NOVEMBRE 1979)\n\n6. - Nel momento in cui, esclusivamente per la accertata insolvibilità del condannato, si deve procedere, in sede di esecuzione, indifferibilmente ed in modo automatico, alla conversione della pena pecuniaria in pena detentiva, viene a prospettarsi una lesione del principio di eguaglianza in materia penale. La conversione comporta, infatti e senza dubbio, un aggravamento della pena inflitta dal giudice ed altera, perciò, il rapporto di proporzionalità tra la gravità del reato e la capacità a delinquere del colpevole, da un lato, e la specie e quantità della pena irrogata, dall'altro, sino a far scontare al condannato insolvibile, quando i fatti di reato siano punibili con la sola pena pecuniaria, una pena di specie diversa e più grave di quella comminata nella previsione generale ed astratta del legislatore.\n\n8. - Nella traslazione della pena dai beni alla persona del condannato insolvibile é evidente il retaggio di concezioni arcaiche, basate sulla fungibilità tra libertà e patrimonio personali. La conversione della pena pecuniaria in detentiva alla stregua della normativa vigente, finisce infatti per attuarsi soltanto a carico dei nullatenenti, dei soggetti, cioé, costretti alla solitudine di una miseria che preclude anche ogni solidarietà economica, e reca, percio, l'impronta inconfondibile di una discriminazione basata sulle condizioni personali e sociali, la cui illegittimità é apertamente, letteralmente, proclamata dall'art. 3 della Costituzione.\n\nPER QUESTI MOTIVI LA CORTE COSTITUZIONALE: a) dichiara l'illegittimità costituzionale dell'art. 136 del codice penale; b) dichiara, in applicazione dell'art. 27 della legge 11 marzo 1953, n. 87, l'illegittimità costituzionale dell'art. 586, quarto comma, del codice di procedura penale."
+    },
+    {
+      "id": "law-1979-liguria-45",
+      "year": 1979,
+      "title": "Regione Liguria · Legge Regionale 5 dicembre 1979, n. 45 («Istituzione e disciplina delle Unità Sanitarie Locali» · Servizi di salute mentale)",
+      "type": "Legge Regionale",
+      "on_paper": "Pubblicata sul BURL n. 49 del 5 dicembre 1979, istituisce le 20 USL della Liguria in attuazione della L. 833/1978, inserendo espressamente la «salute mentale» sia tra i servizi sanitari obbligatori di ciascuna USL (art. 11 co. 1 n. 2 lett. e) sia tra i tre ambiti di gestione socio-sanitaria integrata affidati dai Comuni alle USL (art. 17 n. 2), con distretti sanitari da 5.000 a 15.000 abitanti (art. 14) e intervento commissariale oltre la scadenza del 31 dicembre 1979 (art. 20).",
+      "real_gap": "Nonostante la norma regionale entri in vigore in via d'urgenza il 6 dicembre 1979, nel genovesato restano ancora quasi duemila ricoverati tra Quarto e Cogoleto all'avvio dell'anno e nella provincia di Imperia la mancanza di filtri sanitari territoriali contribuisce al percorso carcerario-giudiziario di giovani tossicodipendenti come Nicola Montarello (Sanremo).",
+      "official_label": "Regione Liguria · Testo integrale PDF L.R. 5 dicembre 1979, n. 45",
+      "official_url": "https://lrv.regione.liguria.it/liguriass_prod/class/download_doc.php?id=5d547429-ff4a-114e-4f5f-5a0dbc520f76&ext=pdf",
+      "sources": [
+        {
+          "label": "Regione Liguria · L.R. 5 dicembre 1979, n. 45 (PDF ufficiale)",
+          "url": "https://lrv.regione.liguria.it/liguriass_prod/class/download_doc.php?id=5d547429-ff4a-114e-4f5f-5a0dbc520f76&ext=pdf"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Art. 11 · Servizi dell'unità sanitaria locale",
+          "text": "L'Unità sanitaria locale si articola nei seguenti servizi: (...) 2) sanitari: a) igiene pubblica, igiene dell'ambiente, sicurezza negli ambienti di lavoro e medicina legale; b) veterinario; c) materno-infantile e dell'età evolutiva; d) medico di base specialistico e farmaceutico; e) salute mentale; f) tutela della salute degli anziani e degli handicappati; g) ospedaliero. I suddetti servizi (...) operano anche a livello di distretto sanitario e a livello multizonale."
+        },
+        {
+          "ref": "Art. 17 · Gestione coordinata e integrata dei servizi sanitari e sociali",
+          "text": "Al fine di realizzare la gestione coordinata ed integrata dei servizi dell'unità sanitaria locale con i servizi sociali esistenti nel territorio come previsto dall'ultimo comma dell'articolo 15 della legge 23 dicembre 1978 n. 833, i comuni di un ambito territoriale individuano i servizi sociali collegati con i seguenti servizi sanitari: 1) materno-infantile e dell'età evolutiva; 2) salute mentale; 3) tutela della salute degli anziani e degli handicappati e deliberano l'affidamento all'unità sanitaria locale della gestione dei servizi sociali così individuati."
+        }
+      ],
+      "full_text_excerpt": "LEGGE REGIONALE N. 45 DEL 5 DICEMBRE 1979 · REGIONE LIGURIA (BURL n. 49)\nIstituzione e disciplina delle Unità Sanitarie Locali di cui alla legge 23 dicembre 1978, n. 833.\n\nARTICOLO 11 (Servizi dell'unità sanitaria locale): L'Unità sanitaria locale si articola nei seguenti servizi: (...) 2) sanitari: a) igiene pubblica, igiene dell'ambiente, sicurezza negli ambienti di lavoro e medicina legale; b) veterinario; c) materno-infantile e dell'età evolutiva; d) medico di base specialistico e farmaceutico; e) salute mentale; f) tutela della salute degli anziani e degli handicappati; g) ospedaliero. I suddetti servizi, che verranno con successive disposizioni legislative e sulla base di quanto prescritto dal piano sanitario regionale organizzati in forma dipartimentale, operano anche a livello di distretto sanitario e a livello multizonale.\n\nARTICOLO 17 (Gestione coordinata e integrata dei servizi sanitari e dei servizi sociali): Al fine di realizzare la gestione coordinata ed integrata dei servizi dell'unità sanitaria locale con i servizi sociali esistenti nel territorio come previsto dall'ultimo comma dell'articolo 15 della legge 23 dicembre 1978 n. 833, i comuni di un ambito territoriale individuano i servizi sociali collegati con i seguenti servizi sanitari: 1) materno-infantile e dell'età evolutiva; 2) salute mentale; 3) tutela della salute degli anziani e degli handicappati e deliberano l'affidamento all'unità sanitaria locale della gestione dei servizi sociali così individuati stabilendone i tempi, le forme e le modalità.\n\nARTICOLO 20 (Costituzione USL): Qualora al 31 dicembre 1979 non siano pervenute le indicazioni necessarie per la costituzione dell'assemblea generale dell'unità sanitaria locale, il Presidente della Giunta regionale costituisce l'unità sanitaria locale e nomina un collegio di tre membri in funzione di commissione straordinaria.\nARTICOLO 27: La presente legge regionale è dichiarata urgente ed entra in vigore il giorno successivo a quello della sua pubblicazione nel Bollettino Ufficiale della Regione."
+    },
+    {
+      "id": "law-1979-toscana-63",
+      "year": 1979,
+      "title": "Regione Toscana · Legge Regionale 19 dicembre 1979, n. 63 («Ordinamento dell'unità sanitaria locale - Attuazione L. 833/1978» · Compiti psichiatrici)",
+      "type": "Legge Regionale",
+      "on_paper": "Pubblicata sul BURT n. 72 del 22 dicembre 1979, assegna espressamente alle USL toscane la prevenzione individuale e collettiva delle malattie psichiche (art. 6 lett. c), l'assistenza medico-specialistica e infermieristica ambulatoriale e domiciliare per le malattie psichiche (art. 6 lett. i), l'assistenza ospedaliera per le malattie psichiche (art. 6 lett. l) e la riabilitazione per il reinserimento sociale (art. 6 lett. m), collegando le USL ai distretti e richiamando all'art. 29 l'integrazione già disposta dalla L.R. Toscana 18/1977.",
+      "real_gap": "Fino a fine 1979, come documentano i casi di Volterra (il «Vecchio Pascoli» ancora abitato da chi chiede una stanza esterna) e delle Ville Sbertoli di Pistoia (290 ricoverati tra otto ville nell'aprile 1979), il passaggio amministrativo fra Provincia, consorzi e ospedali civili resta bloccato mentre dentro l'OPG di Montelupo Fiorentino si susseguono contenzioni e suicidi.",
+      "official_label": "Consiglio Regionale della Toscana · L.R. 19 dicembre 1979, n. 63",
+      "official_url": "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn:nir:regione.toscana:legge:1979-12-19;63",
+      "sources": [
+        {
+          "label": "Consiglio Regionale della Toscana · Scheda L.R. 19 dicembre 1979, n. 63",
+          "url": "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn:nir:regione.toscana:legge:1979-12-19;63"
+        },
+        {
+          "label": "Consiglio Regionale della Toscana · Testo originale PDF (BURT n. 72 del 22/12/1979)",
+          "url": "https://raccoltanormativa.consiglio.regione.toscana.it/class/download_doc.php?file_path=originali/LR_1979_063.pdf&ext=pdf&conf_path=storico"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Art. 6 lett. c, i, l, m · Compiti dell'unità sanitaria locale",
+          "text": "L'unità sanitaria locale è il complesso unificato dei servizi finalizzati all'esercizio delle funzioni dei comuni in materia sanitaria. L'unità sanitaria locale provvede in particolare: (...) c) alla prevenzione individuale e collettiva delle malattie fisiche e psichiche; (...) i) all'assistenza medico-specialistica e infermieristica, ambulatoriale e domiciliare, per le malattie fisiche e psichiche; l) all'assistenza ospedaliera per le malattie fisiche e psichiche; m) alla riabilitazione anche ai fini del reinserimento sociale."
+        },
+        {
+          "ref": "Art. 27 e Art. 29 · Scadenza 31 dicembre 1979 e collegamento alla L.R. 18/1977",
+          "text": "Ove alla data del 31 dicembre 1979 non siano state costituite le associazioni intercomunali o non siano stati nominati i comitati di gestione, il Consiglio regionale può nominare un collegio commissariale per la gestione dei servizi dell'unità sanitaria locale. (...) Fino all'approvazione della legge di riforma dell'assistenza pubblica, le funzioni sono esercitate secondo le norme previste dalle leggi regionali 7 aprile 1976, n. 15 e 12 marzo 1977, n. 18."
+        }
+      ],
+      "full_text_excerpt": "LEGGE REGIONALE 19 DICEMBRE 1979, N. 63 · REGIONE TOSCANA (BURT n. 72 del 22 dicembre 1979)\nOrdinamento dell'unità sanitaria locale - Attuazione della legge 23 dicembre 1978, n. 833 istitutiva del servizio sanitario nazionale\n\nARTICOLO 1 (Principi): La Regione e gli enti locali della Toscana realizzano la tutela e la promozione della salute come fondamentale diritto dell'individuo e interesse della collettività, secondo i principi fissati dalla Costituzione e dalla legge 23 dicembre 1978, n. 833.\n\nARTICOLO 6 (Compiti dell'unità sanitaria locale): L'unità sanitaria locale è il complesso unificato dei servizi finalizzati all'esercizio delle funzioni dei comuni in materia sanitaria. L'unità sanitaria locale provvede in particolare: a) all'educazione sanitaria; b) all'igiene dell'ambiente; c) alla prevenzione individuale e collettiva delle malattie fisiche e psichiche; (...) h) all'assistenza medico-generica e infermieristica, domiciliare e ambulatoriale; i) all'assistenza medico-specialistica e infermieristica, ambulatoriale e domiciliare, per le malattie fisiche e psichiche; l) all'assistenza ospedaliera per le malattie fisiche e psichiche; m) alla riabilitazione anche ai fini del reinserimento sociale.\n\nARTICOLO 8 (Distretti): I comuni singoli o associati articolano il territorio dell'unità sanitaria locale in distretti sanitari di base, per lo svolgimento integrato delle attività di primo livello e di pronto intervento. Nel distretto si realizza l'integrazione fra servizi sanitari e sociali.\n\nARTICOLO 27 (Primo impianto USL): Ove alla data del 31 dicembre 1979 non siano state costituite le associazioni intercomunali o non siano stati nominati i comitati di gestione, il Consiglio regionale può nominare un collegio commissariale.\nARTICOLO 29 (Gestione integrata): Fino all'approvazione della legge di riforma dell'assistenza pubblica, le funzioni sono esercitate secondo le norme previste dalle leggi regionali 7 aprile 1976, n. 15 e 12 marzo 1977, n. 18."
+    },
+    {
+      "id": "law-1979-bisceglie-diritto-visita-19dic",
+      "year": 1979,
+      "title": "Caso giuridico Bisceglie (19 dicembre 1979) · Blocco all'ingresso dei visitatori nella «Casa della Divina Provvidenza» e tutela ex art. 15 Cost. e art. 700 c.p.c.",
+      "type": "Vertenza giudiziaria su diritti civili",
+      "on_paper": "L'art. 1 co. 4 L. 180/1978 e l'art. 15 Cost. sanciscono il diritto inviolabile dei ricoverati in ospedale psichiatrico di comunicare con chiunque ritengano opportuno, in un regime di piena parificazione con i comuni ospedali civili e di azionabilità giudiziaria diretta del diritto alla salute affermato da Cass. S.U. 6 ottobre 1979, n. 5172.",
+      "real_gap": "Il 19 dicembre 1979 il personale di servizio e il vicepresidente L.L. dell'Ospedale Psichiatrico «Casa della Divina Provvidenza» (Ancelle della Divina Provvidenza) di Bisceglie respingono ai cancelli i familiari (tra cui G.S., sorella di un ricoverato), cittadini e delegati del Comitato per la Legge 180 (costituitosi in novembre-dicembre 1979). Nel successivo procedimento d'urgenza depositato il 3 gennaio 1980 su quel fatto del 19 dicembre, emergerà dal parere della stessa direzione sanitaria che tutti i ricoverati trattenuti nell'istituto erano ormai «dimissibili», ma bloccati lì perché Provincia e Regione non avevano indicato collocazioni esterne. Il Pretore Nicola Colaianni accoglierà il ricorso ordinando il libero ingresso nei reparti.",
+      "official_label": "Fondazione Promozione Sociale · Prospettive Assistenziali n. 50 (Ordinanza Pretore Nicola Colaianni sui fatti del 19.12.1979)",
+      "official_url": "https://www.fondazionepromozionesociale.it/PA_Indice/050/50_sentenza_sul_diritto_del_comitato.htm",
+      "sources": [
+        {
+          "label": "Fondazione Promozione Sociale · Testo integrale ordinanza sul caso Bisceglie (fatti del 19.12.1979)",
+          "url": "https://www.fondazionepromozionesociale.it/PA_Indice/050/50_sentenza_sul_diritto_del_comitato.htm"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Fatto accertato del 19 dicembre 1979",
+          "text": "E' pacifico che il 19.12.1979 ai ricorrenti è stato impedito dal personale di servizio all'ingresso dell'ospedale e dal vice presidente L.L. l'accesso all'interno dei reparti ospedalieri per visitare i degenti. Tali limitazioni e impedimenti all'esercizio del diritto fondamentale di comunicazione con chiunque (art. 15 Cost.) è illegittimo e ne va ordinata, pertanto, la rimozione."
+        },
+        {
+          "ref": "Richiamo a Cass. S.U. 5172/1979 e ammissione sui degenti «tutti dimissibili»",
+          "text": "Il diritto alla salute mentale è tutelabile davanti al giudice ordinario (così, proprio in fattispecie di diritto alla salute, Cass. sez. unite, 6.10.1979, n. 5172, in Foro it., 1979, I, 2302 ss. in particolare 2305). Tale principio vale a più forte ragione per i ricoverati della Casa Divina Provvidenza, che, come ricordato dagli stessi direttori sanitari nel parere esibito, sono tutti dimissibili, che possono lasciare l'ospedale quando lo vogliano e, se finora in gran parte non lo hanno ancora fatto, è perché non sanno dove ricrearsi un'esistenza libera e dignitosa né gli Organi provinciali e regionali vi hanno provveduto."
+        }
+      ],
+      "full_text_excerpt": "CASO GIURIDICO CASA DELLA DIVINA PROVVIDENZA DI BISCEGLIE (FATTI DEL 19 DICEMBRE 1979 · ORDINANZA PRETORE NICOLA COLAIANNI)\n\nFatto: il 19 dicembre 1979, dopo la costituzione del Comitato per l'attuazione della legge 180/1978 (documentata dalla Gazzetta del Mezzogiorno del 16 novembre e 14 dicembre 1979), a familiari (tra cui G.S.), cittadini (M.C.) e aderenti del Comitato viene impedito l'accesso nei reparti dell'OP Casa della Divina Provvidenza delle suore Ancelle della Divina Provvidenza.\n\nDiritto (massima integrale): «Tali limitazioni e impedimenti all'esercizio del diritto fondamentale di comunicazione con chiunque (art. 15 Cost.) è illegittimo e ne va ordinata la rimozione. Il potere di escludere alcuno dalla comunicazione, di selezionare i visitatori, spetta quindi all'altro titolare di tale diritto, cioè al ricoverato, il quale comunicherà con chi, dei visitatori, ritenga opportuno (art. 1, co. 4, L. 180/1978). (...) Nessuna valida ragione giustifica, dopo la legge 180/1978, un trattamento differenziato e deteriore, quanto all'effettività del godimento dei diritti civili, degli infermi di mente rispetto agli altri infermi, quasi ch'essi debbano continuare ad essere oggetti da custodire e sorvegliare, come previsto dall'abrogata legge 36/1904».\n\nDispositivo: «Ordina alla Congregazione religiosa delle suore ancelle della Divina Provvidenza - ospedale psichiatrico di Bisceglie, in persona del legale rappresentante, di non impedire ai ricorrenti il libero ingresso nei luoghi abituali di vita dei degenti all'interno dell'ospedale e la comunicazione degli istanti con essi»."
     }
   ],
   "signatories_1973": [
@@ -10603,6 +10789,31 @@
       ]
     },
     {
+      "id": "case-1979-antonio-montoro-parma",
+      "name": "Antonio Montoro (23 anni) · Trasferito dal carcere di Parma al manicomio criminale dopo un tentativo di suicidio",
+      "age": "23 anni",
+      "year": 1979,
+      "date": "1979-02",
+      "structure_type": "opg",
+      "structure_name": "Carcere di Parma / Ospedale Psichiatrico Giudiziario (non specificato nelle fonti verificate)",
+      "city": "Parma (Emilia-Romagna)",
+      "legal_milestone_id": "law-1979-cortecost-114",
+      "summary": "Nel febbraio 1979 il ventitreenne Antonio Montoro, detenuto nel carcere di Parma, tenta il suicidio in cella. Invece di attivare percorsi terapeutici o territoriali compatibili con i principi della riforma sanitaria e della Legge 354/1975, l'amministrazione carceraria applica meccanicamente il regolamento interno e, dichiarando che il giovane «aveva dato evidenti segni di squilibrio mentale», ne dispone il trasferimento dal carcere ordinario al manicomio criminale. Come documenta Jenner Meletti su l'Unità del 21 agosto 1979 (p. 5), la sorte subita da Montoro a febbraio diventerà lo spettro disciplinare che sei mesi più tardi incombe anche sui cinque giovani tossicodipendenti autori di un tentato suicidio collettivo nel carcere di Verona.",
+      "legal_gap_note": "Sulla carta l'art. 27 co. 3 Cost. (ribadito da Corte Cost. 114/1979) vieta trattamenti contrari al senso di umanità verso i detenuti e l'ordinamento penitenziario promette assistenza psichiatrica interna; sul piano reale la crisi suicidaria in cella viene sanzionata con l'invio punitivo in OPG tramite norma regolamentare amministrativa.",
+      "outcome": "Trasferito nel febbraio 1979 dal carcere di Parma in manicomio criminale.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [],
+      "photo_url": "",
+      "photo_credit": "",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · Inchiesta di Jenner Meletti su Parma e Verona (21 agosto 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/08/21/page_005.pdf"
+        }
+      ]
+    },
+    {
       "id": "case-1979-angela-castellaci-cagliari",
       "name": "Angela Castellaci (79 anni) · Respinta dal reparto psichiatrico del «SS. Trinità» di Cagliari e morta suicida dal terzo piano",
       "age": "79 anni",
@@ -10649,6 +10860,99 @@
         {
           "label": "Archivio storico L'Unità · «Un giovane detenuto si impicca a Napoli nel carcere-manicomio» (20 febbraio 1979, p. 5)",
           "url": "https://archivio.unita.news/assets/main/1979/02/20/page_005.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-volterra-vecchio-pascoli",
+      "name": "I degenti residui del «Vecchio Pascoli» di Volterra · Ancora rinchiusi nei padiglioni nonostante la smobilitazione («Se trovassimo una stanza fuori...»)",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-03-18",
+      "structure_type": "manicomio",
+      "structure_name": "Ospedale Psichiatrico di Volterra (Padiglione «Vecchio Pascoli»)",
+      "city": "Volterra (Pisa, Toscana)",
+      "legal_milestone_id": "law-1979-toscana-63",
+      "summary": "Nel marzo 1979 l'Unità documenta la lenta smobilitazione dello storico e gigantesco manicomio di Volterra, con l'annuncio della chiusura del vecchio padiglione «Vecchio Pascoli» prevista per la fine dell'estate. Mentre nel Consiglio comunale DC e PLI invocano finanziamenti speciali dipingendo la città sull'orlo del crollo economico per difendere gli impieghi dentro l'ospedale psichiatrico (sebbene i dati mostrino +500 posti di lavoro in Val di Cecina tra artigianato, agricoltura e investimenti ENEL a Larderello), all'interno delle mura i degenti ancora trattenuti esprimono l'esasperazione per l'impossibilità materiale di trovare un alloggio esterno: «sono i ricoverati che non ne possono più. Se trovassimo una stanza fuori anche ammobiliata...».",
+      "legal_gap_note": "Mentre la Legge 180/1978 e la L.R. Toscana 18/1977 impongono il superamento dell'ospedale psichiatrico, nella realtà di Volterra gli interessi economici legati all'indotto manicomiale e la mancanza di alloggi esterni rallentano la fuoriuscita dei ricoverati rimasti al «Vecchio Pascoli».",
+      "outcome": "Chiusura del «Vecchio Pascoli» annunciata per fine estate 1979; lenta ricerca di soluzioni abitative esterne per i degenti residui.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Volterra_-Ex_Ospedale-.JPG",
+          "credit": "Padiglioni dell'ex Ospedale Psichiatrico di Volterra (Wikimedia Commons, CC BY-SA 3.0)"
+        },
+        {
+          "url": "https://www.manicomiodivolterra.it/wp-content/uploads/2024/12/DJI_0245-marco-balducci-massi-x-home-2.jpg",
+          "credit": "Veduta aerea dell'ex Ospedale Psichiatrico di Volterra (Marco Balducci · ManicomioDiVolterra.it)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Volterra_-Convento_di_San_Girolamo_al_Velloso-.jpg",
+          "credit": "Complesso di San Girolamo al Velloso a Volterra (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Volterra_-Ex_Ospedale-.JPG",
+      "photo_credit": "Padiglioni dell'ex Ospedale Psichiatrico di Volterra (Wikimedia Commons, CC BY-SA 3.0)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Chiude a Volterra la fabbrica dei matti» (18 marzo 1979, p. 25)",
+          "url": "https://archivio.unita.news/assets/main/1979/03/18/page_025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-bari-dimessi-vagoni",
+      "name": "I dimessi dall'Ospedale Psichiatrico di Bari · Costretti a dormire nei vagoni ferroviari tra case-famiglia inabitabili",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-03-24",
+      "structure_type": "territorio",
+      "structure_name": "Ex Ospedale Psichiatrico di Bari / Stazione ferroviaria di Bari e alloggi di Santeramo, Altamura, Toritto e Spinazzola",
+      "city": "Bari (Puglia)",
+      "legal_milestone_id": "law-1978-180",
+      "summary": "Nel marzo 1979 l'amministrazione provinciale di Bari diffonde comunicati sull'imminente apertura di case-famiglia per ex ricoverati nei Comuni di Santeramo, Altamura, Toritto e Spinazzola. Un documento pubblico di Psichiatria Democratica smentisce tuttavia la narrazione istituzionale definendo tali iniziative puramente propagandistiche: le strutture individuate richiedono lavori radicali e sono attualmente inabitabili; negli ospedali generali i servizi psichiatrici funzionano a scartamento ridotto, mancano medici per le visite domiciliari e nelle équipe territoriali si registra «l'assenza quasi totale degli infermieri». Di fatto, a quasi un anno dalla Legge 180, le persone dimesse dall'ospedale psichiatrico senza rete familiare finiscono a dormire dentro i vagoni ferroviari fermi sui binari.",
+      "legal_gap_note": "Sulla carta l'art. 6 L. 180/1978 e l'art. 64 L. 833/1978 prevedono l'attivazione dei presidi socio-sanitari territoriali prima della dismissione; sul piano reale la mancata ristrutturazione delle case-famiglia spinge gli ex ricoverati nei vagoni ferroviari.",
+      "outcome": "Denuncia pubblica di Psichiatria Democratica nel marzo 1979 sull'abbandono abitativo degli ex ricoverati baresi.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Sezione_storica_della_stazione_centrale_di_Bari.jpg",
+          "credit": "Stazione Centrale di Bari, area dei vagoni ferroviari (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Sezione_storica_della_stazione_centrale_di_Bari.jpg",
+      "photo_credit": "Stazione Centrale di Bari, area dei vagoni ferroviari (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «A Bari dopo i manicomi a quando le case-famiglia?» (24 marzo 1979, p. 24)",
+          "url": "https://archivio.unita.news/assets/main/1979/03/24/page_024.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-collegigliato-ville-sbertoli",
+      "name": "I 290 degenti delle otto ville di Collegigliato («Ville Sbertoli», Pistoia) · Tra tentativi d'autogestione e paralisi fra enti",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-04-05",
+      "structure_type": "manicomio",
+      "structure_name": "Ospedale Neuropsichiatrico Provinciale di Pistoia «Ville Sbertoli» (Collegigliato)",
+      "city": "Collegigliato, Pistoia (Toscana)",
+      "legal_milestone_id": "law-1979-toscana-63",
+      "summary": "All'inizio di aprile 1979 nel complesso collinare delle otto Ville Sbertoli di Collegigliato, alle porte di Pistoia, vivono ancora ricoverati 290 degenti (indicati in 200 nel sottotitolo giornalistico e in 290 nel testo dell'articolo). Nel corso della «Settimana di iniziative per il superamento dell'ospedale psichiatrico» aperta da un Consiglio provinciale pubblico dentro un salone dell'istituto davanti a un centinaio tra sindaci, consorzi, sindacati e operatori, l'assessore provinciale alla Sanità Piero Banfi ammette la paralisi gestionale: l'ospedale resta alla Provincia, il territorio ai consorzi socio-sanitari e gli ospedali civili ai rispettivi consigli d'amministrazione, che oppongono «concezioni egoistiche, spesso chiuse». Mentre si compila la scheda di ricognizione individuale di ciascun ricoverato, i degenti sperimentano prime forme di autogestione nell'ex casa dell'economo e nelle tre ville Serena, Bertolani e Grocco, in attesa delle case-famiglia e di soluzioni per gli anziani.",
+      "legal_gap_note": "Sulla carta la riforma del 1978 e poi la L.R. Toscana 63/1979 attribuiscono unificati alle USL tutti i servizi di prevenzione, cura e reinserimento psichiatrico; sul piano reale la frammentazione delle competenze mantiene ancora 290 internati nell'istituto provinciale di Collegigliato.",
+      "outcome": "Censimento individuale in corso e avvio di autogestione sperimentale in tre ville; svuotamento rinviato alla costituzione delle USL toscane.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [],
+      "photo_url": "",
+      "photo_credit": "",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Tra le ville di Collegigliato iniziative contro il manicomio» (5 aprile 1979, p. 27)",
+          "url": "https://archivio.unita.news/assets/main/1979/04/05/page_027.pdf"
         }
       ]
     },
@@ -10733,6 +11037,120 @@
         {
           "label": "Polo del '900 · Soggetto produttore «Cooperativa Sociale Il Margine S.c.s.» (costituita 6 aprile 1979)",
           "url": "https://archivi.polodel900.it/entita/Cooperativa%20Sociale%20Il%20Margine%20S.c.s."
+        }
+      ]
+    },
+    {
+      "id": "case-1979-smp-padiglione-20-anziani",
+      "name": "I 54 ricoverati del XX Padiglione del Santa Maria della Pietà (33 da oltre 25 anni) e le denunce sulle cliniche private a Roma",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-05-31",
+      "structure_type": "manicomio",
+      "structure_name": "Ex Ospedale Psichiatrico «Santa Maria della Pietà» (XX Padiglione aperto)",
+      "city": "Roma (Lazio)",
+      "legal_milestone_id": "law-1979-basaglia-lazio-trieste",
+      "summary": "Il 30 maggio 1979 il professor Massimo Mara, responsabile del XX Padiglione del Santa Maria della Pietà (uno dei primi reparti «aperti» dell'ospedale romano), convoca una conferenza stampa con medici, infermieri, volontari non pagati, familiari e i due direttori Iana e Pallante per denunciare gli ostacoli al progetto di una comunità terapeutica esterna dove far vivere e lavorare i degenti. Dei 54 ricoverati presenti al XX Padiglione, 33 sono «anziani» non soltanto per età ma per avere trascorso fino a venticinque anni di ricovero («Abbiamo fatto tutto il possibile per la loro umanizzazione. Di più non si può fare»); fra i giovani inseriti presso un vivaio esterno, uno ha dovuto smettere di lavorare semplicemente «perché nessuno l'accompagnava». In reparto i familiari raccontano i costi umani ed economici delle cliniche private in Italia e all'estero («pulitine, servitissime, tranquille: ma ci sono solo elettroshock e psicofarmaci») e chiedono la chiusura dei padiglioni chiusi dietro le inferriate ancora presenti nell'istituto.",
+      "legal_gap_note": "In contrasto con l'art. 64 L. 833/1978 e con gli obiettivi territoriali fissati nel 1979 anche con il mandato laziale a Franco Basaglia, la carenza cronica di personale e risorse blocca le comunità esterne costringendo 33 lungodegenti cronicizzati a rimanere nel padiglione (dove in agosto esploderà una tragedia per assenza di operatori).",
+      "outcome": "Progetto di comunità terapeutica bloccato da mancanza di fondi e supporto organizzativo; denuncia pubblica del prof. Mara e delle famiglie.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Entrata_principale_del_Santa_Maria_della_Piet%C3%A0.jpg",
+          "credit": "Ingresso principale dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Manicomio_Santa_Maria_della_piet%C3%A0.jpg",
+          "credit": "Padiglioni dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Santa_Maria_della_Piet%C3%A0_padiglione_30.jpg",
+          "credit": "Padiglione dell'ex Santa Maria della Pietà, Roma (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Entrata_principale_del_Santa_Maria_della_Piet%C3%A0.jpg",
+      "photo_credit": "Ingresso principale dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Le vie alternative al parcheggio in manicomio» (31 maggio 1979, p. 12)",
+          "url": "https://archivio.unita.news/assets/main/1979/05/31/page_012.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-enzo-testi-reggio-emilia",
+      "name": "Enzo Testi (Assisi) · Uno dei dieci umbri inviati in OPG, morto «per cause violente e in modi restati misteriosi» a Reggio Emilia",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-06",
+      "structure_type": "opg",
+      "structure_name": "Ospedale Psichiatrico Giudiziario (OPG) di Reggio Emilia",
+      "city": "Assisi (Umbria) e Reggio Emilia (Emilia-Romagna)",
+      "legal_milestone_id": "law-1979-cortecost-127",
+      "summary": "Nel documento congiunto diffuso da Medicina Democratica e Psichiatria Democratica all'inizio del luglio 1979 durante la campagna per la scarcerazione di Giuseppe Capitanucci (anch'egli di Assisi), le due organizzazioni denunciano su l'Unità (6 luglio 1979, p. 28) come negli ultimi otto anni almeno dieci cittadini umbri siano stati spediti nei manicomi giudiziari sulla base di perizie che ignoravano completamente i servizi psichiatrici territoriali. Tre di questi dieci internati hanno perso la vita durante la reclusione: l'ultimo caso segnalato è quello di Enzo Testi, originario di Assisi, deceduto attorno al giugno 1979 («un mese fa a Reggio Emilia») dentro l'OPG emiliano «tutti per cause violente e in modi restati misteriosi».",
+      "legal_gap_note": "Mentre i servizi territoriali di Perugia e dell'Umbria sono all'avanguardia nello smantellamento del manicomio civile, gli artt. 206 e 222 c.p. (difesi da Corte Cost. 23, 24 e 127/1979) consentono il trasferimento extraregionale dei pazienti nei circuiti OPG fino a esiti mortali privi di trasparenza.",
+      "outcome": "Deceduto intorno al giugno 1979 all'OPG di Reggio Emilia per cause violente rimaste oscure secondo il documento di Medicina e Psichiatria Democratica.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/San_Lazzaro_neoclassico.jpg",
+          "credit": "Complesso storico di San Lazzaro a Reggio Emilia, contesto psichiatrico cittadino (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/San_Lazzaro_chiesa_reggio_emilia.jpg",
+          "credit": "San Lazzaro, area storica psichiatrica di Reggio Emilia (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Museo_di_storia_della_psichiatria_%28Reggio_Emilia%29_01.jpg",
+          "credit": "Padiglione storico della psichiatria a Reggio Emilia (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/San_Lazzaro_neoclassico.jpg",
+      "photo_credit": "Complesso storico di San Lazzaro a Reggio Emilia, contesto psichiatrico cittadino (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · Documento Medicina e Psichiatria Democratica sul caso Testi e gli umbri negli OPG (6 luglio 1979, p. 28)",
+          "url": "https://archivio.unita.news/assets/main/1979/07/06/page_028.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-ljubo-novak-trieste",
+      "name": "Ljubo Novak (33 anni, Trieste) · Condannato a 2 anni all'OPG di Montelupo per guida senza patente e salvato il sabato mattina da Beppe Dell'Acqua",
+      "age": "33 anni",
+      "year": 1979,
+      "date": "1979-06-05",
+      "structure_type": "opg",
+      "structure_name": "Centro di Igiene Mentale di Aurisina / Ex OP San Giovanni (Trieste) / OPG di Castiglione delle Stiviere, Aversa e rischio Montelupo Fiorentino",
+      "city": "Trieste e Aurisina (Friuli-Venezia Giulia) / Montelupo Fiorentino (Toscana)",
+      "legal_milestone_id": "law-1979-cortecost-24",
+      "summary": "Ljubo Novak, 33 anni, porta sulle spalle anni di reclusione psichiatrica giudiziaria: nel 1967 una perizia psichiatrica lo porta a due anni e mezzo a Castiglione delle Stiviere; dopo reati commessi nel marzo 1978 presso il comprensorio del San Giovanni di Trieste (in fase di chiusura), trascorre quattro mesi in perizia all'OPG di Aversa, dove viene riconosciuto seminfermo e poi scarcerato. L'episodio decisivo nasce però da una contravvenzione stradale: guida senza patente un'automobile del Centro di Igiene Mentale di Aurisina che lo assiste. Invece di applicare una multa o considerare la perizia recente, i giudici riesumano la perizia del 1967, lo prosciolgono e gli infliggono due anni di manicomio giudiziario a Montelupo Fiorentino, misura resa esecutiva nelle more dell'impugnazione. La Corte d'Appello accoglie il ricorso e sospende il trasferimento, ma manca la firma di un giudice in ferie: così il sabato mattina fissato per il trasporto, Novak è già caricato sull'auto della Questura («Poi si vedrà» è la risposta burocratica), e viene salvato per un soffio soltanto grazie alla corsa di Beppe Dell'Acqua fra gli uffici giudiziari di Trieste per strappare un decreto immediato di sospensione.",
+      "legal_gap_note": "Applicazione diretta del meccanismo appena convalidato da Corte Cost. n. 24/1979 (esecutività immediata dell'internamento in OPG pendente l'appello) e dell'automatismo dell'art. 222 c.p., capace di trasformare una guida senza patente in due anni di manicomio giudiziario riesumando perizie vecchie di dodici anni.",
+      "outcome": "Traduzione all'OPG di Montelupo sventata all'ultimo minuto in Questura grazie all'intervento del dott. Beppe Dell'Acqua; rinvio a giudizio ordinario.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/San_giovanni_0374-1024x683.jpg",
+          "credit": "Comprensorio dell'ex Ospedale Psichiatrico San Giovanni, Trieste (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Duino-Aurisina_%28TS%29_-_frazione_Aurisina_-_segnale_di_inizio_centro_abitato.jpg",
+          "credit": "Aurisina (Duino-Aurisina, Trieste), sede del CIM che seguiva Ljubo Novak (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/1979_-_BasagliaFoto800.jpg",
+          "credit": "Franco Basaglia nel 1979 (Harald Bischoff · Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/San_giovanni_0374-1024x683.jpg",
+      "photo_credit": "Comprensorio dell'ex Ospedale Psichiatrico San Giovanni, Trieste (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Odissea d'oggi per un malato: carcere o manicomio giudiziario» (5 giugno 1979, p. 6)",
+          "url": "https://archivio.unita.news/assets/main/1979/06/05/page_006.pdf"
         }
       ]
     },
@@ -10842,6 +11260,48 @@
       ]
     },
     {
+      "id": "case-1979-aversa-appello-dieci-milioni",
+      "name": "Le vittime delle sevizie dell'OPG «Filippo Saporito» di Aversa · L'Avvocatura dello Stato impugna gli indennizzi da 10 milioni",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-06-28",
+      "structure_type": "opg",
+      "structure_name": "Ospedale Psichiatrico Giudiziario «Filippo Saporito» di Aversa / Corte d'Appello di Napoli (II Sezione)",
+      "city": "Aversa (Caserta) e Napoli (Campania)",
+      "legal_milestone_id": "law-1979-cortecost-114",
+      "summary": "Il 28 giugno 1979 (e di nuovo nell'udienza del 24 settembre 1979) si apre presso la Seconda Sezione della Corte d'Appello di Napoli il dibattimento di secondo grado per le torture sistematiche inflitte ai reclusi nell'OPG «Filippo Saporito» di Aversa. La sentenza di primo grado di Santa Maria Capua Vetere aveva condannato l'ex direttore Domenico Ragozzino a 5 anni (suicidatosi nell'ottobre 1978 impiccandosi nell'alloggio demaniale interno nonostante la sospensione) e gli agenti Borrelli e Cardillo (quest'ultimo accusato fra l'altro di «disinfettare» l'ago con la sigaretta accesa tra un'iniezione e l'altra di farmaci ignoti), riconoscendo 10 milioni di lire di risarcimento per ciascun internato costituitosi parte civile (90 milioni complessivi). In appello l'Avvocatura dello Stato, in difesa del Ministero di Grazia e Giustizia responsabile civile, impugna proprio l'indennizzo alle vittime, provocando la durissima requisitoria del Procuratore Generale Severino che chiede la conferma integrale del primo grado e accusa lo Stato di «rifiutare ostinatamente di risarcire il danno alle vittime di tante violenze» assistite dagli avvocati Baldascino, Rienzi e Costa.",
+      "legal_gap_note": "Mentre i principi costituzionali (art. 27 co. 3 Cost.) impongono tutela e umanità nell'esecuzione penale, lo Stato come responsabile civile contesta in appello persino il ristoro economico riconosciuto in giudizio alle vittime sopravvissute alle sevizie dentro un proprio ospedale psichiatrico giudiziario.",
+      "outcome": "Requisitoria del PG Severino per la conferma delle condanne alle guardie e dei 90 milioni di risarcimento complessivo contro l'impugnazione erariale.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg",
+          "credit": "Complesso dell'ex Ospedale Psichiatrico Giudiziario di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Aversa_-_Gianfranco_Vitolo_259.jpg",
+          "credit": "Edifici esterni dell'ex OPG di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Chiesa_di_San_Francesco_d%27Assisi._Aversa_%28CE%29.jpg",
+          "credit": "Complesso storico di San Francesco ad Aversa, nucleo storico dell'OPG (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg",
+      "photo_credit": "Complesso dell'ex Ospedale Psichiatrico Giudiziario di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Di nuovo in tribunale il lager di Aversa» (27 giugno 1979, p. 21)",
+          "url": "https://archivio.unita.news/assets/main/1979/06/27/page_021.pdf"
+        },
+        {
+          "label": "Archivio L'Unità · Requisitoria PG Severino in Appello su Aversa (25 settembre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/09/25/page_005.pdf"
+        }
+      ]
+    },
+    {
       "id": "case-1979-salvatore-di-grazia-murate",
       "name": "Salvatore Di Grazia (circa 20 anni, Firenze) · Isolamento alle Murate con ecchimosi e mutacismo ostinato sotto lo spettro dell'OPG di Montelupo",
       "age": "Quasi 20 anni",
@@ -10872,6 +11332,99 @@
         {
           "label": "Archivio storico L'Unità · «Da uno scippo all'altro ora è un caso psicopatologico · Lo spettro del Manicomio criminale» (8 luglio 1979, p. 21)",
           "url": "https://archivio.unita.news/assets/main/1979/07/08/page_021.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-maria-firenze-auschwitz",
+      "name": "Maria (56 anni circa, Firenze) · Reduce da Villa Triste, Fossoli e Auschwitz con 85.000 lire al mese e l'incubo del manicomio",
+      "age": "56 anni circa",
+      "year": 1979,
+      "date": "1979-07-06",
+      "structure_type": "territorio",
+      "structure_name": "Domicilio privato senza rete socio-sanitaria / Rischio ricovero assistenziale, Firenze",
+      "city": "Firenze (Toscana)",
+      "legal_milestone_id": "law-1979-toscana-63",
+      "summary": "Nel 1943, quando aveva circa vent'anni, i fascisti della banda Carità irrompono in casa sua in via De' Macci a Firenze arrestandola insieme ai genitori e a due fratellini. Da Villa Triste passa a Santa Verdiana, al campo di Fossoli e sui vagoni piombati fino ad Auschwitz (dove perde i genitori) e poi al lavoro forzato in una fabbrica di aerei a Berlino, rientrando a Firenze a fine guerra pesando trenta chili («un amico la riconosce ormai solo dalla voce»). Sposata nel 1952 a ventinove anni con un trippaio, lavora finché le malattie causate da diciotto mesi di lager non glielo impediscono, venendo sottoposta a umilianti visite all'ospedale militare per ottenere un piccolo vitalizio. Nel luglio 1979 (l'Unità, 6 luglio 1979, p. 19, articolo di Silvia Garambois) vive con 85.000 lire al mese ma la nuova norma ha eliminato il rimborso delle cure; con la prossima andata in pensione del marito ripete la paura profonda che testimonia cosa rappresenti ancora il manicomio per le donne anziane, povere e malate: «Ma se non mi cura più mio marito, dove finisco io?».",
+      "legal_gap_note": "Mentre le riforme del 1978-1979 promettono assistenza domiciliare e prevenzione gratuita delle malattie fisiche e psichiche attraverso le USL (art. 6 L.R. Toscana 63/1979), l'assenza effettiva di servizi socio-assistenziali sul territorio lascia chi è sopravvissuto alle persecuzioni e all'indigenza sotto la costante minaccia dell'istituzionalizzazione.",
+      "outcome": "Sopravvivenza con assegno da 85.000 lire mensili privo di rimborso cure, nella permanente angoscia dell'internamento assistenziale.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Villatriste_%28Firenze%29.jpg",
+          "credit": "Villa Triste a Firenze, luogo dell'arresto e delle torture della banda Carità (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Pianta_del_Campo_di_Fossoli.jpg",
+          "credit": "Pianta storica del Campo di Fossoli, tappa della deportazione prima di Auschwitz (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Villatriste_%28Firenze%29.jpg",
+      "photo_credit": "Villa Triste a Firenze, luogo dell'arresto e delle torture della banda Carità (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Dopo l'inferno di Auschwitz l'angoscia di oggi» di Silvia Garambois (6 luglio 1979, p. 19)",
+          "url": "https://archivio.unita.news/assets/main/1979/07/06/page_019.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-nocera-mille-degenti-inchiesta",
+      "name": "I 1.000 degenti dell'OP «Vittorio Emanuele II» di Nocera Inferiore · Vita «pietosa» durante l'inchiesta dei 9 arresti per peculato e truffa",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-07-07",
+      "structure_type": "manicomio",
+      "structure_name": "Ospedale Psichiatrico Consortile Interprovinciale «Vittorio Emanuele II»",
+      "city": "Nocera Inferiore (Salerno, Campania · bacino interregionale con Basilicata, Calabria e Molise)",
+      "legal_milestone_id": "law-1979-basilicata-28",
+      "summary": "Il 6 luglio 1979 (l'Unità, 7 luglio 1979, p. 4) le squadre mobili delle questure di Napoli, Bolzano, Salerno, Campobasso e Cosenza eseguono nove degli undici mandati di cattura spiccati dal giudice istruttore di Potenza Claudio Trincali (su indagine avviata dal sostituto procuratore di Salerno Lamberti) sull'Ospedale Psichiatrico «Vittorio Emanuele II» di Nocera Inferiore. Finiscono in manette esponenti politici democristiani e socialisti ed imprenditori (Deodato Carbone, Fernando Di Laura Frattura, Michele Principe, Enrico Mumelter, Antonio Innamorato, Italo Petti, Emilio Greco, Matteo Gallo e Alfredo Gravagnuolo) accusati di interesse privato in atti d'ufficio, peculato e truffa aggravata per centinaia di assunzioni irregolari, forniture truccate e l'appalto di nuovi padiglioni. Sotto lo scandalo giudiziario emerge la realtà dei corpi: nell'istituto restano ancora mille ricoverati in «condizioni pietose» (dopo anni in cui su 2.300 degenti appena il 17% del bilancio veniva destinato alla cura e al mantenimento dei pazienti), segnando il fallimento concreto dell'attuazione della Legge 180 nel Mezzogiorno.",
+      "legal_gap_note": "Sulla carta l'art. 7 L. 180/1978 e l'art. 64 L. 833/1978 vietano nuovi appalti manicomiali e impongono la riconversione delle risorse verso i servizi territoriali (avviati dalla Basilicata solo con la L.R. 28/1979); sul piano reale gli appalti di nuovi padiglioni e i fondi pubblici alimentano una gestione clientelare lasciando 1.000 internati nel degrado.",
+      "outcome": "Nove arresti su undici mandati di cattura eseguiti dal G.I. di Potenza Claudio Trincali; permanenza di mille degenti in condizioni critiche nell'OP di Nocera.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Largo_sant_antonio_nocera_inferiore_2022.png",
+          "credit": "Nocera Inferiore (SA), Largo Sant'Antonio · Mariano2397 (Wikimedia Commons, CC BY-SA 4.0)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Nocera_Inferiore_Slide.jpg",
+          "credit": "Nocera Inferiore, veduta cittadina del polo consortile · Gianluca Santangelo (Wikimedia Commons, CC BY-SA 3.0)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Largo_sant_antonio_nocera_inferiore_2022.png",
+      "photo_credit": "Nocera Inferiore (SA), Largo Sant'Antonio · Mariano2397 (Wikimedia Commons, CC BY-SA 4.0)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Nove arrestati a Nocera Inferiore per anni di ruberie nel manicomio» (7 luglio 1979, p. 4)",
+          "url": "https://archivio.unita.news/assets/main/1979/07/07/page_004.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-guardia-padova-isolamento",
+      "name": "La guardia militare di Padova · Rinchiusa in camera di isolamento psichiatrico-neurochirurgico per avere protestato alle 3 di notte",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-07-31",
+      "structure_type": "spdc",
+      "structure_name": "Reparto neurochirurgico / camera d'isolamento psichiatrica (ambito militare-ospedaliero), Padova",
+      "city": "Padova (Veneto)",
+      "legal_milestone_id": "law-1978-180",
+      "summary": "Durante la conferenza stampa del 31 luglio 1979 a Roma promossa dai rappresentanti sindacali militari (alla presenza del generale Felsani), viene portato alla luce l'episodio accaduto a una guardia del reparto di Padova: svegliata per cinque o sei notti consecutive alle tre del mattino da un colonnello che «aveva la mania di fare il contrappello alle tre di notte», la guardia protesta vivacemente contro l'abuso. Invece di aprire un accertamento sul superiore, i comandi la dichiarano «matta» e ne dispongono il confinamento in isolamento dentro un reparto neurochirurgico («messa in manicomio: in camera di isolamento al reparto neurochirurgico: l'accusa è insubordinazione»). L'episodio viene denunciato pubblicamente e inserito nel dossier sindacale sugli abusi disciplinari.",
+      "legal_gap_note": "In aperto contrasto con la Legge 180/1978 (art. 1: volontarietà dei trattamenti sanitari e tutela dei diritti civili e politici; esclusione di interventi coercitivi fuori dai rigorosi presupposti clinici convalidati dal Sindaco e dal Giudice Tutelare), l'etichetta psichiatrica e l'isolamento vengono usati in ambito di polizia/militare come punizione gerarchica dell'insubordinazione.",
+      "outcome": "Denuncia pubblica in conferenza stampa sindacale il 31 luglio 1979.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [],
+      "photo_url": "",
+      "photo_credit": "",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · Conferenza stampa sindacale sul caso di Padova (1° agosto 1979, p. 2)",
+          "url": "https://archivio.unita.news/assets/main/1979/08/01/page_002.pdf"
         }
       ]
     },
@@ -10944,6 +11497,40 @@
         {
           "label": "Archivio storico L'Unità · «Su 242 addetti al Santa Maria della Pietà ne mancavano 100» (22 agosto 1979, p. 9 e 23 agosto 1979, p. 8)",
           "url": "https://archivio.unita.news/assets/main/1979/08/22/page_009.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-verona-cinque-tossicomani",
+      "name": "Tiziano Cristel (23), Ennio Cristel (20), Franco Orlandi (20), Gianfranco Cerpellone (21) e Vito Buono (27) · Suicidio collettivo tentato con le lamette nel carcere di Verona",
+      "age": "20-27 anni",
+      "year": 1979,
+      "date": "1979-08-19",
+      "structure_type": "carcere",
+      "structure_name": "Carcere di Campone (Verona) / Ospedale di Borgo Trento (rischio trasferimento in OPG)",
+      "city": "Verona (Veneto)",
+      "legal_milestone_id": "law-1979-cortecost-114",
+      "summary": "Nel pomeriggio di domenica 19 agosto 1979 cinque giovani tossicodipendenti di Verona frequentatori di Piazza Erbe (i fratelli Tiziano Cristel (23 anni) ed Ennio Cristel (20 anni), Franco Orlandi (20 anni), Gianfranco Cerpellone (21 anni) e Vito Buono (27 anni), tutti reclusi nel carcere di Campone per scontare quattro mesi per furti di autoradio legati alla dipendenza da eroina) tentano il suicidio collettivo in due ondate a distanza di un'ora tagliandosi gli avambracci con lamette da barba. Alle 15 una guardia vede un piede insanguinato sporgere dalla toilette e soccorre i primi tre, seguiti un'ora dopo dagli altri due nella stessa cella; tutti vengono medicati all'ospedale di Borgo Trento e dimessi in cella. Come documenta l'inchiesta di Jenner Meletti su l'Unità del 21 agosto 1979 (p. 5), la carenza di medici e di collegamento con i centri regionali antidroga spinge i detenuti a inalare gas da bombolette o tagliarsi, mentre sui cinque ragazzi pende la minaccia regolamentare (già applicata a Parma ad Antonio Montoro) di finire in manicomio criminale per «segni di squilibrio mentale».",
+      "legal_gap_note": "Sulla carta l'art. 11 L. 354/1975 e la legge sugli stupefacenti del 1975 prevedono l'integrazione tra assistenza carceraria e centri regionali per le tossicodipendenze; sul piano reale la segregazione priva di medici trasforma la crisi d'astinenza in autolesionismo collettivo esposto al circuito disciplinare dell'OPG.",
+      "outcome": "Medicati all'ospedale di Borgo Trento per ferite agli avambracci e ricondotti nel carcere di Campone.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Polo_chirurgico_Confortini_Ospedale_Borgo_Trento_Verona_-_Elicotteri.png",
+          "credit": "Complesso ospedaliero di Borgo Trento, Verona (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/20110720_Verona_3078.jpg",
+          "credit": "Verona, contesto urbano dell'Ospedale di Borgo Trento e centro cittadino (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Polo_chirurgico_Confortini_Ospedale_Borgo_Trento_Verona_-_Elicotteri.png",
+      "photo_credit": "Complesso ospedaliero di Borgo Trento, Verona (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «5 tossicomani tentano il suicidio nel carcere veronese» di Jenner Meletti (21 agosto 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/08/21/page_005.pdf"
         }
       ]
     },
@@ -11058,6 +11645,107 @@
       ]
     },
     {
+      "id": "case-1979-aversa-santa-maria-maddalena",
+      "name": "I degenti dell'OP civile «Santa Maria Maddalena» di Aversa · Caos assistenziale e scontro sugli stipendi dirigenziali",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-09-30",
+      "structure_type": "manicomio",
+      "structure_name": "Ospedale Psichiatrico Civile «Santa Maria Maddalena»",
+      "city": "Aversa (Caserta, Campania)",
+      "legal_milestone_id": "law-1979-dpr-761",
+      "summary": "Un'inchiesta giornalistica del 30 settembre 1979 descrive lo stato interno dell'Ospedale Psichiatrico civile «Santa Maria Maddalena» di Aversa come una «Repubblica autonoma» retta sul totale disservizio, sulla confusione gestionale e sul clientelismo, operando «stracciando e calpestando le leggi» senza applicare il decentramento nei Centri di Igiene Mentale previsto dalla Legge 180. Mentre la vita dei ricoverati resta bloccata dentro l'enorme complesso, esplode il caso della delibera di equiparazione stipendiale del direttore amministrativo a quello sanitario (contestata dal quotidiano fino a 30 milioni annui; il vice direttore amministrativo dott. Raffaele Vitale replica il 24 ottobre 1979 dichiarando una busta paga da 900.000 lire al mese e confermando tuttavia che la sezione provinciale di controllo di Caserta ha annullato la delibera).",
+      "legal_gap_note": "Mentre le riforme del 1978-1979 impongono lo scioglimento progressivo degli ospedali psichiatrici e il passaggio del personale ai servizi territoriali USL (poi disciplinato dal D.P.R. 761/1979), l'ente aversano continua a muoversi come apparato autoreferenziale privo di reale apertura territoriale.",
+      "outcome": "Annullamento della delibera stipendiale da parte della sezione provinciale di controllo di Caserta; nessun progresso sullo smantellamento dell'istituto civile.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg",
+          "credit": "Complesso storico ospedaliero psichiatrico di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Chiesa_di_San_Francesco_d%27Assisi._Aversa_%28CE%29.jpg",
+          "credit": "Aversa, architetture storiche del polo manicomiale cittadino (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg",
+      "photo_credit": "Complesso storico ospedaliero psichiatrico di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Allo psichiatrico Santa Maria Maddalena di Aversa» (30 settembre 1979, p. 29)",
+          "url": "https://archivio.unita.news/assets/main/1979/09/30/page_029.pdf"
+        },
+        {
+          "label": "Archivio L'Unità · Lettera di risposta del dott. Raffaele Vitale (24 ottobre 1979, p. 19)",
+          "url": "https://archivio.unita.news/assets/main/1979/10/24/page_019.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-figlio-anna-b",
+      "name": "Il figlio ventenne di Anna B. · Rinchiuso in manicomio dall'età di 13 anni con diagnosi di «schizofrenia infantile»",
+      "age": "20 anni circa (internato dai 13 anni)",
+      "year": 1979,
+      "date": "1979-10-03",
+      "structure_type": "manicomio",
+      "structure_name": "Ospedali psichiatrici civili (non indicati nominativamente nelle fonti verificate)",
+      "city": "Italia (non indicata nelle fonti verificate · inchiesta RAI Rete Due)",
+      "legal_milestone_id": "law-1978-180",
+      "summary": "La vicenda del ragazzo ventenne e di sua madre Anna B. apre il ciclo di inchieste televisive prodotto dalla cooperativa Filmcoop per RAI Rete Due e curato dal regista Gian Paolo Ricci (l'Unità, 3 ottobre 1979, p. 8, recensione di Felice Laudadio). Attraverso lo sguardo e le mani della madre, il documento ricostruisce «la tragica condizione d'esser madre di un giovane mentalmente handicappato» rinchiuso definitivamente in ospedale psichiatrico fin dall'età di 13 anni (intorno al 1972) sotto l'etichetta di «schizofrenia infantile», al termine di una «lunghissima odissea da un manicomio all'altro». Ancora nell'autunno 1979 il ragazzo resta chiuso oltre le mura, mentre la madre esprime pubblicamente la sola speranza che possa ancora essere fatto qualcosa per farlo uscire dall'istituzione.",
+      "legal_gap_note": "Sulla carta l'art. 64 L. 833/1978 vieta nuovi ingressi e dispone il progressivo reinserimento dei degenti già ricoverati; sul piano reale chi era entrato adolescente negli istituti sotto la Legge 36/1904 resta intrappolato nella cronicizzazione manicomiale anche oltre la maggiore età.",
+      "outcome": "Giovane ancora internato definitivamente a vent'anni nell'ottobre 1979; storia portata all'attenzione nazionale sulla Rete Due RAI.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [],
+      "photo_url": "",
+      "photo_credit": "",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Storia di Anna B.» inchiesta RAI Rete Due di Gian Paolo Ricci (3 ottobre 1979, p. 8)",
+          "url": "https://archivio.unita.news/assets/main/1979/10/03/page_008.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-anna-cipollaro-mattia-borrelli-aversa",
+      "name": "Anna Cipollaro (54 anni, rinchiusa 21 anni) e Mattia Borrelli (35 anni) sbranati dai cani randagi nell'OP di Aversa: 5 avvisi di reato",
+      "age": "54 anni (Cipollaro); 35 anni (Borrelli)",
+      "year": 1979,
+      "date": "1979-10-10",
+      "structure_type": "manicomio",
+      "structure_name": "Ospedale Psichiatrico Civile «Santa Maria Maddalena» di Aversa / Ospedale «Cardarelli» di Napoli",
+      "city": "Aversa (Caserta) e Napoli (Campania)",
+      "legal_milestone_id": "law-1978-legge-833",
+      "summary": "Nell'ottobre 1979 (l'Unità, 11 ottobre 1979, p. 5) il giudice istruttore del Tribunale di Napoli emette cinque comunicazioni giudiziarie per concorso in omicidio colposo a carico di quattro amministratori del manicomio civile di Aversa (Raffaele Marrandino, Augusto Bisceglia, all'epoca anche sindaco della cittadina, Gabriele Minale e Giuseppe Bofisè) e del direttore sanitario democristiano Giacomo Cascella. Il procedimento riguarda la morte della ricoverata Anna Cipollaro, 54 anni, internata nel manicomio civile di Aversa da ben ventun anni e solita camminare nei viali interni del parco ospedaliero: la sera del 14 giugno 1978 venne assalita e dilaniata da un branco di cani randagi e morì al Cardarelli di Napoli dopo ventiquattro ore d'agonia, dopo che gli infermieri accorsi alle sue urla strazianti avevano faticato a strapparla agli animali. Meno di un mese prima un altro paziente, Mattia Borrelli di 35 anni, era stato sbranato negli stessi viali riportando ferite da un mese di degenza ospedaliera senza che venisse attuata alcuna bonifica (e ancora nell'ottobre 1979, ammette il veterinario comunale dott. Damiano, mute di cani continuano a circolare nei viali del complesso).",
+      "legal_gap_note": "In totale spregio dell'obbligo di custodia e tutela sanitaria dei ricoverati nonché degli adempimenti regionali e comunali di igiene pubblica previsti dagli artt. 14 e 64 L. 833/1978, i viali interni del manicomio civile di Aversa restano terra di nessuno esposta ai branchi randagi anche dopo un primo ferimento grave.",
+      "outcome": "Morte di Anna Cipollaro dopo 24 ore di agonia al Cardarelli; cinque avvisi di reato nell'ottobre 1979 per concorso in omicidio colposo ad amministratori e direttore sanitario.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg",
+          "credit": "Complesso storico ospedaliero psichiatrico di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Aversa_-_Gianfranco_Vitolo_259.jpg",
+          "credit": "Edifici dell'area manicomiale di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Chiesa_di_San_Francesco_d%27Assisi._Aversa_%28CE%29.jpg",
+          "credit": "Complesso storico di San Francesco ad Aversa (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Aversa_-_Gianfranco_Vitolo_258.jpg",
+      "photo_credit": "Complesso storico ospedaliero psichiatrico di Aversa (Gianfranco Vitolo · Wikimedia Commons, CC BY 2.0)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Aversa: fu sbranata dai cani nel manicomio, 5 avvisi di reato» (11 ottobre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/10/11/page_005.pdf"
+        }
+      ]
+    },
+    {
       "id": "case-1979-bisceglie-porta-girevole-1979",
       "name": "La giovane barese ricoverata da 10 anni e i 709 «rientri volontari» alla Casa della Divina Provvidenza di Bisceglie",
       "age": "Non indicata nelle fonti verificate (giovane donna internata dall'età giovanile per 10 anni, più 2.340-3.800 ricoverati censiti)",
@@ -11122,6 +11810,90 @@
         {
           "label": "Archivio storico L'Unità · «A Montelupo usano ancora i letti di contenzione: 186 malati e un solo medico per tre ore al giorno» (4 novembre 1979, p. 17)",
           "url": "https://archivio.unita.news/assets/main/1979/11/04/page_017.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-giovanni-de-vivo-montelupo",
+      "name": "Giovanni De Vivo (33 anni, di Mercato San Severino) · Impiccato a un tubo dell'acqua nell'OPG di Montelupo Fiorentino durante l'«osservazione»",
+      "age": "33 anni",
+      "year": 1979,
+      "date": "1979-10-30",
+      "structure_type": "opg",
+      "structure_name": "Ospedale Psichiatrico Giudiziario di Montelupo Fiorentino (proveniente dal carcere di Fossombrone)",
+      "city": "Mercato San Severino (Campania) e Montelupo Fiorentino (Toscana)",
+      "legal_milestone_id": "law-1979-convegno-opg-perugia-interrogazioni",
+      "summary": "Nativo di Mercato San Severino (Salerno), 33 anni, detenuto per rapine e collegato dalle cronache giudiziarie ai sequestri Ambrosio e Guido De Martino, Giovanni De Vivo arriva all'OPG di Montelupo Fiorentino il 19 agosto 1979 proveniente dal carcere di massima sicurezza di Fossombrone per quello che il direttore amministrativo dell'istituto dottor Silvestri ammette doveva essere un periodo di «osservazione» di appena 30 giorni, invece protratto oltre i due mesi. Nella mattina del 30 ottobre 1979 (cinque ore prima che nello stesso istituto Nicola Montarello tenti di togliersi la vita gettandosi da un muro divisorio fra le toilette), De Vivo si impicca con un cordone a un tubo dell'acqua nel bagno attiguo alla cella che divideva con altri quattro detenuti, dentro una struttura che mantiene ancora attivi sette letti di contenzione.",
+      "legal_gap_note": "Mentre il disegno interministeriale di novembre 1979 ammetterà l'urgenza di togliere le «osservazioni» dagli OPG e trasferirle in ambiente sanitario carcerario, l'istituto di Montelupo trattiene i detenuti oltre il termine ordinario di 30 giorni in un contesto gelido e sotto-organico.",
+      "outcome": "Morte per impiccagione la mattina del 30 ottobre 1979; apertura dell'inchiesta della Procura di Firenze (Silvia Della Monica) e Pretura di Empoli (Eva Celotti) nonché dell'ispezione ministeriale.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Montelupo_Fiorentino_-_Villa_medicea_dell%27Ambrogiana_-_2026-09-04_15-27-04_001.jpg",
+          "credit": "Villa Medicea dell'Ambrogiana, sede dell'OPG di Montelupo Fiorentino (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Villa_Medicea_dell%27Ambrogiana_-_Ingresso.jpg",
+          "credit": "Ingresso della Villa Medicea dell'Ambrogiana, OPG di Montelupo Fiorentino (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Villa_Medicea_dell%27Ambrogiana_-_Obitorio.jpg",
+          "credit": "Locale ex obitorio nell'OPG di Montelupo Fiorentino (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Montelupo_Fiorentino_-_Villa_medicea_dell%27Ambrogiana_-_2026-09-04_15-27-04_001.jpg",
+      "photo_credit": "Villa Medicea dell'Ambrogiana, sede dell'OPG di Montelupo Fiorentino (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Suicida uno del sequestro De Martino a Montelupo» (1° novembre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/01/page_005.pdf"
+        },
+        {
+          "label": "Archivio L'Unità · Inchiesta magistrati su cartelle cliniche (6 novembre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/06/page_005.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-angelo-balsamo-montelupo",
+      "name": "Angelo Balsamo (28 anni, di Licata, residente a Pistoia) · Suicida per impiccagione nella III sezione dell'OPG di Montelupo Fiorentino",
+      "age": "28 anni",
+      "year": 1979,
+      "date": "1979-11-02",
+      "structure_type": "opg",
+      "structure_name": "Ospedale Psichiatrico Giudiziario di Montelupo Fiorentino (III Sezione)",
+      "city": "Licata (Sicilia), Pistoia e Montelupo Fiorentino (Toscana)",
+      "legal_milestone_id": "law-1979-cortecost-127",
+      "summary": "Originario di Licata (Agrigento) e residente a Pistoia, Angelo Balsamo, 28 anni, era stato prosciolto per totale infermità di mente dall'accusa di avere ucciso tre anni prima il padre Giuseppe nel corso di una lite, riportando una misura di sicurezza decennale di ricovero in manicomio giudiziario. Trasferito a Montelupo il 1° marzo 1978 dal carcere di Barcellona Pozzo di Gotto, viveva nella terza sezione. Poco prima delle otto di mattina del 2 novembre 1979 (l'Unità, 3 novembre 1979, p. 5), la guardia di turno scopre dallo spioncino un cuscino nascosto sotto le coperte della branda: entrata nella cella, trova Balsamo ormai morto dietro il muretto del bagno, impiccato allo stipite di un armadietto con una corda di stoffa strappata dall'asciugamano. È il terzo episodio suicidario a Montelupo Fiorentino nel giro di quattro giorni, dopo Giovanni De Vivo e Nicola Montarello.",
+      "legal_gap_note": "Mentre Corte Cost. 127/1979 continua a legittimare l'applicazione istruttoria e automatica del manicomio giudiziario ex art. 222 c.p. per due o dieci anni, dentro Montelupo un solo psichiatra presta servizio tre ore al giorno per quasi duecento internati e nessuna presa in carico previene il ripetersi dei suicidi.",
+      "outcome": "Deceduto per impiccagione alle prime ore del 2 novembre 1979; cartelle cliniche sequestrate/esaminate dai periti dei magistrati Della Monica e Celotti e avvio dell'inchiesta dell'ispettore ministeriale Giuseppe Falcone.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Montelupo_Fiorentino_-_Villa_medicea_dell%27Ambrogiana_-_2026-09-04_15-27-04_001.jpg",
+          "credit": "Villa Medicea dell'Ambrogiana, sede dell'OPG di Montelupo Fiorentino (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Villa_Medicea_dell%27Ambrogiana_-_Ingresso.jpg",
+          "credit": "Ingresso della Villa Medicea dell'Ambrogiana, OPG di Montelupo Fiorentino (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Villa_Medicea_dell%27Ambrogiana_-_Obitorio.jpg",
+          "credit": "Locale ex obitorio nell'OPG di Montelupo Fiorentino (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Montelupo_Fiorentino_-_Villa_medicea_dell%27Ambrogiana_-_2026-09-04_15-27-04_001.jpg",
+      "photo_credit": "Villa Medicea dell'Ambrogiana, sede dell'OPG di Montelupo Fiorentino (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Ancora un suicidio nel manicomio di Montelupo» (3 novembre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/03/page_005.pdf"
+        },
+        {
+          "label": "Archivio L'Unità · Inchiesta interministeriale sugli OPG a Montelupo (7 novembre 1979, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/07/page_005.pdf"
         }
       ]
     },
@@ -11194,6 +11966,103 @@
         {
           "label": "Archivio storico L'Unità · «Curato male giovane drogato muore a ventiquattro anni: detenuto da quattro mesi nel manicomio giudiziario di S. Eframo» (16 novembre 1979, p. 23)",
           "url": "https://archivio.unita.news/assets/main/1979/11/16/page_023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-antonio-pergoletti-taranto",
+      "name": "Antonio Pergoletti (34 anni) · Suicida dal settimo piano del reparto psichiatrico dell'Ospedale «Santissima Annunziata» di Taranto",
+      "age": "34 anni",
+      "year": 1979,
+      "date": "1979-11-28",
+      "structure_type": "spdc",
+      "structure_name": "Reparto psichiatrico / pianerottolo Neurochirurgia dell'Ospedale «Santissima Annunziata»",
+      "city": "Taranto (Puglia)",
+      "legal_milestone_id": "law-1978-180",
+      "summary": "Ricoverato nel reparto psichiatrico dell'ospedale civile «Santissima Annunziata» di Taranto, il trentaquattrenne Antonio Pergoletti aveva già cercato di uccidersi circa un mese prima gettandosi dal settimo piano, sopravvivendo solo perché un lucernaio del primo piano aveva attutito l'urto. Ciononostante, nella giornata del 28 novembre 1979 circa (l'Unità, 29 novembre 1979, p. 28) Pergoletti riesce a uscire dal reparto, raggiunge il pianerottolo del settimo piano nei pressi del reparto di neurochirurgia, scavalca la ringhiera della tromba delle scale e precipita fino al secondo piano morendo.",
+      "legal_gap_note": "In contrasto con l'obiettivo di presa in carico continua e non meramente custodiale dei servizi psichiatrici negli ospedali civili previsto dagli artt. 6 L. 180/1978 e 34 L. 833/1978, anche nei nuovi reparti ospedalieri del Sud manca il personale sufficiente per assistere una crisi suicidaria già manifestatasi un mese prima.",
+      "outcome": "Morte sul colpo nella tromba delle scale del Santissima Annunziata di Taranto.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [],
+      "photo_url": "",
+      "photo_credit": "",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Si uccide un degente dello Psichiatrico di Taranto» (29 novembre 1979, p. 28)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/29/page_028.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-cagliari-protesta-vitto",
+      "name": "I degenti degli Ospedali Riuniti («San Giovanni di Dio») di Cagliari · Sciopero del cibo contro il «rancio» e impianti inservibili",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1979,
+      "date": "1979-11-29",
+      "structure_type": "spdc",
+      "structure_name": "Ospedali Riuniti / Ospedale Civile «San Giovanni di Dio»",
+      "city": "Cagliari (Sardegna)",
+      "legal_milestone_id": "law-1978-legge-833",
+      "summary": "Nel novembre 1979 (l'Unità, 29 novembre 1979, p. 28), dentro il sistema degli Ospedali Riuniti di Cagliari già scosso in febbraio dalla morte di Angela Castellaci respinta dal SS. Trinità, i pazienti ricoverati rifiutano il cibo per protestare contro condizioni di degrado estremo, impianti igienici inservibili e pasti definiti da una commissione d'indagine regionale equiparabili «al peggior rancio delle barzellette». La protesta coincide con la decisione della Giunta regionale sarda di sciogliere il consiglio di amministrazione degli Ospedali Riuniti presieduto dal rag. Biracchi (scaduto dal giugno 1978). Solo dopo lo sciopero della mensa e le denunce politiche e di stampa il vitto migliora: «Da ieri il vitto è migliorato. I malati non rifiutano più il cibo. Come vedete, la lotta paga», racconta per telefono un degente al giornale.",
+      "legal_gap_note": "Sulla carta la Legge 833/1978 garantisce dignità della persona, partecipazione degli utenti e condizioni igienico-sanitarie adeguate nei presidi ospedalieri pubblici; sul piano reale occorre uno sciopero collettivo dei malati ricoverati e lo scioglimento del CdA ospedaliero per ottenere pasti decenti.",
+      "outcome": "Miglioramento immediato del vitto e scioglimento regionale del consiglio di amministrazione degli Ospedali Riuniti.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Ospedale_Civile_%28Cagliari%29.jpg",
+          "credit": "Ospedale Civile «San Giovanni di Dio» di Cagliari (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Ospedale_Civile_%28Cagliari%29.jpg",
+      "photo_credit": "Ospedale Civile «San Giovanni di Dio» di Cagliari (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Archivio L'Unità · «Una telefonata all'Unità: i malati non rifiutano più il cibo» (29 novembre 1979, p. 28)",
+          "url": "https://archivio.unita.news/assets/main/1979/11/29/page_028.pdf"
+        }
+      ]
+    },
+    {
+      "id": "case-1979-villa-azzurra-grugliasco-chiusura",
+      "name": "I minori sopravvissuti alla chiusura definitiva di «Villa Azzurra» a Grugliasco (il «manicomio dei bambini» di Torino)",
+      "age": "Minori e adolescenti (ex ricoverati tra i 3 e i 14 anni all'ingresso)",
+      "year": 1979,
+      "date": "1979-12",
+      "structure_type": "minori",
+      "structure_name": "Padiglione medico-psico-pedagogico «Villa Azzurra» (Ospedali Psichiatrici di Collegno-Grugliasco)",
+      "city": "Grugliasco / Collegno (Torino, Piemonte)",
+      "legal_milestone_id": "law-1978-legge-833",
+      "summary": "Nel 1979 chiude definitivamente a Grugliasco «Villa Azzurra», la sezione medico-psico-pedagogica dell'Istituto interprovinciale per infermi di mente di Collegno-Grugliasco tristemente nota come «il manicomio dei bambini». Negli anni Sessanta e fino allo scandalo fotografico e giudiziario su Giorgio Coda dei primi anni Settanta, vi erano stati segregati minori dai 3 ai 14 anni spesso privi di gravi patologie psichiatriche (orfani, figli di famiglie operaie immigrate dal Sud o definiti «ineducabili») legati ai letti o ai termosifoni e sottoposti ad elettroshock punitivi. Con l'entrata a regime della Legge 180/1978 e prima dello scioglimento formale dell'Opera Pia nel 1980, gli ultimi bambini e ragazzi cresciuti nei padiglioni vengono trasferiti verso comunità alloggio e nuclei residenziali sul territorio (tra accesi confronti e denunce sindacali e di Fondazione Promozione Sociale sui rischi di nuove istituzionalizzazioni in complessi come Villa Mainero).",
+      "legal_gap_note": "Sulla carta l'art. 64 L. 833/1978 sancisce il superamento definitivo degli ospedali psichiatrici compresi i reparti minorili; sul piano reale la chiusura formale di Villa Azzurra nel 1979 lascia alle nascenti USL piemontesi il compito tardivo di riparare anni di istituzionalizzazione infantile evitando il trasferimento in nuove strutture chiuse.",
+      "outcome": "Chiusura definitiva del padiglione «Villa Azzurra» nel 1979; avvio del trasferimento in comunità dei minori residui prima dello scioglimento dell'Opera Pia nel 1980.",
+      "author": "Report 07:00",
+      "report_file": "report-giornalieri/2026-12-27-dimenticati-1979.md",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/GruliascoCentre.jpg",
+          "credit": "Grugliasco (Torino), contesto cittadino dell'ex istituto Villa Azzurra (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Certosa_Collegno.JPG",
+          "credit": "Certosa di Collegno, comprensorio manicomiale di Collegno-Grugliasco (Wikimedia Commons)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Collegno_Ex_Manicomio.jpg",
+          "credit": "Padiglioni dell'ex Manicomio di Collegno (Wikimedia Commons)"
+        }
+      ],
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/GruliascoCentre.jpg",
+      "photo_credit": "Grugliasco (Torino), contesto cittadino dell'ex istituto Villa Azzurra (Wikimedia Commons)",
+      "sources": [
+        {
+          "label": "Ministero della Cultura Carte da legare · Archivio OP di Torino e Villa Azzurra",
+          "url": "https://cartedalegare.san.beniculturali.it"
+        },
+        {
+          "label": "Fondazione Promozione Sociale · Documentazione sui trasferimenti dai reparti minorili",
+          "url": "https://www.fondazionepromozionesociale.it"
         }
       ]
     }
@@ -11380,6 +12249,10 @@
   ],
   "reports": [
     {
+      "name": "2026-12-27-dimenticati-1979.md",
+      "path": "report-giornalieri/2026-12-27-dimenticati-1979.md"
+    },
+    {
       "name": "2026-12-26-dimenticati-1979.md",
       "path": "report-giornalieri/2026-12-26-dimenticati-1979.md"
     },
@@ -11439,6 +12312,10 @@
     }
   ],
   "reports_map": {
+    "report-giornalieri/2026-12-27-dimenticati-1979.md": {
+      "title": "2026-12-27-dimenticati-1979",
+      "content": "# Report Giornaliero · I Dimenticati · 1979 (Parte 2)\n\nData report: 27 dicembre 2026\nAnno scavato: **1979 (Parte 2 e completamento enciclopedico · Corte Costituzionale 131/1979, L.R. Liguria 45/1979, L.R. Toscana 63/1979, iniziative parlamentari e progetto interministeriale sugli OPG, incarico di Franco Basaglia nel Lazio, caso Bisceglie, province e periferie da Nord a Sud e Isole)**\nAutore: Report 07:00\n\n---\n\n## A) Quadro completo di leggi, emendamenti, circolari, delibere, proposte e sentenze dell'anno 1979 (Parte 2)\n\nCon questa seconda parte del 1979 si completa il censimento giuridico e istituzionale del primo anno di attuazione congiunta della Legge 180/1978 e della Legge 833/1978: emergono le prime leggi regionali organiche di impianto delle Unità Sanitarie Locali che esplicitano la tutela della salute mentale (Liguria e Toscana), una sentenza storica della Corte Costituzionale contro il carcere per povertà (n. 131/1979), il pressing parlamentare alla Camera e al Senato sugli Ospedali Psichiatrici Giudiziari fino alla bozza interministeriale di novembre sulle «sezioni ospedaliere», il mandato regionale a Franco Basaglia nel Lazio e la battaglia giuridica sulle porte chiuse di Bisceglie.\n\n### 10. Iniziative parlamentari, Convegno di Perugia sugli OPG e progetto di legge interministeriale sulle «sezioni ospedaliere» (giugno - novembre 1979)\n\n- **Sulla carta:** Tra giugno e novembre 1979 si moltiplicano gli atti ispettivi e progettuali sugli Ospedali Psichiatrici Giudiziari (OPG):\n  - *Interpellanza Camera dei Deputati (giugno 1979):* presentata dai deputati comunisti Alba Scaramucci, Fabio Maria Ciuffini, Mario Bartolini e Pietro Conti al Ministro di Grazia e Giustizia sul caso di Giuseppe Capitanucci (internato ex art. 206 c.p. a Montelupo) chiedendo se sia legittima l'esistenza stessa dei manicomi giudiziari (*l'Unità*, 29 giugno 1979, p. 24).\n  - *Convegno nazionale di Perugia sugli OPG (4 agosto 1979):* magistrati, psichiatri e amministratori denunciano nella sala consiliare della Provincia di Perugia l'internamento come «ergastolo in bianco» (dott. Raponi), mentre Alberto Manacorda e Agostino Pirella ricordano che occorre «tagliare i rifornimenti» agli OPG e difendere la Legge 180 con ancora circa 100.000 ricoverati nei manicomi civili (*l'Unità*, 7 agosto 1979, p. 2).\n  - *Interrogazione al Senato sull'OPG di Reggio Emilia (fine ottobre 1979):* i senatori comunisti (sen. Renzo Bonazzi) interrogano il Ministro della Giustizia su suicidi, omicidi e tentate evasioni nell'istituto emiliano; nella risposta scritta/orale riportata il 1° novembre, il sottosegretario Raffaele Costa conferma le carenze ambientali, sanitarie e d'organico ma sostiene che morti ed evasioni dipendano solo dal fatto che i reclusi siano «matti». Bonazzi replica denunciando che gli internati a Reggio Emilia sono risaliti da 90 (nel 1977) a circa 207 nel 1979 (*l'Unità*, 1° novembre 1979, p. 5).\n  - *Bozza interministeriale Grazia e Giustizia / Sanità sulle «sezioni ospedaliere» (novembre 1979):* durante l'inchiesta amministrativa a Montelupo Fiorentino dopo due suicidi in quattro giorni, l'ispettore ministeriale dott. Giuseppe Falcone annuncia il 6 novembre un disegno di legge messo a punto da esperti dei due Ministeri e trasmesso ai giudici di sorveglianza per trasformare gli OPG in «sezioni ospedaliere» con vigilanza esterna, spostare perizie e osservazioni nelle carceri ordinarie (dimezzando la popolazione OPG del 50%) e sopprimere gli internamenti dei piccoli autori di reato non prosciolti (*l'Unità*, 7 novembre 1979, p. 5).\n- **Sul piano reale (gap e fonti):** Tutte le iniziative parlamentari e governative del 1979 restano prive di approvazione legislativa: gli OPG di Aversa, Napoli Sant'Eframo, Montelupo Fiorentino, Reggio Emilia, Barcellona Pozzo di Gotto e Castiglione delle Stiviere restano saldamente in mano all'amministrazione penitenziaria con letti di contenzione attivi, pochissimi psichiatri (a Montelupo appena un medico per tre ore al giorno su 186-200 ricoverati) e continui suicidi ed episodi autolesivi.\n- **Fonti verificate:** Archivio L'Unità ([29 giugno 1979, p. 24](https://archivio.unita.news/assets/main/1979/06/29/page_024.pdf), [7 agosto 1979, p. 2](https://archivio.unita.news/assets/main/1979/08/07/page_002.pdf), [1° novembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/11/01/page_005.pdf), [7 novembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/11/07/page_005.pdf)).\n\n### 11. Regione Lazio · Chiamata di Franco Basaglia al coordinamento dei servizi psichiatrici regionali (agosto - novembre 1979)\n\n- **Sulla carta:** Nell'agosto 1979 la Regione Lazio affida a Franco Basaglia (che in autunno lascia la direzione del San Giovanni di Trieste a Franco Rotelli) il coordinamento dei servizi psichiatrici regionali, accompagnato dal varo della L.R. 6 dicembre 1979, n. 93 e dall'avvio di un censimento nazionale coordinato dal CNR e dalle Province sull'attuazione della Legge 180/1978 (*l'Unità*, 28 agosto 1979, p. 3). Nell'intervista rilasciata il 28 agosto, Basaglia definisce la Legge 180 «un formidabile stimolo alla rinascita» che «indica come controllare il controllore», fissando la priorità dello scontro contro le cliniche private convenzionate dove «si fanno ancora elettroshock».\n- **Sul piano reale (gap e fonti):** Lo stesso Basaglia fotografa all'ingresso dell'incarico una regione con «sei manicomi e diciotto cliniche private (per un totale di cinquemila degenti)». La resistenza corporativa, la carenza di servizi territoriali romani (solo 327 operatori per 11.000 pazienti) e poi la malattia improvvisa di Basaglia nella primavera 1980 impediranno di completare in tempo il piano di dismissione del sistema manicomiale e clinico privato nel Lazio.\n- **Fonti verificate:** Archivio L'Unità ([28 agosto 1979, p. 3](https://archivio.unita.news/assets/main/1979/08/28/page_003.pdf)) e Archivio Regione Lazio ([L.R. 93/1979](https://www.edscuola.it/archivio/norme/leggi/lrlazio93_79.html)).\n\n### 12. Corte Costituzionale · Sentenza 16-21 novembre 1979, n. 131 (Artt. 136 c.p. e 586 co. 4 c.p.p. · Carcere per insolvibilità dei poveri)\n\n- **Sulla carta:** Decisa il 16 novembre e depositata il 21 novembre 1979 (relatore Alberto Malagugini) su ordinanza del Pretore di Napoli-Barra (procedimento Sorrentino Vincenzo e altri), dichiara l'illegittimità costituzionale dell'art. 136 del codice penale e dell'art. 586 co. 4 del codice di procedura penale. La Corte afferma che la conversione automatica delle pene pecuniarie (multa e ammenda) in detenzione per insolvibilità colpisce esclusivamente i nullatenenti («soggetti costretti alla solitudine di una miseria che preclude anche ogni solidarietà economica»), violando apertamente il principio di eguaglianza davanti alla legge ex art. 3 Cost., e segnala come persino il lavoro sostitutivo previsto dall'art. 49 della L. 354/1975 fosse rimasto «totalmente inattuato per mancanza dei necessari supporti organizzativi».\n- **Sul piano reale (gap e fonti):** La pronuncia spezza la criminalizzazione diretta dell'indigenza nei decreti penali e nelle ammende, ma lascia ancora intatto l'altro grande circuito che colpisce persone povere, marginali e tossicodipendenti: il doppio binario dell'infermità mentale e della pericolosità presunta ex artt. 206 e 222 c.p., che nel medesimo 1979 spedisce nei manicomi giudiziari persone prive di rete familiare o legale per reati minori.\n- **Testo e fonte ufficiale:** Consulta OnLine ([Sentenza n. 131/1979 integrale](https://www.giurcost.org/decisioni/1979/0131s-79.html)).\n\n### 13. Regione Liguria · Legge Regionale 5 dicembre 1979, n. 45 («Istituzione e disciplina delle Unità Sanitarie Locali di cui alla legge 23 dicembre 1978, n. 833»)\n\n- **Sulla carta:** Pubblicata sul BURL n. 49 del 5 dicembre 1979 (dichiarata urgente all'art. 27), istituisce le 20 USL liguri includendo espressamente tra i servizi sanitari di ciascuna USL all'art. 11 co. 1 n. 2 lett. e) la «salute mentale» organizzata anche a livello di distretto sanitario (5.000-15.000 abitanti ex art. 14) e multizonale (art. 16). L'art. 17 inserisce la «salute mentale» (n. 2) tra i settori prioritari di gestione coordinata e integrata dei servizi sanitari e sociali affidati dai Comuni alle USL, prevedendo all'art. 20 la nomina di commissari straordinari se entro il 31 dicembre 1979 gli enti locali non avessero costituito le assemblee generali.\n- **Sul piano reale (gap e fonti):** Sul terreno ligure la transizione sconta il peso enorme dei comprensori di Genova Quarto e Cogoleto (dove a inizio 1979 restano quasi 2.000 degenti dopo la chiusura del PON da 600 posti letto) e l'espulsione di cittadini fragili verso il circuito giudiziario (come il sanremese Nicola Montarello a Montelupo).\n- **Testo e fonte ufficiale:** Raccolta Normativa Regione Liguria ([L.R. 5 dicembre 1979, n. 45 PDF integrale](https://lrv.regione.liguria.it/liguriass_prod/class/download_doc.php?id=5d547429-ff4a-114e-4f5f-5a0dbc520f76&ext=pdf)).\n\n### 14. Regione Toscana · Legge Regionale 19 dicembre 1979, n. 63 («Ordinamento dell'unità sanitaria locale - Attuazione della legge 23 dicembre 1978, n. 833»)\n\n- **Sulla carta:** Pubblicata sul BURT n. 72 del 22 dicembre 1979, affida espressamente alle USL toscane all'art. 6 lett. c) «la prevenzione individuale e collettiva delle malattie fisiche e psichiche», alla lett. i) «l'assistenza medico-specialistica e infermieristica, ambulatoriale e domiciliare, per le malattie fisiche e psichiche», alla lett. l) «l'assistenza ospedaliera per le malattie fisiche e psichiche» e alla lett. m) «la riabilitazione anche ai fini del reinserimento sociale», collegando all'art. 8 i distretti di base con i servizi sociali e richiamando all'art. 29 l'integrazione normativa già avviata dalla L.R. Toscana 12 marzo 1977, n. 18 (chiusura dei manicomi).\n- **Sul piano reale (gap e fonti):** Mentre la legge disegna sul territorio l'architettura integrata delle USL (con potere commissariale oltre la scadenza del 31 dicembre 1979 ex art. 27), negli ex istituti toscani restano blocchi materiali profondi: a Volterra i degenti residui lamentano l'assenza di alloggi esterni dove trasferirsi e a Pistoia nelle otto ville di Collegigliato restano 290 ricoverati frenati dalla tripartizione conflittuale tra Provincia, consorzi e ospedali civili, mentre dentro l'OPG di Montelupo Fiorentino continuano contenzioni e suicidi.\n- **Testo e fonte ufficiale:** Raccolta Normativa Consiglio Regionale della Toscana ([L.R. 19 dicembre 1979, n. 63](https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn:nir:regione.toscana:legge:1979-12-19;63) e [PDF originale BURT](https://raccoltanormativa.consiglio.regione.toscana.it/class/download_doc.php?file_path=originali/LR_1979_063.pdf&ext=pdf&conf_path=storico)).\n\n### 15. Caso giuridico di Bisceglie (19 dicembre 1979) e tutela cautelare ex art. 700 c.p.c. · Diritto di visita nei manicomi ex art. 1 co. 4 L. 180/1978 e art. 15 Cost.\n\n- **Sulla carta:** L'art. 1 co. 4 della Legge 180/1978 e l'art. 33 L. 833/1978 riconoscono a chiunque sia ricoverato in ospedale psichiatrico il pieno godimento dei diritti civili e politici e il diritto di comunicare con chi ritenga opportuno, in corrispondenza con l'art. 15 Cost. (inviolabilità della libertà di comunicazione) e con il riconoscimento del diritto alla salute come diritto soggettivo primario affermato da Cass. S.U. 6 ottobre 1979, n. 5172.\n- **Sul piano reale (gap e fonti):** Il 19 dicembre 1979 il personale di servizio e il vicepresidente dell'Ospedale Psichiatrico «Casa della Divina Provvidenza» di Bisceglie impediscono fisicamente a familiari (tra cui G.S., sorella di un degente), comuni cittadini (M.C.) e delegati del Comitato per l'attuazione della L. 180/1978 (costituitosi in novembre e documentato sulla *Gazzetta del Mezzogiorno* del 16 novembre e 14 dicembre 1979) di accedere ai reparti e alle sale comuni per parlare con i ricoverati. Nel ricorso cautelare depositato il 3 gennaio 1980 su quei fatti del 19 dicembre, emergerà persino l'ammissione depositata dagli stessi direttori sanitari della struttura: i degenti trattenuti erano «tutti (...) dimissibili», ma restavano lì rinchiusi perché gli organi provinciali e regionali non avevano comunicato «dove, come e quando essi avrebbero potuto essere collocati». Il Pretore Nicola Colaianni accoglierà il ricorso ordinando l'immediato libero accesso ai reparti.\n- **Fonte verificata:** Fondazione Promozione Sociale, *Prospettive Assistenziali* n. 50 ([Testo integrale ordinanza Pretore Nicola Colaianni](https://www.fondazionepromozionesociale.it/PA_Indice/050/50_sentenza_sul_diritto_del_comitato.htm)).\n\n---\n\n## B) Schede estese di tutti i casi reali scavati oggi (in rigoroso ordine cronologico, Nord, Centro, Sud e Isole)\n\n### 1. [1979-02] Antonio Montoro (23 anni) · Trasferito dal carcere di Parma al manicomio criminale dopo un tentativo di suicidio\n- **Struttura e luogo:** Carcere di Parma / Ospedale Psichiatrico Giudiziario (non specificato nelle fonti verificate), Parma (Emilia-Romagna)\n- **Foto:** Nessuna foto specifica verificabile -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Come ricostruito dall'inchiesta di Jenner Meletti su *l'Unità* del 21 agosto 1979 (p. 5), nel febbraio 1979 il detenuto ventitreenne Antonio Montoro, rinchiuso nel carcere di Parma, tenta di togliersi la vita in cella. Invece di attivare un sostegno sanitario territoriale o psicologico adeguato, l'amministrazione penitenziaria applica alla lettera il regolamento e, giudicando che il giovane «aveva dato evidenti segni di squilibrio mentale», ne dispone il trasferimento dal carcere ordinario al manicomio criminale.\n- **Assi del Project Work:** Assi 2 (Passaggio punitivo carcere-OPG), 3 (Disagio psichico e autolesionismo in detenzione) e 6 (L'OPG usato come sanzione disciplinare).\n- **Esito:** Trasferito in manicomio criminale; caso citato nell'agosto 1979 come precedente che incombeva sui cinque giovani tossicodipendenti di Verona.\n- **Fonte:** Archivio L'Unità ([21 agosto 1979, p. 5](https://archivio.unita.news/assets/main/1979/08/21/page_005.pdf)).\n\n### 2. [1979-03-18] I degenti residui del «Vecchio Pascoli» nell'Ospedale Psichiatrico di Volterra\n- **Struttura e luogo:** Ospedale Psichiatrico di Volterra (Padiglione «Vecchio Pascoli»), Volterra (Pisa, Toscana)\n- **Foto:** Collage verificato (`Volterra_-Ex_Ospedale-.JPG`; `DJI_0245-marco-balducci-massi-x-home-2.jpg`; `Volterra_-Convento_di_San_Girolamo_al_Velloso-.jpg`)\n- **Ricostruzione fattuale:** Nel marzo 1979 *l'Unità* (18 marzo 1979, p. 25, «Chiude a Volterra la fabbrica dei matti») documenta la fase critica della smobilitazione dell'enorme manicomio di Volterra, con l'annuncio della chiusura del padiglione «Vecchio Pascoli» prevista per fine estate. Mentre in Consiglio comunale DC e PLI agitano lo spauracchio della crisi economica locale per difendere il vecchio modello assistenzialistico degli impieghi nell'istituto (nonostante l'aumento occupazionale nell'artigianato dell'alabastro, nella geotermia Enel a Larderello e in agricoltura), dentro i padiglioni restano trattenute decine di persone che non sanno dove abitare: «sono i ricoverati che non ne possono più. Se trovassimo una stanza fuori anche ammobiliata...».\n- **Assi del Project Work:** Assi 1 (Desiderio di casa e autonomia), 4 (Vuoto di alloggi esterni alla chiusura del manicomio) e 5 (Memoria materiale dei padiglioni).\n- **Esito:** Chiusura programmata del «Vecchio Pascoli» entro fine estate 1979; lenta fuoriuscita dei lungodegenti frenata dalla carenza di alloggi.\n- **Fonte:** Archivio L'Unità ([18 marzo 1979, p. 25](https://archivio.unita.news/assets/main/1979/03/18/page_025.pdf)).\n\n### 3. [1979-03-24] I dimessi dall'Ospedale Psichiatrico di Bari costretti a dormire nei vagoni ferroviari\n- **Struttura e luogo:** Ex Ospedale Psichiatrico / Stazione ferroviaria di Bari (e case-famiglia inabitabili di Santeramo, Altamura, Toritto e Spinazzola), Bari (Puglia)\n- **Foto:** Verificata (`Sezione_storica_della_stazione_centrale_di_Bari.jpg`)\n- **Ricostruzione fattuale:** Nel marzo 1979 (*l'Unità*, 24 marzo 1979, p. 24), mentre l'amministrazione provinciale di Bari annuncia sulla stampa l'imminente apertura di case-famiglia nei Comuni di Santeramo, Altamura, Toritto e Spinazzola, un documento netto di Psichiatria Democratica smentisce la propaganda ufficiale: gli immobili individuati necessitano di radicali ristrutturazioni e sono attualmente inabitabili, mancano medici per le visite domiciliari, gli SPDC negli ospedali generali funzionano a stento e nelle équipe territoriali vi è «l'assenza quasi totale degli infermieri». Il risultato reale per le persone dimesse dall'ospedale psichiatrico, a un anno dalla Legge 180, è l'abbandono materiale: gli ex internati sono costretti a dormire nei vagoni ferroviari.\n- **Assi del Project Work:** Assi 1 (Abbandono post-dimissione), 4 (Inesistenza dei servizi territoriali e case-famiglia inabitabili) e 6 (Divario tra annunci politici e realtà).\n- **Esito:** Permanenza degli ex degenti in condizioni di grave precarietà abitativa nei vagoni ferroviari; denuncia pubblica di Psichiatria Democratica.\n- **Fonte:** Archivio L'Unità ([24 marzo 1979, p. 24](https://archivio.unita.news/assets/main/1979/03/24/page_024.pdf)).\n\n### 4. [1979-04-05] I 290 degenti delle otto ville di Collegigliato («Ville Sbertoli») a Pistoia\n- **Struttura e luogo:** Ospedale Neuropsichiatrico Provinciale di Pistoia «Ville Sbertoli», Collegigliato, Pistoia (Toscana)\n- **Foto:** Nessuna foto specifica verificabile -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Nel complesso collinare delle otto Ville Sbertoli di Collegigliato, a est di Pistoia, nell'aprile 1979 risultano ancora ricoverati 290 degenti (200 secondo il sommario giornalistico, 290 secondo il corpo della corrispondenza su *l'Unità* del 5 aprile 1979, p. 27). Durante la «Settimana di iniziative per il superamento dell'ospedale psichiatrico» aperta da una seduta pubblica del Consiglio Provinciale dentro un salone dell'istituto, l'assessore provinciale alla Sanità Piero Banfi denuncia che a quasi un anno dalla Legge 180 permane uno stallo operativo tripartito («ONPP dalla Provincia, territorio dai consorzi, ospedali civili dai relativi consigli di amministrazione») e che «l'impatto con gli ospedali civili non è stato facile: si sono scontrate concezioni egoistiche, spesso chiuse». Intanto i primi tentativi di autogestione dei degenti prendono forma nell'ex casa dell'economo e nelle tre ville Serena, Bertolani e Grocco, in attesa delle case-famiglia e delle soluzioni per gli anziani.\n- **Assi del Project Work:** Assi 1 (Prime forme di autogestione dei ricoverati), 4 (Paralisi nel passaggio dai consorzi alle USL) e 5 (Memoria territoriale di Collegigliato).\n- **Esito:** Censimento individuale di ciascun degente in corso nell'aprile 1979; avvio sperimentale dell'autogestione in tre ville in attesa delle USL previste dalla L.R. Toscana 63/1979.\n- **Fonte:** Archivio L'Unità ([5 aprile 1979, p. 27](https://archivio.unita.news/assets/main/1979/04/05/page_027.pdf)).\n\n### 5. [1979-05-31] I 54 ricoverati del XX Padiglione del Santa Maria della Pietà e i familiari reduci dalle cliniche private a Roma\n- **Struttura e luogo:** Ex Ospedale Psichiatrico «Santa Maria della Pietà» (XX Padiglione aperto), Roma (Lazio)\n- **Foto:** Collage verificato (`Entrata_principale_del_Santa_Maria_della_Pietà.jpg`; `Manicomio_Santa_Maria_della_pietà.jpg`; `Santa_Maria_della_Pietà_padiglione_30.jpg`)\n- **Ricostruzione fattuale:** Il 30 maggio 1979 (*l'Unità*, 31 maggio 1979, p. 12) il professor Massimo Mara, responsabile del XX Padiglione (uno dei primi padiglioni aperti del Santa Maria della Pietà, alla presenza dei direttori Iana e Pallante e di una decina di volontari non retribuiti), convoca una conferenza stampa in reparto per denunciare gli ostacoli burocratici e finanziari al progetto di comunità terapeutica esterna dove far vivere e lavorare i degenti. Al XX restano 54 pazienti: 33 sono «anziani», con ricoveri lunghi fino a 25 anni e ormai cronicizzati dall'ospedalizzazione («Abbiamo fatto tutto il possibile per la loro umanizzazione. Di più non si può fare»), accanto a giovani e ad alcuni lavoratori inseriti in un vivaio esterno (uno dei quali è costretto a lasciare il lavoro «perché nessuno l'accompagnava»). I familiari presenti raccontano i passaggi nelle cliniche private italiane ed estere: «pulitine, servitissime, tranquille, perfette: ma ci sono solo elettroshock e psicofarmaci», rivendicando il rifiuto dei padiglioni chiusi ancora presenti in istituto dietro le inferriate.\n- **Assi del Project Work:** Assi 1 (Lavoro e autonomia ostacolati), 3 (Elettroshock e psicofarmaci nelle cliniche private) e 4 (Blocco dei progetti di comunità terapeutica).\n- **Esito:** Progetto di comunità terapeutica fermo per mancanza di fondi e supporto organizzativo; pochi mesi dopo, nello stesso XX Reparto sguarnito d'estate, avverrà l'aggressione mortale a Vincenzo Campioni.\n- **Fonte:** Archivio L'Unità ([31 maggio 1979, p. 12](https://archivio.unita.news/assets/main/1979/05/31/page_012.pdf)).\n\n### 6. [1979-06] Enzo Testi (Assisi) · Morto «per cause violente e in modi restati misteriosi» nell'OPG di Reggio Emilia\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario (OPG) di Reggio Emilia, originario di Assisi (Umbria / Emilia-Romagna)\n- **Foto:** Collage verificato (`San_Lazzaro_neoclassico.jpg`; `San_Lazzaro_chiesa_reggio_emilia.jpg`; `Museo_di_storia_della_psichiatria_(Reggio_Emilia)_01.jpg`)\n- **Ricostruzione fattuale:** Nel documento unitario diffuso da Medicina Democratica e Psichiatria Democratica nel luglio 1979 (*l'Unità*, 6 luglio 1979, p. 28) durante la campagna per Giuseppe Capitanucci, le due organizzazioni denunciano che negli ultimi otto anni almeno dieci cittadini umbri sono stati deportati nei manicomi giudiziari senza che magistrati e periti consultassero i servizi psichiatrici territoriali. Tre di loro vi hanno trovato la morte, e l'ultimo della lista è **Enzo Testi**, di Assisi, deceduto attorno al giugno 1979 («un mese fa a Reggio Emilia») dentro l'Ospedale Psichiatrico Giudiziario emiliano «tutti per cause violente e in modi restati misteriosi».\n- **Assi del Project Work:** Assi 2 (Deportazione giudiziaria extraregionale in OPG), 3 (Morte violenta e opaca in custodia) e 5 (Memoria strappata all'oblio d'archivio).\n- **Esito:** Decesso all'interno dell'OPG di Reggio Emilia intorno al giugno 1979 in circostanze non chiarite; denunciato pubblicamente da Medicina e Psichiatria Democratica nel luglio 1979.\n- **Fonte:** Archivio L'Unità ([6 luglio 1979, p. 28](https://archivio.unita.news/assets/main/1979/07/06/page_028.pdf)).\n\n### 7. [1979-06-05] Ljubo Novak (33 anni, Trieste) · Condannato a due anni all'OPG di Montelupo per guida senza patente di un'auto del CIM su una perizia del 1967\n- **Struttura e luogo:** Ex OP San Giovanni / Centro di Igiene Mentale di Aurisina (Trieste) / OPG di Castiglione delle Stiviere e Aversa / Rischio OPG Montelupo Fiorentino (Friuli-Venezia Giulia / Toscana)\n- **Foto:** Collage verificato (`San_giovanni_0374-1024x683.jpg`; `Duino-Aurisina_(TS)_-_frazione_Aurisina_-_segnale_di_inizio_centro_abitato.jpg`; `1979_-_BasagliaFoto800.jpg`)\n- **Ricostruzione fattuale:** Trentatreenne seguito dai servizi territoriali di Trieste dopo anni di istituzionalizzazione (tra cui due anni e mezzo a Castiglione delle Stiviere dopo una perizia del 1967 e quattro mesi di perizia ad Aversa nel 1978 conclusi con declaratoria di seminfermità), Ljubo Novak incappa in un'infrazione che normalmente comporta un'ammenda: guida senza patente un'auto del Centro di Igiene Mentale di Aurisina. Riesumando meccanicamente la vecchia perizia psichiatrica del 1967 anziché quella più recente, i giudici lo prosciolgono e gli infliggono due anni di internamento in OPG a Montelupo Fiorentino. Nonostante la Corte d'Appello accolga poi il ricorso disponendo la sospensione e il giudizio ordinario, sull'ordinanza manca la firma di uno dei tre giudici in ferie: così il sabato mattina di fine maggio/inizio giugno 1979 fissato per la traduzione, Novak si trova già sull'auto della Questura pronto a partire per il manicomio criminale con la formula «Poi si vedrà». Solo la corsa affannosa del dott. Beppe Dell'Acqua attraverso il Palazzo di giustizia di Trieste ottiene in extremis da un magistrato l'ordine immediato di sospensione bloccando la partenza.\n- **Assi del Project Work:** Assi 2 (Automatismo perverso dell'art. 222 c.p. perfino per reati contravvenzionali), 4 (Presa in carico reale del CIM di Aurisina e azione di tutela di Dell'Acqua) e 6 (Sopravvivenza del manicomio giudiziario accanto al San Giovanni chiuso).\n- **Esito:** Partenza per l'OPG di Montelupo sventata in extremis in Questura grazie all'ordine d'urgenza ottenuto da Beppe Dell'Acqua; rinvio a giudizio ordinario.\n- **Fonte:** Archivio L'Unità ([5 giugno 1979, p. 6](https://archivio.unita.news/assets/main/1979/06/05/page_006.pdf)).\n\n### 8. [1979-06-28] Le vittime delle sevizie dell'OPG «Filippo Saporito» di Aversa al processo d'appello di Napoli e l'impugnazione statale dell'indennizzo\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario «Filippo Saporito» di Aversa / II Sezione Corte d'Appello di Napoli (Campania)\n- **Foto:** Collage verificato (`Aversa_-_Gianfranco_Vitolo_258.jpg`; `Aversa_-_Gianfranco_Vitolo_259.jpg`; `Chiesa_di_San_Francesco_d'Assisi._Aversa_(CE).jpg`)\n- **Ricostruzione fattuale:** Il 28 giugno 1979 e poi nell'udienza di settembre (*l'Unità*, 27 giugno 1979, p. 21; 25 settembre 1979, p. 5) si celebra davanti alla Seconda Sezione della Corte d'Appello di Napoli il giudizio di secondo grado sulle sevizie subite dai reclusi nell'OPG «Filippo Saporito» di Aversa (dopo le condanne in primo grado a Santa Maria Capua Vetere di Domenico Ragozzino a 5 anni, delle guardie Borrelli e Cardillo, quest'ultimo accusato persino di «disinfettare» gli aghi con una sigaretta accesa iniettando farmaci sconosciuti, e l'assoluzione per insufficienza di prove di Nardiello). Mentre Ragozzino si era impiccato nell'ottobre 1978 alla scala a chiocciola dell'alloggio demaniale nell'istituto, al processo d'appello l'Avvocatura dello Stato per il Ministero di Grazia e Giustizia impugna proprio la condanna civile al pagamento di 10 milioni di lire a ciascun internato costituitosi parte civile (90 milioni complessivi). Il Procuratore Generale Severino pronuncia una durissima requisitoria chiedendo la conferma integrale della sentenza e accusando l'Avvocatura di difendere «all'ultimo sangue posizioni assolutamente indifendibili e comportamenti inumani», mentre gli avvocati di parte civile Baldascino, Rienzi e Costa difendono il diritto al ristoro dei nove ex reclusi per ricostruirsi una vita.\n- **Assi del Project Work:** Assi 2 (Responsabilità civile dello Stato e opposizione istituzionale al risarcimento), 3 (Sevizie sanitarie e violenze sugli internati) e 5 (Memoria processuale di Aversa).\n- **Esito:** Requisitoria del PG Severino per la conferma integrale delle condanne agli agenti e del risarcimento da 90 milioni alle vittime contro il ricorso dell'Avvocatura dello Stato.\n- **Fonti:** Archivio L'Unità ([27 giugno 1979, p. 21](https://archivio.unita.news/assets/main/1979/06/27/page_021.pdf) e [25 settembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/09/25/page_005.pdf)).\n\n### 9. [1979-07-06] Maria (56 anni circa, Firenze) · Sopravvissuta a Villa Triste, Fossoli e Auschwitz con 85.000 lire al mese e terrorizzata dal ricovero in manicomio\n- **Struttura e luogo:** Abitazione privata / Rischio ricovero assistenziale-manicomiale per povertà e malattia, Firenze (Toscana)\n- **Foto:** Collage verificato (`Villatriste_(Firenze).jpg`; `Pianta_del_Campo_di_Fossoli.jpg`)\n- **Ricostruzione fattuale:** Nel 1943, quando aveva circa vent'anni, gli uomini della banda Carità sfondano la porta di casa sua in via De' Macci a Firenze arrestandola insieme al padre, alla madre e a due fratellini: passa da Villa Triste a Santa Verdiana, poi a Fossoli e infine sui vagoni piombati fino ad Auschwitz e poi a lavorare in una fabbrica di aerei a Berlino, tornando a casa a fine guerra ridotta a trenta chili («un amico la riconosce ormai solo dalla voce»). Sposatasi nel 1952 a ventinove anni con un trippaio e logorata da malattie croniche mai curate dal vitalizio statale (per il quale era stata sottoposta a «mortificanti visite all'ospedale militare»), nel luglio 1979 percepisce appena 85.000 lire al mese senza alcuna copertura sanitaria della nuova legge. All'avvicinarsi della magra pensione del marito, Maria ripete alla cronista Silvia Garambois (*l'Unità*, 6 luglio 1979, p. 19) il suo terrore quotidiano che rivela la funzione ancora viva del manicomio come ultima discarica della miseria femminile e anziana: «Ma se non mi cura più mio marito, dove finisco io?».\n- **Assi del Project Work:** Assi 1 (Povertà, memoria di deportazione e dignità negata), 3 (Corpo segnato e abbandono sanitario) e 4 (Assenza di rete sociosanitaria domiciliare per anziani non autosufficienti).\n- **Esito:** Sopravvivenza precaria con 85.000 lire mensili e angoscia dell'istituzionalizzazione forzata per assenza di tutele pubbliche domiciliari.\n- **Fonte:** Archivio L'Unità ([6 luglio 1979, p. 19](https://archivio.unita.news/assets/main/1979/07/06/page_019.pdf)).\n\n### 10. [1979-07-07] I 1.000 degenti dell'OP «Vittorio Emanuele II» di Nocera Inferiore durante l'inchiesta dei 9 arresti\n- **Struttura e luogo:** Ospedale Psichiatrico Consortile Interprovinciale «Vittorio Emanuele II», Nocera Inferiore (Salerno, Campania, per pazienti di Salerno, Avellino, Basilicata, Calabria e Molise)\n- **Foto:** Collage verificato (`Largo_sant_antonio_nocera_inferiore_2022.png`; `Nocera_Inferiore_Slide.jpg`)\n- **Ricostruzione fattuale:** Il 6 luglio 1979 (*l'Unità*, 7 luglio 1979, p. 4), su undici mandati di cattura spiccati dal giudice istruttore di Potenza Claudio Trincali (a seguito dell'inchiesta avviata a Salerno dal sostituto procuratore Lamberti), vengono arrestate nove persone tra amministratori democristiani e socialisti ed imprenditori per interesse privato in atti d'ufficio, peculato e truffa aggravata sulla gestione dell'OP «Vittorio Emanuele II» (Deodato Carbone, Fernando Di Laura Frattura, Michele Principe, Enrico Mumelter, Antonio Innamorato, Italo Petti, Emilio Greco, Matteo Gallo e Alfredo Gravagnuolo), inclusa una raccomandazione legata ad appalti per nuovi padiglioni e centinaia di assunzioni irregolari. Mentre esplode lo scandalo delle ruberie amministrative, dentro i padiglioni la Legge 180 è passata invano: vi restano ancora 1.000 ricoverati (dopo anni in cui su 2.300 degenti solo il 17% del bilancio veniva speso per loro) in condizioni di vita «pietose» ed estremo degrado igienico.\n- **Assi del Project Work:** Assi 3 (Condizioni materiali umilianti nei padiglioni), 4 (Sottrazione di risorse ai servizi territoriali di Campania, Basilicata e Calabria) e 6 (Clientelismo e affari sui grandi manicomi).\n- **Esito:** Nove arresti eseguiti dalle squadre mobili in cinque province; 1.000 ricoverati lasciati ancora dentro il nosocomio in attesa della rete USL.\n- **Fonte:** Archivio L'Unità ([7 luglio 1979, p. 4](https://archivio.unita.news/assets/main/1979/07/07/page_004.pdf)).\n\n### 11. [1979-07-31] La guardia di stanza a Padova rinchiusa in camera di isolamento psichiatrico-neurochirurgico per «insubordinazione»\n- **Struttura e luogo:** Reparto neurochirurgico / camera d'isolamento psichiatrica militare-ospedaliera, Padova (Veneto)\n- **Foto:** Nessuna foto specifica verificabile -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Denunciata il 31 luglio 1979 durante una conferenza stampa sindacale a Roma alla presenza del generale Felsani (*l'Unità*, 1° agosto 1979, p. 2), una guardia del reparto di Padova viene fatta rinchiudere «in manicomio, in camera di isolamento al reparto neurochirurgico» con l'accusa formale di «insubordinazione». La sua colpa era stata quella di avere protestato vivacemente dopo essere stata svegliata per cinque o sei notti consecutive alle tre del mattino da un colonnello fissato con il contrappello notturno: invece di verificare l'abuso gerarchico, i superiori l'hanno bollata come «matta» usando la psichiatrizzazione disciplinare.\n- **Assi del Project Work:** Assi 1 (Uso della diagnosi come repressione del dissenso), 2 (Arbitrio punitivo fuori dalle garanzie di legge) e 3 (Isolamento coattivo di persona sana).\n- **Esito:** Denuncia pubblica sindacale nella conferenza stampa del 31 luglio 1979 e annuncio di un dossier d'inchiesta sull'abuso disciplinare-psichiatrico.\n- **Fonte:** Archivio L'Unità ([1° agosto 1979, p. 2](https://archivio.unita.news/assets/main/1979/08/01/page_002.pdf)).\n\n### 12. [1979-08-19] Tiziano Cristel (23), Ennio Cristel (20), Franco Orlandi (20), Gianfranco Cerpellone (21) e Vito Buono (27) · Suicidio collettivo tentato con le lamette nel carcere di Verona sotto l'incubo dell'OPG\n- **Struttura e luogo:** Carcere di Campone / Ospedale di Borgo Trento, Verona (Veneto)\n- **Foto:** Collage verificato (`Polo_chirurgico_Confortini_Ospedale_Borgo_Trento_Verona_-_Elicotteri.png`; `20110720_Verona_3078.jpg`)\n- **Ricostruzione fattuale:** Nel pomeriggio di domenica 19 agosto 1979 (*l'Unità*, 21 agosto 1979, p. 5), cinque giovani tossicodipendenti di Verona frequentatori di Piazza Erbe (i fratelli Tiziano (23 anni) ed Ennio Cristel (20 anni), Franco Orlandi (20 anni), Gianfranco Cerpellone (21 anni) e Vito Buono (27 anni), rinchiusi al carcere di Campone per quattro mesi per piccoli furti di autoradio legati all'astinenza) tentano il suicidio collettivo in due riprese nell'arco di un'ora tagliandosi gli avambracci con lamette da barba. Una guardia scorge un piede insanguinato sporgere dalla toilette e li fa trasportare all'ospedale di Borgo Trento per le medicazioni. Come denuncia Jenner Meletti sullo stesso articolo, i cinque rischiano ora, se verrà applicato rigidamente il regolamento carcerario come accaduto sei mesi prima ad Antonio Montoro a Parma, di essere trasferiti in manicomio criminale invece di accedere ai centri regionali per le tossicodipendenze.\n- **Assi del Project Work:** Assi 2 (Minaccia dell'OPG su detenuti tossicodipendenti), 3 (Astinenza e autolesionismo in cella) e 4 (Mancanza di medici e collegamenti coi centri regionali nelle carceri).\n- **Esito:** Ferite medicate all'ospedale di Borgo Trento; tutti i cinque giovani restano in detenzione sotto la minaccia disciplinare dell'invio in manicomio giudiziario.\n- **Fonte:** Archivio L'Unità ([21 agosto 1979, p. 5](https://archivio.unita.news/assets/main/1979/08/21/page_005.pdf)).\n\n### 13. [1979-09-30] I degenti dell'OP civile «Santa Maria Maddalena» di Aversa tra caos dei reparti e scontro sugli stipendi d'oro\n- **Struttura e luogo:** Ospedale Psichiatrico Civile «Santa Maria Maddalena» di Aversa (Caserta, Campania)\n- **Foto:** Collage verificato (`Aversa_-_Gianfranco_Vitolo_258.jpg`; `Chiesa_di_San_Francesco_d'Assisi._Aversa_(CE).jpg`)\n- **Ricostruzione fattuale:** Un reportage da Caserta pubblicato il 30 settembre 1979 (*l'Unità*, p. 29) fotografa lo stato interno dell'Ospedale Psichiatrico civile «Santa Maria Maddalena» di Aversa come una «repubblica autonoma» retta su disservizio totale, caotica confusione, assenza di riferimento alla Legge 180 e «accaparramento dei posti». Mentre i ricoverati restano prigionieri dell'inerzia ospedaliera senza decentramento nei CIM territoriali, un «direttorio» ospedaliero delibera l'equiparazione economica del direttore amministrativo a quello sanitario (fino a trenta milioni annui secondo il giornale, ridotti a 900 mila lire mensili di busta paga nella replica del vice direttore amministrativo dott. Raffaele Vitale pubblicata il 24 ottobre 1979, p. 19, che ammette tuttavia l'annullamento della delibera da parte della sezione provinciale di controllo di Caserta).\n- **Assi del Project Work:** Assi 4 (Inapplicazione della Legge 180 e blocco del passaggio ai CIM) e 6 (Autoreferenzialità burocratica dell'ente manicomiale contro i diritti dei ricoverati).\n- **Esito:** Annullamento della delibera di equiparazione da parte del comitato di controllo di Caserta; permanenza dei degenti nel manicomio civile di Aversa in assenza di rete esterna.\n- **Fonti:** Archivio L'Unità ([30 settembre 1979, p. 29](https://archivio.unita.news/assets/main/1979/09/30/page_029.pdf) e [24 ottobre 1979, p. 19](https://archivio.unita.news/assets/main/1979/10/24/page_019.pdf)).\n\n### 14. [1979-10-03] Il figlio ventenne di Anna B. · Rinchiuso in manicomio dall'età di 13 anni con diagnosi di «schizofrenia infantile»\n- **Struttura e luogo:** Ospedali psichiatrici civili non specificati (inchiesta RAI Rete Due di Gian Paolo Ricci «Storia di Anna B.»)\n- **Foto:** Nessuna foto specifica verificabile -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Nella prima puntata dell'inchiesta televisiva di Filmcoop andata in onda il 3 ottobre 1979 sulla Rete Due della RAI (*l'Unità*, 3 ottobre 1979, p. 8, recensione di Felice Laudadio), il regista Gian Paolo Ricci raccoglie la testimonianza diretta di Anna B., madre di un ragazzo ormai ventenne che dal lontano 1972 circa, all'età di appena 13 anni, ha subito una «lunghissima odissea da un manicomio all'altro» con etichetta diagnostica di «schizofrenia infantile», finendo internato in modo definitivo. Attraverso il volto e le mani della donna davanti alle alte muraglie manicomiali, l'inchiesta documenta la continuità silenziosa dell'internamento adolescenziale oltre la soglia della Legge 180 e la solitudine delle madri abbandonate senza alternative pubbliche.\n- **Assi del Project Work:** Assi 1 (Infanzia e adolescenza cancellate dalla diagnosi psichiatrica), 3 (Cronicizzazione precoce da un reparto all'altro) e 5 (Testimonianza audiovisiva delle famiglie).\n- **Esito:** Ragazzo ancora definitivamente rinchiuso in ospedale psichiatrico a vent'anni nel 1979; mobilitazione e testimonianza pubblica televisiva su RAI Rete Due.\n- **Fonte:** Archivio L'Unità ([3 ottobre 1979, p. 8](https://archivio.unita.news/assets/main/1979/10/03/page_008.pdf)).\n\n### 15. [1979-10-10] Anna Cipollaro (54 anni, rinchiusa 21 anni) e Mattia Borrelli (35 anni) sbranati dai cani randagi nell'OP di Aversa: 5 avvisi di reato\n- **Struttura e luogo:** Ospedale Psichiatrico Civile «Santa Maria Maddalena» di Aversa / Ospedale «Cardarelli» (Napoli), Aversa (Caserta, Campania)\n- **Foto:** Collage verificato (`Aversa_-_Gianfranco_Vitolo_258.jpg`; `Aversa_-_Gianfranco_Vitolo_259.jpg`; `Chiesa_di_San_Francesco_d'Assisi._Aversa_(CE).jpg`)\n- **Ricostruzione fattuale:** Nell'ottobre 1979 (*l'Unità*, 11 ottobre 1979, p. 5) il Tribunale di Napoli spicca cinque comunicazioni giudiziarie per concorso in omicidio colposo nei confronti di quattro amministratori del manicomio civile di Aversa (Raffaele Marrandino, Augusto Bisceglia all'epoca anche sindaco della cittadina, Gabriele Minale e Giuseppe Bofisè) e del direttore sanitario democristiano Giacomo Cascella. Al centro dell'inchiesta vi è la morte atroce di Anna Cipollaro, 54 anni, rimasta internata nell'istituto per ventun anni: la sera del 14 giugno 1978, mentre girovagava nei viali del complesso ospedaliero, venne assalita e dilaniata da una muta di cani randagi e spirò all'ospedale Cardarelli dopo ventiquattro ore d'agonia, nonostante le urla strazianti avessero richiamato gli infermieri di turno. Meno di un mese prima un altro ricoverato, il trentacinquenne Mattia Borrelli, era stato assalito negli stessi viali riportando ferite gravi per oltre un mese di ospedale senza che nessuno bonificasse l'area (e a fine 1979, come attesta il veterinario dott. Damiano, branchi di cani continuano a circolare nei viali dell'ospedale).\n- **Assi del Project Work:** Assi 3 (Incuria mortale nei viali dell'istituto totale), 4 (Degrado igienico e abbandono dei lungodegenti dopo 21 anni) e 5 (Responsabilità penali degli amministratori locali).\n- **Esito:** Morte di Anna Cipollaro e gravi ferite per Mattia Borrelli; cinque avvisi di reato per concorso in omicidio colposo nell'ottobre 1979.\n- **Fonte:** Archivio L'Unità ([11 ottobre 1979, p. 5](https://archivio.unita.news/assets/main/1979/10/11/page_005.pdf)).\n\n### 16. [1979-10-30] Giovanni De Vivo (33 anni, di Mercato San Severino) · Suicida per impiccagione all'OPG di Montelupo Fiorentino\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario di Montelupo Fiorentino (proveniente dal carcere speciale di Fossombrone), Montelupo Fiorentino (Firenze, Toscana)\n- **Foto:** Collage verificato (`Montelupo_Fiorentino_-_Villa_medicea_dell'Ambrogiana_-_2026-09-04_15-27-04_001.jpg`; `Villa_Medicea_dell'Ambrogiana_-_Ingresso.jpg`; `Villa_Medicea_dell'Ambrogiana_-_Obitorio.jpg`)\n- **Ricostruzione fattuale:** Originario di Mercato San Severino (Salerno), trentatreenne detenuto per rapine e legato alle indagini sui sequestri Ambrosio e Guido De Martino, Giovanni De Vivo arriva all'OPG di Montelupo Fiorentino il 19 agosto 1979 dal carcere di massima sicurezza di Fossombrone per quello che, secondo il direttore amministrativo dottor Silvestri, avrebbe dovuto essere un periodo di «osservazione» psichiatrica della durata di 30 giorni, protrattosi invece ben oltre due mesi. Nella mattina del 30 ottobre 1979 (*l'Unità*, 1° novembre 1979, p. 5), cinque ore prima del tentativo di suicidio di Nicola Montarello nello stesso istituto, viene trovato impiccato con un cordone a un tubo dell'acqua nel bagno attiguo alla cella condivisa con altri quattro detenuti, dentro uno stabile dotato ancora di sette letti di contenzione attivi.\n- **Assi del Project Work:** Assi 2 (Protrazione arbitraria dell'osservazione OPG ex art. 148 c.p. / art. 112 o.p.), 3 (Suicidio in cella sovraffollata) e 6 (Contesto detentivo e contenzioni dell'OPG di Montelupo).\n- **Esito:** Morte per impiccagione il 30 ottobre 1979; apertura di inchiesta giudiziaria della Procura di Firenze e della Pretura di Empoli e ispezione ministeriale dell'ispettore Giuseppe Falcone.\n- **Fonti:** Archivio L'Unità ([1° novembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/11/01/page_005.pdf) e [6 novembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/11/06/page_005.pdf)).\n\n### 17. [1979-11-02] Angelo Balsamo (28 anni, di Licata, residente a Pistoia) · Suicida per impiccagione nella III sezione dell'OPG di Montelupo Fiorentino\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario di Montelupo Fiorentino (III Sezione), Montelupo Fiorentino (Firenze, Toscana)\n- **Foto:** Collage verificato (`Montelupo_Fiorentino_-_Villa_medicea_dell'Ambrogiana_-_2026-09-04_15-27-04_001.jpg`; `Villa_Medicea_dell'Ambrogiana_-_Ingresso.jpg`; `Villa_Medicea_dell'Ambrogiana_-_Obitorio.jpg`)\n- **Ricostruzione fattuale:** Originario di Licata (Agrigento) e residente a Pistoia, 28 anni, Angelo Balsamo era stato prosciolto dall'accusa di parricidio (per avere ucciso tre anni prima il padre Giuseppe durante una lite) perché riconosciuto infermo di mente e assegnato a dieci anni di ricovero in manicomio giudiziario. Proveniente dal carcere di Barcellona Pozzo di Gotto, era arrivato a Montelupo Fiorentino il 1° marzo 1978. Poco prima delle otto di mattina del 2 novembre 1979 (*l'Unità*, 3 novembre 1979, p. 5), l'agente di custodia di turno alla terza sezione apre lo spioncino e vede qualcosa di immobile sotto le coperte: è solo il cuscino infilato nel letto, mentre dietro il muretto del bagno Balsamo giace morto, impiccato allo stipite di un armadietto con una corda improvvisata strappata dall'asciugamano di tela. È il terzo episodio suicidario a Montelupo nel giro di appena quattro giorni.\n- **Assi del Project Work:** Assi 2 (Internamento decennale ex art. 222 c.p.), 3 (Effetto contagio e suicidio per abbandono psichico in sezione) e 6 (Crisi strutturale di Montelupo che innesca l'inchiesta ministeriale).\n- **Esito:** Morte per impiccagione intorno alle 6 del 2 novembre 1979; esame delle cartelle cliniche da parte dei periti nominati dai magistrati Silvia Della Monica ed Eva Celotti e ispezione del Ministero di Grazia e Giustizia.\n- **Fonti:** Archivio L'Unità ([3 novembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/11/03/page_005.pdf) e [7 novembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/11/07/page_005.pdf)).\n\n### 18. [1979-11-28] Antonio Pergoletti (34 anni) · Suicida dal settimo piano del reparto psichiatrico all'Ospedale «Santissima Annunziata» di Taranto\n- **Struttura e luogo:** Reparto psichiatrico / pianerottolo Neurochirurgia dell'Ospedale «Santissima Annunziata», Taranto (Puglia)\n- **Foto:** Nessuna foto specifica verificabile -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Ricoverato presso il reparto psichiatrico dell'ospedale civile «Santissima Annunziata» di Taranto, Antonio Pergoletti, 34 anni, aveva già tentato di togliersi la vita circa un mese prima gettandosi dallo stesso settimo piano, salvandosi solo perché un lucernaio del primo piano aveva attutito la caduta. Nonostante quel gravissimo campanello d'allarme su una persona già in trattamento ospedaliero, la sicurezza e l'accompagnamento terapeutico non cambiano: intorno al 28 novembre 1979 (*l'Unità*, 29 novembre 1979, p. 28), Pergoletti riesce a raggiungere il pianerottolo del settimo piano presso il reparto di neurochirurgia, scavalca la ringhiera della tromba delle scale e precipita sul pianerottolo del secondo piano morendo sul colpo.\n- **Assi del Project Work:** Assi 3 (Mancata presa in carico preventiva dopo un primo tentativo suicidario), 4 (Inadeguatezza strutturale e assistenziale dei reparti ospedalieri pugliesi post-180) e 5 (Caso di cronaca locale sepolto).\n- **Esito:** Morte sul colpo nella caduta nella tromba delle scale dell'ospedale di Taranto.\n- **Fonte:** Archivio L'Unità ([29 novembre 1979, p. 28](https://archivio.unita.news/assets/main/1979/11/29/page_028.pdf)).\n\n### 19. [1979-11-29] I degenti degli Ospedali Riuniti («San Giovanni di Dio») di Cagliari nella protesta sul vitto e sul degrado dei reparti\n- **Struttura e luogo:** Ospedali Riuniti / Ospedale Civile «San Giovanni di Dio», Cagliari (Sardegna)\n- **Foto:** Verificata (`Ospedale_Civile_(Cagliari).jpg`)\n- **Ricostruzione fattuale:** Nel novembre 1979 (*l'Unità*, 29 novembre 1979, p. 28), dopo mesi di degrado denunciati già in inverno dopo la morte di Angela Castellaci respinta dal SS. Trinità, i ricoverati dei reparti degli Ospedali Riuniti di Cagliari rifiutano collettivamente il cibo per protesta contro un vitto equiparabile al «peggior rancio» e impianti igienici guasti da tempo. Una commissione regionale d'inchiesta conferma la fondatezza delle denunce, mentre la Giunta regionale sarda dispone lo scioglimento del consiglio d'amministrazione presieduto dal rag. Biracchi (già scaduto dal giugno 1978). Un degente telefona al giornale per rivendicare il risultato ottenuto dalla mobilitazione interna: «Da ieri il vitto è migliorato. I malati non rifiutano più il cibo. Come vedete, la lotta paga».\n- **Assi del Project Work:** Assi 1 (Soggettività collettiva e rivendicazione di dignità dei degenti), 3 (Degrado materiale e nutrizionale in ospedale) e 4 (Scontro istituzionale sulla gestione degli enti ospedalieri sardi).\n- **Esito:** Miglioramento del vitto ottenuto dopo lo sciopero della mensa dei ricoverati e scioglimento regionale del consiglio di amministrazione degli Ospedali Riuniti.\n- **Fonte:** Archivio L'Unità ([29 novembre 1979, p. 28](https://archivio.unita.news/assets/main/1979/11/29/page_028.pdf)).\n\n### 20. [1979-12] I bambini e adolescenti sopravvissuti alla chiusura definitiva di «Villa Azzurra» a Grugliasco (Torino)\n- **Struttura e luogo:** Padiglione medico-psico-pedagogico «Villa Azzurra» (Istituto interprovinciale per infermi di mente di Collegno-Grugliasco), Grugliasco (Torino, Piemonte)\n- **Foto:** Collage verificato (`GruliascoCentre.jpg`; `Certosa_Collegno.JPG`; `Collegno_Ex_Manicomio.jpg`)\n- **Ricostruzione fattuale:** Teatro negli anni Sessanta e Settanta della segregazione minorile sotto la direzione di Giorgio Coda (bambini dai 3 ai 14 anni spesso poveri o figli di emigrati meridionali legati ai letti e ai termosifoni e sottoposti ad elettroshock, svelati dallo scandalo de *L'Espresso* nel 1970 e dal successivo processo), «Villa Azzurra» di Grugliasco cessa definitivamente la propria attività manicomiale nel corso del 1979 sotto l'impulso attuativo della Legge 180/1978. La chiusura materiale lascia aperto un difficile percorso di ricollocamento in comunità alloggio e strutture residenziali esterne (con forti tensioni sindacali e associative contro il rischio di riprodurre altrove grandi concentrazioni assistenziali come a Villa Mainero), prima dello scioglimento formale dell'Opera Pia Ospedali Psichiatrici di Torino nel 1980 e del passaggio alle USL (oggi ASL TO3).\n- **Assi del Project Work:** Assi 1 (Restituzione di soggettività ai minori istituzionalizzati), 3 (Eredità traumatica della contenzione infantile) e 4 (Rischi di ricollocamento nei circuiti istitutivi post-chiusura).\n- **Esito:** Chiusura definitiva del reparto minorile «Villa Azzurra» nel 1979; avvio del trasferimento degli ultimi minori verso comunità esterne alla vigilia della creazione delle USL piemontesi.\n- **Fonti:** Ministero della Cultura Carte da legare ([Archivio OP di Torino e Villa Azzurra](https://cartedalegare.san.beniculturali.it)) e Fondazione Promozione Sociale ([Documentazione sui trasferimenti da istituti minorili](https://www.fondazionepromozionesociale.it)).\n\n---\n\n## Nota di chiusura dell'anno 1979 e avanzamento del cursore al 1980\n\nCon la somma di **1979 Parte 1** e **1979 Parte 2**, l'archivio «I Dimenticati» chiude in modo organico il primo anno successivo alla Legge 180/1978 con **15 atti normativi, sentenze e snodi parlamentari** e **39 casi reali documentati** in rigoroso ordine cronologico lungo l'intero Paese (Piemonte, Liguria, Lombardia, Veneto, Friuli-Venezia Giulia, Emilia-Romagna, Toscana, Umbria, Marche, Lazio, Campania, Puglia, Basilicata, Sicilia e Sardegna), coprendo manicomi civili, padiglioni minorili e femminili, reparti ospedalieri/SPDC, carceri comuni e tutti i principali OPG italiani. Da domani il cursore avanza a **`current_year_cursor = 1980`** (recuperando subito dal `backlog_cases` la scheda già pronta su **Valerio Valdinoci**, 1980).\n"
+    },
     "report-giornalieri/2026-12-26-dimenticati-1979.md": {
       "title": "2026-12-26-dimenticati-1979",
       "content": "# Report Giornaliero · I Dimenticati · 1979 (Parte 1)\n\nData report: 26 dicembre 2026\nAnno scavato: **1979 (Parte 1 · Anno I dell'attuazione post Legge 180 e Legge 833/1978, Consulta, Cassazione, Regioni, manicomi civili e OPG)**\nAutore: Report 07:00\n\n---\n\n## A) Quadro completo di leggi, emendamenti, circolari, delibere, proposte e sentenze dell'anno 1979 (Parte 1)\n\nIl 1° gennaio 1979 segna l'entrata a regime del passaggio amministrativo degli ospedali psichiatrici dalle Province alle Regioni e alle costituende Unità Sanitarie Locali (ex art. 7 L. 180/1978 e art. 64 L. 833/1978). Mentre il legislatore statale vara lo stato giuridico del personale USL (D.P.R. 761/1979) e le prime Regioni approvano norme istitutive e leggi specifiche sulla salute mentale (Basilicata, Sicilia, Lazio, Umbria), la Corte Costituzionale e le Sezioni Unite della Cassazione tracciano un confine netto ma contraddittorio: da un lato riconoscono il diritto alla salute come diritto soggettivo primario (Cass. S.U. 5172/1979) e restituiscono al giudice i provvedimenti sulla salute del detenuto (Corte Cost. 114/1979), dall'altro blindano l'intera impalcatura dei manicomi giudiziari (Corte Cost. 23, 24 e 127/1979).\n\n### 1. Corte Costituzionale · Sentenza 5-24 maggio 1979, n. 23 (caso Emilia Chizio / Ettore Sirena · Art. 88 c.p.p.)\n\n- **Sulla carta:** Decisa il 5 maggio e depositata il 24 maggio 1979 (relatore Leonetto Amadei), dichiara non fondata la questione di legittimità dell'art. 88 c.p.p. sollevata dal giudice istruttore di Venezia. Distingue l'infermità sopravvenuta durante il processo (che impone la sospensione del procedimento ed eventuale ricovero anche in struttura non giudiziaria) dall'infermità già esistente al momento del fatto e perdurante (*tunc et nunc*), rispetto alla quale il giudizio prosegue verso il proscioglimento per non imputabilità con misura di sicurezza detentiva in OPG ex art. 222 c.p.\n- **Sul piano reale (gap e fonti):** Prima della perizia psichiatrica che la dichiarò incapace sia al momento del fatto sia nel processo, Emilia Chizio era stata arrestata su meri sospetti e aveva reso «ampia confessione» dell'omicidio del marito proprio in stato di totale incapacità di intendere e di volere. Nonostante il giudice istruttore avesse denunciato l'assurdità di inviare l'incapace in manicomio giudiziario sulla base della sua stessa autoincriminazione priva di cosciente autodifesa, la Consulta mantiene l'esito custodiale in OPG qualificando le misure di sicurezza come istituti «di prevenzione e difesa sociale».\n- **Testo e fonte ufficiale:** Consulta OnLine ([Sentenza n. 23/1979](https://www.giurcost.org/decisioni/1979/0023s-79.html)).\n\n### 2. Corte Costituzionale · Sentenza 5-24 maggio 1979, n. 24 (casi Annino Cucchi e Alberto Pasqualini · Artt. 205, 381 co. 2 e 576 co. 3 c.p.p.)\n\n- **Sulla carta:** Decisa il 5 maggio e depositata il 24 maggio 1979 (relatore Michele Rossano) su ordinanze dei giudici istruttori di Cassino e Reggio Emilia. Dichiara legittima l'immediata esecutività della sentenza istruttoria di proscioglimento per infermità mentale nella parte in cui applica ex art. 222 c.p. il ricovero in manicomio giudiziario per almeno due anni, anche durante la pendenza dell'impugnazione proposta dall'interessato.\n- **Sul piano reale (gap e fonti):** Come denunciato dal G.I. di Cassino per Annino Cucchi e dal G.I. di Reggio Emilia per Alberto Pasqualini (che definiva il ricovero in OPG «in realtà un concreto connotato di afflittività»), l'imputato riconosciuto sano e condannato beneficia dell'effetto sospensivo dell'appello, mentre chi è dichiarato non imputabile e ricorre contro la diagnosi o contro la misura finisce subito recluso in OPG prima che il giudizio d'appello si celebri, svuotando il diritto d'impugnazione ex art. 387 c.p.p.\n- **Testo e fonte ufficiale:** Consulta OnLine ([Sentenza n. 24/1979](https://www.giurcost.org/decisioni/1979/0024s-79.html)).\n\n### 3. Corte Costituzionale · Sentenza 25 luglio - 6 agosto 1979, n. 114 (casi Angelo Sconosciuto e Giacomo Gagliardi Ercolani · Art. 589 co. 5 c.p.p.)\n\n- **Sulla carta:** Relatore Antonio La Pergola, dichiara l'illegittimità costituzionale dell'art. 589 co. 5 c.p.p. nella parte in cui affidava al Ministro della Giustizia, anziché al giudice dell'esecuzione, il potere insindacabile di sospendere o differire la pena per grave infermità fisica (art. 147 co. 1 n. 2 c.p.) una volta eseguita la carcerazione. Riconosce espressamente al condannato la titolarità di «situazioni soggettive attive» sotto lo scudo dell'art. 27 co. 3 Cost. («le pene non possono consistere in trattamenti contrari al senso di umanità»).\n- **Sul piano reale (gap e fonti):** Pur estendendo la giurisdizionalizzazione già avviata nel 1974 (sentenze 110 e 204/1974) e sottraendo la sorte del detenuto malato alla discrezionalità ministeriale, nelle carceri e nei manicomi giudiziari restano privi di tutele tempestive decine di giovani tossicodipendenti e detenuti in crisi psichica (come dimostrano nel 1979 i casi di Salvatore Di Grazia alle Murate, Nicola Montarello a Montelupo e Amabile Cordiano tra Sant'Eframo e Salerno).\n- **Testo e fonte ufficiale:** Consulta OnLine ([Sentenza n. 114/1979](https://www.giurcost.org/decisioni/1979/0114s-79.html)) e Consiglio Regionale Toscana ([Ricerca «Mai più Manicomi»](https://www.consiglio.regione.toscana.it/upload/GARANTE-DETENUTI-TOSCANA/eventi/Mai%20piu%CC%80%20Manicomi_%20Una%20ricerca%20sulla%20Rems%20di%20Volterra_%20La%20nuova%20vita%20dell%E2%80%99Ambrogiana%20-%20web(1).pdf)).\n\n### 4. Regione Basilicata · Legge Regionale 20 agosto 1979, n. 28 («Disciplina provvisoria per i servizi psichiatrici pubblici territoriali»)\n\n- **Sulla carta:** Tra le prime leggi regionali specifiche adottate in Italia dopo il varo della L. 180/1978 e della L. 833/1978, detta la disciplina transitoria per istituire sul territorio lucano i servizi psichiatrici pubblici in vista dell'attivazione delle USL e del superamento dei ricoveri manicomiali extraregionali.\n- **Sul piano reale (gap e fonti):** La Basilicata dipendeva storicamente dai grandi istituti di Campania e Puglia, a cominciare dal consorzio del «Vittorio Emanuele II» di Nocera Inferiore, proprio nell'estate 1979 travolto dall'inchiesta del giudice istruttore di Potenza Claudio Trincali con nove arresti su appalti e assunzioni irregolari mentre mille degenti vivevano ancora nell'abbandono. La piena rete dipartimentale lucana richiederà poi le successive L.R. 1/1980 e L.R. 14/1985.\n- **Fonti verificate:** Università di Brescia / Osservatorio AIC ([Salute mentale e regioni](https://iris.unibs.it/retrieve/4a94b939-a897-40a7-8c6b-d5c7d7777505/2026%3A3%20-%20Salute%20mentale%20in%20Oss.%20AIC.pdf)) e Università di Trento ([BioLaw Journal](https://teseo.unitn.it/biolaw/article/download/3647/3947/10752)).\n\n### 5. Regione Siciliana · Legge Regionale 14 settembre 1979, n. 215 («Riorganizzazione della tutela della salute mentale nella Regione siciliana»)\n\n- **Sulla carta:** Pubblicata sulla GURS n. 41 del 15 settembre 1979, attua nell'Isola la svolta territoriale (art. 1: prevenzione, cura e reinserimento comunitario, integrazione socio-sanitaria, superamento degli ospedali psichiatrici con i Comuni; art. 2: servizi dipartimentali nelle USL) e introduce misure innovative agli artt. 12, 13 e 14 con contributi una tantum e trimestrali alle cooperative formate per almeno due terzi da ex degenti residenti in Sicilia, sgravi previdenziali alle imprese e finanziamenti al 50% agli enti locali convenzionati.\n- **Sul piano reale (gap e fonti):** Come denunciato già il 16 febbraio 1979 all'ARS dall'on. Giuseppe Lucenti (che aveva portato all'impegno dell'assessore Piacenti), la legge arriva dopo mesi di «scaricabarile tra Regione, Province ed ospedali», con Centri di Igiene Mentale incapaci di filtrare i ricoveri e divisioni ospedaliere trasformate in «tanti piccoli manicomi», mentre l'OPG di Barcellona Pozzo di Gotto rimane estraneo a ogni indirizzo territoriale.\n- **Fonti verificate:** Regione Siciliana ([Scheda L.R. 215/1979](https://www2.regione.sicilia.it/lavoro/uffici/agimp/hand/ricerca/sch215.htm)) e Archivio L'Unità ([16 febbraio 1979, p. 26](https://archivio.unita.news/assets/main/1979/02/16/page_026.pdf)).\n\n### 6. Corte di Cassazione, Sezioni Unite Civili · Sentenza 6 ottobre 1979, n. 5172 (Diritto alla salute ex art. 32 Cost.)\n\n- **Sulla carta:** Pubblicata su *Il Foro Italiano* (1979, I, 2302 ss.), afferma attraverso la lettura combinata degli artt. 2 e 32 Cost. che il diritto alla salute assume un contenuto di socialità e sicurezza ergendosi a diritto soggettivo perfetto, primario, non degradabile dalla Pubblica Amministrazione e direttamente azionabile davanti al giudice civile anche in via cautelare d'urgenza, superando le concezioni patrimonialistiche della legittimazione processuale.\n- **Sul piano reale (gap e fonti):** Appena poche settimane dopo, la pronuncia diventa l'arma giuridica decisiva nei ricorsi ex art. 700 c.p.c. sul terreno psichiatrico: di fronte al rifiuto opposto il 19 dicembre 1979 dalla Congregazione delle Ancelle della Divina Provvidenza di far entrare nei reparti del manicomio di Bisceglie i familiari e il Comitato per la Legge 180, il Pretore Nicola Colaianni cita testualmente Cass. S.U. 5172/1979 per affermare l'azionabilità immediata del diritto di comunicazione dei degenti (art. 1 co. 4 L. 180/1978 e art. 15 Cost.).\n- **Fonti verificate:** Università di Palermo Giureta ([Analisi Cass. S.U. 5172/1979](https://www.giureta.unipa.it/2007/cangelosi_19_09_2007.htm)) e Fondazione Promozione Sociale ([Ordinanza sul caso Bisceglie](https://www.fondazionepromozionesociale.it/PA_Indice/050/50_sentenza_sul_diritto_del_comitato.htm)).\n\n### 7. Corte Costituzionale · Sentenza 8-14 novembre 1979, n. 127 (caso Giuseppe Bernoldi · Artt. 378 e 381 c.p.p.)\n\n- **Sulla carta:** Relatore Michele Rossano, dichiara infondate le questioni sollevate dal Giudice Istruttore di Roma: giudica conforme agli artt. 3, 24 e 25 Cost. che il giudice istruttore, senza dibattimento pubblico né contraddittorio orale, prosciolga l'imputato infermo di mente e applichi l'internamento in manicomio giudiziario ex art. 222 c.p. per durata minima di due anni, ritenendo che l'incapacità escluda l'attività difensiva dibattimentale.\n- **Sul piano reale (gap e fonti):** Nella medesima settimana di novembre 1979 le cronache giudiziarie documentano in carne e ossa gli effetti di tale meccanismo: il ventiquattrenne incensurato Adriano Berni di Cura di Vetralla viene rinchiuso in istruttoria per due anni all'OPG di Reggio Emilia per lesioni guaribili in sette giorni tramite diagnosi di pericolosità presunta, avviando uno sciopero della fame in infermeria.\n- **Testo e fonte ufficiale:** Consulta OnLine ([Sentenza n. 127/1979](https://www.giurcost.org/decisioni/1979/0127s-79.html)).\n\n### 8. Regione Lazio L.R. 6 dicembre 1979, n. 93 e Regione Umbria L.R. 19 dicembre 1979, n. 65 (Ordinamento USL e servizi di igiene mentale)\n\n- **Sulla carta:** La L.R. Lazio 93/1979 (BURL n. 33 del 6 dicembre 1979, S.O. n. 2; emanata dopo la chiamata di Franco Basaglia alla direzione dei servizi psichiatrici regionali) avvia l'assetto delle USL e dei presìdi multizonali (art. 17 sui servizi USL, poi specificato dalla L.R. 49/1983 per i Dipartimenti di salute mentale). La L.R. Umbria 65/1979 (in vigore dal 21 dicembre 1979) inserisce espressamente all'art. 33 co. 3 «gli interventi di prevenzione individuale e collettiva, compresi quelli di igiene mentale» dentro i distretti sanitari da 4.000 a 10.000 abitanti (art. 34), garantendone il collegamento socio-assistenziale (art. 33 co. 4).\n- **Sul piano reale (gap e fonti):** Nel Lazio del 1979 lo stesso Basaglia fotografa una regione con «sei manicomi e diciotto cliniche private per un totale di cinquemila degenti» (*l'Unità*, 28 agosto 1979), mentre al Santa Maria della Pietà l'assenza di strutture esterne (solo 327 addetti territoriali per 11.000 pazienti) e le carenze d'organico precedono drammi gravi nei padiglioni aperti.\n- **Fonti verificate:** Banca Dati Leggi Regione Umbria ([L.R. 65/1979 testo integrale](https://leggi.alumbria.it/mostra_atto_stampabile.php?&file=lr1979-65.xml&datafine=19791221)), EdScuola ([L.R. Lazio 93/1979](https://www.edscuola.it/archivio/norme/leggi/lrlazio93_79.html)) e Consiglio Regionale Lazio ([L.R. 49/1983](https://consiglio.regione.lazio.it/consiglio-regionale/?vw=leggiregionalidettaglio&id=8098&sv=vigente)).\n\n### 9. D.P.R. 20 dicembre 1979, n. 761 · Stato giuridico del personale delle Unità Sanitarie Locali (G.U. n. 45 del 15/02/1980)\n\n- **Sulla carta:** Inquadra nei ruoli nominativi regionali (art. 1) e nelle tabelle di equiparazione (art. 64) tutto il personale sanitario trasferito alle USL; all'art. 66 co. 2 e co. 5 regola specificamente la collocazione nelle piante organiche USL del personale operante negli ospedali psichiatrici e nei presìdi extraospedalieri ai sensi degli artt. 34 e 64 L. 833/1978 e dell'art. 2 D.M. 15 giugno 1978, prevedendo inoltre riserve concorsuali all'art. 15 co. 4 anche per operatori di strutture private convenzionate cessate.\n- **Sul piano reale (gap e fonti):** Per tutto il 1979 il ritardo nella definizione statale dello stato giuridico (pubblicato in G.U. solo il 15 febbraio 1980) lascia aperta la conflittualità sulla mobilità dal manicomio ai servizi esterni: a Nocera Superiore a gennaio uno sciopero contro il distacco a rotazione paralizza l'assistenza durante il decesso di due degenti.\n- **Fonte ufficiale:** Normattiva ([D.P.R. 20 dicembre 1979, n. 761](https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=1980-02-15&atto.codiceRedazionale=079U0761)).\n\n---\n\n## B) Schede estese di tutti i casi reali scavati oggi (in rigoroso ordine cronologico, Nord, Centro, Sud e Isole)\n\n### 1. [1979-01-03] I quasi 2.000 degenti residui tra Quarto e Cogoleto (Genova) e la chiusura del «mega-manicomio» PON\n- **Struttura e luogo:** Ospedali Psichiatrici di Quarto dei Mille e Cogoleto (Padiglione Osservazione Nevrotici PON), Genova / Cogoleto (Liguria)\n- **Foto:** Collage verificato (`Quarto dei Mille (Genova)-ospedale psichiatrico-complesso entrata.jpg`; `Cogoleto, panorama (02).jpg`)\n- **Ricostruzione fattuale:** Il 3 gennaio 1979 chiude a Genova il Padiglione Osservazione Nevrotici (PON), edificio di seicento posti letto costruito nel 1970 con dieci miliardi di lire, dotato di moquette e celle di vetro ma ancora retto dai vincoli della Legge 36/1904, destinato a ospitare una scuola media superiore intitolata a Giulio Maccacaro. Come ricostruisce Oreste Pivetta su *l'Unità* dell'8 gennaio 1979 insieme all'assessore provinciale alla Sanità Lamberto Cavallin, dal 1975 le dimissioni hanno ridotto i degenti da 3.200 a quasi 2.000 (e dimezzato i 757 ricoverati in cliniche private), avviando gli SPDC ospedalieri; ma quasi duemila lungodegenti restano dentro comprensori mastodontici («agitati, cronici, suicidi») dove persino gli avanzi dei pasti finivano ai maiali della colonia agricola e di allevamenti convenzionati.\n- **Assi del Project Work:** Assi 1 (Soggetto vs Oggetto), 4 (Spazi aperti vs reclusione) e 5 (Memoria materiale).\n- **Esito:** Chiusura e riconversione scolastica del PON (600 letti); prosecuzione delle dimissioni lente per quasi 2.000 degenti residui.\n- **Fonte:** Archivio L'Unità ([8 gennaio 1979, p. 3](https://archivio.unita.news/assets/main/1979/01/08/page_003.pdf)).\n\n### 2. [1979-01-25] Antonio Della Sala (25 anni) e Maria Della Sala (80 anni) · Morti nei reparti abbandonati dell'OP «Materdomini» di Nocera Superiore\n- **Struttura e luogo:** Ospedale Psichiatrico «Materdomini» di Nocera Superiore (Salerno, Campania)\n- **Foto:** Nessuna foto pubblica specifica dell'OP di Nocera Superiore -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Omonimi ma non parenti, Antonio Della Sala (25 anni) e Maria Della Sala (80 anni) vivevano internati allo psichiatrico «Materdomini» di Nocera, allora dipendente dalla Provincia di Avellino con oltre 600 ricoverati. Il 19 gennaio 1979 gli autonomi della CISAL proclamano uno sciopero selvaggio per rifiutare i distacchi a rotazione ai nuovi servizi territoriali di Avellino e Ariano Irpino previsti dalla Legge 180, chiedendone la chiusura. In reparti sguarniti, dove la sporcizia dilaga, esplodono risse nel reparto «irrequieti» e molti medici non entrano più per paura di aggressioni: Antonio Della Sala muore di cirrosi epatica e Maria Della Sala dopo un coma prolungato in corsie completamente deserte, senza che nessuno tentasse un soccorso urgente.\n- **Assi del Project Work:** Assi 1 (Soggetto vs Oggetto), 3 (Corpo, abbandono e morte in istituto) e 4 (Scontro corporativo sulla territorialità).\n- **Esito:** Decesso di entrambi i degenti nel silenzio dei reparti; tardivo avvio di precettazione minima chiesto dal medico provinciale.\n- **Fonte:** Archivio L'Unità ([26 gennaio 1979, p. 4](https://archivio.unita.news/assets/main/1979/01/26/page_004.pdf)).\n\n### 3. [1979-02-09] Angela Castellaci (79 anni) · Respinta dal reparto psichiatrico del «SS. Trinità» di Cagliari e morta suicida dal terzo piano\n- **Struttura e luogo:** Ospedale «SS. Trinità» (Ospedali Riuniti), Cagliari (Sardegna)\n- **Foto:** Nessuna foto pubblica specifica dell'edificio storico «SS. Trinità» -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Sofferente di acuti disturbi mentali, la settantanovenne Angela Castellaci viene accompagnata dai familiari al pronto soccorso dell'Ospedale «SS. Trinità» di Cagliari per un ricovero urgente. Secondo la denuncia del genero Flavio Cocco su *l'Unità* del 10 febbraio 1979, i sanitari rifiutano il ricovero perché il reparto era «pieno come un uovo», adducendo perfino il fatto che vi fosse già ricoverata una figlia della donna e suggerendo alla famiglia di pagare una clinica privata («in quelle, sì, i posti letto non mancano»). Riportata nell'appartamento al terzo piano di viale Armando Diaz, Angela Castellaci si getta dalla finestra e muore sul colpo.\n- **Assi del Project Work:** Assi 1 (Diritto alle cure senza reddito), 3 (Corpo e disperazione) e 4 (Carenza degli SPDC pubblici).\n- **Esito:** Morte sul colpo per suicidio; apertura di un'inchiesta della magistratura di Cagliari e denuncia della Commissione sanità regionale PCI (dott. Emanuele Sanna).\n- **Fonte:** Archivio L'Unità ([10 febbraio 1979, p. 5](https://archivio.unita.news/assets/main/1979/02/10/page_005.pdf)).\n\n### 4. [1979-02-19] Antonio Parolisi (20 anni, nativo di Ercolano) · Impiccato a cinque mesi dal fine pena nell'OPG «Sant'Eframo Vecchio» di Napoli\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario «Sant'Eframo Vecchio», Napoli (Campania)\n- **Foto:** Nessuna foto pubblica d'epoca verificabile di Sant'Eframo -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** Nativo di Ercolano, Antonio Parolisi (20 anni) era entrato in carcere e poi in manicomio giudiziario nel 1977 per furto e rapina, passando per l'OPG di Montelupo Fiorentino prima di essere trasferito a «Sant'Eframo Vecchio» a Napoli, con termine della misura fissato al 27 luglio 1979. La mattina del 19 febbraio 1979 viene trovato impiccato al tubo dell'acqua dei servizi igienici con strisce ricavate da un asciugamano. Nonostante i soccorsi tardivi di infermiere e medico, è già morto; il direttore Domenico Longobardi riferisce di un ragazzo «di carattere difficile» sostenendo che nessuno avesse previsto la crisi, ma proprio l'imminenza della scarcerazione spinge la magistratura a ordinare inchiesta e autopsia.\n- **Assi del Project Work:** Assi 2 (Esilio giuridico), 3 (Corpo e violenze/suicidio) e 6 (Sopravvivenza degli OPG fuori dalla L. 180).\n- **Esito:** Decesso per impiccagione; inchiesta giudiziaria e perizia necroscopica a Napoli.\n- **Fonte:** Archivio L'Unità ([20 febbraio 1979, p. 5](https://archivio.unita.news/assets/main/1979/02/20/page_005.pdf)).\n\n### 5. [1979-05-19] I due internati dell'OPG di Reggio Emilia (omicidio in cella tra prosciolti per oltraggio e furto di un motorino)\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario (OPG) di Reggio Emilia (Emilia-Romagna)\n- **Foto:** Collage verificato (`San Lazzaro neoclassico.jpg`; `San Lazzaro chiesa reggio emilia.jpg`; `Museo di storia della psichiatria (Reggio Emilia) 01.jpg`)\n- **Ricostruzione fattuale:** A metà maggio 1979, dentro una cella dell'OPG di Reggio Emilia, un internato prosciolto e rinchiuso per «oltraggio a pubblico ufficiale» uccide soffocandolo con un pezzo di stoffa e infierendo sul cadavere un altro prosciolto internato per il furto di un motorino. L'inchiesta di Jenner Meletti su *l'Unità* del 21 maggio 1979 documenta la realtà di quel «lager»: 200 internati (+40 in un anno dopo la Legge 180 per effetto di piccoli reati di ex degenti civili) rinchiusi col bugliolo, scodelle d'alluminio, due ore e mezza d'aria, letti di contenzione, zero psichiatri in organico e appena tre infermieri a tempo pieno.\n- **Assi del Project Work:** Assi 2 (Esilio giuridico ex art. 222 c.p.), 3 (Violenza intramuraria) e 6 (L'OPG come rifiuto della riforma).\n- **Esito:** Morte dell'internato; mobilitazione giornalistica nazionale sul superamento degli OPG.\n- **Fonti:** Archivio L'Unità ([21 maggio 1979, p. 4](https://archivio.unita.news/assets/main/1979/05/21/page_004.pdf)) e Futura News ([Inchieste 1979](https://futura.news/legge-basaglia-anche-i-quotidiani-hanno-aiutato-a-chiudere-quegli-inferni-chiamati-manicomi/)).\n\n### 6. [1979-05-25] I degenti di Collegno, la cooperativa «Il Margine» (6 aprile) e l'abbattimento del muro del manicomio (25 maggio)\n- **Struttura e luogo:** Ospedale Psichiatrico di Collegno, Collegno e Venaria Reale (Torino, Piemonte)\n- **Foto:** Collage verificato (`Certosa Collegno.JPG`; `Collegno Ex Manicomio.jpg`; `1979 - BasagliaFoto800.jpg`)\n- **Ricostruzione fattuale:** Nel comprensorio torinese di Collegno, segnato dalle storiche inchieste su Giorgio Coda e da migliaia di lungodegenti da reinserire, il 6 aprile 1979 nasce a Venaria Reale da giovani volontari la cooperativa sociale «Il Margine», destinata all'accompagnamento lavorativo e abitativo degli ex ricoverati; il 25 maggio 1979 cittadini, operatori e militanti dell'ALMM abbattono fisicamente il muro perimetrale del manicomio, atto documentato nella fotografia conservata al Polo del '900 (`ALMM_fotografie_16`).\n- **Assi del Project Work:** Assi 1 (Emancipazione soggettiva), 4 (Abbattimento dei confini fisici e cooperazione sociale) e 5 (Memoria iconografica).\n- **Esito:** Nascita della cooperazione sociale territoriale e demolizione simbolica e materiale della cinta manicomiale.\n- **Fonti:** Polo del '900 ([Scheda foto muro Collegno](https://archivi.polodel900.it/scheda/oai:polo900.it:270921_foto-collegno-abbattimento-del-muro-del-manicomio)) e Polo del '900 ([Cooperativa Il Margine](https://archivi.polodel900.it/entita/Cooperativa%20Sociale%20Il%20Margine%20S.c.s.)).\n\n### 7. [1979-06-10] Giuseppe Capitanucci (34 anni, Assisi) · Internato provvisoriamente ex art. 206 c.p. all'OPG di Montelupo Fiorentino per «calunnia»\n- **Struttura e luogo:** OPG di Montelupo Fiorentino (Villa Medicea dell'Ambrogiana), Assisi / Perugia (Umbria) e Montelupo (Toscana)\n- **Foto:** Collage verificato (`AssisiDec122023 03.jpg`; `Villa Medicea dell'Ambrogiana - Ingresso.jpg`; `Villa Medicea dell'Ambrogiana - Obitorio.jpg`)\n- **Ricostruzione fattuale:** Il 10 giugno 1979 il giudice istruttore di Perugia dott. Minano spedisce ex art. 206 c.p. nell'OPG di Montelupo Fiorentino (su perizia del dott. Conte di Foligno) Giuseppe Capitanucci, 34enne assisano che aveva appena trovato lavoro, sebbene fosse imputato di «calunnia alla magistratura» (reato che non consente la carcerazione preventiva!). Scoppia una campagna unitaria di CIM, sindacati, radio locali, Consiglio Provinciale di Perugia e Regione Umbria, segnata dal precedente di Paolo Martinelli morto a Montelupo l'anno prima e sfociata il 4 agosto nel convegno per l'abolizione degli OPG con l'annuncio di un disegno di legge del sen. Vinci Grossi. Il 4 ottobre 1979 il G.I. revoca il provvedimento e affida Capitanucci al CIM di Bastia.\n- **Assi del Project Work:** Assi 2 (Esilio giuridico per misura provvisoria ex art. 206 c.p.), 4 (Presa in carico territoriale del CIM) e 6 (Lotta contro l'OPG).\n- **Esito:** Scarcerazione dall'OPG il 4 ottobre 1979 e presa in carico territoriale presso il CIM di Bastia Umbra.\n- **Fonti:** Archivio L'Unità ([14 luglio 1979](https://archivio.unita.news/assets/main/1979/07/14/page_024.pdf), [28 luglio 1979](https://archivio.unita.news/assets/main/1979/07/28/page_021.pdf), [5 ottobre 1979](https://archivio.unita.news/assets/main/1979/10/05/page_025.pdf)).\n\n### 8. [1979-06-11] Balducci (72), Mercadante (46), Trucia (47), Ciaffi (52), De Colombi (52) e De Cristofaro · Dimessi dall'OPG Sant'Eframo e abbandonati in strada a Napoli\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario «Sant'Eframo Vecchio», Napoli (Campania)\n- **Foto:** Nessuna foto pubblica d'epoca verificabile di Sant'Eframo -> Scheda Matricola `#EFFF00`\n- **Ricostruzione fattuale:** L'11 giugno 1979 sei internati dichiarati guariti (Vincenzo Balducci, 72 anni, Roma; Giuseppe Mercadante, 46 anni, Tramutola; Andrea Trucia, 47 anni, Monserrato; Andrea Ciaffi, 52 anni, Gerano; Pietro De Colombi, 52 anni, Canelli; e Dante De Cristofaro, San Severo di Foggia) escono da Sant'Eframo ancora vestiti con pantaloni marroni e camicia a strisce da reclusi. Trovano tutti i servizi ospedalieri saturi e vagano 48 ore dormendo al dormitorio «Divino Amore»; il 13 giugno due scompaiono e gli altri quattro aspettano in Questura di essere rispediti nei paesi d'origine («Chi troverò tornando a casa?» chiede De Cristofaro), mentre Sergio Piro, Alberto Manacorda e il magistrato di sorveglianza Massimo Amodio denunciano il fallimento dell'inserimento abitativo e lavorativo.\n- **Assi del Project Work:** Assi 1 (Cittadinanza mancata), 2 (Vuoto giuridico post-OPG) e 4 (Assenza di case-alloggio e servizi esterni).\n- **Esito:** Due ex internati scomparsi a Napoli, quattro trattenuti al posto di guardia della Questura in attesa di rimpatrio.\n- **Fonti:** Archivio L'Unità ([13 giugno 1979, p. 4](https://archivio.unita.news/assets/main/1979/06/13/page_004.pdf) e [17 giugno 1979, p. 24](https://archivio.unita.news/assets/main/1979/06/17/page_024.pdf)).\n\n### 9. [1979-06-27] Adolfo Radano (operaio Alfasud, padre di tre figli) · Ricoverato al pronto soccorso psichiatrico «S. Gennaro» e finito al Cardarelli con braccio in cancrena\n- **Struttura e luogo:** Pronto soccorso psichiatrico «San Gennaro» / Rianimazione Ospedale «Cardarelli», Napoli (Campania)\n- **Foto:** Verificata (`Ingresso anteriore del complesso storico.jpg`, Ospedale Cardarelli)\n- **Ricostruzione fattuale:** Originario di Castelnuovo Cilento, ex emigrante in Germania (1963-1969) e invalido sul lavoro a Torino nel 1970 (dove perse un occhio), Adolfo Radano lavora alla stamperia Alfasud di Pomigliano d'Arco partecipando alle lotte sindacali nonostante ricorrenti crisi depressive. Intorno al 22 giugno 1979 i compagni di lavoro lo accompagnano, fisicamente integro, al pronto soccorso psichiatrico del «San Gennaro». Tornati pochi giorni dopo, trovano che è stato trasferito al Cardarelli, in terapia intensiva, con una mano e un braccio in cancrena e la cartella clinica del San Gennaro completamente vuota.\n- **Assi del Project Work:** Assi 1 (Soggetto vs Oggetto), 3 (Violenza o grave incuria sul corpo durante il ricovero) e 5 (Rimozione documentale: cartella clinica vuota).\n- **Esito:** Ricovero in rianimazione al Cardarelli con rischio immediato di amputazione e sopravvivenza; denuncia pubblica su *l'Unità*.\n- **Fonte:** Archivio L'Unità ([29 giugno 1979, p. 19](https://archivio.unita.news/assets/main/1979/06/29/page_019.pdf)).\n\n### 10. [1979-07-05] Salvatore Di Grazia (circa 20 anni, Firenze) · Isolamento alle Murate con ecchimosi e mutacismo ostinato sotto lo spettro dell'OPG di Montelupo\n- **Struttura e luogo:** Carcere delle Murate / rischio trasferimento all'OPG di Montelupo Fiorentino, Firenze (Toscana)\n- **Foto:** Collage verificato (`Villa Medicea dell'Ambrogiana - Ingresso.jpg`; `Villa Medicea dell'Ambrogiana - Obitorio.jpg`)\n- **Ricostruzione fattuale:** Ventenne tossicodipendente con ricetta medica di sei fiale di morfina al giorno, arrestato il 19 giugno per scippo dopo tre giorni senza prescrizione e condannato per direttissima il 22 giugno a un anno alle Murate. Il 5 luglio, all'indomani dell'istanza di libertà provvisoria presentata dall'avv. Danilo Ammannato, viene chiuso in cella d'isolamento dopo un alterco con una guardia e tenta di bruciare il pagliericcio. Il 6 luglio non riconosce più madre né difensore; la perizia medico-legale di parte accerta «stato psicopatologico con mutacismo ostinato», escoriazioni al dorso, alla regione sacrale e al gomito destro ed ecchimosi diffuse, chiedendo il trasferimento in ospedale civile per scongiurare l'OPG di Montelupo mentre i genitori denunciano contro ignoti per maltrattamenti.\n- **Assi del Project Work:** Assi 2 (Passaggio carcere-OPG), 3 (Violenze e lesioni in isolamento) e 6 (Custodialismo giudiziario contro cura civile).\n- **Esito:** Denuncia penale dei genitori per maltrattamenti e istanza urgente per il ricovero in clinica psichiatrica civile.\n- **Fonte:** Archivio L'Unità ([8 luglio 1979, p. 21](https://archivio.unita.news/assets/main/1979/07/08/page_021.pdf)).\n\n### 11. [1979-08-03] Fortunato Ferrara (20 anni, di Afragola) · Trasferito da Poggioreale all'OPG «Sant'Eframo Vecchio» per tentato suicidio e feritosi nuovamente al ventre\n- **Struttura e luogo:** OPG «Sant'Eframo Vecchio» / Ospedale Cardarelli, Napoli (Campania)\n- **Foto:** Verificata (`Ingresso anteriore del complesso storico.jpg`, Ospedale Cardarelli)\n- **Ricostruzione fattuale:** Già trasferito dal carcere di Poggioreale all'OPG di Sant'Eframo a seguito di un tentativo di suicidio con un coltello, il ventenne di Afragola Fortunato Ferrara il 3 agosto 1979 stacca un pezzo di ferro da una brandina dentro il manicomio giudiziario e si procura una profonda ferita al ventre, venendo ricoverato in gravi condizioni al Cardarelli di Napoli.\n- **Assi del Project Work:** Assi 2 (Circuito carcere-OPG), 3 (Autolesionismo e assenza di cura) e 6 (Inefficacia custodiale dell'OPG).\n- **Esito:** Ricovero d'urgenza in gravi condizioni al Cardarelli di Napoli.\n- **Fonte:** Archivio L'Unità ([4 agosto 1979, p. 18](https://archivio.unita.news/assets/main/1979/08/04/page_018.pdf)).\n\n### 12. [1979-08-18] Vincenzo Campioni (71 anni) e Antonio Pitrè (33 anni) · Aggressione mortale nel XX reparto aperto del Santa Maria della Pietà con 100 operatori assenti su 242\n- **Struttura e luogo:** Ex Ospedale Psichiatrico Provinciale «Santa Maria della Pietà» (XX Reparto), Roma (Lazio)\n- **Foto:** Collage verificato (`Entrata principale del Santa Maria della Pietà.jpg`; `Manicomio Santa Maria della pietà.jpg`; `Santa Maria della Pietà padiglione 30.jpg`)\n- **Ricostruzione fattuale:** Nella saletta TV del XX reparto volontari, dove Campioni (71 anni, ex internato senza casa) e Pitrè (33 anni, volontario soggetto a raptus che lui stesso chiedeva di contenere) si trovano senza infermieri, Pitrè percuote violentemente l'anziano per una mancata risposta alla richiesta di una sigaretta. Campioni muore al San Filippo Neri dopo sette giorni di agonia. L'ispezione provinciale accerta che il 18 agosto mancavano 100 addetti su 242 (entrambi i direttori sanitari assenti contemporaneamente, turni da 12 ore), e solo 327 operatori nei CIM romani per 11.000 pazienti.\n- **Assi del Project Work:** Assi 3 (Violenza tra ricoverati in abbandono), 4 (Vuoto di servizi territoriali e personale) e 6 (Strumentalizzazione antiforma).\n- **Esito:** Morte di Campioni; apertura di inchiesta provinciale e giudiziaria con probabile misura in OPG per Pitrè.\n- **Fonti:** Archivio L'Unità ([21 agosto 1979, p. 8](https://archivio.unita.news/assets/main/1979/08/21/page_008.pdf) e [22 agosto 1979, p. 9](https://archivio.unita.news/assets/main/1979/08/22/page_009.pdf)).\n\n### 13. [1979-09-01] Sandro Ciarimboli (40 anni, dimesso dopo 10 anni dall'OP di Ancona) · Crisi persecutoria nella notte di Jesi dopo cinque anni di inserimento al lavoro\n- **Struttura e luogo:** Ex OP di Ancona / Laboratorio protetto di Montecappone e Autorimessa comunale di Jesi (Marche)\n- **Foto:** Verificata (`Jesi 02.jpg`)\n- **Ricostruzione fattuale:** Ricoverato nel 1963 per dieci anni all'OP di Ancona, dimesso da cinque anni, Ciarimboli lavorava con stima all'autorimessa comunale di Jesi vivendo in autonomia in albergo. Nella notte tra il 1° e il 2 settembre 1979, travolto da un'acutizzazione del delirio di persecuzione non intercettata in tempo, squarcia le gomme di un'ambulanza della Croce Rossa (simbolo del vecchio manicomio) e accoltella mortalmente il brigadiere Giuseppe Fiaschi, ferendo gravemente l'appuntato Gino Antinori prima di essere fermato con un colpo a una gamba.\n- **Assi del Project Work:** Assi 3 (Crisi acuta e violenza), 4 (Fragilità delle reti territoriali nei momenti di scompenso) e 6 (Riemergere dello stigma sociale e dell'OPG).\n- **Esito:** Morte del carabiniere Fiaschi e arresto di Ciarimboli destinato a perizia e probabile OPG.\n- **Fonti:** Archivio L'Unità ([3 settembre 1979, p. 4](https://archivio.unita.news/assets/main/1979/09/03/page_004.pdf) e [4 settembre 1979, p. 20](https://archivio.unita.news/assets/main/1979/09/04/page_020.pdf)).\n\n### 14. [1979-09-12] Nunziato Lanza (23 anni) e Raffaele Catafano (33 anni) · Tentata evasione armata con due pistole nell'OPG di Barcellona Pozzo di Gotto\n- **Struttura e luogo:** Ospedale Psichiatrico Giudiziario (OPG) di Barcellona Pozzo di Gotto (Messina, Sicilia)\n- **Foto:** Collage verificato (`Barcellona Pozzo di Gotto.JPG`; `Barcellona Pozzo di Gotto Basilica San Sebastiano.JPG`)\n- **Ricostruzione fattuale:** Alle 11 del 12 settembre 1979 due detenuti rinchiusi a Barcellona Pozzo di Gotto (il ventitreenne Nunziato Lanza di Nizza di Sicilia, dal 14 maggio in osservazione con condanna a 19 anni, e l'ergastolano napoletano Raffaele Catafano, 33 anni) estraggono due pistole mentre vengono condotti al parlatorio, prendendo in ostaggio le guardie Giuseppe Rao e Vincenzo Cotugno e il dipendente civile Antonio Pullafito, provocando due agenti feriti e sei contusi prima di essere bloccati.\n- **Assi del Project Work:** Assi 2 (Promiscuità tra osservazione psichiatrica e carceri speciali) e 6 (Estraneità totale degli OPG alla L.R. Sicilia 215/1979 e alla L. 180).\n- **Esito:** Evasione sventata, perquisizioni nelle celle sulle modalità di ingresso delle armi.\n- **Fonte:** Archivio L'Unità ([13 settembre 1979, p. 5](https://archivio.unita.news/assets/main/1979/09/13/page_005.pdf)).\n\n### 15. [1979-09-18] Giuseppe Catino (48 anni) e Tommaso Gizi · Accecamento nel XVI padiglione «ospiti» del Santa Maria della Pietà dopo il rifiuto del TSO\n- **Struttura e luogo:** Ex Ospedale Psichiatrico «Santa Maria della Pietà» (XVI Padiglione «ospiti»), Roma (Lazio)\n- **Foto:** Collage verificato (`Entrata principale del Santa Maria della Pietà.jpg`; `Manicomio Santa Maria della pietà.jpg`; `Santa Maria della Pietà padiglione 30.jpg`)\n- **Ricostruzione fattuale:** Nel Padiglione XVI vivono circa quaranta ex degenti chiamati «ospiti» perché privi di alloggio esterno. Giuseppe Catino, 48 anni, ospite volontario che rifiutava i tranquillanti dopo che il Giudice Tutelare nel dicembre 1978 aveva respinto la richiesta del primario di TSO in seguito a un precedente episodio, la sera del 18 settembre 1979 colpisce violentemente agli occhi l'altro degente Tommaso Gizi rendendolo cieco. Viene trasferito in isolamento al San Filippo Neri.\n- **Assi del Project Work:** Assi 1 (Consenso vs contenzione), 4 (Padiglioni «ospiti» senza alloggi esterni) e 6 (Pressioni reazionarie contro la L. 180).\n- **Esito:** Cecità irreversibile di Tommaso Gizi; isolamento di Catino al San Filippo Neri.\n- **Fonti:** Archivio L'Unità ([19 settembre 1979, p. 10](https://archivio.unita.news/assets/main/1979/09/19/page_010.pdf) e [20 settembre 1979, p. 10](https://archivio.unita.news/assets/main/1979/09/20/page_010.pdf)).\n\n### 16. [1979-10-16] La giovane barese ricoverata da 10 anni e i 709 «rientri volontari» alla Casa della Divina Provvidenza di Bisceglie\n- **Struttura e luogo:** Ospedale Psichiatrico «Casa della Divina Provvidenza» (Ancelle della Divina Provvidenza), Bisceglie / Bari (Puglia)\n- **Foto:** Verificata (`Bisceglie - Comune di Bisceglie.jpg`)\n- **Ricostruzione fattuale:** Con 3.800 ricoverati complessivi (2.340 nell'area psichiatrica, 1.638 riclassificati dai sanitari interni come «lungodegenti cronici irreversibili»), 1.800 dipendenti e 300 suore proprietarie, l'istituto di Bisceglie resiste dopo la Legge 180 trasformandosi in una «porta girevole»: su 802 dimessi nel 1978, ben 709 rientrano «volontariamente» (tra cui la giovane barese ricoverata per dieci anni intervistata da Rocco Canosa: «Io ho paura, voglio rimanere qui») mentre in provincia di Bari quattro SPDC su cinque non aprono e non esistono case-alloggio. Il 19 dicembre 1979 le suore bloccheranno all'ingresso i familiari e il Comitato per la Legge 180, provocando l'ordinanza d'urgenza del Pretore Nicola Colaianni basata su Cass. S.U. 5172/1979.\n- **Assi del Project Work:** Assi 1 (Dipendenza istituzionale indotta), 4 (Vuoto di SPDC e case-alloggio) e 6 (Resistenza di un mega-istituto convenzionato).\n- **Esito:** Nascita del Comitato per l'attuazione della Legge 180; condanna cautelare del blocco d'ingresso in sede pretorile.\n- **Fonti:** Archivio L'Unità ([16 ottobre 1979, p. 22](https://archivio.unita.news/assets/main/1979/10/16/page_022.pdf)) e Fondazione Promozione Sociale ([Ordinanza Pretore Nicola Colaianni](https://www.fondazionepromozionesociale.it/PA_Indice/050/50_sentenza_sul_diritto_del_comitato.htm)).\n\n### 17. [1979-10-30] Nicola Montarello (26 anni, Sanremo) · Tentato suicidio e inchiesta della magistratura sui 7 letti di contenzione all'OPG di Montelupo Fiorentino\n- **Struttura e luogo:** OPG di Montelupo Fiorentino / CTO Careggi di Firenze, Montelupo Fiorentino e Firenze (Toscana)\n- **Foto:** Collage verificato (`Villa Medicea dell'Ambrogiana (Montelupo Fiorentino) 05.jpg`; `GEST 2019 Careggi Ospedale 20220702.jpg`)\n- **Ricostruzione fattuale:** Trasferito il 6 agosto 1979 da Sanremo a Montelupo Fiorentino per perizia psichiatrica (poi prorogata oltre i 60 giorni), il ventiseienne eroinomane Nicola Montarello, trattato con metadone e poi morfina a scalare, il 30 ottobre tenta il suicidio finendo gravissimo al CTO di Careggi. Il sostituto procuratore Silvia Della Monica e il pretore di Empoli Eva Celotti trascorrono l'intera giornata del 3 novembre dentro l'OPG aprendo un'inchiesta sui sette letti di contenzione (2 o 3 occupati ogni giorno) e sulla presenza di un solo psichiatra per tre ore al giorno a fronte di 186 malati.\n- **Assi del Project Work:** Assi 3 (Contenzione fisica e tentato suicidio), 4 (Un solo medico per 186 internati) e 6 (OPG fuori da ogni riforma sanitaria).\n- **Esito:** Ricovero in gravi condizioni al CTO Careggi; inchiesta giudiziaria della Procura e della Pretura di Empoli sui trattamenti interni all'OPG.\n- **Fonte:** Archivio L'Unità ([4 novembre 1979, p. 17](https://archivio.unita.news/assets/main/1979/11/04/page_017.pdf)).\n\n### 18. [1979-11-11] Adriano Berni (24 anni, Cura di Vetralla) · Internato per due anni all'OPG di Reggio Emilia per lesioni lievi da 7 giorni e in sciopero della fame\n- **Struttura e luogo:** Carcere di Santa Maria in Gradi (Viterbo) / Ospedale Psichiatrico Giudiziario di Reggio Emilia, Cura di Vetralla (Lazio) e Reggio Emilia (Emilia-Romagna)\n- **Foto:** Collage verificato (`San Lazzaro neoclassico.jpg`; `Museo di storia della psichiatria (Reggio Emilia) 01.jpg`)\n- **Ricostruzione fattuale:** Ventiquattrenne incensurato nato nel luglio 1955 a Cura di Vetralla, bollato in paese come «lo strano, il matto», Adriano Berni il 5 giugno 1979 è protagonista di liti in paese concluse con lesioni refertate guaribili in 7 giorni (e ferite anche sul suo corpo) trasformate in denuncia di tentato omicidio. Una sbrigativa perizia nel carcere di Viterbo («mutacismo e delirio persecutorio») e una successiva all'OPG di Reggio Emilia («personalità psicopatica schizoide» e «socialmente pericolosa») portano all'ordine del giudice istruttore per due anni di manicomio giudiziario. Lì Berni viene percosso da altri detenuti, inizia lo sciopero della fame venendo alimentato con fleboclisi in infermeria e scrive lucide lettere ai genitori mentre si mobilitano l'avv. Enrico Mezzetti, il Comitato di Cura di Vetralla e i consiglieri regionali Gianni Borgna e Tommaso De Francesco.\n- **Assi del Project Work:** Assi 1 (Stigmatizzazione sociale dell'emarginato di paese), 2 (Internamento istruttorio ex artt. 378-381 c.p.p. e 222 c.p.) e 6 (Carcere manicomiale per reati minori).\n- **Esito:** Trattenuto in infermeria all'OPG di Reggio Emilia sotto fleboclisi; interrogazione consiliare alla Regione Lazio per la sua liberazione.\n- **Fonti:** Archivio L'Unità ([11 novembre 1979, p. 12](https://archivio.unita.news/assets/main/1979/11/11/page_012.pdf), [16 novembre 1979, p. 12](https://archivio.unita.news/assets/main/1979/11/16/page_012.pdf), [20 novembre 1979, p. 11](https://archivio.unita.news/assets/main/1979/11/20/page_011.pdf)).\n\n### 19. [1979-11-14] Amabile Cordiano (24 anni, di Sarno) · Disintossicato in quattro mesi all'OPG «Sant'Eframo Vecchio» e morto dopo dose eccessiva di metadone a Salerno\n- **Struttura e luogo:** OPG «Sant'Eframo Vecchio» (Napoli) / Centro antidroga Ospedali Riuniti di Salerno / Rianimazione Cardarelli (Campania)\n- **Foto:** Verificata (`Ingresso anteriore del complesso storico.jpg`, Ospedale Cardarelli)\n- **Ricostruzione fattuale:** Giovane di Sarno segnato dall'omicidio del padre due anni prima e finito nella tossicodipendenza, il 27 giugno 1979 Amabile Cordiano viene tradotto da Poggioreale all'OPG «Sant'Eframo Vecchio» di Napoli per perizia psichiatrica. Seguito dal neurologo Pasquale Avvisati, si disintossica completamente, ritrova serenità ricevendo la madre e riprende a dipingere ritratti del padre e i ricordi della droga. Il 30 ottobre viene però tradotto a Salerno per un'udienza: colto da crisi depressiva, dal carcere è portato al centro antidroga degli Ospedali Riuniti dove secondo la sua stessa testimonianza prima del coma gli viene somministrata affrettatamente una dose eccessiva di metadone. Riportato il 2 novembre a Sant'Eframo in collasso cardiocircolatorio e il 3 novembre al Cardarelli in coma, muore alle ore 23,35 del 14 novembre 1979 dopo dodici giorni di agonia.\n- **Assi del Project Work:** Assi 1 (Soggetto recuperato e poi annullato), 3 (Errore terapeutico fatale su persona reclusa) e 4 (Scollamento tra OPG e presìdi ospedalieri territoriali).\n- **Esito:** Morte in rianimazione al Cardarelli alle 23,35 di mercoledì 14 novembre 1979.\n- **Fonte:** Archivio L'Unità ([16 novembre 1979, p. 23](https://archivio.unita.news/assets/main/1979/11/16/page_023.pdf)).\n\n---\n\n## Nota sullo stato dell'anno 1979 (Parte 1)\n\nLa **Parte 1 del 1979** copre i principali snodi costituzionali, di Cassazione, regionali e statali dell'anno e riporta alla luce **19 casi e vicende documentate** in rigoroso ordine cronologico dal 3 gennaio al 14 novembre 1979 da Nord a Sud e Isole. Restano ancora da scavare per la **Parte 2 del 1979** (mantenendo `current_year_cursor = 1979`): l'Archivio storico *La Stampa* sul Piemonte e la Liguria nel 1979, l'arrivo di Franco Basaglia alla Regione Lazio nell'autunno 1979 (*l'Espresso* novembre 1979 e dibattiti Radio Radicale), l'apertura de «Il Posto delle Fragole» a Trieste e Gorizia, il versante di Aversa / Santa Maria Maddalena / Nocera Inferiore (inchiesta giudiziaria di luglio) e le cartelle cliniche 1979 di *Carte da legare*.\n"
