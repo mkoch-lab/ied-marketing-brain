@@ -5,43 +5,73 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#02040a" />
-  <title>pz · Giardino Botanico 3D</title>
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
-  <link rel="stylesheet" href="./giardino.css?v=6" />
+  <title>pz · Giardino 3D Giorno / Notte</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=5" />
+  <link rel="stylesheet" href="./giardino.css?v=11" />
 </head>
-<body>
+<body class="mode-night">
   <div id="ambient-glow" aria-hidden="true"></div>
-  <canvas id="scene-canvas" aria-label="Osservatorio botanico 3D I Dimenticati"></canvas>
+  <canvas id="scene-canvas" aria-label="Giardino 3D I Dimenticati Giorno e Notte"></canvas>
   <div id="labels-layer" aria-hidden="true"></div>
 
   <header class="hud-top">
     <div class="hud-brand" id="hud-brand">
-      <button class="back-pill hidden" id="btn-back-themes" type="button" aria-label="Torna ai 12 fiori">
+      <button class="back-pill hidden" id="btn-back-themes" type="button" aria-label="Torna ai 6 fiori">
         <span class="arrow">←</span>
-        <span>12 fiori</span>
+        <span>6 fiori</span>
       </button>
       <div class="brand-lockup" id="brand-lockup">
         <span class="pz-dot" id="brand-dot" aria-hidden="true">pz</span>
         <div class="brand-text">
           <div class="brand-title" id="brand-title">I DIMENTICATI</div>
           <div class="brand-sub" id="brand-sub">CARICAMENTO ARCHIVIO…</div>
+          <div class="lens-sub" id="lens-sub">☾ NOTTE · LE LEGGI COME SONO DI FATTO</div>
         </div>
       </div>
     </div>
 
-    <nav class="mode-switch" id="mode-switch" aria-label="Modalità osservatorio">
-      <button class="mode-btn active" data-mode="themes" type="button">12 Temi</button>
-      <button class="mode-btn" data-mode="laws" type="button">Solo Leggi</button>
-      <button class="mode-btn" data-mode="network" type="button">Rete</button>
-    </nav>
+    <div class="hud-center-controls">
+      <div class="daynight-switch" id="daynight-switch" role="group" aria-label="Lente Giorno e Notte">
+        <button class="dn-btn" data-dn="day" type="button" title="Giorno: le leggi come dovrebbero essere (L)">
+          <span class="dn-ico" aria-hidden="true">☀</span>
+          <span>Giorno</span>
+          <span class="dn-tag hide-md">Sulla carta</span>
+        </button>
+        <button class="dn-btn active" data-dn="night" type="button" title="Notte: le leggi come sono di fatto (L)">
+          <span class="dn-ico" aria-hidden="true">☾</span>
+          <span>Notte</span>
+          <span class="dn-tag hide-md">Di fatto</span>
+        </button>
+        <button class="dn-btn dn-cycle" data-dn="cycle" type="button" title="Ciclo continuo Giorno / Notte">
+          <span class="dn-ico" aria-hidden="true">⟳</span>
+          <span class="hide-md">Ciclo</span>
+        </button>
+      </div>
+
+      <nav class="mode-switch" id="mode-switch" aria-label="Vista osservatorio">
+        <button class="mode-btn active" data-mode="themes" type="button">6 Fiori</button>
+        <button class="mode-btn" data-mode="laws" type="button">Solo Leggi</button>
+        <button class="mode-btn" data-mode="network" type="button">Rete</button>
+      </nav>
+    </div>
 
     <div class="hud-actions">
+      <button class="icon-pill tour-pill" id="btn-tour" type="button" title="Tour guidato Giorno -> Notte (T)" aria-label="Tour guidato">
+        <span id="tour-icon">▶</span>
+        <span class="hide-sm" id="tour-label">Tour</span>
+      </button>
       <button class="icon-pill" id="btn-search" type="button" title="Cerca (⌘K)" aria-label="Cerca">
         <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="9" cy="9" r="5.8"></circle>
           <path d="M13.5 13.5L17.2 17.2" stroke-linecap="round"></path>
         </svg>
         <span class="hide-sm">Cerca</span>
+      </button>
+      <button class="icon-pill" id="btn-sound" type="button" title="Audio ambientale (M)" aria-label="Audio ambientale">
+        <span id="sound-icon">🔇</span>
+      </button>
+      <button class="icon-pill" id="btn-zen" type="button" title="Modalità contemplativa (H)" aria-label="Nascondi interfaccia">
+        <span id="zen-icon">◎</span>
       </button>
       <button class="icon-pill" id="btn-spin" type="button" title="Pausa / riprendi rotazione" aria-label="Rotazione automatica">
         <span id="spin-icon">❚❚</span>
@@ -50,12 +80,42 @@
     </div>
   </header>
 
+  <button class="zen-restore-pill hidden" id="btn-zen-restore" type="button" title="Mostra interfaccia (H)">
+    Mostra HUD (H)
+  </button>
+
+  <div class="live-toast hidden" id="live-toast" role="status" aria-live="polite"></div>
   <div class="hover-tooltip hidden" id="hover-tooltip" role="status" aria-live="polite"></div>
 
+  <div class="tour-banner hidden" id="tour-banner" role="region" aria-label="Tour guidato">
+    <div class="tour-head">
+      <span class="tour-badge" id="tour-badge">☀ SULLA CARTA</span>
+      <span class="tour-step" id="tour-step">1/4</span>
+      <div class="tour-controls">
+        <button class="tour-mini-btn" id="tour-prev" type="button" aria-label="Tappa precedente">‹</button>
+        <button class="tour-mini-btn" id="tour-next" type="button" aria-label="Tappa successiva">›</button>
+        <button class="tour-mini-btn accent" id="tour-open-card" type="button">Apri scheda</button>
+        <button class="tour-mini-btn" id="tour-stop" type="button" aria-label="Chiudi tour">✕</button>
+      </div>
+    </div>
+    <div class="tour-headline" id="tour-headline"></div>
+    <div class="tour-body" id="tour-body"></div>
+    <div class="tour-progress-track"><div class="tour-progress-bar" id="tour-progress-bar"></div></div>
+  </div>
+
+  <div class="micro-legend" id="micro-legend" aria-label="Legenda rapida">
+    <span class="leg-item"><span class="leg-dot leg-spiral"></span>Spirale = Leggi 1973-2026</span>
+    <span class="leg-sep">·</span>
+    <span class="leg-item"><span class="leg-dot leg-flower"></span>6 Fiori = Realtà</span>
+    <span class="leg-sep">·</span>
+    <span class="leg-item"><span class="leg-dot leg-frac"></span>Frattura</span>
+    <span class="leg-item"><span class="leg-dot leg-open"></span>Apertura</span>
+  </div>
+
   <div class="hud-bottom" id="hud-bottom">
-    <div class="hint-pill" id="hint-pill">Trascina per orbitare · Clicca un fiore o un anno sull'astrolabio 1973-2026</div>
-    <div class="timeline-dock" id="timeline-dock" aria-label="Striscia del tempo 1973-2026">
-      <div class="tl-badge" title="Striscia temporale 80m · 1973-2026">
+    <div class="hint-pill" id="hint-pill">☀ Giorno = Come dovrebbero essere · ☾ Notte = Come sono di fatto · Clicca un fiore o un anno sulla spirale</div>
+    <div class="timeline-dock" id="timeline-dock" aria-label="Spirale del tempo 1973-2026">
+      <div class="tl-badge" title="Spirale temporale delle leggi 1973-2026">
         <span class="tl-ring-ico" aria-hidden="true"></span>
         <span>1973-2026</span>
       </div>
@@ -106,7 +166,7 @@
           <circle cx="9" cy="9" r="5.8"></circle>
           <path d="M13.5 13.5L17.2 17.2" stroke-linecap="round"></path>
         </svg>
-        <input id="search-input" type="search" placeholder="Cerca un tema, una persona, un anno, una legge…" autocomplete="off" />
+        <input id="search-input" type="search" placeholder="Cerca fiore, persona, anno, legge o tag (OPG, minori, donne)…" autocomplete="off" />
         <button class="search-esc" id="btn-close-search" type="button">ESC</button>
       </div>
       <div class="search-results" id="search-results"></div>
@@ -115,6 +175,6 @@
 
   <div class="error-banner hidden" id="error-banner" role="alert"></div>
 
-  <script type="module" src="./giardino.js?v=9"></script>
+  <script type="module" src="./giardino.js?v=13"></script>
 </body>
 </html>

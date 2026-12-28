@@ -48,7 +48,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes("giardino") || url.pathname.endsWith("garden-data.json") || url.pathname.endsWith("three.module.min.js")) return;
+  if (url.pathname.includes("giardino") || url.pathname.includes("/garden/") || url.pathname.endsWith("garden-data.json") || url.pathname.endsWith("three.module.min.js")) return;
   event.respondWith(
     fetchWithFastTimeout(event.request, 2000)
       .then((resp) => {

@@ -1158,3 +1158,574 @@ body {
     display: none;
   }
 }
+
+
+/* -------------------------------------------------------------------------- */
+/*  v2 Upgrades: Day/Night Dual Lens, 6 Planets, Tour, Legend, Zen, Daylight  */
+/* -------------------------------------------------------------------------- */
+
+.lens-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fde68a;
+  margin-top: 2px;
+  transition: color 0.45s ease;
+}
+
+.hud-center-controls {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-pill,
+.back-pill,
+.dn-btn,
+.mode-btn {
+  white-space: nowrap;
+}
+
+.hud-brand,
+.hud-actions {
+  flex-shrink: 0;
+}
+
+.brand-sub,
+.lens-sub {
+  white-space: nowrap;
+}
+
+.daynight-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.dn-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dn-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dn-btn .dn-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.dn-btn[data-dn="day"].active {
+  background: linear-gradient(135deg, #fef3c7, #bae6fd);
+  color: #0c1930;
+  font-weight: 600;
+  box-shadow: 0 2px 14px rgba(56, 189, 248, 0.35);
+}
+
+.dn-btn[data-dn="night"].active {
+  background: rgba(17, 24, 48, 0.92);
+  color: #f8fafc;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(239, 255, 0, 0.42), 0 0 16px rgba(99, 102, 241, 0.35);
+}
+
+.dn-btn[data-dn="cycle"].active {
+  background: rgba(56, 189, 248, 0.22);
+  color: #e0f2fe;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+
+.tour-pill.active {
+  border-color: rgba(239, 255, 0, 0.65);
+  background: rgba(239, 255, 0, 0.16);
+  color: var(--acid);
+}
+
+/* Micro-legend cleanly tucked below brand lockup on desktop (zero overlap with bottom docks or Tour) */
+.micro-legend {
+  position: fixed;
+  left: 22px;
+  top: 84px;
+  bottom: auto;
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: rgba(226, 236, 252, 0.82);
+  pointer-events: none;
+  transition: opacity 0.4s ease, background 0.5s ease, color 0.5s ease;
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.leg-sep {
+  opacity: 0.35;
+}
+
+.leg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.leg-spiral {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.leg-flower {
+  background: #c084fc;
+  box-shadow: 0 0 8px #c084fc;
+}
+
+.leg-frac {
+  background: #ff2e63;
+  box-shadow: 0 0 8px #ff2e63;
+}
+
+.leg-open {
+  background: #efff00;
+  box-shadow: 0 0 8px #efff00;
+}
+
+/* Tour narrative caption bar */
+.tour-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  width: min(620px, calc(100vw - 28px));
+  z-index: 22;
+  padding: 13px 16px 11px;
+  border-radius: 18px;
+  background: rgba(7, 11, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+  transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+
+.tour-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tour-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+
+.tour-badge.is-frattura {
+  background: rgba(255, 46, 99, 0.22);
+  color: #fecdd3;
+}
+
+.tour-badge.is-apertura {
+  background: rgba(239, 255, 0, 0.22);
+  color: #efff00;
+}
+
+.tour-step {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.tour-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tour-mini-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tour-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tour-mini-btn.accent {
+  border-color: rgba(239, 255, 0, 0.45);
+  color: var(--acid);
+}
+
+.tour-headline {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.tour-body {
+  font-size: 12.5px;
+  line-height: 1.44;
+  color: rgba(226, 236, 252, 0.84);
+}
+
+.tour-progress-track {
+  margin-top: 9px;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tour-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #efff00);
+  transition: width 0.12s linear;
+}
+
+/* Secondary tag chips in drawer */
+.sec-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.sec-tag-chip {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: rgba(214, 226, 245, 0.82);
+}
+
+/* Mirror emphasis on active lens block inside drawer */
+.drawer-card.is-lens-primary {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent, #38bdf8) 55%, transparent);
+}
+
+/* Contemplative Zen mode (H) */
+body.zen-mode .hud-top,
+body.zen-mode .hud-bottom,
+body.zen-mode .micro-legend,
+body.zen-mode .detail-drawer {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.zen-restore-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+}
+
+/* Live SSE update toast */
+.live-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 18, 36, 0.92);
+  border: 1px solid rgba(239, 255, 0, 0.48);
+  color: #f8fafc;
+  font-size: 12px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  DAYLIGHT THEME ("Giorno · Come dovrebbero essere · Sulla carta")          */
+/* -------------------------------------------------------------------------- */
+
+body.mode-day {
+  --bg: #e7f0fb;
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --line: rgba(15, 23, 42, 0.14);
+  --line-soft: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: rgba(30, 41, 59, 0.68);
+  --law: #0369a1;
+}
+
+body.mode-day #ambient-glow {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(199, 223, 247, 0.35) 55%, rgba(226, 238, 252, 0.85) 100%);
+}
+
+body.mode-day .lens-sub {
+  color: #0369a1;
+  font-weight: 600;
+}
+
+body.mode-day .brand-title,
+body.mode-day .drawer-title,
+body.mode-day .tour-headline {
+  color: #0f172a;
+}
+
+body.mode-day .brand-sub,
+body.mode-day .drawer-place,
+body.mode-day .tour-body {
+  color: rgba(15, 23, 42, 0.72);
+}
+
+body.mode-day .node-label.theme-label {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.09);
+}
+
+body.mode-day .node-label .lbl-name {
+  color: #0f172a;
+  text-shadow: none;
+}
+
+body.mode-day .node-label .lbl-species {
+  color: #0369a1;
+  text-shadow: none;
+}
+
+body.mode-day .node-label .lbl-meta {
+  color: rgba(15, 23, 42, 0.62);
+}
+
+body.mode-day .node-label.orbit-label {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+body.mode-day .node-label.orbit-label .yr {
+  color: #0369a1;
+}
+
+body.mode-day .node-label.year-label {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(3, 105, 161, 0.28);
+  color: #0f172a;
+  text-shadow: none;
+}
+
+body.mode-day .node-label.year-label.has-cases {
+  border-color: rgba(180, 125, 0, 0.45);
+  background: rgba(254, 252, 232, 0.92);
+  color: #0f172a;
+}
+
+body.mode-day .node-label.year-label.is-decade {
+  background: rgba(255, 255, 255, 0.56);
+  color: rgba(15, 23, 42, 0.58);
+}
+
+body.mode-day .mode-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+body.mode-day .icon-pill,
+body.mode-day .back-pill,
+body.mode-day .foot-btn,
+body.mode-day .tour-mini-btn {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+body.mode-day .icon-pill:hover,
+body.mode-day .back-pill:hover,
+body.mode-day .foot-btn:hover {
+  background: #ffffff;
+}
+
+body.mode-day .foot-btn.accent,
+body.mode-day .tour-mini-btn.accent {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+body.mode-day .micro-legend,
+body.mode-day .hint-pill,
+body.mode-day .timeline-dock,
+body.mode-day .focus-dock {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+body.mode-day .tl-chip,
+body.mode-day .yr-chip,
+body.mode-day .layer-chip {
+  color: rgba(15, 23, 42, 0.78);
+}
+
+body.mode-day .tl-chip.active,
+body.mode-day .yr-chip.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+body.mode-day .detail-drawer,
+body.mode-day .tour-banner,
+body.mode-day .search-box {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16);
+}
+
+body.mode-day .drawer-card {
+  background: rgba(241, 245, 249, 0.85);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+body.mode-day .drawer-card.law-card {
+  background: rgba(224, 242, 254, 0.78);
+  border-color: rgba(3, 105, 161, 0.28);
+}
+
+body.mode-day .drawer-card.gap-card {
+  background: rgba(255, 228, 230, 0.72);
+  border-color: rgba(225, 29, 72, 0.26);
+}
+
+body.mode-day .drawer-card.open-card {
+  background: rgba(254, 249, 195, 0.78);
+  border-color: rgba(180, 125, 0, 0.32);
+}
+
+body.mode-day .card-text,
+body.mode-day .art-item,
+body.mode-day .linked-item-btn,
+body.mode-day .search-input-row input {
+  color: #0f172a;
+}
+
+body.mode-day .card-kicker,
+body.mode-day .art-item strong,
+body.mode-day .source-link,
+body.mode-day .jump-law-btn {
+  color: #0369a1;
+}
+
+body.mode-day .theme-pill-btn {
+  color: #0f172a;
+  background: color-mix(in srgb, var(--pill-c, #0369a1) 18%, #ffffff);
+}
+
+body.mode-day .sec-tag-chip {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #334155;
+}
+
+body.mode-day .tour-badge {
+  background: rgba(3, 105, 161, 0.14);
+  color: #0369a1;
+}
+
+body.mode-day .tour-badge.is-frattura {
+  background: rgba(225, 29, 72, 0.14);
+  color: #be123c;
+}
+
+body.mode-day .tour-badge.is-apertura {
+  background: rgba(180, 125, 0, 0.16);
+  color: #854d0e;
+}
+
+@media (max-width: 1320px) {
+  .hide-md {
+    display: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .hud-center-controls {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 820px) {
+  .micro-legend {
+    display: none;
+  }
+  .hud-center-controls {
+    order: 3;
+    width: 100%;
+  }
+  .tour-banner {
+    bottom: 70px;
+  }
+}

@@ -1,4 +1,8 @@
 import * as THREE from "./three.module.min.js";
+import { DayNightController } from "./garden/day_night.js?v=2";
+import { createGlobeAndSpiralRig, yearToSpiralPosition, SPIRAL_DEFAULTS } from "./garden/globe_spiral.js?v=2";
+import { GardenTourController } from "./garden/tour.js?v=2";
+import { GardenSoundscape } from "./garden/soundscape.js?v=2";
 
 const DATA_URL = "./garden-data.json";
 const TAU = Math.PI * 2;
@@ -6,6 +10,10 @@ const GOLDEN_ANGLE = 2.399963229728653;
 
 const LAW_COLOR = "#38bdf8";
 const LAW_ACCENT = "#c4b5fd";
+const FRACTURE_COLOR = "#ff2e63";
+const OPENING_COLOR = "#efff00";
+
+const SHARED_DAY_UNIFORM = { value: 0.0 };
 
 function esc(str) {
   return String(str ?? "")
@@ -88,6 +96,7 @@ const PETAL_FRAG = /* glsl */ `
   uniform float uOpacity;
   uniform float uHighlight;
   uniform float uIridescence;
+  uniform float uDayFactor;
 
   varying vec2 vUv;
   varying vec3 vWorldPos;
@@ -142,8 +151,14 @@ const PETAL_FRAG = /* glsl */ `
 
     col *= (1.0 + uHighlight * 0.28);
 
+    // In Daylight ("Come dovrebbero essere"), render as rich Murano stained glass rather than neon glow
+    vec3 dayGlass = mix(uColor * 0.50, mix(uColor, uAccent, 0.25) * 0.84, fresnel * 0.55 + edgeMask * 0.28)
+      + vec3(1.0) * spec1 * 0.45
+      + mix(uColor, vec3(0.08, 0.14, 0.28), 0.35) * sharpRim * 0.32;
+    col = mix(col, dayGlass, uDayFactor * 0.72);
+
     float alpha = (0.13 + 0.46 * fresnel + 0.24 * edgeMask + 0.19 * midrib + 0.11 * veins + 0.30 * coreGlow + 0.22 * spec1);
-    alpha = clamp(alpha * uOpacity * (0.86 + 0.24 * uHighlight), 0.0, 0.86);
+    alpha = clamp(alpha * mix(1.0, 1.18, uDayFactor) * uOpacity * (0.86 + 0.24 * uHighlight), 0.0, 0.90);
 
     gl_FragColor = vec4(col, alpha);
   }
@@ -209,6 +224,7 @@ const GLASS_PRISM_FRAG = /* glsl */ `
   uniform float uOpacity;
   uniform float uHighlight;
   uniform float uTime;
+  uniform float uDayFactor;
   varying vec3 vWorldPos;
   varying vec3 vWorldNormal;
   varying vec2 vUv;
@@ -226,7 +242,12 @@ const GLASS_PRISM_FRAG = /* glsl */ `
     col += mix(uColor, vec3(1.0), 0.65) * pow(1.0 - ndotv, 4.2);
     col += vec3(1.0) * spec * 1.1;
     col *= (1.0 + uHighlight * 0.45);
-    float a = clamp((0.20 + 0.62 * fresnel + 0.3 * spec) * uOpacity, 0.0, 0.94);
+
+    vec3 dayCrystal = mix(vec3(0.04, 0.22, 0.58), mix(uColor * 0.65, vec3(0.95, 0.98, 1.0), 0.32), fresnel * 0.62 + band * 0.14);
+    dayCrystal += vec3(1.0) * spec * 0.75;
+    col = mix(col, dayCrystal, uDayFactor * 0.78);
+
+    float a = clamp((mix(0.20, 0.56, uDayFactor) + 0.58 * fresnel + 0.30 * spec) * uOpacity, 0.0, 0.96);
     gl_FragColor = vec4(col, a);
   }
 `;
@@ -354,6 +375,7 @@ const COMPOSITE_FRAG = /* glsl */ `
   uniform sampler2D tBloom;
   uniform vec3 uBgTint;
   uniform float uBloomStrength;
+  uniform float uDayFactor;
   varying vec2 vUv;
 
   vec3 aces(vec3 x) {
@@ -363,17 +385,20 @@ const COMPOSITE_FRAG = /* glsl */ `
   void main() {
     vec2 d = vUv - vec2(0.5, 0.48);
     float dist = length(d * vec2(1.15, 1.0));
-    vec3 bg = mix(uBgTint * 0.11 + vec3(0.015, 0.026, 0.055), vec3(0.006, 0.010, 0.022), smoothstep(0.0, 0.78, dist));
+    vec3 bgNight = mix(uBgTint * 0.11 + vec3(0.015, 0.026, 0.055), vec3(0.006, 0.010, 0.022), smoothstep(0.0, 0.78, dist));
+    vec3 bgDay = mix(vec3(0.95, 0.97, 0.995), vec3(0.84, 0.90, 0.97), smoothstep(0.0, 0.85, dist));
+    vec3 bg = mix(bgNight, bgDay, uDayFactor);
 
     vec4 sc = texture2D(tScene, vUv);
     vec3 bl = texture2D(tBloom, vUv).rgb;
     vec3 col = bg * (1.0 - sc.a) + sc.rgb + bl * uBloomStrength;
 
-    // Gentle radial vignette
-    float vig = 1.0 - smoothstep(0.52, 1.08, dist) * 0.48;
-    col = aces(col * vig);
-    col = pow(col, vec3(1.0 / 1.08));
-    gl_FragColor = vec4(col, 1.0);
+    // Gentle radial vignette (softened in bright Daylight)
+    float vigStrength = mix(0.42, 0.08, uDayFactor);
+    float vig = 1.0 - smoothstep(0.52, 1.10, dist) * vigStrength;
+    vec3 nightMapped = pow(aces(col * vig), vec3(1.0 / 1.08));
+    vec3 dayMapped = clamp(col * vig, 0.0, 1.0);
+    gl_FragColor = vec4(mix(nightMapped, dayMapped, smoothstep(0.35, 0.95, uDayFactor)), 1.0);
   }
 `;
 
@@ -730,39 +755,77 @@ function buildFlowerBuffers(species) {
     }
     coreType = "capsule";
     coreScale = 0.24;
-  } else if (species === "lotus") {
-    // Loto: 3 wide layered boat-shaped tiers (LIBERAZIONE)
+  } else if (species === "chrysanthemum" || species === "lotus") {
+    // Crisantemo: 4 dense radiant ray-floret crowns arching into a golden solar burst (LIBERAZIONE E APERTURA)
     const tiers = [
-      { n: 6, pitch: 0.42, len: 0.88, w: 0.46, r: 0.14, y: 0.08, bw: 0.65 },
-      { n: 9, pitch: 0.84, len: 1.18, w: 0.56, r: 0.18, y: 0.02, bw: 0.92 },
-      { n: 12, pitch: 1.24, len: 1.36, w: 0.62, r: 0.20, y: -0.04, bw: 1.12 },
+      { n: 12, pitch: 0.34, len: 0.78, w: 0.19, r: 0.10, y: 0.10, bw: 0.58 },
+      { n: 18, pitch: 0.68, len: 1.06, w: 0.21, r: 0.13, y: 0.05, bw: 0.82 },
+      { n: 24, pitch: 1.02, len: 1.32, w: 0.23, r: 0.15, y: -0.01, bw: 1.02 },
+      { n: 28, pitch: 1.32, len: 1.46, w: 0.24, r: 0.17, y: -0.06, bw: 1.15 },
     ];
     tiers.forEach((tr, ti) => {
       for (let i = 0; i < tr.n; i++) {
-        const az = (i / tr.n) * TAU + ti * 0.35;
+        const az = (i / tr.n) * TAU + ti * 0.24;
         addSculptedPetal(acc, {
-          uSegs: 10,
+          uSegs: 6,
           vSegs: 14,
           azimuth: az,
-          tierPhase: ti / 2,
+          tierPhase: ti / 3,
           bloomWeight: tr.bw,
-          pitch: tr.pitch,
+          pitch: tr.pitch + Math.sin(i * 1.9 + ti) * 0.05,
           length: tr.len,
           width: tr.w,
           offsetR: tr.r,
           offsetY: tr.y,
-          widthFn: (v) => Math.sin(Math.pow(v, 0.68) * Math.PI) * (1 - 0.18 * v),
-          archFn: (v) => Math.sin(v * Math.PI * 0.92) * 0.24 - Math.pow(v, 2.0) * 0.12,
-          cupFn: (u, v) => -0.18 * (1 - u * u) * Math.sin(v * Math.PI),
+          widthFn: (v) => 0.32 + Math.sin(Math.pow(v, 0.72) * Math.PI) * 0.82 * (1 - 0.24 * v),
+          archFn: (v) => Math.sin(v * Math.PI * 0.88) * 0.22 - Math.pow(v, 2.2) * 0.14,
+          cupFn: (u, v) => -0.14 * (1 - u * u) * Math.sin(v * Math.PI),
         });
       }
     });
-    for (let i = 0; i < 18; i++) {
-      const az = (i / 18) * TAU;
-      addStamen(acc, [Math.cos(az) * 0.16, 0.08, Math.sin(az) * 0.16], [Math.cos(az) * 0.28, 0.36, Math.sin(az) * 0.28], 0.075, i);
+    for (let i = 0; i < 20; i++) {
+      const az = (i / 20) * TAU;
+      addStamen(acc, [Math.cos(az) * 0.12, 0.08, Math.sin(az) * 0.12], [Math.cos(az) * 0.24, 0.32, Math.sin(az) * 0.24], 0.075, i);
     }
     coreType = "torus";
-    coreScale = 0.22;
+    coreScale = 0.21;
+  } else if (species === "anemone") {
+    // Anemone: 2 luminous silky cupped petal crowns + 44 radiating electric anther filaments (ELETTROSHOCK)
+    const tiers = [
+      { n: 6, pitch: 0.86, len: 1.24, w: 0.96, r: 0.14, y: 0.02, bw: 0.88 },
+      { n: 6, pitch: 1.12, len: 1.38, w: 1.06, r: 0.18, y: -0.04, bw: 1.06 },
+    ];
+    tiers.forEach((tr, ti) => {
+      for (let i = 0; i < tr.n; i++) {
+        const az = (i / tr.n) * TAU + ti * (Math.PI / 6);
+        addSculptedPetal(acc, {
+          uSegs: 14,
+          vSegs: 14,
+          azimuth: az,
+          tierPhase: ti,
+          bloomWeight: tr.bw,
+          pitch: tr.pitch + Math.sin(i * 1.7) * 0.05,
+          length: tr.len,
+          width: tr.w,
+          offsetR: tr.r,
+          offsetY: tr.y,
+          widthFn: (v) => Math.pow(Math.sin(Math.pow(v, 0.48) * Math.PI * 0.96), 0.72),
+          archFn: (v) => Math.sin(v * Math.PI * 0.84) * 0.24 - Math.pow(v, 2.3) * 0.12,
+          cupFn: (u, v) => -0.16 * (1 - u * u) * Math.sin(v * Math.PI * 0.92),
+          ruffleFn: (u, v) => Math.sin(u * 5.0 + v * 3.5 + i) * 0.035 * Math.pow(v, 1.4),
+        });
+      }
+    });
+    for (let i = 0; i < 44; i++) {
+      const az = (i / 44) * TAU;
+      const ring = i % 2;
+      const r0 = 0.18 + ring * 0.05;
+      const r1 = 0.42 + ring * 0.14;
+      const h1 = 0.30 + (1 - ring) * 0.14;
+      addStamen(acc, [Math.cos(az) * r0, 0.05, Math.sin(az) * r0], [Math.cos(az) * r1, h1, Math.sin(az) * r1], 0.072, i * 0.35);
+    }
+    coreType = "capsule";
+    coreScale = 0.26;
   } else if (species === "lily") {
     // Giglio: 6 long graceful recurved trumpet tepals (INTERNAMENTO)
     for (let ti = 0; ti < 2; ti++) {
@@ -1075,6 +1138,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
     uOpacity: { value: 1 },
     uHighlight: { value: 0 },
     uIridescence: { value: iridescence },
+    uDayFactor: SHARED_DAY_UNIFORM,
   };
 
   const ownedMats = [];
@@ -1208,7 +1272,7 @@ function createFlowerObject(species, colorHex, accentHex, options = {}) {
     if (stamenMat) stamenMat.opacity = op * (0.62 + 0.35 * hi);
     if (coreMat) coreMat.opacity = op * (0.78 + 0.22 * hi);
     if (constraintRing) constraintRing.material.opacity = op * (0.48 + 0.35 * hi);
-    haloMat.opacity = op * ((isHero ? 0.42 : 0.26) + 0.28 * hi);
+    haloMat.opacity = op * ((isHero ? 0.42 : 0.26) + 0.28 * hi) * (1.0 - SHARED_DAY_UNIFORM.value * 0.78);
   };
 
   const disposeMaterials = () => {
@@ -1234,6 +1298,7 @@ function createLawObject(colorHex = LAW_COLOR, accentHex = LAW_ACCENT) {
     uOpacity: { value: 1 },
     uHighlight: { value: 0 },
     uTime: { value: 0 },
+    uDayFactor: SHARED_DAY_UNIFORM,
   };
 
   const prismMat = new THREE.ShaderMaterial({
@@ -1296,7 +1361,7 @@ function createLawObject(colorHex = LAW_COLOR, accentHex = LAW_ACCENT) {
     uniforms.uHighlight.value = hi;
     ringMatA.opacity = op * (0.48 + 0.42 * hi);
     ringMatB.opacity = op * (0.28 + 0.42 * hi);
-    haloMat.opacity = op * (0.28 + 0.32 * hi);
+    haloMat.opacity = op * (0.28 + 0.32 * hi) * (1.0 - SHARED_DAY_UNIFORM.value * 0.78);
   };
 
   return { group, hit, uniforms, ringA, ringB, setOpacity };
@@ -1356,6 +1421,7 @@ function createBloomComposer(renderer, width, height) {
       tBloom: { value: rtBlurB.texture },
       uBgTint: { value: new THREE.Color("#1d4ed8") },
       uBloomStrength: { value: 0.44 },
+      uDayFactor: SHARED_DAY_UNIFORM,
     },
     depthTest: false,
     depthWrite: false,
@@ -1369,6 +1435,7 @@ function createBloomComposer(renderer, width, height) {
   let curBh = bh;
 
   return {
+    brightMat,
     compMat,
     resize(w, h) {
       const p = Math.min(window.devicePixelRatio || 1, 2);
@@ -1422,8 +1489,29 @@ const dom = {
   brandDot: document.getElementById("brand-dot"),
   brandTitle: document.getElementById("brand-title"),
   brandSub: document.getElementById("brand-sub"),
+  lensSub: document.getElementById("lens-sub"),
+  dnBtns: Array.from(document.querySelectorAll(".dn-btn[data-dn]")),
   modeSwitch: document.getElementById("mode-switch"),
   modeBtns: Array.from(document.querySelectorAll(".mode-btn")),
+  btnTour: document.getElementById("btn-tour"),
+  tourIcon: document.getElementById("tour-icon"),
+  tourLabel: document.getElementById("tour-label"),
+  tourBanner: document.getElementById("tour-banner"),
+  tourBadge: document.getElementById("tour-badge"),
+  tourStep: document.getElementById("tour-step"),
+  tourHeadline: document.getElementById("tour-headline"),
+  tourBody: document.getElementById("tour-body"),
+  tourProgressBar: document.getElementById("tour-progress-bar"),
+  tourPrev: document.getElementById("tour-prev"),
+  tourNext: document.getElementById("tour-next"),
+  tourOpenCard: document.getElementById("tour-open-card"),
+  tourStop: document.getElementById("tour-stop"),
+  btnSound: document.getElementById("btn-sound"),
+  soundIcon: document.getElementById("sound-icon"),
+  btnZen: document.getElementById("btn-zen"),
+  btnZenRestore: document.getElementById("btn-zen-restore"),
+  microLegend: document.getElementById("micro-legend"),
+  liveToast: document.getElementById("live-toast"),
   btnSearch: document.getElementById("btn-search"),
   btnSpin: document.getElementById("btn-spin"),
   spinIcon: document.getElementById("spin-icon"),
@@ -1498,18 +1586,16 @@ async function init() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
 
-  // Subtle ambient cosmic guide rings + Central Temporal Astrolabe (1973-2026)
-  const TIMELINE_START = 1973;
-  const TIMELINE_END = 2026;
-  const TIMELINE_SPAN = TIMELINE_END - TIMELINE_START;
-  const ASTRO_R = 7.75;
-  const ASTRO_START_ANG = Math.PI * 0.60; // front-left foreground (108 deg)
-  const ASTRO_ARC_SPAN = TAU * 0.90; // 324 deg open arc, 36 deg luminous gap at +Z (90 deg)
+  // Dual-Lens Day/Night Controller + Temporal Spiral constants (1973-2026)
+  const dayNightCtrl = new DayNightController({ mode: "night", cycleDuration: 58 });
+  const soundscape = new GardenSoundscape({
+    onStateChange: ({ muted }) => {
+      if (dom.soundIcon) dom.soundIcon.textContent = muted ? "🔇" : "🔊";
+    },
+  });
 
-  function yearToAngle(yr) {
-    const t = clamp((yr - TIMELINE_START) / TIMELINE_SPAN, 0, 1);
-    return ASTRO_START_ANG + t * ASTRO_ARC_SPAN;
-  }
+  const TIMELINE_START = SPIRAL_DEFAULTS.startYear;
+  const TIMELINE_END = SPIRAL_DEFAULTS.endYear;
 
   const guidesGroup = new THREE.Group();
   const makeGuideCircle = (radius, opacity, color = "#7dd3fc") => {
@@ -1524,224 +1610,24 @@ async function init() {
     return new THREE.Line(geo, mat);
   };
 
-  const makeOpenArcLine = (radius, startA, spanA, segs, color, opacity, y = 0) => {
-    const pts = [];
-    for (let i = 0; i <= segs; i++) {
-      const a = startA + (i / segs) * spanA;
-      pts.push(new THREE.Vector3(Math.cos(a) * radius, y, Math.sin(a) * radius));
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    const mat = new THREE.LineBasicMaterial({
-      color,
-      transparent: true,
-      opacity,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    return new THREE.Line(geo, mat);
-  };
-
-  const makeOpenArcTube = (radius, startA, spanA, segs, tubeR, color, opacity, y = 0) => {
-    const pts = [];
-    for (let i = 0; i <= segs; i++) {
-      const a = startA + (i / segs) * spanA;
-      pts.push(new THREE.Vector3(Math.cos(a) * radius, y, Math.sin(a) * radius));
-    }
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const geo = new THREE.TubeGeometry(curve, segs, tubeR, 6, false);
-    const mat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(color),
-      transparent: true,
-      opacity,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    return new THREE.Mesh(geo, mat);
-  };
-
-  // Faint outer orbital crown guide for the 12 flowers
+  // Faint outer orbital crown guide for the 6 flower-planets
   const outerGuides = new THREE.Group();
-  const outerRingA = makeGuideCircle(14.8, 0.045, "#7dd3fc");
-  outerRingA.scale.set(1.08, 1, 0.82);
+  const outerRingA = makeGuideCircle(15.6, 0.055, "#7dd3fc");
+  outerRingA.scale.set(1.02, 1, 0.84);
   outerGuides.add(outerRingA);
-  const outerRingB = makeGuideCircle(18.6, 0.025, "#6366f1");
-  outerRingB.rotation.x = 0.2;
+  const outerRingB = makeGuideCircle(17.8, 0.025, "#6366f1");
+  outerRingB.rotation.x = 0.18;
   outerGuides.add(outerRingB);
   guidesGroup.add(outerGuides);
 
-  // Central Astrolabe + Holographic Glass Sphere Core
-  const astrolabeGroup = new THREE.Group();
-  astrolabeGroup.rotation.set(0.24, 0, -0.07);
-  guidesGroup.add(astrolabeGroup);
-
-  const astroCoreGroup = new THREE.Group();
-  astrolabeGroup.add(astroCoreGroup);
-
-  const astroSphereUniforms = {
-    uColor: { value: new THREE.Color("#38bdf8") },
-    uAccent: { value: new THREE.Color("#a5b4fc") },
-    uTime: { value: 0 },
-    uOpacity: { value: 0.88 },
-  };
-  const astroSphereMat = new THREE.ShaderMaterial({
-    vertexShader: ASTRO_SPHERE_VERT,
-    fragmentShader: ASTRO_SPHERE_FRAG,
-    uniforms: astroSphereUniforms,
-    transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    blending: THREE.AdditiveBlending,
-  });
-  const astroSphereMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(4.15, 4), astroSphereMat);
-  astroSphereMesh.renderOrder = 2;
-  astroCoreGroup.add(astroSphereMesh);
-
-  // 3 delicate tilted armillary meridian rings inside the holographic sphere
-  const armRingA = makeGuideCircle(4.72, 0.24, "#7dd3fc");
-  armRingA.rotation.set(Math.PI / 2 - 0.22, 0.35, 0);
-  astroCoreGroup.add(armRingA);
-  const armRingB = makeGuideCircle(5.04, 0.18, "#a5b4fc");
-  armRingB.rotation.set(0.42, 0, Math.PI / 2 - 0.18);
-  astroCoreGroup.add(armRingB);
-  const armRingC = makeGuideCircle(5.32, 0.15, "#5eead4");
-  armRingC.rotation.set(1.08, 0.65, 0.25);
-  astroCoreGroup.add(armRingC);
-  const latUpper = makeGuideCircle(3.38, 0.11, "#93c5fd");
-  latUpper.position.y = 2.38;
-  astroCoreGroup.add(latUpper);
-  const latLower = makeGuideCircle(3.38, 0.11, "#93c5fd");
-  latLower.position.y = -2.38;
-  astroCoreGroup.add(latLower);
-
-  const coreHeartMat = new THREE.SpriteMaterial({
-    map: HALO_TEX,
-    color: "#7dd3fc",
-    transparent: true,
-    opacity: 0.36,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
-  const coreHeart = new THREE.Sprite(coreHeartMat);
-  coreHeart.scale.setScalar(5.8);
-  astroCoreGroup.add(coreHeart);
-
-  // Astrolabe Timeline Ring rails (1973 -> 2026)
-  const astroRingGroup = new THREE.Group();
-  astrolabeGroup.add(astroRingGroup);
-
-  const railOuter = makeOpenArcTube(ASTRO_R, ASTRO_START_ANG, ASTRO_ARC_SPAN, 140, 0.032, "#60c5ff", 0.56);
-  railOuter.renderOrder = 3;
-  astroRingGroup.add(railOuter);
-
-  const railInner = makeOpenArcTube(ASTRO_R - 0.44, ASTRO_START_ANG, ASTRO_ARC_SPAN, 140, 0.014, "#a5b4fc", 0.28);
-  railInner.renderOrder = 3;
-  astroRingGroup.add(railInner);
-
-  const railOuterGlow = makeOpenArcLine(ASTRO_R + 0.34, ASTRO_START_ANG, ASTRO_ARC_SPAN, 140, "#38bdf8", 0.16);
-  astroRingGroup.add(railOuterGlow);
-
-  // Highlighted explored archive arcs (computed dynamically as new years are added to the archive)
-  const maxCaseYear = data.cases.reduce((mx, c) => Math.max(mx, Number(c.year) || TIMELINE_START), TIMELINE_START);
-  const maxLawYear = data.laws.reduce((mx, l) => Math.max(mx, Number(l.year) || TIMELINE_START), TIMELINE_START);
-  const caseArcSpan = Math.max(0.06, yearToAngle(maxCaseYear) - ASTRO_START_ANG);
-  const exploredArcCases = makeOpenArcTube(ASTRO_R + 0.08, ASTRO_START_ANG, caseArcSpan, Math.max(24, (maxCaseYear - TIMELINE_START) * 8), 0.042, "#efff00", 0.62, 0.02);
-  exploredArcCases.renderOrder = 4;
-  astroRingGroup.add(exploredArcCases);
-
-  if (maxLawYear > maxCaseYear) {
-    const lawArcStart = yearToAngle(maxCaseYear);
-    const lawArcSpan = yearToAngle(maxLawYear) - lawArcStart;
-    const exploredArcLaws = makeOpenArcTube(ASTRO_R + 0.05, lawArcStart, lawArcSpan, 96, 0.022, "#38bdf8", 0.42, 0.01);
-    exploredArcLaws.renderOrder = 4;
-    astroRingGroup.add(exploredArcLaws);
-  }
-
-  // Fracture gap dashes bridging 2026 -> 1973 at the +Z front opening
-  const gapStart = ASTRO_START_ANG + ASTRO_ARC_SPAN;
-  const gapSpan = TAU - ASTRO_ARC_SPAN;
-  for (let i = 0; i < 6; i++) {
-    const g0 = gapStart + ((i + 0.22) / 6) * gapSpan;
-    const gSpan = (0.42 / 6) * gapSpan;
-    astroRingGroup.add(makeOpenArcLine(ASTRO_R - 0.18, g0, gSpan, 8, "#f472b6", 0.24));
-  }
-
-  // Start (1973) & Present Horizon (2026) end-cap beacons
-  const capGeo = new THREE.OctahedronGeometry(0.14, 0);
-  const capStart = new THREE.Mesh(
-    capGeo,
-    new THREE.MeshBasicMaterial({ color: "#efff00", transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })
-  );
-  capStart.position.set(Math.cos(ASTRO_START_ANG) * (ASTRO_R - 0.22), 0, Math.sin(ASTRO_START_ANG) * (ASTRO_R - 0.22));
-  astroRingGroup.add(capStart);
-
-  const endAng = yearToAngle(TIMELINE_END);
-  const capEnd = new THREE.Mesh(
-    capGeo,
-    new THREE.MeshBasicMaterial({ color: "#e2f2ff", transparent: true, opacity: 0.78, depthWrite: false, blending: THREE.AdditiveBlending })
-  );
-  capEnd.position.set(Math.cos(endAng) * (ASTRO_R - 0.22), 0, Math.sin(endAng) * (ASTRO_R - 0.22));
-  astroRingGroup.add(capEnd);
-
-  const focusGuides = new THREE.Group();
-  const lawGuideRing = makeGuideCircle(6.4, 0.2, "#38bdf8");
-  lawGuideRing.position.y = 3.85;
-  focusGuides.add(lawGuideRing);
-  const caseGuideRing = makeGuideCircle(7.8, 0.16, "#f472b6");
-  caseGuideRing.position.y = -2.35;
-  focusGuides.add(caseGuideRing);
-  const caseGuideRingOuter = makeGuideCircle(10.8, 0.09, "#f472b6");
-  caseGuideRingOuter.position.y = -3.65;
-  focusGuides.add(caseGuideRingOuter);
-  const heroHaloRing = makeGuideCircle(3.2, 0.14, "#ffffff");
-  heroHaloRing.rotation.x = Math.PI / 2 - 0.35;
-  focusGuides.add(heroHaloRing);
-  focusGuides.visible = false;
-  guidesGroup.add(focusGuides);
-
-  scene.add(guidesGroup);
-
-  // Cosmic bokeh dust
-  const dustCount = 280;
-  const dPos = new Float32Array(dustCount * 3);
-  const dSize = new Float32Array(dustCount);
-  const dPhase = new Float32Array(dustCount);
-  for (let i = 0; i < dustCount; i++) {
-    const r = 10 + Math.random() * 34;
-    const th = Math.random() * TAU;
-    const ph = Math.acos(2 * Math.random() - 1);
-    dPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-    dPos[i * 3 + 1] = r * Math.cos(ph) * 0.72;
-    dPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
-    dSize[i] = 0.07 + Math.random() * 0.16;
-    dPhase[i] = Math.random() * TAU;
-  }
-  const dustGeo = new THREE.BufferGeometry();
-  dustGeo.setAttribute("position", new THREE.BufferAttribute(dPos, 3));
-  dustGeo.setAttribute("aSize", new THREE.BufferAttribute(dSize, 1));
-  dustGeo.setAttribute("aPhase", new THREE.BufferAttribute(dPhase, 1));
-  const dustMat = new THREE.ShaderMaterial({
-    vertexShader: DOT_VERT,
-    fragmentShader: DOT_FRAG,
-    uniforms: {
-      uColor: { value: new THREE.Color("#9cc9ff") },
-      uTime: { value: 0 },
-      uOpacity: { value: 0.42 },
-      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
-      uScale: { value: 1.8 },
-    },
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
-  scene.add(new THREE.Points(dustGeo, dustMat));
-
   // Lookup maps & Temporal Index (1973-2026)
   const themeById = new Map(data.themes.map((t) => [t.id, t]));
+  const secondaryTagById = new Map((data.secondary_tags || []).map((t) => [t.id, t]));
   const caseById = new Map(data.cases.map((c) => [c.id, c]));
   const lawById = new Map(data.laws.map((l) => [l.id, l]));
   const casesByLaw = new Map();
-  const yearDataMap = new Map(); // year -> { year, cases: [], laws: [], themes: Set, caseThemes: Set, lawThemes: Set }
-  const themeYearsMap = new Map(); // themeId -> Map(year -> { cases: n, laws: n })
+  const yearDataMap = new Map();
+  const themeYearsMap = new Map();
 
   const ensureYearRec = (yr) => {
     if (!yearDataMap.has(yr)) {
@@ -1794,31 +1680,80 @@ async function init() {
   const activeYears = Array.from(yearDataMap.keys()).sort((a, b) => a - b);
   const activeYearSet = new Set(activeYears);
   const MAJOR_DECADE_YEARS = new Set([1973, 1978, 1980, 1990, 2000, 2010, 2015, 2020, 2026]);
+  const maxCaseYear = data.cases.reduce((mx, c) => Math.max(mx, Number(c.year) || TIMELINE_START), TIMELINE_START);
+  const maxLawYear = data.laws.reduce((mx, l) => Math.max(mx, Number(l.year) || TIMELINE_START), TIMELINE_START);
 
-  // Build 54 radial vernier ticks on the Astrolabe ring (single draw call)
-  const tickPos = [];
-  for (let yr = TIMELINE_START; yr <= TIMELINE_END; yr++) {
-    const a = yearToAngle(yr);
-    const isMajor = MAJOR_DECADE_YEARS.has(yr);
-    const isActive = activeYearSet.has(yr);
-    const r0 = isMajor ? ASTRO_R - 0.62 : isActive ? ASTRO_R - 0.50 : ASTRO_R - 0.36;
-    const r1 = isMajor ? ASTRO_R + 0.42 : isActive ? ASTRO_R + 0.24 : ASTRO_R + 0.08;
-    tickPos.push(Math.cos(a) * r0, 0, Math.sin(a) * r0, Math.cos(a) * r1, 0, Math.sin(a) * r1);
+  // Central Dual-Face Living Globe + Ascending 1973-2026 Law Spiral
+  const worldRig = createGlobeAndSpiralRig({
+    maxCaseYear,
+    maxLawYear,
+    activeYearSet,
+    majorYears: MAJOR_DECADE_YEARS,
+  });
+  scene.add(worldRig.skyDome);
+  scene.add(worldRig.starPoints);
+
+  const astrolabeGroup = worldRig.rootGroup;
+  astrolabeGroup.rotation.set(0.14, 0, -0.04);
+  guidesGroup.add(astrolabeGroup);
+  const astroRingGroup = worldRig.spiralGroup;
+
+  const focusGuides = new THREE.Group();
+  const lawGuideRing = makeGuideCircle(6.4, 0.2, "#38bdf8");
+  lawGuideRing.position.y = 3.85;
+  focusGuides.add(lawGuideRing);
+  const caseGuideRing = makeGuideCircle(7.8, 0.16, "#f472b6");
+  caseGuideRing.position.y = -2.35;
+  focusGuides.add(caseGuideRing);
+  const caseGuideRingOuter = makeGuideCircle(10.8, 0.09, "#f472b6");
+  caseGuideRingOuter.position.y = -3.65;
+  focusGuides.add(caseGuideRingOuter);
+  const heroHaloRing = makeGuideCircle(3.2, 0.14, "#ffffff");
+  heroHaloRing.rotation.x = Math.PI / 2 - 0.35;
+  focusGuides.add(heroHaloRing);
+  focusGuides.visible = false;
+  guidesGroup.add(focusGuides);
+
+  scene.add(guidesGroup);
+
+  // Subtle ambient dust particles (dimmed cleanly in Daylight)
+  const dustCount = 190;
+  const dPos = new Float32Array(dustCount * 3);
+  const dSize = new Float32Array(dustCount);
+  const dPhase = new Float32Array(dustCount);
+  for (let i = 0; i < dustCount; i++) {
+    const r = 10 + Math.random() * 34;
+    const th = Math.random() * TAU;
+    const ph = Math.acos(2 * Math.random() - 1);
+    dPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    dPos[i * 3 + 1] = r * Math.cos(ph) * 0.72;
+    dPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+    dSize[i] = 0.06 + Math.random() * 0.14;
+    dPhase[i] = Math.random() * TAU;
   }
-  const tickGeo = new THREE.BufferGeometry();
-  tickGeo.setAttribute("position", new THREE.Float32BufferAttribute(tickPos, 3));
-  const tickMat = new THREE.LineBasicMaterial({
-    color: "#93c5fd",
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dPos, 3));
+  dustGeo.setAttribute("aSize", new THREE.BufferAttribute(dSize, 1));
+  dustGeo.setAttribute("aPhase", new THREE.BufferAttribute(dPhase, 1));
+  const dustMat = new THREE.ShaderMaterial({
+    vertexShader: DOT_VERT,
+    fragmentShader: DOT_FRAG,
+    uniforms: {
+      uColor: { value: new THREE.Color("#9cc9ff") },
+      uTime: { value: 0 },
+      uOpacity: { value: 0.36 },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      uScale: { value: 1.6 },
+    },
     transparent: true,
-    opacity: 0.34,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
-  astroRingGroup.add(new THREE.LineSegments(tickGeo, tickMat));
+  scene.add(new THREE.Points(dustGeo, dustMat));
 
-  dom.brandSub.textContent = `${data.counts.themes} TEMI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
+  dom.brandSub.textContent = `${data.counts.themes} FIORI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
 
-  // Create the 12 Theme Hero Flowers + Astrolabe Year Jewels
+  // Create the 6 Theme Flower-Planets + Ascending Spiral Year Jewels
   const nodesRoot = new THREE.Group();
   scene.add(nodesRoot);
 
@@ -1868,12 +1803,12 @@ async function init() {
     const rec = yearDataMap.get(yr);
     const hasCases = rec.cases.length > 0;
     const total = rec.cases.length + rec.laws.length;
-    const angle = yearToAngle(yr);
+    const sp = yearToSpiralPosition(yr);
+    const angle = sp.angle;
     const off = yearClusterOffset.get(yr) || { r: 0, y: 0.14 };
-    const baseR = ASTRO_R;
-    const jR = baseR + off.r;
-    const localPos = new THREE.Vector3(Math.cos(angle) * jR, off.y, Math.sin(angle) * jR);
-    const ringAnchor = new THREE.Vector3(Math.cos(angle) * baseR, 0, Math.sin(angle) * baseR);
+    const jR = sp.radius + off.r * 0.72;
+    const localPos = new THREE.Vector3(Math.cos(angle) * jR, sp.y + off.y * 0.55, Math.sin(angle) * jR);
+    const ringAnchor = sp.pos.clone();
     stemPos.push(ringAnchor.x, ringAnchor.y, ringAnchor.z, localPos.x, localPos.y, localPos.z);
 
     const jewelColor = hasCases ? "#efff00" : yr === 1978 ? "#00f5d4" : LAW_COLOR;
@@ -1889,6 +1824,7 @@ async function init() {
       uOpacity: { value: 0.94 },
       uHighlight: { value: hasCases || yr === 1978 ? 0.35 : 0.08 },
       uTime: { value: 0 },
+      uDayFactor: SHARED_DAY_UNIFORM,
     };
     const jewelMat = new THREE.ShaderMaterial({
       vertexShader: GLASS_PRISM_VERT,
@@ -1979,39 +1915,41 @@ async function init() {
     astroRingGroup.add(new THREE.LineSegments(stemGeo, stemMat));
   }
 
-  // Decade marker labels for quiet milestone years not in activeYears (1980, 1990, 2000, 2010, 2020, 2026)
+  // Decade marker labels along the ascending Spiral (1980, 1990, 2000, 2010, 2020, 2026 · OGGI)
   const decadeMarkers = [];
   for (const yr of [1980, 1990, 2000, 2010, 2020, 2026]) {
     if (yearNodeByYear.has(yr)) continue;
-    const angle = yearToAngle(yr);
-    const localPos = new THREE.Vector3(Math.cos(angle) * (ASTRO_R + 0.56), 0, Math.sin(angle) * (ASTRO_R + 0.56));
+    const sp = yearToSpiralPosition(yr);
+    const localPos = new THREE.Vector3(
+      Math.cos(sp.angle) * (sp.radius + 0.62),
+      sp.y + 0.12,
+      Math.sin(sp.angle) * (sp.radius + 0.62)
+    );
     const lbl = makeLabelEl("year-label is-decade");
     lbl.textContent = yr === 2026 ? "2026 · OGGI" : String(yr);
     decadeMarkers.push({ year: yr, localPos, lbl });
   }
 
   const themeNodes = [];
+  const totalThemes = Math.max(1, data.themes.length);
   data.themes.forEach((t, idx) => {
     const obj = createFlowerObject(t.species, t.color, t.accent, {
-      hitRadius: 1.7,
-      haloScale: 4.5,
+      hitRadius: 1.85,
+      haloScale: 4.8,
       iridescence: 0.92,
       isHero: true,
     });
     nodesRoot.add(obj.group);
 
-    // 3-tier outer orbital crown revolving around the central Astrolabe (r = 7.75)
-    // Exact 30-degree (pi/6) azimuth spacing across all 12 flowers so zero pairs ever align
-    const tier = Math.floor(idx / 4); // 0 = upper, 1 = mid, 2 = lower
-    const slot = idx % 4;
-    const tierAngles = [0.22, 0.74, 1.27];
-    const baseAngle = (slot / 4) * TAU + tierAngles[tier];
-    const orbitRx = tier === 1 ? 16.4 : 14.2;
-    const orbitRz = tier === 1 ? 12.6 : 10.8;
-    const baseY = tier === 0 ? 5.6 : tier === 1 ? 0.3 : -5.0;
+    // Wide balanced orbital ring for the 6 Flower-Planets around the Globe & Spiral (exact 60 deg spacing, zero globe occlusion)
+    const baseAngle = (idx / totalThemes) * TAU + 0.05;
+    const tier = idx % 2;
+    const orbitRx = tier === 0 ? 16.5 : 17.2;
+    const orbitRz = tier === 0 ? 11.4 : 12.2;
+    const baseY = tier === 0 ? 3.65 : -3.45;
     const homePos = new THREE.Vector3(
       Math.cos(baseAngle) * orbitRx,
-      baseY + Math.sin(baseAngle) * 0.85,
+      baseY + Math.sin(baseAngle) * 0.9,
       Math.sin(baseAngle) * orbitRz
     );
     obj.group.position.copy(homePos);
@@ -2038,15 +1976,15 @@ async function init() {
       baseY,
       homePos,
       targetPos: homePos.clone(),
-      targetScale: 1.36,
+      targetScale: 1.52,
       targetOpacity: 1,
       curOpacity: 1,
-      targetBloom: 0.12,
-      curBloom: 0.12,
+      targetBloom: 0.16,
+      curBloom: 0.16,
       targetHighlight: 0,
       curHighlight: 0,
-      spinOffset: idx * 0.85,
-      labelOffsetY: -2.05,
+      spinOffset: idx * 1.05,
+      labelOffsetY: -2.25,
     };
     obj.hit.userData.node = node;
     hitTargets.push(obj.hit);
@@ -2057,12 +1995,12 @@ async function init() {
   // (keeping acid-yellow glow to distinguish liberation/opening cases inside any theme)
   function caseVisualSpec(c, activeTheme = null) {
     const th = activeTheme || themeById.get((c.themes || [])[0]) || data.themes[0];
-    const isOpen = c.flower === "giallo";
+    const isOpen = c.relation_kind === "apertura" || c.flower === "giallo";
     return {
       species: th ? th.species : "lily",
-      color: isOpen ? "#efff00" : th ? th.color : "#38bdf8",
+      color: isOpen ? OPENING_COLOR : th ? th.color : "#38bdf8",
       accent: isOpen ? "#fff3a1" : th ? th.accent : "#bae6fd",
-      label: isOpen ? `${th ? th.species_label : "Loto"} · Apertura` : th ? th.species_label : "Caso",
+      label: isOpen ? `${th ? th.species_label : "Crisantemo"} · Apertura` : th ? th.species_label : "Caso",
     };
   }
 
@@ -2202,25 +2140,27 @@ async function init() {
     const localPt = new THREE.Vector3();
     for (const [yr, list] of byYear.entries()) {
       list.sort((a, b) => a.data.title.localeCompare(b.data.title));
-      const baseA = yearToAngle(yr);
+      const sp = yearToSpiralPosition(yr);
+      const baseA = sp.angle;
+      const baseR = sp.radius;
+      const baseY = sp.y;
       const yn = yearNodeByYear.get(yr);
-      const anchor = yn ? yn.localPos.clone() : new THREE.Vector3(Math.cos(baseA) * ASTRO_R, 0, Math.sin(baseA) * ASTRO_R);
+      const anchor = yn ? yn.localPos.clone() : sp.pos.clone();
       const n = list.length;
       if (n === 1) {
-        localPt.set(Math.cos(baseA) * (ASTRO_R + 0.15), 2.45, Math.sin(baseA) * (ASTRO_R + 0.15));
+        localPt.set(Math.cos(baseA) * (baseR + 0.35), baseY + 1.85, Math.sin(baseA) * (baseR + 0.35));
         list[0].astroLocalPos = localPt.clone();
         lawAstrolabeStemPos.push(anchor.x, anchor.y, anchor.z, localPt.x, localPt.y, localPt.z);
       } else {
-        // Fan out multiple laws of the same year into a clean 3D crystalline bouquet rising above the ring
         const perRow = n > 12 ? 5 : n > 7 ? 4 : 3;
         list.forEach((ln, idx) => {
           const row = Math.floor(idx / perRow);
           const col = idx % perRow;
           const rowCount = Math.min(perRow, n - row * perRow);
-          const spread = (col - (rowCount - 1) / 2) * (n > 12 ? 0.135 : 0.15);
-          const a = baseA + spread + (row % 2) * 0.035;
-          const r = ASTRO_R + 0.65 + row * 1.35 + (col % 2) * 0.25;
-          const y = 2.0 + row * 1.42 + (col % 2) * 0.28;
+          const spread = (col - (rowCount - 1) / 2) * (n > 12 ? 0.125 : 0.145);
+          const a = baseA + spread + (row % 2) * 0.032;
+          const r = baseR + 0.85 + row * 1.25 + (col % 2) * 0.22;
+          const y = baseY + 1.55 + row * 1.25 + (col % 2) * 0.24;
           localPt.set(Math.cos(a) * r, y, Math.sin(a) * r);
           ln.astroLocalPos = localPt.clone();
           lawAstrolabeStemPos.push(anchor.x, anchor.y, anchor.z, localPt.x, localPt.y, localPt.z);
@@ -2394,13 +2334,13 @@ async function init() {
     return out;
   }
 
-  // Astrolabe transform targets
+  // Astrolabe & Globe transform targets
   const astroAnim = {
     targetScale: 1.0,
-    targetRotX: 0.24,
-    targetRotZ: -0.07,
-    targetCoreOpacity: 0.88,
-    curCoreOpacity: 0.88,
+    targetRotX: 0.14,
+    targetRotZ: -0.04,
+    targetCoreOpacity: 0.94,
+    curCoreOpacity: 0.94,
   };
 
   // Camera spherical coordinates
@@ -2514,17 +2454,18 @@ async function init() {
       for (const cn of caseNodes) {
         if (cn.targetOpacity < 0.2) continue;
         const isSel = state.selectedNode === cn;
-        addArc(center, cn.targetPos, t.color, isSel ? 0.8 : 0.16, -1.2, isSel ? 4 : 0, 0.24);
+        const isOpen = cn.data.relation_kind === "apertura" || cn.data.flower === "giallo";
+        addArc(center, cn.targetPos, isOpen ? OPENING_COLOR : FRACTURE_COLOR, isSel ? 0.82 : 0.2, -1.2, isSel ? 4 : 0, 0.24);
       }
 
-      // Highlight direct X <-> Y fracture/connection when a case or law is selected
+      // Highlight direct 2-color Fracture (#ff2e63) vs Opening (#efff00) arc when a case or law is selected
       const active = state.selectedNode || state.hoveredNode;
       if (active && active.kind === "case") {
         const lid = active.data.legal_milestone_id;
         const ln = lid ? lawNodeById.get(lid) : null;
         if (ln && ln.targetOpacity > 0.2) {
-          const isOpen = active.data.flower === "giallo";
-          addArc(ln.targetPos, active.targetPos, isOpen ? "#efff00" : "#ff2e63", 0.72, 2.8, 14, 0.34, 0.045);
+          const isOpen = active.data.relation_kind === "apertura" || active.data.flower === "giallo";
+          addArc(ln.targetPos, active.targetPos, isOpen ? OPENING_COLOR : FRACTURE_COLOR, 0.78, 2.8, 14, 0.34, 0.048);
           state.linkedIds.add(ln.id);
         }
       } else if (active && active.kind === "law") {
@@ -2532,8 +2473,8 @@ async function init() {
         for (const c of linked) {
           const cn = caseNodeById.get(c.id);
           if (cn && cn.targetOpacity > 0.2) {
-            const isOpen = c.flower === "giallo";
-            addArc(active.targetPos, cn.targetPos, isOpen ? "#efff00" : "#ff2e63", 0.62, 2.4, 6, 0.28, 0.032);
+            const isOpen = c.relation_kind === "apertura" || c.flower === "giallo";
+            addArc(active.targetPos, cn.targetPos, isOpen ? OPENING_COLOR : FRACTURE_COLOR, 0.68, 2.4, 7, 0.28, 0.035);
             state.linkedIds.add(cn.id);
           }
         }
@@ -2691,16 +2632,17 @@ async function init() {
 
     if (state.mode === "network") {
       for (const lk of data.theme_links) {
-        if (lk.shared_cases < 3) continue;
+        if (lk.shared_cases < 2) continue;
         const a = themeNodeById.get(lk.source);
         const b = themeNodeById.get(lk.target);
         if (!a || !b) continue;
         const strength = clamp(lk.shared_cases / 12, 0.2, 1);
+        const isOpenLink = lk.source === "liberazione" || lk.target === "liberazione";
         addArc(
           a.obj.group.position,
           b.obj.group.position,
-          "#7dd3fc",
-          0.13 + strength * 0.3,
+          isOpenLink ? OPENING_COLOR : FRACTURE_COLOR,
+          0.16 + strength * 0.34,
           1.5,
           1,
           0.16,
@@ -2709,7 +2651,39 @@ async function init() {
         );
       }
       finalizePulses();
+      return;
     }
+
+    // Overview subtle 2-color bridge filaments from excavated years on the Spiral to the 6 Planets
+    const recentYears = activeYears.filter((yr) => (yearDataMap.get(yr)?.cases.length || 0) > 0);
+    for (const tn of themeNodes) {
+      const ym = themeYearsMap.get(tn.id);
+      if (!ym) continue;
+      let bestYr = null;
+      let bestCnt = 0;
+      for (const yr of recentYears) {
+        const cnt = ym.get(yr)?.cases || 0;
+        if (cnt > bestCnt) {
+          bestCnt = cnt;
+          bestYr = yr;
+        }
+      }
+      const yn = bestYr ? yearNodeByYear.get(bestYr) : null;
+      if (!yn) continue;
+      const isOpenPlanet = tn.id === "liberazione";
+      addArc(
+        getYearWorldPos(yn, new THREE.Vector3()),
+        tn.obj.group.position,
+        isOpenPlanet ? OPENING_COLOR : FRACTURE_COLOR,
+        0.24,
+        1.4,
+        2,
+        0.18,
+        0,
+        { getA: () => getYearWorldPos(yn, new THREE.Vector3()), getB: () => tn.obj.group.position }
+      );
+    }
+    finalizePulses();
   }
 
   function applyLayout(moveCamera = true) {
@@ -2718,12 +2692,12 @@ async function init() {
     // Reset all visibility targets
     for (const tn of themeNodes) {
       computeThemeOrbitPos(tn, orbitPhase, tn.targetPos);
-      tn.targetScale = 1.36;
+      tn.targetScale = 1.52;
       tn.targetOpacity = state.mode === "laws" ? 0 : 1;
-      tn.targetBloom = 0.14;
+      tn.targetBloom = 0.16;
       tn.targetHighlight = 0;
       tn.lbl.classList.remove("is-hero");
-      tn.labelOffsetY = -2.05;
+      tn.labelOffsetY = -2.25;
       if (tn.metaEl) tn.metaEl.textContent = tn.defaultMeta;
     }
     for (const cn of caseNodes) {
@@ -2881,21 +2855,21 @@ async function init() {
     } else if (state.mode === "laws") {
       setAccentColor("#38bdf8");
       astroAnim.targetScale = 1.0;
-      astroAnim.targetRotX = 0.24;
-      astroAnim.targetRotZ = -0.07;
-      astroAnim.targetCoreOpacity = 0.62;
+      astroAnim.targetRotX = 0.14;
+      astroAnim.targetRotZ = -0.04;
+      astroAnim.targetCoreOpacity = 0.72;
 
       dom.backBtn.classList.add("hidden");
       dom.brandDot.style.background = "#38bdf8";
       dom.brandDot.style.boxShadow = "0 0 18px rgba(56,189,248,0.5)";
       dom.brandDot.textContent = "§";
       dom.brandTitle.textContent = state.selectedYear ? `SOLO LEGGI · ${state.selectedYear}` : "SOLO LEGGI · 1973-2026";
-      dom.brandSub.textContent = `${data.counts.laws} NORME E SENTENZE · ASTROLABIO CRONOLOGICO`;
+      dom.brandSub.textContent = `${data.counts.laws} NORME E SENTENZE · SPIRALE CRONOLOGICA`;
       dom.focusDock.classList.add("hidden");
       dom.timelineDock.classList.remove("hidden");
-      if (!state.interacted) dom.hint.classList.remove("hidden");
-      else dom.hint.classList.add("hidden");
-      dom.hint.textContent = "Norme ancorate al proprio anno sull'astrolabio 1973-2026 · Clicca una legge o un anno";
+    // In Night mode hide the redundant hint pill once micro-legend is shown; keep bottom clean
+    if (dom.hint) dom.hint.classList.add("hidden");
+      dom.hint.textContent = "Norme ancorate al proprio anno sulla spirale 1973-2026 · Clicca una legge o un anno";
 
       // Transform each law's astrolabe local pos into world pos under the resting astrolabe transform
       const restMat = new THREE.Matrix4().compose(
@@ -2918,17 +2892,17 @@ async function init() {
         cam.target.set(0, 1.35, 0);
       }
     } else {
-      // "themes" or "network" around the Central Temporal Astrolabe
+      // "themes" or "network" around the Central Living Globe & Spiral
       astroAnim.targetScale = 1.0;
-      astroAnim.targetRotX = 0.24;
-      astroAnim.targetRotZ = -0.07;
-      astroAnim.targetCoreOpacity = state.selectedYear !== null ? 0.98 : 0.88;
+      astroAnim.targetRotX = 0.14;
+      astroAnim.targetRotZ = -0.04;
+      astroAnim.targetCoreOpacity = state.selectedYear !== null ? 0.98 : 0.94;
 
       dom.backBtn.classList.add("hidden");
       dom.focusDock.classList.add("hidden");
       dom.timelineDock.classList.remove("hidden");
-      if (!state.interacted) dom.hint.classList.remove("hidden");
-      else dom.hint.classList.add("hidden");
+    // In Night mode hide the redundant hint pill once micro-legend is shown; keep bottom clean
+    if (dom.hint) dom.hint.classList.add("hidden");
 
       if (state.selectedYear !== null) {
         const rec = yearDataMap.get(state.selectedYear);
@@ -2969,11 +2943,11 @@ async function init() {
         dom.brandDot.style.boxShadow = "0 0 18px rgba(239,255,0,0.36)";
         dom.brandDot.textContent = "pz";
         dom.brandTitle.textContent = "I DIMENTICATI";
-        dom.brandSub.textContent = `${data.counts.themes} TEMI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
+        dom.brandSub.textContent = `${data.counts.themes} FIORI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
         dom.hint.textContent =
           state.mode === "network"
-            ? "Rete tematica attorno all'astrolabio · Passa su un fiore per accendere anni e legami"
-            : "Astrolabio 1973-2026 · Clicca un fiore per sbocciarlo o un anno sull'anello";
+            ? "Rete tra i 6 Fiori-Pianeti · Rosso = frattura, Giallo = apertura"
+            : "☀ Giorno = Come dovrebbero essere · ☾ Notte = Come sono di fatto · Clicca un fiore o un anno sulla spirale";
       }
 
       state.stepList = themeNodes;
@@ -3320,8 +3294,8 @@ async function init() {
         : `<div class="matricola-badge">Scheda Matricola · Nessuna foto d'archivio pubblica</div>`;
 
       const lawHtml = law
-        ? `<div class="drawer-card law-card">
-            <div class="card-kicker">La Legge sulla carta (${esc(law.year)})</div>
+        ? `<div class="drawer-card law-card${dayNightCtrl.getVisualState().isDayVisual ? " is-lens-primary" : ""}">
+            <div class="card-kicker">☀ Sulla carta · Come dovrebbe essere (${esc(law.year)})</div>
             <div class="card-text">${esc(law.on_paper || law.title)}</div>
             <button class="jump-law-btn" data-jump-law="${esc(law.id)}" type="button">
               <span>${esc(law.title)}</span><span>→</span>
@@ -3330,16 +3304,24 @@ async function init() {
         : "";
 
       const gapHtml = c.legal_gap_note
-        ? `<div class="drawer-card ${isOpen ? "open-card" : "gap-card"}">
-            <div class="card-kicker">${isOpen ? "Apertura · Oltre la norma" : "Frattura · La Realtà"}</div>
+        ? `<div class="drawer-card ${isOpen ? "open-card" : "gap-card"}${!dayNightCtrl.getVisualState().isDayVisual ? " is-lens-primary" : ""}">
+            <div class="card-kicker">${isOpen ? "☾ Di fatto · Apertura oltre la norma" : "☾ Di fatto · Frattura nella realtà"}</div>
             <div class="card-text">${esc(c.legal_gap_note)}</div>
           </div>`
         : "";
 
+      const mirrorCardsHtml = dayNightCtrl.getVisualState().isDayVisual ? `${lawHtml}${gapHtml}` : `${gapHtml}${lawHtml}`;
+
       const themesHtml = (c.themes || [])
         .map((tid) => themeById.get(tid))
         .filter(Boolean)
-        .map((t) => `<button class="theme-pill-btn" data-jump-theme="${esc(t.id)}" style="--pill-c:${t.color}" type="button">${esc(t.name)}</button>`)
+        .map((t) => `<button class="theme-pill-btn" data-jump-theme="${esc(t.id)}" style="--pill-c:${t.color}" type="button">${esc(t.species_label)} · ${esc(t.name)}</button>`)
+        .join("");
+
+      const secTagsHtml = (c.secondary_tags || [])
+        .map((sid) => secondaryTagById.get(sid))
+        .filter(Boolean)
+        .map((st) => `<span class="sec-tag-chip">${esc(st.name)}</span>`)
         .join("");
 
       const sourcesHtml = (c.sources || [])
@@ -3354,11 +3336,11 @@ async function init() {
         <h2 class="drawer-title">${esc(c.name)}</h2>
         ${placeParts ? `<div class="drawer-place">${esc(placeParts)}</div>` : ""}
         ${mediaHtml}
-        ${lawHtml}
-        ${gapHtml}
+        ${mirrorCardsHtml}
         ${c.summary ? `<div class="drawer-card"><div class="card-kicker">Storia e documentazione</div><div class="card-text">${esc(c.summary)}</div></div>` : ""}
         ${c.outcome ? `<div class="drawer-card"><div class="card-kicker">Esito</div><div class="card-text">${esc(c.outcome)}</div></div>` : ""}
-        ${themesHtml ? `<div><div class="card-kicker">Temi collegati (clicca per volarci)</div><div class="theme-pills">${themesHtml}</div></div>` : ""}
+        ${themesHtml ? `<div><div class="card-kicker">Fiori-pianeti collegati</div><div class="theme-pills">${themesHtml}</div></div>` : ""}
+        ${secTagsHtml ? `<div><div class="card-kicker">Tag trasversali</div><div class="sec-tags-row">${secTagsHtml}</div></div>` : ""}
         ${sourcesHtml ? `<div><div class="card-kicker">Fonti verificate</div><div class="sources-list">${sourcesHtml}</div></div>` : ""}
       `;
 
@@ -3403,13 +3385,28 @@ async function init() {
         .filter(Boolean)
         .join("");
 
+      const isDayNow = dayNightCtrl.getVisualState().isDayVisual;
+      const onPaperHtml = l.on_paper
+        ? `<div class="drawer-card law-card${isDayNow ? " is-lens-primary" : ""}"><div class="card-kicker">☀ Sulla carta · Come dovrebbe essere</div><div class="card-text">${esc(l.on_paper)}</div></div>`
+        : "";
+      const realGapHtml = l.real_gap
+        ? `<div class="drawer-card gap-card${!isDayNow ? " is-lens-primary" : ""}"><div class="card-kicker">☾ Di fatto · Scarto nella realtà</div><div class="card-text">${esc(l.real_gap)}</div></div>`
+        : "";
+      const lawMirrorHtml = isDayNow ? `${onPaperHtml}${realGapHtml}` : `${realGapHtml}${onPaperHtml}`;
+
+      const secTagsHtml = (l.secondary_tags || [])
+        .map((sid) => secondaryTagById.get(sid))
+        .filter(Boolean)
+        .map((st) => `<span class="sec-tag-chip">${esc(st.name)}</span>`)
+        .join("");
+
       dom.drawerBody.innerHTML = `
         <h2 class="drawer-title">${esc(l.title)}</h2>
-        ${l.on_paper ? `<div class="drawer-card law-card"><div class="card-kicker">La Legge sulla carta</div><div class="card-text">${esc(l.on_paper)}</div></div>` : ""}
-        ${l.real_gap ? `<div class="drawer-card gap-card"><div class="card-kicker">Scarto nella realtà</div><div class="card-text">${esc(l.real_gap)}</div></div>` : ""}
+        ${lawMirrorHtml}
         ${casesHtml ? `<div class="drawer-card"><div class="card-kicker">Casi collegati (${linked.length})</div><div class="linked-list">${casesHtml}</div></div>` : ""}
         ${artsHtml ? `<div class="drawer-card"><div class="card-kicker">Articoli chiave</div><div>${artsHtml}</div></div>` : ""}
-        ${themesHtml ? `<div><div class="card-kicker">Temi collegati</div><div class="theme-pills">${themesHtml}</div></div>` : ""}
+        ${themesHtml ? `<div><div class="card-kicker">Fiori-pianeti collegati</div><div class="theme-pills">${themesHtml}</div></div>` : ""}
+        ${secTagsHtml ? `<div><div class="card-kicker">Tag trasversali</div><div class="sec-tags-row">${secTagsHtml}</div></div>` : ""}
         ${sourcesHtml ? `<div><div class="card-kicker">Fonti ufficiali</div><div class="sources-list">${sourcesHtml}</div></div>` : ""}
       `;
     }
@@ -3468,9 +3465,13 @@ async function init() {
     ...data.themes.map((t) => ({ kind: "theme", id: t.id, title: t.name, sub: `${t.species_label} · ${t.cases_count} casi · ${t.laws_count} norme`, badge: "Tema", color: t.color, hay: `${t.name} ${t.species_label} ${t.subtitle}`.toLowerCase() })),
     ...data.cases.map((c) => {
       const sp = caseVisualSpec(c);
-      return { kind: "case", id: c.id, title: c.name, sub: `${c.year} · ${c.city || c.structure_name || "Italia"}`, badge: sp.label, color: sp.color, hay: `${c.name} ${c.year} ${c.city} ${c.structure_name} ${c.summary}`.toLowerCase() };
+      const secNames = (c.secondary_tags || []).map((sid) => secondaryTagById.get(sid)?.name || sid).join(" ");
+      return { kind: "case", id: c.id, title: c.name, sub: `${c.year} · ${c.city || c.structure_name || "Italia"}`, badge: sp.label, color: sp.color, hay: `${c.name} ${c.year} ${c.city} ${c.structure_name} ${c.summary} ${secNames}`.toLowerCase() };
     }),
-    ...data.laws.map((l) => ({ kind: "law", id: l.id, title: l.title, sub: `${l.year} · ${l.type}`, badge: "Norma", color: LAW_COLOR, hay: `${l.title} ${l.year} ${l.type} ${l.on_paper}`.toLowerCase() })),
+    ...data.laws.map((l) => {
+      const secNames = (l.secondary_tags || []).map((sid) => secondaryTagById.get(sid)?.name || sid).join(" ");
+      return { kind: "law", id: l.id, title: l.title, sub: `${l.year} · ${l.type}`, badge: "Norma", color: LAW_COLOR, hay: `${l.title} ${l.year} ${l.type} ${l.on_paper} ${secNames}`.toLowerCase() };
+    }),
   ];
 
   function renderSearch(q) {
@@ -3534,10 +3535,157 @@ async function init() {
   }
 
   /* ------------------------------------------------------------------------ */
+  /*  Day / Night, Tour, Zen, Soundscape & Live Sync Controllers              */
+  /* ------------------------------------------------------------------------ */
+
+  let lastIsDayBody = false;
+  function syncDayNightUi(force = false) {
+    const vis = dayNightCtrl.getVisualState();
+    dom.dnBtns.forEach((b) => b.classList.toggle("active", b.dataset.dn === vis.mode));
+    if (dom.lensSub) {
+      dom.lensSub.textContent = vis.isDayVisual
+        ? `☀ ${vis.lensTitle}`
+        : `☾ ${vis.lensTitle}`;
+    }
+    if (force || vis.isDayVisual !== lastIsDayBody) {
+      lastIsDayBody = vis.isDayVisual;
+      document.body.classList.toggle("mode-day", vis.isDayVisual);
+      document.body.classList.toggle("mode-night", !vis.isDayVisual);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", vis.isDayVisual ? "#e7f0fb" : "#02040a");
+      if (!dom.drawer.classList.contains("hidden") && state.selectedNode) {
+        openDrawer(state.selectedNode);
+      }
+    }
+  }
+
+  function setDayNightMode(mode, withChime = true) {
+    dayNightCtrl.setMode(mode);
+    syncDayNightUi(true);
+    if (withChime) soundscape.playChime(mode === "day" ? "day" : "night");
+  }
+
+  const tourCtrl = new GardenTourController({
+    data,
+    onBeatChange: (beat) => {
+      if (!beat) return;
+      setDayNightMode(beat.phase === "day" ? "day" : "night", false);
+      if (beat.phase === "day" && beat.lawId && lawNodeById.has(beat.lawId)) {
+        const ln = lawNodeById.get(beat.lawId);
+        state.mode = "laws";
+        state.focusedThemeId = null;
+        state.selectedYear = beat.year || null;
+        state.selectedNode = ln;
+        closeDrawer(false);
+        applyLayout(true);
+        swingCameraToward(ln.targetPos);
+        cam.radius = 23.5;
+      } else if (beat.caseId && caseNodeById.has(beat.caseId)) {
+        const cn = caseNodeById.get(beat.caseId);
+        const tid = beat.themeId && themeNodeById.has(beat.themeId) ? beat.themeId : (cn.data.themes || [])[0] || "internamento";
+        state.mode = "themes";
+        state.focusedThemeId = tid;
+        state.selectedYear = null;
+        state.yearFilter = "all";
+        state.showLaws = true;
+        state.showCases = true;
+        state.selectedNode = cn;
+        renderYearChips(tid);
+        closeDrawer(false);
+        applyLayout(true);
+        swingCameraToward(cn.targetPos);
+      }
+      if (dom.tourBanner) {
+        dom.tourBanner.classList.remove("hidden");
+        dom.tourBadge.textContent = beat.phase === "day" ? `☀ ${beat.lens}` : `☾ ${beat.lens}`;
+        dom.tourBadge.classList.toggle("is-frattura", beat.phase === "night" && beat.relationKind === "frattura");
+        dom.tourBadge.classList.toggle("is-apertura", beat.phase === "night" && beat.relationKind === "apertura");
+        dom.tourStep.textContent = `Tappa ${beat.stepLabel}`;
+        dom.tourHeadline.textContent = beat.headline;
+        dom.tourBody.textContent = beat.body;
+      }
+      if (dom.btnTour) dom.btnTour.classList.add("active");
+      if (dom.tourIcon) dom.tourIcon.textContent = "❚❚";
+      if (dom.tourLabel) dom.tourLabel.textContent = "Stop";
+    },
+    onStop: () => {
+      if (dom.tourBanner) dom.tourBanner.classList.add("hidden");
+      if (dom.btnTour) dom.btnTour.classList.remove("active");
+      if (dom.tourIcon) dom.tourIcon.textContent = "▶";
+      if (dom.tourLabel) dom.tourLabel.textContent = "Tour";
+    },
+  });
+
+  function cancelTourOnInteraction() {
+    if (tourCtrl.active) tourCtrl.stop("manual");
+  }
+
+  let zenActive = false;
+  function setZenMode(flag) {
+    zenActive = Boolean(flag);
+    document.body.classList.toggle("zen-mode", zenActive);
+    if (dom.btnZenRestore) dom.btnZenRestore.classList.toggle("hidden", !zenActive);
+  }
+
+  // Local live-sync SSE watcher (silent no-op on static GitHub Pages)
+  function connectLiveSync() {
+    const isLocal = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+    if (!isLocal || typeof EventSource === "undefined") return;
+    try {
+      const es = new EventSource("/api/garden-events");
+      es.addEventListener("garden_updated", () => {
+        if (!dom.liveToast) return;
+        dom.liveToast.innerHTML = `Archivio pz aggiornato · <button type="button" id="btn-live-reload" style="border:0;background:#efff00;color:#0f172a;padding:2px 9px;border-radius:999px;font-weight:600;cursor:pointer;margin-left:6px;">Aggiorna ora</button>`;
+        dom.liveToast.classList.remove("hidden");
+        const reloadBtn = document.getElementById("btn-live-reload");
+        if (reloadBtn) reloadBtn.addEventListener("click", () => window.location.reload());
+      });
+      es.onerror = () => {};
+    } catch {
+      // Static fallback
+    }
+  }
+  connectLiveSync();
+
+  /* ------------------------------------------------------------------------ */
   /*  UI & Pointer Event Listeners                                            */
   /* ------------------------------------------------------------------------ */
 
-  dom.backBtn.addEventListener("click", exitFocus);
+  dom.dnBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      cancelTourOnInteraction();
+      setDayNightMode(btn.dataset.dn, true);
+    });
+  });
+
+  if (dom.btnTour) {
+    dom.btnTour.addEventListener("click", () => {
+      tourCtrl.toggle();
+    });
+  }
+  if (dom.tourPrev) dom.tourPrev.addEventListener("click", () => tourCtrl.step(-1));
+  if (dom.tourNext) dom.tourNext.addEventListener("click", () => tourCtrl.step(1));
+  if (dom.tourStop) dom.tourStop.addEventListener("click", () => tourCtrl.stop("button"));
+  if (dom.tourOpenCard) {
+    dom.tourOpenCard.addEventListener("click", () => {
+      const beat = tourCtrl.getCurrentBeat();
+      tourCtrl.stop("open-card");
+      if (beat?.phase === "day" && beat.lawId && lawNodeById.has(beat.lawId)) {
+        openDrawer(lawNodeById.get(beat.lawId));
+      } else if (beat?.caseId && caseNodeById.has(beat.caseId)) {
+        openDrawer(caseNodeById.get(beat.caseId));
+      }
+    });
+  }
+
+  if (dom.btnSound) dom.btnSound.addEventListener("click", () => soundscape.toggleMute());
+  if (dom.btnZen) dom.btnZen.addEventListener("click", () => setZenMode(!zenActive));
+  if (dom.btnZenRestore) dom.btnZenRestore.addEventListener("click", () => setZenMode(false));
+
+  dom.backBtn.addEventListener("click", () => {
+    cancelTourOnInteraction();
+    exitFocus();
+  });
   dom.drawerClose.addEventListener("click", () => closeDrawer(true));
   dom.drawerPrev.addEventListener("click", () => stepSelection(-1));
   dom.drawerNext.addEventListener("click", () => stepSelection(1));
@@ -3546,6 +3694,7 @@ async function init() {
 
   dom.modeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
+      cancelTourOnInteraction();
       state.mode = btn.dataset.mode;
       state.focusedThemeId = null;
       state.selectedNode = null;
@@ -3593,14 +3742,30 @@ async function init() {
       if (e.key === "Escape") closeSearch();
       return;
     }
+    const tag = (e.target && e.target.tagName) || "";
+    const inInput = tag === "INPUT" || tag === "TEXTAREA";
+    const key = e.key.toLowerCase();
     if (e.key === "Escape") {
-      if (!dom.drawer.classList.contains("hidden")) closeDrawer(true);
+      if (zenActive) setZenMode(false);
+      else if (tourCtrl.active) tourCtrl.stop("escape");
+      else if (!dom.drawer.classList.contains("hidden")) closeDrawer(true);
       else if (state.selectedYear !== null) clearSelectedYear();
       else if (state.focusedThemeId) exitFocus();
+    } else if (!inInput && key === "l") {
+      cancelTourOnInteraction();
+      setDayNightMode(dayNightCtrl.toggleDayNight(), true);
+    } else if (!inInput && key === "t") {
+      tourCtrl.toggle();
+    } else if (!inInput && key === "h") {
+      setZenMode(!zenActive);
+    } else if (!inInput && key === "m") {
+      soundscape.toggleMute();
     } else if (e.key === "ArrowRight") {
-      stepSelection(1);
+      if (tourCtrl.active) tourCtrl.step(1);
+      else stepSelection(1);
     } else if (e.key === "ArrowLeft") {
-      stepSelection(-1);
+      if (tourCtrl.active) tourCtrl.step(-1);
+      else stepSelection(-1);
     }
   });
 
@@ -3698,6 +3863,7 @@ async function init() {
       lastX = e.clientX;
       lastY = e.clientY;
       movedDist += Math.hypot(dx, dy);
+      if (movedDist > 6) cancelTourOnInteraction();
       cam.theta -= dx * 0.0056;
       cam.phi = clamp(cam.phi - dy * 0.0052, 0.24, Math.PI - 0.28);
       if (movedDist > 10 && !state.interacted) {
@@ -3723,11 +3889,22 @@ async function init() {
     if (isDragging && movedDist < 7) {
       const picked = pickNode(e.clientX, e.clientY);
       if (picked) {
+        cancelTourOnInteraction();
         selectNode(picked);
+        soundscape.playChime(picked.kind === "law" ? "law" : picked.data?.relation_kind === "apertura" ? "apertura" : "select");
         dom.tooltip.classList.add("hidden");
       }
     }
     if (activePointers.size === 0) isDragging = false;
+  });
+
+  dom.canvas.addEventListener("dblclick", (e) => {
+    const picked = pickNode(e.clientX, e.clientY);
+    if (picked) return;
+    cancelTourOnInteraction();
+    if (!dom.drawer.classList.contains("hidden")) closeDrawer(true);
+    else if (state.selectedYear !== null) clearSelectedYear();
+    else if (state.focusedThemeId) exitFocus();
   });
 
   dom.canvas.addEventListener("pointercancel", (e) => {
@@ -3739,6 +3916,7 @@ async function init() {
     "wheel",
     (e) => {
       e.preventDefault();
+      cancelTourOnInteraction();
       cam.radius = clamp(cam.radius * (1 + Math.sign(e.deltaY) * 0.08), 6.0, 48);
     },
     { passive: false }
@@ -3815,15 +3993,32 @@ async function init() {
       camera.clearViewOffset();
     }
 
+    // Advance Dual-Lens Day/Night Cycle, Guided Tour & Soundscape
+    dayNightCtrl.update(dt);
+    const dnVis = dayNightCtrl.getVisualState();
+    SHARED_DAY_UNIFORM.value = dnVis.dayFactor;
+    syncDayNightUi(false);
+
+    if (tourCtrl.active) {
+      tourCtrl.update(dt);
+      if (dom.tourProgressBar) {
+        dom.tourProgressBar.style.width = `${(tourCtrl.getProgress() * 100).toFixed(1)}%`;
+      }
+    }
+    soundscape.update({ dayFactor: dnVis.dayFactor, inFocus: Boolean(state.focusedThemeId) });
+
     if (composer) {
       composer.compMat.uniforms.uBgTint.value.lerp(cam.targetBgTint, 1 - Math.exp(-2.2 * dt));
+      composer.compMat.uniforms.uBloomStrength.value = dnVis.bloomStrength;
+      composer.brightMat.uniforms.uThreshold.value = lerp(0.62, 0.94, dnVis.dayFactor);
     }
 
     dustMat.uniforms.uTime.value = elapsed;
+    dustMat.uniforms.uOpacity.value = 0.36 * dnVis.nightFactor;
     outerGuides.rotation.y = orbitPhase * 0.5;
     heroHaloRing.rotation.z = elapsed * 0.08;
 
-    // Animate Central Astrolabe & Holographic Sphere Core
+    // Animate Central Dual-Face Globe & Ascending Spiral of Laws
     const nextAstroScale = damp(astrolabeGroup.scale.x, astroAnim.targetScale, 4.8, dt);
     astrolabeGroup.scale.setScalar(nextAstroScale);
     astrolabeGroup.rotation.x = damp(astrolabeGroup.rotation.x, astroAnim.targetRotX, 4.8, dt);
@@ -3831,21 +4026,15 @@ async function init() {
     astrolabeGroup.updateMatrixWorld(true);
 
     astroAnim.curCoreOpacity = damp(astroAnim.curCoreOpacity, astroAnim.targetCoreOpacity, 5.0, dt);
-    astroCoreGroup.visible = astroAnim.curCoreOpacity > 0.015;
-    if (astroCoreGroup.visible) {
-      astroSphereUniforms.uTime.value = elapsed;
-      astroSphereUniforms.uOpacity.value = astroAnim.curCoreOpacity;
-      astroSphereMesh.rotation.y = elapsed * 0.06;
-      armRingA.rotation.y = elapsed * 0.09;
-      armRingB.rotation.x = 0.42 + elapsed * 0.065;
-      armRingC.rotation.z = 0.25 - elapsed * 0.055;
-      armRingA.material.opacity = 0.24 * astroAnim.curCoreOpacity;
-      armRingB.material.opacity = 0.18 * astroAnim.curCoreOpacity;
-      armRingC.material.opacity = 0.15 * astroAnim.curCoreOpacity;
-      latUpper.material.opacity = 0.11 * astroAnim.curCoreOpacity;
-      latLower.material.opacity = 0.11 * astroAnim.curCoreOpacity;
-      coreHeartMat.opacity = (0.3 + 0.09 * Math.sin(elapsed * 1.4)) * astroAnim.curCoreOpacity;
-    }
+    worldRig.update({
+      elapsed,
+      dayFactor: dnVis.dayFactor,
+      nightFactor: dnVis.nightFactor,
+      twilightFactor: dnVis.twilightFactor,
+      sunDir: dayNightCtrl.sunDir,
+      coreOpacity: astroAnim.curCoreOpacity,
+      accentColor: cam.targetBgTint,
+    });
 
     // Update Theme Flowers & gather theme label candidates for shared AABB collision avoidance
     const placedBoxes = [];
@@ -3866,7 +4055,13 @@ async function init() {
         computeThemeOrbitPos(tn, orbitPhase, tn.targetPos);
       }
 
-      tn.curOpacity = damp(tn.curOpacity, tn.targetOpacity, 6.0, dt);
+      // In Daylight ("Come dovrebbero essere"), pain flowers soften to translucent frosted glass
+      // while Crisantemo (Liberazione) stays radiant and clear; at Night ("Di fatto") all 6 ignite fully.
+      const dayOpScale =
+        !isHero && !isHov && !state.focusedThemeId && tn.id !== "liberazione"
+          ? lerp(1.0, 0.46, dnVis.dayFactor)
+          : 1.0;
+      tn.curOpacity = damp(tn.curOpacity, tn.targetOpacity * dayOpScale, 6.0, dt);
       tn.curBloom = damp(tn.curBloom, tn.targetBloom + (isHov ? 0.55 : 0), 5.0, dt);
       tn.curHighlight = damp(tn.curHighlight, tn.targetHighlight + (isHov ? 0.75 : 0), 7.5, dt);
 
@@ -3974,7 +4169,7 @@ async function init() {
       yn.ringMat.opacity = isSel ? 0.88 : isHov ? 0.72 : isLit ? 0.52 : inFocus ? 0.04 : 0.22;
 
       yn.haloMat.color.set(isSel ? "#efff00" : litColor || yn.color);
-      yn.haloMat.opacity = (isSel ? 0.85 : isHov ? 0.72 : isLit ? 0.58 : inFocus ? 0.06 : 0.38) * wantOp;
+      yn.haloMat.opacity = (isSel ? 0.85 : isHov ? 0.72 : isLit ? 0.58 : inFocus ? 0.06 : 0.38) * wantOp * (1.0 - dnVis.dayFactor * 0.75);
       yn.halo.scale.setScalar(yn.baseScale * (isSel ? 7.8 : isHov || isLit ? 6.4 : 4.8));
 
       // Project Year label
@@ -4194,8 +4389,12 @@ async function init() {
     else renderer.render(scene, camera);
   }
 
-  // Honor optional ?tema=<id> or ?anno=<year> query parameters
+  // Honor optional ?tema=<id>, ?anno=<year>, or ?luce=giorno|notte|ciclo query parameters
   const params = new URLSearchParams(window.location.search);
+  const initialLight = params.get("luce");
+  if (initialLight === "giorno" || initialLight === "day") setDayNightMode("day", false);
+  else if (initialLight === "ciclo" || initialLight === "cycle") setDayNightMode("cycle", false);
+  else syncDayNightUi(true);
   const initialTheme = params.get("tema");
   const initialYearParam = params.get("anno");
   if (initialTheme && themeNodeById.has(initialTheme)) {
