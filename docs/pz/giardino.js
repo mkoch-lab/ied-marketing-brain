@@ -152,10 +152,14 @@ const PETAL_FRAG = /* glsl */ `
     col *= (1.0 + uHighlight * 0.28);
 
     // In Daylight ("Come dovrebbero essere"), render as rich Murano stained glass rather than neon glow
-    vec3 dayGlass = mix(uColor * 0.50, mix(uColor, uAccent, 0.25) * 0.84, fresnel * 0.55 + edgeMask * 0.28)
+    // Extra amber-gold saturation shift when uColor is bright yellow so Crisantemo reads richly on light sky
+    float isYellow = smoothstep(0.65, 0.92, uColor.r) * smoothstep(0.65, 0.92, uColor.g) * (1.0 - smoothstep(0.25, 0.55, uColor.b));
+    vec3 dayBase = mix(uColor * 0.50, vec3(0.76, 0.48, 0.02), isYellow * 0.85);
+    vec3 dayHi = mix(mix(uColor, uAccent, 0.25) * 0.84, vec3(0.95, 0.74, 0.08), isYellow * 0.85);
+    vec3 dayGlass = mix(dayBase, dayHi, fresnel * 0.55 + edgeMask * 0.28)
       + vec3(1.0) * spec1 * 0.45
-      + mix(uColor, vec3(0.08, 0.14, 0.28), 0.35) * sharpRim * 0.32;
-    col = mix(col, dayGlass, uDayFactor * 0.72);
+      + mix(dayBase, vec3(0.14, 0.10, 0.06), 0.35) * sharpRim * 0.36;
+    col = mix(col, dayGlass, uDayFactor * 0.78);
 
     float alpha = (0.13 + 0.46 * fresnel + 0.24 * edgeMask + 0.19 * midrib + 0.11 * veins + 0.30 * coreGlow + 0.22 * spec1);
     alpha = clamp(alpha * mix(1.0, 1.18, uDayFactor) * uOpacity * (0.86 + 0.24 * uHighlight), 0.0, 0.90);
@@ -660,35 +664,55 @@ function buildFlowerBuffers(species) {
   let extraRing = false;
 
   if (species === "carnation") {
-    // Garofano: 3 ruffled serrated crowns (MORTE)
+    // Garofano: compact tall upright ruffled carnation rising from a narrow sculpted calyx cup (MORTE)
+    // Lower calyx sepals cupping the tight base
+    for (let i = 0; i < 6; i++) {
+      const az = (i / 6) * TAU;
+      addSculptedPetal(acc, {
+        uSegs: 8,
+        vSegs: 10,
+        azimuth: az,
+        tierPhase: 0,
+        bloomWeight: 0.18,
+        pitch: 0.14,
+        length: 0.76,
+        width: 0.32,
+        offsetR: 0.12,
+        offsetY: -0.78,
+        widthFn: (v) => 0.72 - 0.38 * Math.pow(v, 1.3),
+        archFn: (v) => -0.08 * Math.sin(v * Math.PI),
+        cupFn: (u, v) => 0.09 * (1 - u * u) * Math.sin(v * Math.PI),
+      });
+    }
+    // Tight upright ruffled vertical tiers (tall silhouette, never wide/flat)
     const tiers = [
-      { n: 7, pitch: 0.34, len: 0.72, w: 0.44, r: 0.04, y: 0.06, bw: 0.55 },
-      { n: 10, pitch: 0.72, len: 0.98, w: 0.58, r: 0.07, y: 0.02, bw: 0.85 },
-      { n: 13, pitch: 1.08, len: 1.18, w: 0.66, r: 0.10, y: -0.02, bw: 1.05 },
+      { n: 6, pitch: 0.16, len: 0.76, w: 0.38, r: 0.04, y: -0.05, bw: 0.42 },
+      { n: 9, pitch: 0.36, len: 0.92, w: 0.46, r: 0.08, y: -0.14, bw: 0.62 },
+      { n: 12, pitch: 0.58, len: 0.98, w: 0.50, r: 0.11, y: -0.22, bw: 0.78 },
     ];
     tiers.forEach((tr, ti) => {
       for (let i = 0; i < tr.n; i++) {
-        const az = (i / tr.n) * TAU + ti * 0.43;
+        const az = (i / tr.n) * TAU + ti * 0.47;
         addSculptedPetal(acc, {
           uSegs: 14,
           vSegs: 12,
           azimuth: az,
           tierPhase: ti / 2,
           bloomWeight: tr.bw,
-          pitch: tr.pitch + Math.sin(i * 2.1) * 0.07,
+          pitch: tr.pitch + Math.sin(i * 2.1) * 0.05,
           length: tr.len,
           width: tr.w,
           offsetR: tr.r,
           offsetY: tr.y,
-          widthFn: (v) => 0.14 + Math.pow(v, 0.58) * 0.96,
-          archFn: (v) => Math.sin(v * Math.PI * 0.9) * 0.18,
-          cupFn: (u, v) => -u * u * 0.08 * v,
-          ruffleFn: (u, v) => Math.sin(u * 9.5 + i * 1.3) * 0.095 * Math.pow(v, 1.5),
-          tipFn: (u, v) => (v > 0.78 ? Math.abs(Math.sin(u * 13.0)) * -0.09 * ((v - 0.78) / 0.22) : 0),
+          widthFn: (v) => 0.16 + Math.pow(v, 0.54) * 0.92,
+          archFn: (v) => -0.16 * Math.pow(v, 1.6) + Math.sin(v * Math.PI * 0.85) * 0.12,
+          cupFn: (u, v) => -u * u * 0.07 * v,
+          ruffleFn: (u, v) => Math.sin(u * 10.5 + i * 1.4) * 0.095 * Math.pow(v, 1.4),
+          tipFn: (u, v) => (v > 0.74 ? Math.abs(Math.sin(u * 14.0)) * -0.11 * ((v - 0.74) / 0.26) : 0),
         });
       }
     });
-    coreScale = 0.2;
+    coreScale = 0.17;
   } else if (species === "tulip") {
     // Tulipano: tight vertical sculpted chalice (CONTENZIONE)
     const tiers = [
@@ -756,39 +780,40 @@ function buildFlowerBuffers(species) {
     coreType = "capsule";
     coreScale = 0.24;
   } else if (species === "chrysanthemum" || species === "lotus") {
-    // Crisantemo: 4 dense radiant ray-floret crowns arching into a golden solar burst (LIBERAZIONE E APERTURA)
+    // Crisantemo: wide open Japanese spider-chrysanthemum sunburst of long slender curving golden quills (LIBERAZIONE E APERTURA)
     const tiers = [
-      { n: 12, pitch: 0.34, len: 0.78, w: 0.19, r: 0.10, y: 0.10, bw: 0.58 },
-      { n: 18, pitch: 0.68, len: 1.06, w: 0.21, r: 0.13, y: 0.05, bw: 0.82 },
-      { n: 24, pitch: 1.02, len: 1.32, w: 0.23, r: 0.15, y: -0.01, bw: 1.02 },
-      { n: 28, pitch: 1.32, len: 1.46, w: 0.24, r: 0.17, y: -0.06, bw: 1.15 },
+      { n: 14, pitch: 0.56, len: 1.05, w: 0.11, r: 0.12, y: 0.08, bw: 0.65 },
+      { n: 22, pitch: 0.96, len: 1.46, w: 0.125, r: 0.15, y: 0.02, bw: 0.94 },
+      { n: 28, pitch: 1.30, len: 1.76, w: 0.135, r: 0.17, y: -0.04, bw: 1.16 },
+      { n: 24, pitch: 1.52, len: 1.88, w: 0.12, r: 0.18, y: -0.08, bw: 1.24 },
     ];
     tiers.forEach((tr, ti) => {
       for (let i = 0; i < tr.n; i++) {
-        const az = (i / tr.n) * TAU + ti * 0.24;
+        const az = (i / tr.n) * TAU + ti * 0.27;
         addSculptedPetal(acc, {
-          uSegs: 6,
-          vSegs: 14,
+          uSegs: 5,
+          vSegs: 16,
           azimuth: az,
           tierPhase: ti / 3,
           bloomWeight: tr.bw,
-          pitch: tr.pitch + Math.sin(i * 1.9 + ti) * 0.05,
+          pitch: tr.pitch + Math.sin(i * 2.3 + ti) * 0.06,
           length: tr.len,
           width: tr.w,
           offsetR: tr.r,
           offsetY: tr.y,
-          widthFn: (v) => 0.32 + Math.sin(Math.pow(v, 0.72) * Math.PI) * 0.82 * (1 - 0.24 * v),
-          archFn: (v) => Math.sin(v * Math.PI * 0.88) * 0.22 - Math.pow(v, 2.2) * 0.14,
-          cupFn: (u, v) => -0.14 * (1 - u * u) * Math.sin(v * Math.PI),
+          widthFn: (v) => 0.42 + Math.sin(Math.pow(v, 0.78) * Math.PI) * 0.62 * (1 - 0.32 * v),
+          // Graceful downward sweep then iconic upturned spider-chrysanthemum hook at the tip
+          archFn: (v) => Math.sin(v * Math.PI * 0.72) * 0.16 - Math.pow(v, 3.2) * 0.44,
+          cupFn: (u, v) => -0.18 * (1 - u * u) * Math.sin(v * Math.PI),
         });
       }
     });
-    for (let i = 0; i < 20; i++) {
-      const az = (i / 20) * TAU;
-      addStamen(acc, [Math.cos(az) * 0.12, 0.08, Math.sin(az) * 0.12], [Math.cos(az) * 0.24, 0.32, Math.sin(az) * 0.24], 0.075, i);
+    for (let i = 0; i < 24; i++) {
+      const az = (i / 24) * TAU;
+      addStamen(acc, [Math.cos(az) * 0.10, 0.06, Math.sin(az) * 0.10], [Math.cos(az) * 0.28, 0.24, Math.sin(az) * 0.28], 0.065, i);
     }
     coreType = "torus";
-    coreScale = 0.21;
+    coreScale = 0.24;
   } else if (species === "anemone") {
     // Anemone: 2 luminous silky cupped petal crowns + 44 radiating electric anther filaments (ELETTROSHOCK)
     const tiers = [
@@ -1941,6 +1966,20 @@ async function init() {
     decadeMarkers.push({ year: yr, localPos, lbl });
   }
 
+  // Canonical hexagon slots putting Crisantemo (0 deg, far right - wide open in Giorno)
+  // directly opposite Garofano (180 deg, far left) so no similar hues/shapes sit adjacent.
+  const HEX_SLOT_BY_ID = {
+    liberazione: 0,
+    contenzione: 1,
+    tortura: 2,
+    morte: 3,
+    elettroshock: 4,
+    internamento: 5,
+  };
+  const positiveLibCount = data.cases.filter(
+    (c) => (c.themes || []).includes("liberazione") && (c.relation_kind === "apertura" || c.flower === "giallo")
+  ).length;
+
   const themeNodes = [];
   const totalThemes = Math.max(1, data.themes.length);
   data.themes.forEach((t, idx) => {
@@ -1953,9 +1992,10 @@ async function init() {
     nodesRoot.add(obj.group);
 
     // Balanced wide hexagonal crown for the 6 Flower-Planets:
-    // Far-right, bottom-right, bottom-left, far-left, top-left, top-right -> center 100% open for the Globe!
-    const baseAngle = (idx / totalThemes) * TAU;
-    const tier = idx % 2;
+    // Crisantemo at 0 deg (far right) opposite Garofano at 180 deg (far left)
+    const slot = HEX_SLOT_BY_ID[t.id] ?? idx;
+    const baseAngle = (slot / totalThemes) * TAU;
+    const tier = slot % 2;
     const orbitRx = 16.6;
     const orbitRz = 10.2;
     const baseY = 0;
@@ -2783,8 +2823,13 @@ async function init() {
         .filter((ln) => (ln.data.themes || []).includes(t.id) && matchYear(ln.data.year))
         .sort((a, b) => a.data.year - b.data.year || a.data.title.localeCompare(b.data.title));
 
+      const isDayFocusLib = t.id === "liberazione" && dayNightCtrl.getVisualState().isDayVisual;
       const tCases = caseNodes
-        .filter((cn) => (cn.data.themes || []).includes(t.id) && matchYear(cn.data.year))
+        .filter((cn) => {
+          if (!(cn.data.themes || []).includes(t.id) || !matchYear(cn.data.year)) return false;
+          if (isDayFocusLib) return cn.data.relation_kind === "apertura" || cn.data.flower === "giallo";
+          return true;
+        })
         .sort((a, b) => String(a.data.date).localeCompare(String(b.data.date)));
 
       dom.countLawsChip.textContent = `${tLaws.length} ${tLaws.length === 1 ? "norma" : "norme"}`;
@@ -3564,6 +3609,9 @@ async function init() {
       if (!dom.drawer.classList.contains("hidden") && state.selectedNode) {
         openDrawer(state.selectedNode);
       }
+      if (state.focusedThemeId === "liberazione") {
+        applyLayout(false);
+      }
     }
   }
 
@@ -4065,11 +4113,21 @@ async function init() {
         computeThemeOrbitPos(tn, orbitPhase, tn.targetPos);
       }
 
-      // RADICAL DUAL-WORLD SEPARATION:
-      // - In Giorno ("Sulla carta") Overview: ALL 6 flowers disappear completely -> ONLY Globe + Law Spiral + 5 milestones!
-      // - In Notte ("Di fatto") Overview: ALL 6 Flower-Planets shine full and clean around the Globe!
+      // DUAL-WORLD SEPARATION:
+      // - In Giorno ("Come dovrebbero essere") Overview: ONLY Crisantemo (Liberazione positiva) remains beside Globe + Law Spiral!
+      // - In Notte ("Come sono di fatto") Overview: ALL 6 Flower-Planets bloom cleanly in the hexagon!
       const overviewMode = !state.focusedThemeId && state.mode !== "laws";
-      const dayOpScale = overviewMode ? Math.max(0, 1.0 - dnVis.dayFactor * 1.45) : 1.0;
+      const isPositiveLib = tn.id === "liberazione";
+      const dayOpScale = overviewMode
+        ? isPositiveLib
+          ? 1.0
+          : Math.max(0, 1.0 - dnVis.dayFactor * 1.45)
+        : 1.0;
+      if (overviewMode && isPositiveLib && tn.metaEl && state.selectedYear === null) {
+        tn.metaEl.textContent = dnVis.isDayVisual
+          ? `${positiveLibCount} aperture positive · ${tn.data.laws_count} norme`
+          : tn.defaultMeta;
+      }
       const wantThemeOp = tn.targetOpacity * dayOpScale;
       tn.curOpacity = damp(tn.curOpacity, wantThemeOp, 6.5, dt);
       tn.curBloom = damp(tn.curBloom, tn.targetBloom + (isHov ? 0.55 : 0), 5.0, dt);
