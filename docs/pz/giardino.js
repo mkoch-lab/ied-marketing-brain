@@ -1751,7 +1751,7 @@ async function init() {
   });
   scene.add(new THREE.Points(dustGeo, dustMat));
 
-  dom.brandSub.textContent = `${data.counts.themes} FIORI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
+  if (dom.brandSub) dom.brandSub.textContent = `${data.counts.themes} FIORI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
 
   // Create the 6 Theme Flower-Planets + Ascending Spiral Year Jewels
   const nodesRoot = new THREE.Group();
@@ -1869,9 +1869,20 @@ async function init() {
 
     astroRingGroup.add(group);
 
-    const lbl = makeLabelEl(`year-label${hasCases ? " has-cases" : ""}`);
+    const DAY_MILESTONE_TITLES = {
+      1973: "Psichiatria Democratica",
+      1978: "Legge Basaglia (L. 180)",
+      1980: "Proroga chiusura OP",
+      1994: "Progetto Obiettivo",
+      2014: "Chiusura OPG (L. 81)",
+      2022: "Corte Cost. 22 · REMS",
+    };
+    const isMilestoneYr = Boolean(DAY_MILESTONE_TITLES[yr]);
+    const lbl = makeLabelEl(`year-label${hasCases ? " has-cases" : ""}${isMilestoneYr ? " is-milestone" : ""}`);
     lbl.style.setProperty("--yr-c", jewelColor);
-    lbl.innerHTML = `<span class="yr-pip"></span><span>${yr}</span>`;
+    lbl.innerHTML = isMilestoneYr
+      ? `<span class="yr-pip"></span><span>${yr}</span><span class="yr-milestone-sub">${esc(DAY_MILESTONE_TITLES[yr])}</span>`
+      : `<span class="yr-pip"></span><span>${yr}</span>`;
 
     const yn = {
       kind: "year",
@@ -1941,15 +1952,16 @@ async function init() {
     });
     nodesRoot.add(obj.group);
 
-    // Wide balanced orbital ring for the 6 Flower-Planets around the Globe & Spiral (exact 60 deg spacing, zero globe occlusion)
-    const baseAngle = (idx / totalThemes) * TAU + 0.05;
+    // Balanced wide hexagonal crown for the 6 Flower-Planets:
+    // Far-right, bottom-right, bottom-left, far-left, top-left, top-right -> center 100% open for the Globe!
+    const baseAngle = (idx / totalThemes) * TAU;
     const tier = idx % 2;
-    const orbitRx = tier === 0 ? 16.5 : 17.2;
-    const orbitRz = tier === 0 ? 11.4 : 12.2;
-    const baseY = tier === 0 ? 3.65 : -3.45;
+    const orbitRx = 16.6;
+    const orbitRz = 10.2;
+    const baseY = 0;
     const homePos = new THREE.Vector3(
       Math.cos(baseAngle) * orbitRx,
-      baseY + Math.sin(baseAngle) * 0.9,
+      -Math.sin(baseAngle) * 5.4,
       Math.sin(baseAngle) * orbitRz
     );
     obj.group.position.copy(homePos);
@@ -2316,7 +2328,7 @@ async function init() {
     showLaws: true,
     showCases: true,
     showAllLabels: false,
-    autoSpin: true,
+    autoSpin: false,
     interacted: false,
     stepList: [],
     linkedIds: new Set(),
@@ -2330,7 +2342,7 @@ async function init() {
 
   function computeThemeOrbitPos(tn, phase, out) {
     const a = tn.baseAngle + phase;
-    out.set(Math.cos(a) * tn.orbitRx, tn.baseY + Math.sin(a) * 0.85, Math.sin(a) * tn.orbitRz);
+    out.set(Math.cos(a) * tn.orbitRx, -Math.sin(a) * 5.4, Math.sin(a) * tn.orbitRz);
     return out;
   }
 
@@ -2375,8 +2387,9 @@ async function init() {
     cam.theta += diff * 0.88;
   }
 
-  // Render bottom Astrolabe timeline strip (1973-2026)
+  // Render bottom Astrolabe timeline strip (no-op when decluttered)
   function renderTimelineDock() {
+    if (!dom.timelineYears) return;
     const pills = [
       `<button class="tl-chip ${state.selectedYear === null ? "active" : ""}" data-tl-yr="all" type="button">Tutti</button>`,
       ...activeYears.map((yr) => {
@@ -2734,11 +2747,11 @@ async function init() {
       dom.brandDot.style.boxShadow = `0 0 18px ${t.color}`;
       dom.brandDot.textContent = "✿";
       dom.brandTitle.textContent = t.name;
-      dom.brandSub.textContent = `${t.species_label.toUpperCase()} · ${t.cases_count} CASI · ${t.laws_count} ${t.laws_count === 1 ? "NORMA" : "NORME"}`;
+      if (dom.brandSub) dom.brandSub.textContent = `${t.species_label.toUpperCase()} · ${t.cases_count} CASI · ${t.laws_count} ${t.laws_count === 1 ? "NORMA" : "NORME"}`;
       dom.casesChipDot.style.background = t.color;
       dom.casesChipDot.style.boxShadow = `0 0 8px ${t.color}`;
-      dom.hint.classList.add("hidden");
-      dom.timelineDock.classList.add("hidden");
+      if (dom.hint) dom.hint.classList.add("hidden");
+      if (dom.timelineDock) dom.timelineDock.classList.add("hidden");
       dom.focusDock.classList.remove("hidden");
 
       // Push other 11 flowers softly into distant ghost field
@@ -2864,12 +2877,10 @@ async function init() {
       dom.brandDot.style.boxShadow = "0 0 18px rgba(56,189,248,0.5)";
       dom.brandDot.textContent = "§";
       dom.brandTitle.textContent = state.selectedYear ? `SOLO LEGGI · ${state.selectedYear}` : "SOLO LEGGI · 1973-2026";
-      dom.brandSub.textContent = `${data.counts.laws} NORME E SENTENZE · SPIRALE CRONOLOGICA`;
+      if (dom.brandSub) dom.brandSub.textContent = `${data.counts.laws} NORME E SENTENZE · SPIRALE CRONOLOGICA`;
       dom.focusDock.classList.add("hidden");
-      dom.timelineDock.classList.remove("hidden");
-    // In Night mode hide the redundant hint pill once micro-legend is shown; keep bottom clean
-    if (dom.hint) dom.hint.classList.add("hidden");
-      dom.hint.textContent = "Norme ancorate al proprio anno sulla spirale 1973-2026 · Clicca una legge o un anno";
+      if (dom.timelineDock) dom.timelineDock.classList.add("hidden");
+      if (dom.hint) dom.hint.classList.add("hidden");
 
       // Transform each law's astrolabe local pos into world pos under the resting astrolabe transform
       const restMat = new THREE.Matrix4().compose(
@@ -2900,9 +2911,8 @@ async function init() {
 
       dom.backBtn.classList.add("hidden");
       dom.focusDock.classList.add("hidden");
-      dom.timelineDock.classList.remove("hidden");
-    // In Night mode hide the redundant hint pill once micro-legend is shown; keep bottom clean
-    if (dom.hint) dom.hint.classList.add("hidden");
+      if (dom.timelineDock) dom.timelineDock.classList.add("hidden");
+      if (dom.hint) dom.hint.classList.add("hidden");
 
       if (state.selectedYear !== null) {
         const rec = yearDataMap.get(state.selectedYear);
@@ -2912,9 +2922,11 @@ async function init() {
         dom.brandDot.style.boxShadow = hasC ? "0 0 18px rgba(239,255,0,0.45)" : "0 0 18px rgba(56,189,248,0.5)";
         dom.brandDot.textContent = String(state.selectedYear).slice(2);
         dom.brandTitle.textContent = `ANNO ${state.selectedYear}`;
-        dom.brandSub.textContent = rec
-          ? `${rec.cases.length} ${rec.cases.length === 1 ? "CASO" : "CASI"} · ${rec.laws.length} ${rec.laws.length === 1 ? "NORMA" : "NORME"} · ${rec.themes.size} TEMI ATTIVI`
-          : "STRISCIA DEL TEMPO 1973-2026";
+        if (dom.brandSub) {
+          dom.brandSub.textContent = rec
+            ? `${rec.cases.length} ${rec.cases.length === 1 ? "CASO" : "CASI"} · ${rec.laws.length} ${rec.laws.length === 1 ? "NORMA" : "NORME"}`
+            : "SPIRALE 1973-2026";
+        }
 
         for (const tn of themeNodes) {
           const ym = themeYearsMap.get(tn.id);
@@ -2943,11 +2955,7 @@ async function init() {
         dom.brandDot.style.boxShadow = "0 0 18px rgba(239,255,0,0.36)";
         dom.brandDot.textContent = "pz";
         dom.brandTitle.textContent = "I DIMENTICATI";
-        dom.brandSub.textContent = `${data.counts.themes} FIORI · ${data.counts.cases} CASI · ${data.counts.laws} NORME · 1973-2026`;
-        dom.hint.textContent =
-          state.mode === "network"
-            ? "Rete tra i 6 Fiori-Pianeti · Rosso = frattura, Giallo = apertura"
-            : "☀ Giorno = Come dovrebbero essere · ☾ Notte = Come sono di fatto · Clicca un fiore o un anno sulla spirale";
+        if (dom.brandSub) dom.brandSub.textContent = `${data.counts.themes} FIORI · ${data.counts.cases} CASI · ${data.counts.laws} NORME`;
       }
 
       state.stepList = themeNodes;
@@ -3719,10 +3727,12 @@ async function init() {
     dom.btnToggleLabels.classList.toggle("active", state.showAllLabels);
   });
 
-  dom.btnSpin.addEventListener("click", () => {
-    state.autoSpin = !state.autoSpin;
-    dom.spinIcon.textContent = state.autoSpin ? "❚❚" : "▶";
-  });
+  if (dom.btnSpin) {
+    dom.btnSpin.addEventListener("click", () => {
+      state.autoSpin = !state.autoSpin;
+      if (dom.spinIcon) dom.spinIcon.textContent = state.autoSpin ? "❚❚" : "▶";
+    });
+  }
 
   dom.btnSearch.addEventListener("click", openSearch);
   dom.btnCloseSearch.addEventListener("click", closeSearch);
@@ -3792,7 +3802,7 @@ async function init() {
       if (!node) continue;
       if (node.kind === "year") {
         if (node.hitActive) return node;
-      } else if (node.obj.group.visible && node.targetOpacity > 0.15) {
+      } else if (node.obj.group.visible && node.obj.hit.visible && node.curOpacity > 0.2) {
         return node;
       }
     }
@@ -3868,7 +3878,7 @@ async function init() {
       cam.phi = clamp(cam.phi - dy * 0.0052, 0.24, Math.PI - 0.28);
       if (movedDist > 10 && !state.interacted) {
         state.interacted = true;
-        dom.hint.style.opacity = "0";
+        if (dom.hint) dom.hint.style.opacity = "0";
       }
       dom.tooltip.classList.add("hidden");
       return;
@@ -4055,17 +4065,18 @@ async function init() {
         computeThemeOrbitPos(tn, orbitPhase, tn.targetPos);
       }
 
-      // In Daylight ("Come dovrebbero essere"), pain flowers soften to translucent frosted glass
-      // while Crisantemo (Liberazione) stays radiant and clear; at Night ("Di fatto") all 6 ignite fully.
-      const dayOpScale =
-        !isHero && !isHov && !state.focusedThemeId && tn.id !== "liberazione"
-          ? lerp(1.0, 0.46, dnVis.dayFactor)
-          : 1.0;
-      tn.curOpacity = damp(tn.curOpacity, tn.targetOpacity * dayOpScale, 6.0, dt);
+      // RADICAL DUAL-WORLD SEPARATION:
+      // - In Giorno ("Sulla carta") Overview: ALL 6 flowers disappear completely -> ONLY Globe + Law Spiral + 5 milestones!
+      // - In Notte ("Di fatto") Overview: ALL 6 Flower-Planets shine full and clean around the Globe!
+      const overviewMode = !state.focusedThemeId && state.mode !== "laws";
+      const dayOpScale = overviewMode ? Math.max(0, 1.0 - dnVis.dayFactor * 1.45) : 1.0;
+      const wantThemeOp = tn.targetOpacity * dayOpScale;
+      tn.curOpacity = damp(tn.curOpacity, wantThemeOp, 6.5, dt);
       tn.curBloom = damp(tn.curBloom, tn.targetBloom + (isHov ? 0.55 : 0), 5.0, dt);
       tn.curHighlight = damp(tn.curHighlight, tn.targetHighlight + (isHov ? 0.75 : 0), 7.5, dt);
 
-      tn.obj.group.visible = tn.curOpacity > 0.01;
+      tn.obj.group.visible = tn.curOpacity > 0.015;
+      tn.obj.hit.visible = tn.curOpacity > 0.25;
       if (tn.obj.group.visible) {
         tn.obj.group.position.lerp(tn.targetPos, 1 - Math.exp(-6.5 * dt));
         const bob = Math.sin(elapsed * 0.9 + tn.spinOffset) * (isHero ? 0.14 : 0.18);
@@ -4083,8 +4094,8 @@ async function init() {
         }
       }
 
-      // Collect visible theme labels (immediately hide when targetOpacity < 0.25)
-      if (tn.targetOpacity > 0.25 && tn.curOpacity > 0.18) {
+      // Collect visible theme labels (hide cleanly in Giorno Overview)
+      if (wantThemeOp > 0.25 && tn.curOpacity > 0.22) {
         projVec.copy(tn.obj.group.position);
         projVec.y += tn.labelOffsetY;
         projVec.project(camera);
@@ -4137,7 +4148,14 @@ async function init() {
       tn.lbl.classList.toggle("is-hovered", isHov);
     }
 
-    // Update Astrolabe Year Jewels & project non-overlapping Year Labels
+    // Hide overview flower-bridge arcs completely during Giorno Overview (so ONLY Globe + Law Spiral appear!)
+    const isDayOverview = !state.focusedThemeId && state.mode !== "laws" && dnVis.isDayVisual;
+    arcsGroup.visible = !isDayOverview;
+
+    // Update Spiral Year Jewels & project ONLY clean landmark Year Labels:
+    // - In Giorno ("Sulla carta") Overview: show ONLY 5 iconic legal milestones (1973, 1978, 1994, 2014, 2022) + 2026 Oggi
+    // - In Notte ("Di fatto") Overview: HIDE all floating year pills (except hover/selected) so the 6 flowers breathe cleanly!
+    const DAY_VISIBLE_YEARS = new Set([1973, 1978, 1994, 2014, 2022]);
     const yearLabelCands = [];
     const themeLitMode = state.litYears.size > 0;
     for (const yn of yearNodes) {
@@ -4146,11 +4164,13 @@ async function init() {
       const litColor = state.litYears.get(yn.year);
       const isLit = Boolean(litColor);
       const inFocus = Boolean(state.focusedThemeId);
+      const isMilestone = DAY_VISIBLE_YEARS.has(yn.year);
 
       yn.hitActive = !inFocus || isLit || isSel;
-      const wantOp = isSel || isHov ? 1.0 : isLit ? 0.96 : inFocus ? 0.14 : themeLitMode ? 0.36 : 0.9;
-      const wantHi = isSel ? 1.0 : isHov ? 0.9 : isLit ? 0.72 : 0.14;
-      const wantMul = isSel ? 1.58 : isHov ? 1.42 : isLit ? 1.24 : 1.0;
+      const baseSpiralOp = isDayOverview ? (isMilestone ? 0.96 : 0.42) : 0.24;
+      const wantOp = isSel || isHov ? 1.0 : isLit ? 0.92 : inFocus ? 0.10 : baseSpiralOp;
+      const wantHi = isSel ? 1.0 : isHov ? 0.9 : isLit ? 0.72 : isDayOverview && isMilestone ? 0.52 : 0.08;
+      const wantMul = isSel ? 1.58 : isHov ? 1.42 : isLit ? 1.24 : isDayOverview && isMilestone ? 1.18 : 0.86;
 
       yn.curHighlight = damp(yn.curHighlight, wantHi, 7.5, dt);
       yn.curScaleMul = damp(yn.curScaleMul, wantMul, 7.5, dt);
@@ -4166,18 +4186,19 @@ async function init() {
       yn.selRing.scale.setScalar(yn.baseScale * (isSel ? 1.75 + Math.sin(elapsed * 3.2) * 0.14 : isHov || isLit ? 1.38 : 1.0));
       yn.selRing.rotation.z = elapsed * 0.8 + yn.angle;
       yn.ringMat.color.set(isSel ? "#efff00" : litColor || yn.color);
-      yn.ringMat.opacity = isSel ? 0.88 : isHov ? 0.72 : isLit ? 0.52 : inFocus ? 0.04 : 0.22;
+      yn.ringMat.opacity = isSel ? 0.88 : isHov ? 0.72 : isLit ? 0.52 : isDayOverview && isMilestone ? 0.36 : 0.06;
 
       yn.haloMat.color.set(isSel ? "#efff00" : litColor || yn.color);
-      yn.haloMat.opacity = (isSel ? 0.85 : isHov ? 0.72 : isLit ? 0.58 : inFocus ? 0.06 : 0.38) * wantOp * (1.0 - dnVis.dayFactor * 0.75);
-      yn.halo.scale.setScalar(yn.baseScale * (isSel ? 7.8 : isHov || isLit ? 6.4 : 4.8));
+      yn.haloMat.opacity = (isSel ? 0.85 : isHov ? 0.72 : isLit ? 0.58 : inFocus ? 0.04 : 0.22) * wantOp * (1.0 - dnVis.dayFactor * 0.75);
+      yn.halo.scale.setScalar(yn.baseScale * (isSel ? 7.8 : isHov || isLit ? 6.4 : 4.2));
 
-      // Project Year label
+      // Project Year label ONLY when truly meaningful (zero 15-pill visual soup!)
       const shouldShowLbl =
         isSel ||
         isHov ||
-        isLit ||
-        (!inFocus && (yn.data.cases.length > 0 || [1978, 1986, 1994, 2008, 2015, 2022].includes(yn.year)));
+        (isDayOverview && isMilestone) ||
+        (state.mode === "laws" && isMilestone) ||
+        (state.hoveredNode?.kind === "theme" && isLit && yn.data.cases.length > 0);
 
       if (shouldShowLbl && wantOp > 0.2) {
         getYearWorldPos(yn, projVec);
@@ -4243,9 +4264,9 @@ async function init() {
       yn.lbl.classList.toggle("is-lit", (isLit || isHov) && !isSel);
     }
 
-    // Quiet decade horizon markers (1980, 1990, 2000, 2010, 2020, 2026 · OGGI)
+    // Quiet 2026 horizon marker ONLY in Giorno Overview (zero extra decade clutter in Notte)
     for (const dm of decadeMarkers) {
-      if (state.focusedThemeId) {
+      if (state.focusedThemeId || !isDayOverview || dm.year !== 2026) {
         dm.lbl.style.opacity = "0";
         continue;
       }

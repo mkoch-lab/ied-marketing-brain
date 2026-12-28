@@ -1729,3 +1729,55 @@ body.mode-day .tour-badge.is-apertura {
     bottom: 70px;
   }
 }
+
+
+/* -------------------------------------------------------------------------- */
+/*  v3 Minimalist Declutter: Bold Hero Switch, Milestone Pills, Zero Clutter  */
+/* -------------------------------------------------------------------------- */
+
+.daynight-switch.hero-switch {
+  pointer-events: auto;
+  padding: 4px;
+  gap: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.daynight-switch.hero-switch .dn-btn {
+  font-size: 12.5px;
+  padding: 7px 16px;
+  gap: 6px;
+}
+
+.daynight-switch.hero-switch .dn-tag {
+  font-size: 9.5px;
+  opacity: 0.78;
+}
+
+.node-label.year-label.is-milestone {
+  padding: 4px 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  gap: 6px;
+}
+
+.node-label.year-label .yr-milestone-sub {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  opacity: 0.86;
+}
+
+body.mode-day .daynight-switch.hero-switch {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+}
+
+body.mode-day .node-label.year-label.is-milestone {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(3, 105, 161, 0.32);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09);
+}
+
+.tour-banner {
+  bottom: 24px;
+}

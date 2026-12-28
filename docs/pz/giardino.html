@@ -5,9 +5,9 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#02040a" />
-  <title>pz · Giardino 3D Giorno / Notte</title>
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=5" />
-  <link rel="stylesheet" href="./giardino.css?v=11" />
+  <title>pz · I Dimenticati · Giorno / Notte</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=6" />
+  <link rel="stylesheet" href="./giardino.css?v=12" />
 </head>
 <body class="mode-night">
   <div id="ambient-glow" aria-hidden="true"></div>
@@ -16,43 +16,30 @@
 
   <header class="hud-top">
     <div class="hud-brand" id="hud-brand">
-      <button class="back-pill hidden" id="btn-back-themes" type="button" aria-label="Torna ai 6 fiori">
+      <button class="back-pill hidden" id="btn-back-themes" type="button" aria-label="Torna alla panoramica">
         <span class="arrow">←</span>
-        <span>6 fiori</span>
+        <span>Panoramica</span>
       </button>
       <div class="brand-lockup" id="brand-lockup">
         <span class="pz-dot" id="brand-dot" aria-hidden="true">pz</span>
         <div class="brand-text">
           <div class="brand-title" id="brand-title">I DIMENTICATI</div>
-          <div class="brand-sub" id="brand-sub">CARICAMENTO ARCHIVIO…</div>
           <div class="lens-sub" id="lens-sub">☾ NOTTE · LE LEGGI COME SONO DI FATTO</div>
         </div>
       </div>
     </div>
 
-    <div class="hud-center-controls">
-      <div class="daynight-switch" id="daynight-switch" role="group" aria-label="Lente Giorno e Notte">
-        <button class="dn-btn" data-dn="day" type="button" title="Giorno: le leggi come dovrebbero essere (L)">
-          <span class="dn-ico" aria-hidden="true">☀</span>
-          <span>Giorno</span>
-          <span class="dn-tag hide-md">Sulla carta</span>
-        </button>
-        <button class="dn-btn active" data-dn="night" type="button" title="Notte: le leggi come sono di fatto (L)">
-          <span class="dn-ico" aria-hidden="true">☾</span>
-          <span>Notte</span>
-          <span class="dn-tag hide-md">Di fatto</span>
-        </button>
-        <button class="dn-btn dn-cycle" data-dn="cycle" type="button" title="Ciclo continuo Giorno / Notte">
-          <span class="dn-ico" aria-hidden="true">⟳</span>
-          <span class="hide-md">Ciclo</span>
-        </button>
-      </div>
-
-      <nav class="mode-switch" id="mode-switch" aria-label="Vista osservatorio">
-        <button class="mode-btn active" data-mode="themes" type="button">6 Fiori</button>
-        <button class="mode-btn" data-mode="laws" type="button">Solo Leggi</button>
-        <button class="mode-btn" data-mode="network" type="button">Rete</button>
-      </nav>
+    <div class="daynight-switch hero-switch" id="daynight-switch" role="group" aria-label="Giorno e Notte">
+      <button class="dn-btn" data-dn="day" type="button" title="Giorno: le leggi come dovrebbero essere (L)">
+        <span class="dn-ico" aria-hidden="true">☀</span>
+        <span>Giorno</span>
+        <span class="dn-tag hide-sm">Sulla carta</span>
+      </button>
+      <button class="dn-btn active" data-dn="night" type="button" title="Notte: le leggi come sono di fatto (L)">
+        <span class="dn-ico" aria-hidden="true">☾</span>
+        <span>Notte</span>
+        <span class="dn-tag hide-sm">Di fatto</span>
+      </button>
     </div>
 
     <div class="hud-actions">
@@ -66,15 +53,6 @@
           <path d="M13.5 13.5L17.2 17.2" stroke-linecap="round"></path>
         </svg>
         <span class="hide-sm">Cerca</span>
-      </button>
-      <button class="icon-pill" id="btn-sound" type="button" title="Audio ambientale (M)" aria-label="Audio ambientale">
-        <span id="sound-icon">🔇</span>
-      </button>
-      <button class="icon-pill" id="btn-zen" type="button" title="Modalità contemplativa (H)" aria-label="Nascondi interfaccia">
-        <span id="zen-icon">◎</span>
-      </button>
-      <button class="icon-pill" id="btn-spin" type="button" title="Pausa / riprendi rotazione" aria-label="Rotazione automatica">
-        <span id="spin-icon">❚❚</span>
       </button>
       <a class="icon-pill" href="./" title="Torna all'archivio pz">← pz</a>
     </div>
@@ -103,25 +81,7 @@
     <div class="tour-progress-track"><div class="tour-progress-bar" id="tour-progress-bar"></div></div>
   </div>
 
-  <div class="micro-legend" id="micro-legend" aria-label="Legenda rapida">
-    <span class="leg-item"><span class="leg-dot leg-spiral"></span>Spirale = Leggi 1973-2026</span>
-    <span class="leg-sep">·</span>
-    <span class="leg-item"><span class="leg-dot leg-flower"></span>6 Fiori = Realtà</span>
-    <span class="leg-sep">·</span>
-    <span class="leg-item"><span class="leg-dot leg-frac"></span>Frattura</span>
-    <span class="leg-item"><span class="leg-dot leg-open"></span>Apertura</span>
-  </div>
-
   <div class="hud-bottom" id="hud-bottom">
-    <div class="hint-pill" id="hint-pill">☀ Giorno = Come dovrebbero essere · ☾ Notte = Come sono di fatto · Clicca un fiore o un anno sulla spirale</div>
-    <div class="timeline-dock" id="timeline-dock" aria-label="Spirale del tempo 1973-2026">
-      <div class="tl-badge" title="Spirale temporale delle leggi 1973-2026">
-        <span class="tl-ring-ico" aria-hidden="true"></span>
-        <span>1973-2026</span>
-      </div>
-      <div class="dock-sep"></div>
-      <div class="tl-years" id="timeline-years"></div>
-    </div>
     <div class="focus-dock hidden" id="focus-dock">
       <div class="dock-years" id="dock-years"></div>
       <div class="dock-sep"></div>
@@ -175,6 +135,6 @@
 
   <div class="error-banner hidden" id="error-banner" role="alert"></div>
 
-  <script type="module" src="./giardino.js?v=13"></script>
+  <script type="module" src="./giardino.js?v=14"></script>
 </body>
 </html>
