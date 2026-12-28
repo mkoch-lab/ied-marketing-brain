@@ -1,6 +1,6 @@
 import * as THREE from "./three.module.min.js";
 import { DayNightController } from "./garden/day_night.js?v=2";
-import { createGlobeAndSpiralRig, yearToSpiralPosition, SPIRAL_DEFAULTS } from "./garden/globe_spiral.js?v=2";
+import { createGlobeAndSpiralRig, yearToSpiralPosition, SPIRAL_DEFAULTS } from "./garden/globe_spiral.js?v=3";
 import { GardenTourController } from "./garden/tour.js?v=2";
 import { GardenSoundscape } from "./garden/soundscape.js?v=2";
 

@@ -167,11 +167,14 @@ void main() {
   float gLat = pow(max(0.0, 1.0 - abs(sin(lat * 6.0))), 26.0);
   float grid = clamp(gLon + gLat, 0.0, 1.0);
 
-  // Organic botanical relief + hidden sub-surface fracture veins revealed at night
-  float relief = fbm3D(vLocalDir * 3.1 + vec3(0.0, uTime * 0.018, 0.0));
-  float ridgeField = abs(fbm3D(vLocalDir * 5.6 - vec3(uTime * 0.025, 0.4, -uTime * 0.02)) - 0.5);
-  float fractureVein = smoothstep(0.075, 0.012, ridgeField);
-  float veinPulse = 0.68 + 0.32 * sin(uTime * 1.9 + relief * 6.0);
+  // Fine architectural crystal hairline fractures revealed inside dark glass at night
+  float relief = fbm3D(vLocalDir * 2.8 + vec3(0.0, uTime * 0.014, 0.0));
+  float ridgeA = abs(fbm3D(vLocalDir * 4.4 - vec3(uTime * 0.012, 0.3, -uTime * 0.01)) - 0.5);
+  float ridgeB = abs(fbm3D(vLocalDir * 7.8 + vec3(1.4, -uTime * 0.015, 0.9)) - 0.5);
+  float hairlineA = smoothstep(0.022, 0.0035, ridgeA);
+  float hairlineB = smoothstep(0.016, 0.0025, ridgeB) * 0.52;
+  float fractureVein = clamp(hairlineA + hairlineB, 0.0, 1.0);
+  float veinPulse = 0.72 + 0.28 * sin(uTime * 1.6 + relief * 5.0);
 
   // DAY FACE ("Come dovrebbero essere": luminous porcelain paper + clear cerulean architecture)
   vec3 dayPaper = mix(vec3(0.84, 0.91, 0.98), vec3(0.98, 0.99, 1.0), 0.35 + 0.65 * solarLit);
@@ -183,13 +186,14 @@ void main() {
   dayCol += vec3(1.0, 0.98, 0.92) * spec * 0.34;
   dayCol += vec3(0.45, 0.74, 0.98) * fresnel * 0.38;
 
-  // NIGHT FACE ("Come sono di fatto": deep obsidian glass + glowing fracture veins + bioluminescent rim)
-  vec3 nightCore = mix(vec3(0.025, 0.045, 0.11), vec3(0.06, 0.12, 0.26), relief * 0.75);
-  vec3 veinCol = mix(vec3(1.0, 0.18, 0.42), uAccent, 0.32 + 0.25 * sin(uTime * 0.8 + lon));
+  // NIGHT FACE ("Come sono di fatto": smoky dark blown crystal + fine glowing hairline fissures)
+  vec3 nightCore = mix(vec3(0.014, 0.026, 0.068), vec3(0.036, 0.072, 0.165), relief * 0.55);
+  vec3 veinCol = mix(vec3(1.0, 0.22, 0.48), vec3(1.0, 0.76, 0.88), hairlineA * 0.45);
   vec3 nightCol = nightCore;
-  nightCol += vec3(0.28, 0.62, 0.96) * grid * 0.26;
-  nightCol += veinCol * fractureVein * veinPulse * 0.95;
-  nightCol += mix(vec3(0.22, 0.68, 1.0), uAccent, 0.4) * (fresnel * 0.72 + rimSharp * 0.55);
+  nightCol += vec3(0.24, 0.56, 0.94) * grid * 0.22;
+  nightCol += veinCol * fractureVein * veinPulse * 1.08;
+  nightCol += mix(vec3(0.22, 0.68, 1.0), uAccent, 0.35) * (fresnel * 0.76 + rimSharp * 0.62);
+  nightCol += vec3(0.85, 0.94, 1.0) * spec * 0.24;
 
   vec3 col = mix(nightCol, dayCol, localDay);
 
@@ -198,7 +202,7 @@ void main() {
   float termBand = exp(-termX * termX) * (0.28 + 0.72 * uTwilight);
   col += vec3(0.96, 0.48, 0.24) * termBand * 0.36;
 
-  float alpha = mix(0.68 + fresnel * 0.24, 0.88 + fresnel * 0.10, uDayFactor) * uOpacity;
+  float alpha = mix(0.54 + fresnel * 0.34 + fractureVein * 0.22, 0.88 + fresnel * 0.10, uDayFactor) * uOpacity;
   gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.96));
 }
 `;
