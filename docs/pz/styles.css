@@ -1040,6 +1040,32 @@ body.pz-vault-locked .nav-tabs {
   flex-shrink: 0;
 }
 
+.mobile-layout-switch {
+  display: none;
+  align-items: center;
+  background: #e7e2d7;
+  border: 1px solid #d6cfc2;
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.mls-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mls-btn.active {
+  background: var(--ink);
+  color: #EFFF00;
+}
+
 .book-chapters {
   display: flex;
   flex-direction: column;
@@ -1726,13 +1752,14 @@ body.pz-vault-locked .nav-tabs {
 
 /* ==========================================================================
    MOBILE-FIRST IPHONE REDESIGN (<= 959px)
+   Default: Pocket Open-Book Side-by-Side (Law | Story) + 1-tap Stack Toggle
    ========================================================================== */
 @media (max-width: 959px) {
   .shell {
-    padding: calc(14px + env(safe-area-inset-top)) 12px calc(44px + env(safe-area-inset-bottom));
+    padding: calc(12px + env(safe-area-inset-top)) 8px calc(44px + env(safe-area-inset-bottom));
   }
   .header {
-    padding-bottom: 12px;
+    padding: 0 4px 12px;
     gap: 10px;
   }
   .pz-mark {
@@ -1762,8 +1789,8 @@ body.pz-vault-locked .nav-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    margin: 12px -12px 14px;
-    padding: 2px 12px 6px;
+    margin: 12px -8px 12px;
+    padding: 2px 10px 6px;
     scrollbar-width: none;
   }
   .nav-tabs::-webkit-scrollbar { display: none; }
@@ -1775,56 +1802,311 @@ body.pz-vault-locked .nav-tabs {
   }
 
   .book-toolbar {
-    margin: 0 -12px;
+    margin: 0 -8px;
     border-radius: 0;
     border-left: 0;
     border-right: 0;
-    padding: 8px 12px;
+    padding: 8px 10px;
     gap: 8px;
   }
   .book-toolbar-right {
     width: 100%;
-    justify-content: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mobile-layout-switch {
+    display: inline-flex;
   }
 
   .book-chapters {
-    gap: 20px;
+    gap: 18px;
   }
   .year-chapter {
     background: transparent;
     border: 0;
     border-radius: 0;
-    padding: 4px 0 14px;
+    padding: 4px 0 12px;
   }
   .year-chapter-head {
-    gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
+    gap: 8px;
+    padding: 0 2px 10px;
+    margin-bottom: 12px;
   }
   .year-stamp {
     font-size: 22px;
     padding: 3px 11px;
   }
-
-  .diptych-col-headers {
-    display: none;
+  .year-chapter-meta {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 5px;
   }
   .diptych-stack {
-    gap: 18px;
+    gap: 16px;
   }
-  .diptych-pair {
+  .context-laws-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---- MODE 1 (DEFAULT): SIDE-BY-SIDE POCKET OPEN BOOK ON IPHONE ---- */
+  .book-chapters.is-mobile-side .diptych-col-headers {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .book-chapters.is-mobile-side .col-kicker {
+    font-size: 9.5px;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    padding: 5px 7px;
+    border-left-width: 3px;
+    border-radius: 6px;
+  }
+  .book-chapters.is-mobile-side .diptych-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    align-items: stretch;
+    border-radius: 12px;
+  }
+  .book-chapters.is-mobile-side .diptych-mobile-law-bar {
+    display: none;
+  }
+  .book-chapters.is-mobile-side .diptych-law-col {
+    display: flex;
+    border-right: 1px solid #d7e3fc;
+    border-bottom: 0;
+    box-shadow: inset -6px 0 12px -10px rgba(30, 58, 138, 0.22);
+    min-width: 0;
+  }
+  .book-chapters.is-mobile-side .diptych-cases-col {
+    min-width: 0;
+  }
+  .book-chapters.is-mobile-side .law-sheet.in-diptych {
+    padding: 10px 8px 12px 9px;
+    border-left-width: 3px;
+    gap: 8px;
+    min-width: 0;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .book-chapters.is-mobile-side .law-sheet-top {
+    gap: 4px;
+  }
+  .book-chapters.is-mobile-side .law-sheet-badges {
+    gap: 4px;
+  }
+  .book-chapters.is-mobile-side .badge,
+  .book-chapters.is-mobile-side .law-pair-count {
+    font-size: 9.5px;
+    padding: 2px 5px;
+    line-height: 1.25;
+    white-space: normal;
+    max-width: 100%;
+  }
+  .book-chapters.is-mobile-side .law-sheet-title {
+    font-size: 13.5px;
+    line-height: 1.24;
+  }
+  .book-chapters.is-mobile-side .law-mini-label,
+  .book-chapters.is-mobile-side .law-gap-label,
+  .book-chapters.is-mobile-side .legal-ref,
+  .book-chapters.is-mobile-side .story-gap-label {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  .book-chapters.is-mobile-side .law-paper-text,
+  .book-chapters.is-mobile-side .law-sheet .legal-quote,
+  .book-chapters.is-mobile-side .law-gap-strip p,
+  .book-chapters.is-mobile-side .legal-doc-prose {
+    font-size: 11.8px;
+    line-height: 1.48;
+  }
+  .book-chapters.is-mobile-side .legal-doc-prose {
+    gap: 6px;
+  }
+  .book-chapters.is-mobile-side .legal-doc-prose p.legal-doc-heading {
+    font-size: 10px;
+  }
+  .book-chapters.is-mobile-side .law-sheet .legal-article,
+  .book-chapters.is-mobile-side .law-gap-strip,
+  .book-chapters.is-mobile-side .legal-official-doc,
+  .book-chapters.is-mobile-side .law-linked-index {
+    padding: 7px 8px;
+    border-radius: 7px;
+    gap: 5px;
+  }
+  .book-chapters.is-mobile-side .law-sheet .legal-article,
+  .book-chapters.is-mobile-side .law-gap-strip,
+  .book-chapters.is-mobile-side .legal-official-doc {
+    border-left-width: 2.5px;
+  }
+  .book-chapters.is-mobile-side .legal-full-drawer {
+    padding: 6px 8px;
+    border-radius: 7px;
+  }
+  .book-chapters.is-mobile-side .legal-full-drawer summary {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+  .book-chapters.is-mobile-side .law-linked-jump {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 6px;
+    font-size: 10.5px;
+  }
+  .book-chapters.is-mobile-side .ll-date {
+    font-size: 9.5px;
+  }
+  .book-chapters.is-mobile-side .law-diptych-colophon {
+    font-size: 9px;
+    padding-top: 6px;
+  }
+
+  .book-chapters.is-mobile-side .story-sheet.in-diptych {
+    border-radius: 0;
+    min-width: 0;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .book-chapters.is-mobile-side .story-law-bridge {
+    display: none;
+  }
+  .book-chapters.is-mobile-side .story-gallery {
+    padding: 4px;
+    gap: 4px;
+  }
+  .book-chapters.is-mobile-side .story-hero-frame {
+    height: 148px;
+    border-radius: 5px;
+  }
+  .book-chapters.is-mobile-side .zoom-chip {
+    font-size: 9px;
+    padding: 3px 6px;
+    right: 5px;
+    bottom: 5px;
+  }
+  .book-chapters.is-mobile-side .story-hero-caption {
+    font-size: 9.5px;
+    padding: 4px 3px 1px;
+    line-height: 1.28;
+  }
+  .book-chapters.is-mobile-side .story-sub-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+  .book-chapters.is-mobile-side .story-sub-gallery::-webkit-scrollbar { display: none; }
+  .book-chapters.is-mobile-side .story-sub-tile,
+  .book-chapters.is-mobile-side .story-sub-gallery.count-1 .story-sub-tile {
+    flex: 0 0 82%;
+    height: 92px;
+    border-radius: 5px;
+    scroll-snap-align: start;
+  }
+  .book-chapters.is-mobile-side .story-sheet .photo-btn-row {
+    padding: 6px 8px 0;
+  }
+  .book-chapters.is-mobile-side .story-body {
+    padding: 10px 9px 12px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .book-chapters.is-mobile-side .story-meta-row {
+    gap: 4px;
+  }
+  .book-chapters.is-mobile-side .story-title {
+    font-size: 14.5px;
+    line-height: 1.22;
+  }
+  .book-chapters.is-mobile-side .story-age {
+    font-size: 12px;
+  }
+  .book-chapters.is-mobile-side .story-place {
+    font-size: 10.5px;
+    line-height: 1.3;
+    margin-top: -2px;
+  }
+  .book-chapters.is-mobile-side .story-prose {
+    font-size: 12.2px;
+    line-height: 1.5;
+    gap: 8px;
+  }
+  .book-chapters.is-mobile-side .story-gap-box {
+    padding: 7px 8px;
+    border-left-width: 2.5px;
+    border-radius: 7px;
+  }
+  .book-chapters.is-mobile-side .story-gap-box p {
+    font-size: 11.5px;
+    line-height: 1.44;
+  }
+  .book-chapters.is-mobile-side .story-outcome {
+    padding: 7px 8px;
+    font-size: 11px;
+    line-height: 1.4;
+    border-radius: 7px;
+  }
+  .book-chapters.is-mobile-side .story-foot {
+    padding-top: 8px;
+  }
+  .book-chapters.is-mobile-side .links-list {
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .book-chapters.is-mobile-side .links-list a {
+    font-size: 10.5px;
+    padding: 4px 7px;
+    min-height: 28px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .book-chapters.is-mobile-side .matricola-card {
+    padding: 8px;
+    gap: 8px;
+    min-height: 125px;
+    border-radius: 0;
+  }
+  .book-chapters.is-mobile-side .matricola-frame {
+    padding: 10px 6px;
+  }
+  .book-chapters.is-mobile-side .matricola-stamp {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  .book-chapters.is-mobile-side .matricola-top,
+  .book-chapters.is-mobile-side .matricola-sub,
+  .book-chapters.is-mobile-side .matricola-foot {
+    font-size: 8.5px;
+  }
+  .book-chapters.is-mobile-side .notes-drawer {
+    padding: 6px 7px;
+  }
+  .book-chapters.is-mobile-side .notes-drawer summary {
+    font-size: 10.5px;
+  }
+
+  /* ---- MODE 2 (OPTIONAL): STACKED CARDS WITH EXPANDABLE LAW DRAWER ---- */
+  .book-chapters.is-mobile-stack .diptych-col-headers {
+    display: none;
+  }
+  .book-chapters.is-mobile-stack .diptych-pair {
     display: flex;
     flex-direction: column;
     border-radius: 15px;
   }
-
-  /* Coupled per-story Law Drawer directly attached at top of each diptych on iPhone */
-  .diptych-mobile-law-bar {
+  .book-chapters.is-mobile-stack .diptych-mobile-law-bar {
     display: block;
     background: #eff5ff;
     border-bottom: 1px solid #d7e3fc;
   }
-  .mobile-law-toggle {
+  .book-chapters.is-mobile-stack .mobile-law-toggle {
     width: 100%;
     border: 0;
     background: transparent;
@@ -1835,13 +2117,13 @@ body.pz-vault-locked .nav-tabs {
     flex-direction: column;
     gap: 4px;
   }
-  .mlt-head {
+  .book-chapters.is-mobile-stack .mlt-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
   }
-  .mlt-kicker {
+  .book-chapters.is-mobile-stack .mlt-kicker {
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 10.5px;
     font-weight: 800;
@@ -1849,7 +2131,7 @@ body.pz-vault-locked .nav-tabs {
     text-transform: uppercase;
     color: var(--law);
   }
-  .mlt-cta {
+  .book-chapters.is-mobile-stack .mlt-cta {
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -1860,54 +2142,45 @@ body.pz-vault-locked .nav-tabs {
     color: var(--law);
     flex-shrink: 0;
   }
-  .mlt-title {
+  .book-chapters.is-mobile-stack .mlt-title {
     font-family: "Georgia", serif;
     font-size: 15px;
     font-weight: 700;
     line-height: 1.3;
     color: #0f172a;
   }
-  .mlt-preview {
+  .book-chapters.is-mobile-stack .mlt-preview {
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     line-height: 1.4;
     color: #475569;
   }
-
-  .diptych-law-col {
+  .book-chapters.is-mobile-stack .diptych-law-col {
     display: none;
     border-right: 0;
     border-bottom: 2px solid #bfdbfe;
     box-shadow: none;
   }
-  .diptych-pair.is-mobile-law-open .diptych-law-col {
+  .book-chapters.is-mobile-stack .diptych-pair.is-mobile-law-open .diptych-law-col {
     display: flex;
   }
-  .law-sheet.in-diptych {
+  .book-chapters.is-mobile-stack .law-sheet.in-diptych {
     padding: 14px 14px 16px;
     border-left-width: 4px;
   }
-  .law-sheet-title {
+  .book-chapters.is-mobile-stack .law-sheet-title {
     font-size: 16.5px;
   }
-
-  .context-laws-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .story-sheet {
-    border-radius: 14px;
-  }
-  .story-sheet.in-diptych {
+  .book-chapters.is-mobile-stack .story-sheet.in-diptych {
     border-radius: 0;
   }
-  .story-gallery {
+  .book-chapters.is-mobile-stack .story-gallery {
     padding: 6px;
   }
-  .story-hero-frame {
+  .book-chapters.is-mobile-stack .story-hero-frame {
     height: 250px;
   }
-  .story-sub-gallery {
+  .book-chapters.is-mobile-stack .story-sub-gallery {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -1915,42 +2188,118 @@ body.pz-vault-locked .nav-tabs {
     gap: 6px;
     scrollbar-width: none;
   }
-  .story-sub-gallery::-webkit-scrollbar { display: none; }
-  .story-sub-tile,
-  .story-sub-gallery.count-1 .story-sub-tile {
+  .book-chapters.is-mobile-stack .story-sub-gallery::-webkit-scrollbar { display: none; }
+  .book-chapters.is-mobile-stack .story-sub-tile,
+  .book-chapters.is-mobile-stack .story-sub-gallery.count-1 .story-sub-tile {
     flex: 0 0 74%;
     height: 155px;
     scroll-snap-align: start;
   }
-
-  .story-body {
+  .book-chapters.is-mobile-stack .story-body {
     padding: 16px 15px 18px;
     gap: 10px;
   }
-  .story-title {
+  .book-chapters.is-mobile-stack .story-title {
     font-size: 20px;
   }
-  .story-age {
+  .book-chapters.is-mobile-stack .story-age {
     font-size: 16px;
   }
-  .story-prose {
+  .book-chapters.is-mobile-stack .story-prose {
     font-size: 15.5px;
     line-height: 1.68;
   }
-  .story-law-bridge {
+  .book-chapters.is-mobile-stack .story-law-bridge {
     font-size: 11px;
     padding: 5px 9px;
+  }
+
+  /* Standalone cases tab on mobile */
+  .cases-feed .story-sheet {
+    border-radius: 14px;
+  }
+  .cases-feed .story-hero-frame {
+    height: 240px;
+  }
+  .cases-feed .story-body {
+    padding: 16px 15px 18px;
+  }
+  .cases-feed .story-title {
+    font-size: 20px;
+  }
+  .cases-feed .story-prose {
+    font-size: 15.5px;
+    line-height: 1.68;
   }
 
   .law-sheet {
     padding: 14px 14px;
   }
-  .links-list a {
-    padding: 7px 11px;
+  .btn, .btn.btn-xs {
     min-height: 34px;
   }
-  .btn, .btn.btn-xs {
-    min-height: 36px;
+}
+
+/* iPhone Landscape & Small Tablets (600px - 959px): Full Pocket Open Book */
+@media (min-width: 600px) and (max-width: 959px) {
+  .shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .book-chapters.is-mobile-side .diptych-col-headers,
+  .book-chapters.is-mobile-side .diptych-pair {
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  }
+  .book-chapters.is-mobile-side .col-kicker {
+    font-size: 10.5px;
+    padding: 6px 10px;
+  }
+  .book-chapters.is-mobile-side .law-sheet.in-diptych {
+    padding: 16px 16px 18px;
+    gap: 11px;
+    border-left-width: 4px;
+  }
+  .book-chapters.is-mobile-side .law-sheet-title {
+    font-size: 16.5px;
+  }
+  .book-chapters.is-mobile-side .law-paper-text,
+  .book-chapters.is-mobile-side .law-sheet .legal-quote,
+  .book-chapters.is-mobile-side .law-gap-strip p,
+  .book-chapters.is-mobile-side .legal-doc-prose {
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+  .book-chapters.is-mobile-side .law-sheet .legal-article,
+  .book-chapters.is-mobile-side .law-gap-strip,
+  .book-chapters.is-mobile-side .legal-official-doc {
+    padding: 10px 12px;
+  }
+  .book-chapters.is-mobile-side .story-hero-frame {
+    height: 225px;
+  }
+  .book-chapters.is-mobile-side .story-sub-tile,
+  .book-chapters.is-mobile-side .story-sub-gallery.count-1 .story-sub-tile {
+    flex: 0 0 60%;
+    height: 130px;
+  }
+  .book-chapters.is-mobile-side .story-body {
+    padding: 16px 16px 18px;
+    gap: 10px;
+  }
+  .book-chapters.is-mobile-side .story-title {
+    font-size: 18px;
+  }
+  .book-chapters.is-mobile-side .story-prose {
+    font-size: 14px;
+    line-height: 1.62;
+  }
+  .book-chapters.is-mobile-side .story-gap-box p,
+  .book-chapters.is-mobile-side .story-outcome {
+    font-size: 12.8px;
+  }
+  .book-chapters.is-mobile-side .links-list a {
+    font-size: 11.5px;
+    padding: 5px 9px;
   }
 }
 

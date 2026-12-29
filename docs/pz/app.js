@@ -3,6 +3,7 @@ const IS_CLOUD = Boolean(window.PZ_CLOUD_MODE);
 const LS_PZ_STATE_KEY = "pz_cloud_state_v1";
 const LS_PZ_PASS_KEY = "pz_vault_pass_v1";
 const LS_PZ_IGNORE_ANALYTICS = "pz_ignore_analytics";
+const LS_PZ_MOBILE_MODE_KEY = "pz_mobile_book_mode_v1";
 let sessionPzPass = null;
 let pzUnlockTracked = false;
 
@@ -41,6 +42,13 @@ let timelineScope = "active";
 let timelineYearFilter = "all";
 let selectedLawId = null;
 const mobileYearPane = {};
+let mobileBookMode = (() => {
+  try {
+    return localStorage.getItem(LS_PZ_MOBILE_MODE_KEY) === "stack" ? "stack" : "side";
+  } catch (e) {
+    return "side";
+  }
+})();
 let notesQuery = "";
 
 function pzB64ToBytes(b64) {
@@ -705,26 +713,32 @@ function renderOfficialLawSection(m, linkedCases, inDiptych) {
     </details>`;
   }
 
-  const count = Math.max(1, Array.isArray(linkedCases) ? linkedCases.length : 1);
-  const artsLen = (m.key_articles || []).reduce((acc, a) => acc + String(a.text || "").length + 90, 0);
-  const lawVis = String(m.on_paper || "").length + String(m.real_gap || "").length + artsLen;
+  const cases = Array.isArray(linkedCases) ? linkedCases : [];
+  const count = Math.max(1, cases.length);
+  const artsLen = (m.key_articles || []).reduce((acc, a) => acc + String(a.text || "").length + 120, 0);
+  const lawVis = 220 + String(m.on_paper || "").length + String(m.real_gap || "").length + artsLen + (count >= 2 ? count * 75 + 120 : 0);
 
-  // Compute how much authentic statutory text to display openly on the left book page
-  const singleAlreadyMassive = count === 1 && lawVis >= 4200;
-  const multiAlreadyMassive = count >= 2 && lawVis >= count * 3000;
-  if (singleAlreadyMassive || multiAlreadyMassive) {
+  // Estimate visual height equivalent of paired stories on the right page so left and right stay naturally balanced
+  const casesHeightEq = cases.reduce((acc, c) => {
+    const photos = getCasePhotos(c);
+    const visualEq = photos.length ? (photos.length > 1 ? 1320 : 900) : 500;
+    const textEq = String(c.summary || "").length + String(c.legal_gap_note || "").length + String(c.outcome || "").length + 340;
+    return acc + visualEq + textEq;
+  }, 0);
+
+  const targetLawEq = Math.max(2100, Math.round(casesHeightEq * 1.04));
+
+  // If the law's on_paper + key_articles + real_gap already match or exceed the paired story column, keep full text neatly in a drawer
+  if (lawVis >= targetLawEq - 260) {
     return `<details class="legal-full-drawer">
       <summary>Testo integrale completo della norma</summary>
       <div class="legal-doc-prose">${formatLawDocParagraphs(excerpt)}</div>
     </details>`;
   }
 
-  const openBudget =
-    count === 1
-      ? Math.min(4800, Math.max(2400, 4600 - lawVis))
-      : Math.min(18000, Math.max(4800, count * 3400 - Math.floor(lawVis * 0.4)));
+  const openBudget = Math.min(18000, Math.max(950, targetLawEq - lawVis));
 
-  if (excerpt.length <= openBudget + 900) {
+  if (excerpt.length <= openBudget + 650) {
     return `<section class="legal-official-doc">
       <div class="law-mini-label">Testo ufficiale / Dispositivo integrale</div>
       <div class="legal-doc-prose">${formatLawDocParagraphs(excerpt)}</div>
@@ -928,6 +942,10 @@ function renderTimeline(main) {
           .join("")}
       </div>
       <div class="book-toolbar-right">
+        <div class="mobile-layout-switch" role="group" aria-label="Vista mobile Legge e Storia">
+          <button class="mls-btn${mobileBookMode === "side" ? " active" : ""}" data-mobile-mode="side" type="button">◫ Affiancate</button>
+          <button class="mls-btn${mobileBookMode === "stack" ? " active" : ""}" data-mobile-mode="stack" type="button">▤ Impilate</button>
+        </div>
         <button class="btn btn-xs${timelineScope === "all" ? " primary" : ""}" data-tl-scope="${timelineScope === "all" ? "active" : "all"}" type="button">${
           timelineScope === "all" ? `Solo scavo (${esc(scopeLabel)})` : `+ Cornice ${esc(firstLawYear)}-${esc(lastLawYear)}`
         }</button>
@@ -1071,8 +1089,20 @@ function renderTimeline(main) {
     .join("");
 
   main.innerHTML = visibleYears.length
-    ? `${yearBarHtml}<div class="book-chapters">${chaptersHtml}</div>`
+    ? `${yearBarHtml}<div class="book-chapters is-mobile-${esc(mobileBookMode)}">${chaptersHtml}</div>`
     : `${yearBarHtml}<div class="empty">Nessuno snodo giuridico ancora inserito.</div>`;
+
+  main.querySelectorAll("[data-mobile-mode]").forEach((btn) => {
+    btn.onclick = () => {
+      const nextMode = btn.dataset.mobileMode === "stack" ? "stack" : "side";
+      if (nextMode === mobileBookMode) return;
+      mobileBookMode = nextMode;
+      try {
+        localStorage.setItem(LS_PZ_MOBILE_MODE_KEY, mobileBookMode);
+      } catch (e) {}
+      render();
+    };
+  });
 
   main.querySelectorAll("[data-year-filter]").forEach((btn) => {
     btn.onclick = () => {
@@ -1109,7 +1139,7 @@ function renderTimeline(main) {
       const pid = btn.dataset.focusPair;
       const pairEl = document.getElementById(pid);
       if (!pairEl) return;
-      if (window.innerWidth < 960) {
+      if (window.innerWidth < 960 && mobileBookMode === "stack") {
         pairEl.classList.add("is-mobile-law-open");
         mobileYearPane[pid] = true;
         const toggleBtn = pairEl.querySelector("[data-toggle-mobile-law]");
