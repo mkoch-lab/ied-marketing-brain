@@ -4000,8 +4000,68 @@ async function init() {
   const tmpMid = new THREE.Vector3();
   const clock = new THREE.Clock();
 
+  // Thermal guard: stop WebGL loop completely when hidden, unfocused >4s, or idle >60s
+  let rafId = 0;
+  let isPaused = false;
+  let isWindowFocused = typeof document.hasFocus === "function" ? document.hasFocus() : true;
+  let lastInteractionAt = performance.now();
+  let blurPauseTimer = 0;
+
+  function pauseLoop() {
+    if (isPaused) return;
+    isPaused = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function resumeLoop() {
+    lastInteractionAt = performance.now();
+    if (document.hidden) return;
+    if (!isPaused) return;
+    isPaused = false;
+    clock.getDelta();
+    rafId = requestAnimationFrame(animate);
+  }
+
+  function noteActivity() {
+    lastInteractionAt = performance.now();
+    if (isPaused && !document.hidden) resumeLoop();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseLoop();
+    else resumeLoop();
+  });
+  window.addEventListener("blur", () => {
+    isWindowFocused = false;
+    clearTimeout(blurPauseTimer);
+    blurPauseTimer = window.setTimeout(() => {
+      if (!isWindowFocused && !(tourCtrl && tourCtrl.active)) pauseLoop();
+    }, 4000);
+  });
+  window.addEventListener("focus", () => {
+    isWindowFocused = true;
+    clearTimeout(blurPauseTimer);
+    resumeLoop();
+  });
+  for (const ev of ["pointerdown", "pointermove", "wheel", "keydown", "touchstart", "resize"]) {
+    window.addEventListener(ev, noteActivity, { passive: true });
+  }
+
   function animate() {
-    requestAnimationFrame(animate);
+    if (document.hidden) {
+      pauseLoop();
+      return;
+    }
+    const nowMs = performance.now();
+    const idleLimit = isWindowFocused ? 60000 : 4000;
+    if (!(tourCtrl && tourCtrl.active) && !isDragging && nowMs - lastInteractionAt > idleLimit) {
+      pauseLoop();
+      return;
+    }
+    rafId = requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
     const elapsed = clock.elapsedTime;
 
