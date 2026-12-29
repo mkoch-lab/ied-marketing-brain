@@ -38,6 +38,9 @@ let searchQuery = "";
 let filterLaw = "all";
 let filterStructure = "all";
 let timelineScope = "active";
+let timelineYearFilter = "all";
+let selectedLawId = null;
+const mobileYearPane = {};
 let notesQuery = "";
 
 function pzB64ToBytes(b64) {
@@ -389,31 +392,81 @@ function renderMatricolaCard(c, caseIndex = 1, stampText = "IMMAGINE NON PERVENU
     </div>`;
 }
 
+function formatStoryProse(text) {
+  const raw = String(text || "").trim();
+  if (!raw) return "";
+  let blocks = raw
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+  // If a single long investigative block has no manual breaks, split cleanly at a sentence midpoint for book readability
+  if (blocks.length === 1 && blocks[0].length > 560) {
+    const s = blocks[0];
+    const target = Math.floor(s.length * 0.5);
+    const re = /[.!?]\s+(?=[A-ZÀÈÉÌÒÙ«“])/g;
+    let bestIdx = -1;
+    let bestDist = Infinity;
+    let m;
+    while ((m = re.exec(s)) !== null) {
+      const idx = m.index + 1;
+      const dist = Math.abs(idx - target);
+      if (idx > 180 && s.length - idx > 160 && dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    }
+    if (bestIdx > 0) {
+      blocks = [s.slice(0, bestIdx).trim(), s.slice(bestIdx).trim()];
+    }
+  }
+  return blocks.map((p) => `<p>${esc(p)}</p>`).join("");
+}
+
+function shortLawLabel(title) {
+  const s = String(title || "").trim();
+  if (s.length <= 64) return s;
+  return s.slice(0, 62).replace(/\s+\S*$/, "") + "…";
+}
+
 function renderPhotoCollage(c, caseIndex = 1) {
   const photos = getCasePhotos(c);
-  const visible = photos.slice(0, 4);
-  const extraCount = photos.length - visible.length;
+  const hero = photos[0] || null;
+  const subs = photos.slice(1, 4);
+  const extraCount = Math.max(0, photos.length - 4);
 
   return `
     <div class="case-visual-wrap">
       ${
-        visible.length
-          ? `<div class="case-collage collage-${visible.length}">
-              ${visible
-                .map(
-                  (ph, idx) => `
-                <div class="collage-tile" data-zoom-photo="${esc(c.id)}:${idx}">
-                  <img class="collage-img" src="${esc(ph.url)}" alt="${esc(c.name)}" />
-                  ${
-                    ph.credit
-                      ? `<div class="collage-caption">${esc(ph.credit)}${idx === 3 && extraCount > 0 ? ` (+${extraCount})` : ""}</div>`
-                      : idx === 3 && extraCount > 0
-                        ? `<div class="collage-caption">+${extraCount} altre foto</div>`
-                        : ""
-                  }
-                </div>`
-                )
-                .join("")}
+        hero
+          ? `<div class="story-gallery">
+              <figure class="story-hero-tile" data-zoom-photo="${esc(c.id)}:0">
+                <div class="story-hero-frame">
+                  <img class="story-hero-img" src="${esc(hero.url)}" alt="${esc(c.name)}" loading="lazy" decoding="async" />
+                  <span class="zoom-chip" aria-hidden="true">${photos.length > 1 ? `1 / ${photos.length} · Ingrandisci` : "Ingrandisci"}</span>
+                </div>
+                ${hero.credit ? `<figcaption class="story-hero-caption">${esc(hero.credit)}</figcaption>` : ""}
+              </figure>
+              ${
+                subs.length
+                  ? `<div class="story-sub-gallery count-${subs.length}">
+                      ${subs
+                        .map(
+                          (ph, sIdx) => `
+                        <div class="story-sub-tile" data-zoom-photo="${esc(c.id)}:${sIdx + 1}">
+                          <img class="story-sub-img" src="${esc(ph.url)}" alt="${esc(c.name)}" loading="lazy" decoding="async" />
+                          ${
+                            sIdx === subs.length - 1 && extraCount > 0
+                              ? `<div class="collage-caption">+${extraCount} altre foto</div>`
+                              : ph.credit
+                                ? `<div class="collage-caption">${esc(ph.credit)}</div>`
+                                : ""
+                          }
+                        </div>`
+                        )
+                        .join("")}
+                    </div>`
+                  : ""
+              }
             </div>`
           : renderMatricolaCard(c, caseIndex)
       }
@@ -453,11 +506,11 @@ function bindCaseInteractions(container) {
     if (img) {
       img.onerror = () => {
         const c = (archive.cases || []).find((x) => x.id === caseId) || { name: "", year: "" };
-        const collage = tile.closest(".case-collage");
-        if (collage && collage.querySelectorAll(".collage-tile").length === 1) {
-          collage.outerHTML = renderMatricolaCard(c, 1, "IMMAGINE NON DISPONIBILE");
+        if (tile.classList.contains("story-hero-tile")) {
+          const gallery = tile.closest(".story-gallery");
+          if (gallery) gallery.outerHTML = renderMatricolaCard(c, 1, "IMMAGINE NON DISPONIBILE");
         } else {
-          tile.outerHTML = `<div class="collage-tile" style="display:flex;align-items:center;justify-content:center;padding:8px;"><span class="matricola-num" style="font-size:10px;">ANTEPRIMA NEGATA</span></div>`;
+          tile.outerHTML = `<div class="story-sub-tile story-sub-missing"><span class="matricola-num" style="font-size:10px;">ANTEPRIMA NEGATA</span></div>`;
         }
       };
     }
@@ -603,13 +656,32 @@ function render() {
   else if (activeTab === "pazza") renderPazza(main);
 }
 
-function renderLegalColumn(m, linkedCount = 0) {
+function renderLawSheet(m, linkedCases = [], isSelected = false) {
   const keyArticles = Array.isArray(m.key_articles) ? m.key_articles : [];
   const lawSources = getLawSources(m);
   const hasExtended = Boolean(m.full_text_excerpt);
+  const cnt = linkedCases.length;
   return `
-    <div class="panel paper">
-      <div class="panel-label">La Legge sulla carta (Articoli originali)</div>
+    <article class="law-sheet${isSelected ? " is-selected" : ""}" id="law-card-${esc(m.id)}" data-law-id="${esc(m.id)}">
+      <div class="law-sheet-top">
+        <span class="badge law">${esc(m.type || "Norma")}</span>
+        ${
+          cnt
+            ? `<button class="law-link-pill${isSelected ? " active" : ""}" data-select-law="${esc(m.id)}" type="button">${
+                isSelected ? `✓ ${cnt} ${cnt === 1 ? "storia filtrata" : "storie filtrate"}` : `${cnt} ${cnt === 1 ? "storia collegata" : "storie collegate"} →`
+              }</button>`
+            : `<span class="badge">Cornice normativa</span>`
+        }
+      </div>
+      <h3 class="law-sheet-title">${esc(m.title)}</h3>
+      ${
+        m.on_paper
+          ? `<div class="law-section-block">
+              <div class="law-mini-label">Sulla carta</div>
+              <p class="law-paper-text">${esc(m.on_paper)}</p>
+            </div>`
+          : ""
+      }
       ${
         keyArticles.length
           ? `<div class="legal-articles">
@@ -617,7 +689,7 @@ function renderLegalColumn(m, linkedCount = 0) {
                 .map(
                   (art) => `
                 <article class="legal-article">
-                  <div class="legal-ref">${esc(art.ref || "Norma")}</div>
+                  <div class="legal-ref">${esc(art.ref || "Articolo chiave")}</div>
                   <p class="legal-quote">${esc(art.text || "")}</p>
                 </article>`
                 )
@@ -626,14 +698,14 @@ function renderLegalColumn(m, linkedCount = 0) {
           : ""
       }
       ${
-        m.on_paper
-          ? `<p style="margin:2px 0 0; font-size:13.5px; line-height:1.5; color:#1e293b;">${esc(m.on_paper)}</p>`
+        m.real_gap
+          ? `<div class="law-gap-strip"><strong>Scarto nella realtà:</strong> ${esc(m.real_gap)}</div>`
           : ""
       }
       ${
         hasExtended
-          ? `<details class="legal-full-drawer" open>
-              <summary>Testo completo e articoli integrali</summary>
+          ? `<details class="legal-full-drawer">
+              <summary>Testo integrale della norma</summary>
               <div class="legal-excerpt">${esc(m.full_text_excerpt)}</div>
             </details>`
           : ""
@@ -643,7 +715,50 @@ function renderLegalColumn(m, linkedCount = 0) {
           ? `<div class="links-list legal-links">${renderSourceLinks(lawSources)}</div>`
           : ""
       }
-    </div>`;
+    </article>`;
+}
+
+function renderStorySheet(c, law, caseIndex = 1, opts = {}) {
+  const isHighlighted = Boolean(opts.isHighlighted);
+  const place = [c.structure_name || c.structure_type || "", c.city || ""].filter(Boolean).join(" · ");
+  return `
+    <article class="story-sheet${isHighlighted ? " is-highlighted" : ""}" id="case-card-${esc(c.id)}" data-case-law="${esc(c.legal_milestone_id || "")}">
+      ${renderPhotoCollage(c, caseIndex)}
+      <div class="story-body">
+        <div class="story-meta-row">
+          <span class="badge acc">${esc(c.date || c.year || "?")}</span>
+          ${c.structure_type ? `<span class="badge">${esc(c.structure_type)}</span>` : ""}
+          ${
+            law
+              ? `<button class="story-law-bridge" data-jump-law="${esc(law.id)}" data-jump-year="${esc(c.year || law.year || "")}" type="button" title="Evidenzia la norma collegata">⚖ ${esc(law.year)} · ${esc(shortLawLabel(law.title))}</button>`
+              : ""
+          }
+        </div>
+        <h3 class="story-title">${esc(c.name)}${c.age ? ` <span class="story-age">(${esc(c.age)})</span>` : ""}</h3>
+        ${place ? `<div class="story-place">${esc(place)}</div>` : ""}
+        <div class="story-prose">${formatStoryProse(c.summary || "")}</div>
+        ${
+          c.legal_gap_note
+            ? `<div class="story-gap-box">
+                <div class="story-gap-label">Scarto Legge vs Realtà</div>
+                <p>${esc(c.legal_gap_note)}</p>
+              </div>`
+            : ""
+        }
+        ${
+          c.outcome
+            ? `<div class="story-outcome"><strong>Esito:</strong> ${esc(c.outcome)}</div>`
+            : ""
+        }
+        <div class="story-foot">
+          <div class="links-list">
+            ${renderSourceLinks(c.sources)}
+            ${c.report_file ? `<button class="btn btn-xs" data-open-rep="${esc(c.report_file)}" type="button">Apri report</button>` : ""}
+          </div>
+          ${renderCaseNotes(c)}
+        </div>
+      </div>
+    </article>`;
 }
 
 function caseChronoKey(c) {
@@ -651,94 +766,207 @@ function caseChronoKey(c) {
 }
 
 function renderTimeline(main) {
-  const laws = [...(archive.legal_milestones || [])].sort((a, b) => (a.year || 0) - (b.year || 0));
-  const cases = archive.cases || [];
-  const caseYears = cases.map((c) => Number(c.year) || 0).filter(Boolean);
+  const allLaws = [...(archive.legal_milestones || [])].sort((a, b) => (a.year || 0) - (b.year || 0));
+  const allCases = [...(archive.cases || [])].sort((a, b) => caseChronoKey(a).localeCompare(caseChronoKey(b)));
+  const lawById = Object.fromEntries(allLaws.map((l) => [l.id, l]));
+
+  const caseYears = allCases.map((c) => Number(c.year) || 0).filter(Boolean);
   const minCaseYear = caseYears.length ? Math.min(...caseYears) : (archive.current_year_cursor || 1973);
   const maxCaseYear = caseYears.length ? Math.max(...caseYears) : (archive.current_year_cursor || 1973);
-  const firstLawYear = laws.length ? laws[0].year : 1973;
-  const lastLawYear = laws.length ? laws[laws.length - 1].year : 2022;
-  const visibleLaws = timelineScope === "all" ? laws : laws.filter((m) => (m.year || 0) <= maxCaseYear);
+  const firstLawYear = allLaws.length ? allLaws[0].year : 1973;
+  const lastLawYear = allLaws.length ? allLaws[allLaws.length - 1].year : 2022;
+
+  const scopeLaws = timelineScope === "all" ? allLaws : allLaws.filter((m) => (m.year || 0) <= maxCaseYear);
+  const yearsSet = new Set();
+  scopeLaws.forEach((m) => { if (m.year) yearsSet.add(Number(m.year)); });
+  allCases.forEach((c) => { if (c.year && (timelineScope === "all" || Number(c.year) <= maxCaseYear)) yearsSet.add(Number(c.year)); });
+  const years = [...yearsSet].sort((a, b) => a - b);
+
+  if (timelineYearFilter !== "all" && !years.includes(Number(timelineYearFilter))) {
+    timelineYearFilter = "all";
+  }
+
+  const visibleYears = timelineYearFilter === "all" ? years : [Number(timelineYearFilter)];
   const scopeLabel = minCaseYear === maxCaseYear ? `${minCaseYear}` : `${minCaseYear}-${maxCaseYear}`;
+  const selectedLawObj = selectedLawId ? lawById[selectedLawId] : null;
 
-  const scopeBarHtml = `
-    <div class="timeline-scope-bar">
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <button class="btn ${timelineScope !== "all" ? "primary" : ""}" data-tl-scope="active" type="button">Scavo cronologico (${esc(scopeLabel)})</button>
-        <button class="btn ${timelineScope === "all" ? "primary" : ""}" data-tl-scope="all" type="button">Tutta la cornice normativa (${esc(firstLawYear)}-${esc(lastLawYear)})</button>
-      </div>
-      <span class="timeline-scope-note">Avanzamento continuo anno per anno: gli anni successivi si riempiono cronologicamente alle 07:00 senza salti.</span>
-    </div>`;
-
-  main.innerHTML = visibleLaws.length
-    ? `${scopeBarHtml}<div class="timeline-wrap">
-        ${visibleLaws
-          .map((m) => {
-            const linked = cases
-              .filter((c) => c.legal_milestone_id === m.id)
-              .sort((a, b) => caseChronoKey(a).localeCompare(caseChronoKey(b)));
-            return `
-          <div class="timeline-node">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-year-pin">${esc(m.year)}</span>
-            <section class="milestone-card">
-              <div class="badge-row">
-                <span class="badge">${esc(m.type || "Norma")}</span>
-                <span class="badge acc">${linked.length} casi collegati</span>
-              </div>
-              <h2 style="margin:8px 0 4px; font-size:21px;">${esc(m.title)}</h2>
-              <div class="split-grid">
-                ${renderLegalColumn(m, linked.length)}
-                <div class="panel reality">
-                  <div class="panel-label">La Realtà dei corpi (Cronaca &amp; Immagini)</div>
-                  ${
-                    m.real_gap
-                      ? `<p style="margin:0; font-size:13.5px; line-height:1.5; color:#4c0519;">${esc(m.real_gap)}</p>`
-                      : ""
-                  }
-                  ${
-                    linked.length
-                      ? linked
-                          .map(
-                            (c, i) => `
-                      <div class="mini-case">
-                        ${renderPhotoCollage(c, i + 1)}
-                        <div>
-                          <div class="badge-row" style="margin-bottom:5px;">
-                            <span class="badge acc">${esc(c.date || c.year || "?")}</span>
-                            ${c.structure_type ? `<span class="badge">${esc(c.structure_type)}</span>` : ""}
-                            ${c.author ? `<span class="badge">Inserito da ${esc(c.author)}</span>` : ""}
-                          </div>
-                          <strong style="font-size:15.5px;">${esc(c.name)}</strong>${c.age ? ` <span style="color:#57534e;">(${esc(c.age)})</span>` : ""}<br/>
-                          <span style="color:#57534e; font-size:12.5px;">${esc(c.structure_name || c.structure_type || "")}${c.city ? ` · ${esc(c.city)}` : ""}</span>
-                          <div style="margin-top:7px; color:#1c1917; line-height:1.5; font-size:13.5px;">${esc(c.summary || "")}</div>
-                          ${c.outcome ? `<div style="margin-top:6px; font-size:12.5px; color:#57534e;"><strong>Esito:</strong> ${esc(c.outcome)}</div>` : ""}
-                          <div class="links-list" style="margin-top:8px;">
-                            ${renderSourceLinks(c.sources)}
-                            ${c.report_file ? `<button class="btn btn-xs" data-open-rep="${esc(c.report_file)}" type="button">Apri report</button>` : ""}
-                          </div>
-                        </div>
-                        ${renderCaseNotes(c)}
-                      </div>`
-                          )
-                          .join("")
-                      : `<div style="margin-top:4px; font-size:12.5px; font-family:sans-serif; color:#881337;">In attesa dei report cronologici delle 07:00 per questo periodo.</div>`
-                  }
-                </div>
-              </div>
-            </section>
-          </div>`;
+  const yearBarHtml = `
+    <div class="book-toolbar">
+      <div class="year-ribbon" role="navigation" aria-label="Salta all'anno">
+        <button class="year-pill${timelineYearFilter === "all" ? " active" : ""}" data-year-filter="all" type="button">Tutti (${esc(scopeLabel)})</button>
+        ${years
+          .map((yr) => {
+            const cCnt = allCases.filter((c) => Number(c.year) === yr).length;
+            const lCnt = scopeLaws.filter((l) => Number(l.year) === yr).length;
+            const isAct = String(timelineYearFilter) === String(yr);
+            return `<button class="year-pill${isAct ? " active" : ""}" data-year-filter="${yr}" type="button"><span>${yr}</span><small>${lCnt}/${cCnt}</small></button>`;
           })
           .join("")}
-      </div>`
-    : `${scopeBarHtml}<div class="empty">Nessuno snodo giuridico ancora inserito.</div>`;
+      </div>
+      <div class="book-toolbar-right">
+        <button class="btn btn-xs${timelineScope === "all" ? " primary" : ""}" data-tl-scope="${timelineScope === "all" ? "active" : "all"}" type="button">${
+          timelineScope === "all" ? `Solo scavo (${esc(scopeLabel)})` : `+ Cornice ${esc(firstLawYear)}-${esc(lastLawYear)}`
+        }</button>
+        ${
+          selectedLawObj
+            ? `<button class="btn btn-xs primary" id="btn-clear-law-sel" type="button">✕ Filtro norma: ${esc(selectedLawObj.year)}</button>`
+            : ""
+        }
+      </div>
+    </div>`;
+
+  const chaptersHtml = visibleYears
+    .map((yr) => {
+      const yrLaws = scopeLaws.filter((l) => Number(l.year) === yr);
+      const yrCasesAll = allCases.filter((c) => Number(c.year) === yr);
+      const selInThisYear = selectedLawId && yrLaws.some((l) => l.id === selectedLawId);
+      const yrCases = selInThisYear
+        ? yrCasesAll.filter((c) => c.legal_milestone_id === selectedLawId)
+        : yrCasesAll;
+      const defaultPane = yrCasesAll.length > 0 ? "cases" : "laws";
+      const curPane = mobileYearPane[yr] || defaultPane;
+
+      return `
+        <section class="year-chapter pane-${esc(curPane)}" id="year-chapter-${yr}" data-year="${yr}">
+          <header class="year-chapter-head">
+            <div class="year-chapter-title-row">
+              <span class="year-stamp">${yr}</span>
+              <div class="year-chapter-meta">
+                <span class="yc-count is-law">${yrLaws.length} ${yrLaws.length === 1 ? "norma dettagliata" : "norme dettagliate"}</span>
+                <span class="yc-sep">·</span>
+                <span class="yc-count is-case">${yrCasesAll.length} ${yrCasesAll.length === 1 ? "storia" : "storie"}</span>
+              </div>
+              ${
+                selInThisYear
+                  ? `<button class="btn btn-xs" data-clear-law-inline="1" type="button">Mostra tutte le ${yrCasesAll.length} storie del ${yr}</button>`
+                  : ""
+              }
+            </div>
+            <div class="mobile-pane-switch" role="tablist" aria-label="Vista ${yr}">
+              <button class="mp-btn${curPane === "cases" ? " active" : ""}" data-mp-year="${yr}" data-mp-pane="cases" type="button">✦ I Dimenticati (${yrCases.length})</button>
+              <button class="mp-btn${curPane === "laws" ? " active" : ""}" data-mp-year="${yr}" data-mp-pane="laws" type="button">⚖ La Legge (${yrLaws.length})</button>
+            </div>
+          </header>
+
+          <div class="book-spread">
+            <div class="spread-col laws-col">
+              <div class="col-kicker is-law">La Legge sulla carta · ${yr}</div>
+              ${
+                yrLaws.length
+                  ? yrLaws
+                      .map((m) => {
+                        const linked = allCases.filter((c) => c.legal_milestone_id === m.id);
+                        return renderLawSheet(m, linked, selectedLawId === m.id);
+                      })
+                      .join("")
+                  : `<div class="col-empty">Nessuno snodo normativo autonomo registrato per il ${yr}.</div>`
+              }
+            </div>
+
+            <div class="spread-col cases-col">
+              <div class="col-kicker is-case">La Realtà dei corpi · I Dimenticati · ${yr}</div>
+              ${
+                yrCases.length
+                  ? yrCases
+                      .map((c, idx) =>
+                        renderStorySheet(c, lawById[c.legal_milestone_id], idx + 1, {
+                          isHighlighted: Boolean(selectedLawId && c.legal_milestone_id === selectedLawId),
+                        })
+                      )
+                      .join("")
+                  : selInThisYear
+                    ? `<div class="col-empty">Nessuna storia del ${yr} collegata direttamente a questa specifica norma. <button class="btn btn-xs" data-clear-law-inline="1" type="button" style="margin-top:8px;">Mostra tutte le storie del ${yr}</button></div>`
+                    : `<div class="col-empty">Anno non ancora scavato sul lato cronaca: verrà popolato cronologicamente dai report delle 07:00.</div>`
+              }
+            </div>
+          </div>
+        </section>`;
+    })
+    .join("");
+
+  main.innerHTML = visibleYears.length
+    ? `${yearBarHtml}<div class="book-chapters">${chaptersHtml}</div>`
+    : `${yearBarHtml}<div class="empty">Nessuno snodo giuridico ancora inserito.</div>`;
+
+  main.querySelectorAll("[data-year-filter]").forEach((btn) => {
+    btn.onclick = () => {
+      timelineYearFilter = btn.dataset.yearFilter;
+      selectedLawId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
 
   main.querySelectorAll("[data-tl-scope]").forEach((btn) => {
     btn.onclick = () => {
       timelineScope = btn.dataset.tlScope === "all" ? "all" : "active";
+      selectedLawId = null;
       render();
     };
   });
+
+  const clearTop = document.getElementById("btn-clear-law-sel");
+  if (clearTop) {
+    clearTop.onclick = () => {
+      selectedLawId = null;
+      render();
+    };
+  }
+  main.querySelectorAll("[data-clear-law-inline]").forEach((btn) => {
+    btn.onclick = () => {
+      selectedLawId = null;
+      render();
+    };
+  });
+
+  main.querySelectorAll("[data-mp-year]").forEach((btn) => {
+    btn.onclick = () => {
+      const yr = Number(btn.dataset.mpYear);
+      const pane = btn.dataset.mpPane;
+      mobileYearPane[yr] = pane;
+      const chap = document.getElementById(`year-chapter-${yr}`);
+      if (chap) {
+        chap.classList.toggle("pane-cases", pane === "cases");
+        chap.classList.toggle("pane-laws", pane === "laws");
+        chap.querySelectorAll("[data-mp-year]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mpPane === pane);
+        });
+      }
+    };
+  });
+
+  main.querySelectorAll("[data-select-law]").forEach((btn) => {
+    btn.onclick = () => {
+      const lid = btn.dataset.selectLaw;
+      selectedLawId = selectedLawId === lid ? null : lid;
+      const law = lawById[lid];
+      if (selectedLawId && law && window.innerWidth < 960) {
+        mobileYearPane[Number(law.year)] = "cases";
+      }
+      render();
+      if (selectedLawId) {
+        const firstCase = document.querySelector(`.story-sheet[data-case-law="${CSS.escape(selectedLawId)}"]`);
+        if (firstCase) firstCase.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+  });
+
+  main.querySelectorAll("[data-jump-law]").forEach((btn) => {
+    btn.onclick = () => {
+      const lid = btn.dataset.jumpLaw;
+      const law = lawById[lid];
+      if (!law) return;
+      selectedLawId = lid;
+      if (timelineYearFilter !== "all" && Number(timelineYearFilter) !== Number(law.year)) {
+        timelineYearFilter = String(law.year);
+      }
+      mobileYearPane[Number(law.year)] = "laws";
+      render();
+      const targetLaw = document.getElementById(`law-card-${lid}`);
+      if (targetLaw) targetLaw.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  });
+
   bindCaseInteractions(main);
 }
 
@@ -932,36 +1160,10 @@ function renderCases(main) {
     </div>
     ${
       filtered.length
-        ? filtered
-            .map((c, idx) => {
-              const law = lawById[c.legal_milestone_id];
-              return `
-        <article class="card">
-          ${renderPhotoCollage(c, idx + 1)}
-          <div style="margin-top:12px;">
-            <div class="badge-row">
-              <span class="badge acc">${esc(c.date || c.year || "?")}</span>
-              ${c.structure_type ? `<span class="badge">${esc(c.structure_type)}</span>` : ""}
-              ${law ? `<span class="badge law">${esc(law.year)} · ${esc(law.title)}</span>` : ""}
-              ${c.author ? `<span class="badge">Inserito da ${esc(c.author)}</span>` : ""}
-            </div>
-            <h3 style="margin:8px 0 4px; font-size:20px;">${esc(c.name)}${c.age ? ` (${esc(c.age)})` : ""}</h3>
-            <div style="font-family:sans-serif; font-size:12.5px; color:#57534e; margin-bottom:8px;">
-              ${esc(c.structure_name || "")}${c.city ? ` · ${esc(c.city)}` : ""}
-            </div>
-            <p style="margin:0 0 8px; font-size:14.5px; line-height:1.55;">${esc(c.summary || "")}</p>
-            ${c.legal_gap_note ? `<p style="margin:0 0 8px; font-family:sans-serif; font-size:13px; color:#881337;"><strong>Scarto Legge vs Realtà:</strong> ${esc(c.legal_gap_note)}</p>` : ""}
-            ${c.outcome ? `<p style="margin:0 0 8px; font-family:sans-serif; font-size:13px;"><strong>Esito:</strong> ${esc(c.outcome)}</p>` : ""}
-            <div class="links-list">
-              ${renderSourceLinks(c.sources)}
-              ${c.report_file ? `<button class="btn" data-open-rep="${esc(c.report_file)}" type="button">Apri report del giorno</button>` : ""}
-            </div>
-          </div>
-          ${renderCaseNotes(c)}
-        </article>`;
-            })
-            .join("")
-        : `<div class="empty">Nessun caso ancora archiviato con questo filtro. Ogni mattina alle 07:00 arrivano 3-5 nuove storie documentate dal 1973 in poi.</div>`
+        ? `<div class="cases-feed">${filtered
+            .map((c, idx) => renderStorySheet(c, lawById[c.legal_milestone_id], idx + 1))
+            .join("")}</div>`
+        : `<div class="empty">Nessun caso archiviato con questo filtro. Ogni mattina alle 07:00 arrivano 2-5 storie documentate dal 1973 in poi.</div>`
     }
   `;
 
@@ -977,6 +1179,20 @@ function renderCases(main) {
     filterStructure = e.target.value;
     render();
   };
+  main.querySelectorAll("[data-jump-law]").forEach((btn) => {
+    btn.onclick = () => {
+      const lid = btn.dataset.jumpLaw;
+      const law = lawById[lid];
+      if (!law) return;
+      activeTab = "timeline";
+      selectedLawId = lid;
+      timelineYearFilter = String(law.year);
+      mobileYearPane[Number(law.year)] = "laws";
+      render();
+      const targetLaw = document.getElementById(`law-card-${lid}`);
+      if (targetLaw) targetLaw.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  });
   bindCaseInteractions(main);
 }
 

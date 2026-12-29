@@ -1,14 +1,14 @@
 :root {
-  --bg: #f6f4ef;
+  --bg: #f3efe7;
   --surface: #ffffff;
-  --ink: #1c1917;
+  --ink: #1a1816;
   --muted: #57534e;
-  --line: #e7e5e4;
+  --line: #e4dfd5;
   --accent: #881337;
   --accent-soft: #fff1f2;
   --law: #1e3a8a;
-  --law-soft: #eff6ff;
-  --radius: 12px;
+  --law-soft: #f0f5ff;
+  --radius: 14px;
 }
 
 * { box-sizing: border-box; }
@@ -18,12 +18,13 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Georgia", "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .shell {
-  max-width: 1280px;
+  max-width: 1480px;
   margin: 0 auto;
-  padding: 24px 20px 56px;
+  padding: 24px 28px 72px;
 }
 
 .header {
@@ -962,16 +963,566 @@ body.pz-vault-locked .nav-tabs {
   text-decoration: none;
 }
 
-@media (max-width: 640px) {
+/* ==========================================================================
+   OPEN-BOOK INVESTIGATIVE LAYOUT (PC Side-by-Side + Mobile-First iPhone)
+   ========================================================================== */
+
+.book-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 22;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(243, 239, 231, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #dfd8cb;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(26, 24, 22, 0.06);
+}
+
+.year-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.year-ribbon::-webkit-scrollbar { display: none; }
+
+.year-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #d6cfc2;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.year-pill small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.65;
+}
+.year-pill:hover {
+  border-color: var(--ink);
+}
+.year-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #EFFF00;
+}
+.year-pill.active small {
+  color: #f5f5f4;
+  opacity: 0.85;
+}
+
+.book-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.book-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.year-chapter {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid #e2dcd0;
+  border-radius: 18px;
+  padding: 20px 22px 26px;
+}
+
+.year-chapter-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.year-chapter-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.year-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #EFFF00;
+  font-family: "Georgia", serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.year-chapter-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+.yc-count.is-law { color: var(--law); }
+.yc-count.is-case { color: var(--accent); }
+.yc-sep { color: #a8a29e; }
+
+.mobile-pane-switch {
+  display: none;
+}
+
+/* True Side-by-Side Open-Book Spread on Desktop */
+.book-spread {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.42fr) minmax(520px, 0.58fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.spread-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.spread-col.laws-col {
+  position: sticky;
+  top: 74px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 8px;
+  padding-bottom: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.col-kicker {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+.col-kicker.is-law {
+  background: #e6efff;
+  color: var(--law);
+  border-left: 4px solid var(--law);
+}
+.col-kicker.is-case {
+  background: #fdecef;
+  color: var(--accent);
+  border-left: 4px solid var(--accent);
+}
+
+.col-empty {
+  background: #ffffff;
+  border: 1px dashed #d6cfc2;
+  border-radius: 12px;
+  padding: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Left Page: Detailed Law Sheets */
+.law-sheet {
+  background: #ffffff;
+  border: 1px solid #d7e3fc;
+  border-left: 4px solid var(--law);
+  border-radius: 13px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 2px 10px rgba(30, 58, 138, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.law-sheet.is-selected {
+  border-color: var(--law);
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.18), 0 10px 26px rgba(30, 58, 138, 0.1);
+}
+
+.law-sheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.law-link-pill {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: var(--accent);
+  cursor: pointer;
+}
+.law-link-pill:hover,
+.law-link-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.law-sheet-title {
+  margin: 0;
+  font-family: "Georgia", serif;
+  font-size: 17.5px;
+  line-height: 1.32;
+  color: #0f172a;
+}
+
+.law-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.law-mini-label {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--law);
+}
+.law-paper-text {
+  margin: 0;
+  font-family: "Georgia", serif;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #1e293b;
+}
+
+.law-gap-strip {
+  background: #fff5f6;
+  border: 1px solid #fecdd3;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4c0519;
+}
+
+/* Right Page: Book-Grade Story Sheets with Large Photos */
+.cases-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.story-sheet {
+  background: #ffffff;
+  border: 1px solid #e6dfd4;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(26, 24, 22, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.story-sheet.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(136, 19, 55, 0.16), 0 12px 30px rgba(136, 19, 55, 0.1);
+}
+
+.story-sheet .case-visual-wrap {
+  gap: 0;
+}
+.story-sheet .photo-btn-row {
+  padding: 8px 22px 0;
+}
+
+.story-gallery {
+  background: #141311;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.story-hero-tile {
+  margin: 0;
+  cursor: zoom-in;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-hero-frame {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1c1917;
+}
+
+.story-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.04);
+  transition: transform 0.3s ease;
+}
+.story-hero-tile:hover .story-hero-img {
+  transform: scale(1.025);
+}
+
+.zoom-chip {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(17, 16, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f5f5f4;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.story-hero-caption {
+  padding: 7px 6px 2px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: #d6d3d1;
+}
+
+.story-sub-gallery {
+  display: grid;
+  gap: 6px;
+}
+.story-sub-gallery.count-1 { grid-template-columns: 1fr; }
+.story-sub-gallery.count-2 { grid-template-columns: 1fr 1fr; }
+.story-sub-gallery.count-3 { grid-template-columns: repeat(3, 1fr); }
+
+.story-sub-tile {
+  position: relative;
+  height: 175px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #1c1917;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: zoom-in;
+}
+.story-sub-gallery.count-1 .story-sub-tile {
+  height: 220px;
+}
+.story-sub-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+.story-sub-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.story-sub-tile:hover .story-sub-img {
+  transform: scale(1.03);
+}
+
+.story-body {
+  padding: 22px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.story-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.story-law-bridge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  background: var(--law-soft);
+  color: var(--law);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.story-law-bridge:hover {
+  background: var(--law);
+  border-color: var(--law);
+  color: #ffffff;
+}
+
+.story-title {
+  margin: 2px 0 0;
+  font-family: "Georgia", serif;
+  font-size: 23px;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.story-age {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.story-place {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: -4px;
+}
+
+.story-prose {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.74;
+  color: #1c1917;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.story-prose p {
+  margin: 0;
+}
+
+.story-gap-box {
+  background: #fff5f6;
+  border: 1px solid #fecdd3;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+.story-gap-label {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.story-gap-box p {
+  margin: 0;
+  font-family: "Georgia", serif;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #4c0519;
+}
+
+.story-outcome {
+  background: #f8f6f1;
+  border: 1px solid #e6dfd4;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.story-foot {
+  border-top: 1px solid #ede8df;
+  padding-top: 12px;
+  margin-top: 2px;
+}
+
+.links-list a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d7e3fc;
+  background: #f8fbff;
+  color: var(--law);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 12px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.links-list a:hover {
+  background: #e6efff;
+  border-color: var(--law);
+}
+
+/* ==========================================================================
+   MOBILE-FIRST IPHONE REDESIGN (<= 959px)
+   ========================================================================== */
+@media (max-width: 959px) {
   .shell {
-    padding: calc(16px + env(safe-area-inset-top)) 12px calc(36px + env(safe-area-inset-bottom));
-  }
-  h1 {
-    font-size: 22px;
+    padding: calc(14px + env(safe-area-inset-top)) 12px calc(44px + env(safe-area-inset-bottom));
   }
   .header {
     padding-bottom: 12px;
     gap: 10px;
+  }
+  .pz-mark {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+    font-size: 18px;
+    border-radius: 9px;
+  }
+  h1 {
+    font-size: 21px;
+    margin: 2px 0;
+  }
+  .subtitle {
+    font-size: 12px;
+    line-height: 1.4;
   }
   .header-actions {
     width: 100%;
@@ -985,34 +1536,159 @@ body.pz-vault-locked .nav-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 4px;
+    margin: 12px -12px 14px;
+    padding: 2px 12px 6px;
     scrollbar-width: none;
   }
-  .nav-tabs::-webkit-scrollbar {
-    display: none;
-  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
   .nav-tab,
   .nav-tab-link {
     flex-shrink: 0;
     padding: 8px 13px;
+    font-size: 12.5px;
   }
-  .timeline-wrap {
-    margin-left: 6px;
-    padding-left: 16px;
-    gap: 16px;
+
+  .book-toolbar {
+    margin: 0 -12px;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    padding: 8px 12px;
+    gap: 8px;
   }
-  .timeline-dot {
-    left: -24px;
+  .book-toolbar-right {
+    width: 100%;
+    justify-content: flex-start;
   }
-  .milestone-card {
-    padding: 12px;
+
+  .book-chapters {
+    gap: 20px;
+  }
+  .year-chapter {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 4px 0 14px;
+  }
+  .year-chapter-head {
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .year-stamp {
+    font-size: 22px;
+    padding: 3px 11px;
+  }
+
+  /* Crisp per-year mobile switch: no giant wall of laws burying the stories */
+  .mobile-pane-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #e9e3d8;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .mp-btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 10px;
+    background: transparent;
+    color: #44403c;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .mp-btn.active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .book-spread {
+    display: block;
+  }
+  .spread-col.laws-col {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+  .col-kicker {
+    display: none;
+  }
+  .year-chapter.pane-cases .laws-col {
+    display: none;
+  }
+  .year-chapter.pane-laws .cases-col {
+    display: none;
+  }
+
+  .story-sheet {
+    border-radius: 14px;
+  }
+  .story-gallery {
+    padding: 6px;
+  }
+  .story-hero-frame {
+    height: 250px;
+  }
+  .story-sub-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+  .story-sub-gallery::-webkit-scrollbar { display: none; }
+  .story-sub-tile,
+  .story-sub-gallery.count-1 .story-sub-tile {
+    flex: 0 0 74%;
+    height: 155px;
+    scroll-snap-align: start;
+  }
+
+  .story-body {
+    padding: 16px 15px 18px;
+    gap: 10px;
+  }
+  .story-title {
+    font-size: 20px;
+  }
+  .story-age {
+    font-size: 16px;
+  }
+  .story-prose {
+    font-size: 15.5px;
+    line-height: 1.68;
+  }
+  .story-law-bridge {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+
+  .law-sheet {
+    padding: 14px 14px;
+  }
+  .law-sheet-title {
+    font-size: 16.5px;
+  }
+  .links-list a {
+    padding: 7px 11px;
+    min-height: 34px;
   }
   .btn, .btn.btn-xs {
-    min-height: 34px;
+    min-height: 36px;
   }
 }
 
 body.pz-public-mode .case-notes-box,
+body.pz-public-mode .notes-drawer,
+body.pz-public-mode .photo-btn-row,
 body.pz-public-mode [data-edit-photo],
 body.pz-public-mode [data-edit-case],
 body.pz-public-mode [data-del-case],
