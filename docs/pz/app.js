@@ -656,35 +656,103 @@ function render() {
   else if (activeTab === "pazza") renderPazza(main);
 }
 
-function shouldAutoOpenLawFullText(law, groupCases) {
-  const excerpt = String((law && law.full_text_excerpt) || "").trim();
-  if (!excerpt || !Array.isArray(groupCases) || !groupCases.length) return false;
-  const artsLen = (law.key_articles || []).reduce((acc, a) => acc + String(a.text || "").length + 90, 0);
-  const lawVis = String(law.on_paper || "").length + String(law.real_gap || "").length + artsLen;
-  const casesWeight = groupCases.reduce((acc, c) => {
-    const nPh = getCasePhotos(c).length;
-    const photoWeight = nPh === 0 ? 340 : nPh === 1 ? 820 : 1180;
-    const txtLen =
-      String(c.summary || "").length +
-      String(c.legal_gap_note || "").length +
-      String(c.outcome || "").length;
-    return acc + photoWeight + txtLen;
-  }, 0);
-  if (groupCases.length >= 2) {
-    return lawVis < casesWeight;
+function formatLawDocParagraphs(text) {
+  const blocks = String(text || "")
+    .trim()
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+  return blocks
+    .map((block) => {
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (lines.length === 1 && (/^(Art\.|ART\.|Articolo\s+\d|CAPO\s+|TITOLO\s+|LEGGE\s+|CORTE\s+|DECRETO|REGIONE\s+|SENTENZA|ORDINANZA|COSTITUZIONE)/i.test(lines[0]) || (lines[0].length < 96 && lines[0] === lines[0].toUpperCase()))) {
+        return `<p class="legal-doc-heading">${esc(lines[0])}</p>`;
+      }
+      return `<p>${lines.map((l) => esc(l)).join("<br />")}</p>`;
+    })
+    .join("");
+}
+
+function splitAtCleanBoundary(text, targetChars) {
+  const clean = String(text || "").trim();
+  if (clean.length <= targetChars) return { head: clean, tail: "" };
+  // Prefer paragraph break near targetChars
+  const minCut = Math.max(600, Math.floor(targetChars * 0.68));
+  const maxCut = Math.min(clean.length, Math.floor(targetChars * 1.22));
+  let cut = clean.lastIndexOf("\n\n", maxCut);
+  if (cut < minCut) cut = clean.indexOf("\n\n", targetChars);
+  if (cut < minCut || cut > maxCut + 600) {
+    cut = clean.lastIndexOf("\n", maxCut);
   }
-  return lawVis + 320 < casesWeight && excerpt.length <= 4200;
+  if (cut < minCut) {
+    cut = clean.lastIndexOf(". ", maxCut);
+    if (cut >= minCut) cut += 1;
+  }
+  if (cut < minCut) cut = targetChars;
+  return {
+    head: clean.slice(0, cut).trim(),
+    tail: clean.slice(cut).trim(),
+  };
+}
+
+function renderOfficialLawSection(m, linkedCases, inDiptych) {
+  const excerpt = String((m && m.full_text_excerpt) || "").trim();
+  if (!excerpt) return "";
+  if (!inDiptych) {
+    return `<details class="legal-full-drawer">
+      <summary>Testo integrale della norma</summary>
+      <div class="legal-doc-prose">${formatLawDocParagraphs(excerpt)}</div>
+    </details>`;
+  }
+
+  const count = Math.max(1, Array.isArray(linkedCases) ? linkedCases.length : 1);
+  const artsLen = (m.key_articles || []).reduce((acc, a) => acc + String(a.text || "").length + 90, 0);
+  const lawVis = String(m.on_paper || "").length + String(m.real_gap || "").length + artsLen;
+
+  // Compute how much authentic statutory text to display openly on the left book page
+  const singleAlreadyMassive = count === 1 && lawVis >= 4200;
+  const multiAlreadyMassive = count >= 2 && lawVis >= count * 3000;
+  if (singleAlreadyMassive || multiAlreadyMassive) {
+    return `<details class="legal-full-drawer">
+      <summary>Testo integrale completo della norma</summary>
+      <div class="legal-doc-prose">${formatLawDocParagraphs(excerpt)}</div>
+    </details>`;
+  }
+
+  const openBudget =
+    count === 1
+      ? Math.min(4800, Math.max(2400, 4600 - lawVis))
+      : Math.min(18000, Math.max(4800, count * 3400 - Math.floor(lawVis * 0.4)));
+
+  if (excerpt.length <= openBudget + 900) {
+    return `<section class="legal-official-doc">
+      <div class="law-mini-label">Testo ufficiale / Dispositivo integrale</div>
+      <div class="legal-doc-prose">${formatLawDocParagraphs(excerpt)}</div>
+    </section>`;
+  }
+
+  const { head, tail } = splitAtCleanBoundary(excerpt, openBudget);
+  return `<section class="legal-official-doc">
+    <div class="law-mini-label">Testo ufficiale della norma (estratto esteso)</div>
+    <div class="legal-doc-prose">${formatLawDocParagraphs(head)}</div>
+    ${
+      tail
+        ? `<details class="legal-full-drawer is-continuation">
+            <summary>Continua il testo integrale completo della norma</summary>
+            <div class="legal-doc-prose">${formatLawDocParagraphs(tail)}</div>
+          </details>`
+        : ""
+    }
+  </section>`;
 }
 
 function renderLawSheet(m, linkedCases = [], opts = {}) {
   const keyArticles = Array.isArray(m.key_articles) ? m.key_articles : [];
   const lawSources = getLawSources(m);
-  const hasExtended = Boolean(m.full_text_excerpt);
   const cnt = linkedCases.length;
   const inDiptych = Boolean(opts.inDiptych);
   const contextYear = opts.contextYear ? Number(opts.contextYear) : null;
   const isCrossYear = Boolean(inDiptych && contextYear && Number(m.year) !== contextYear);
-  const autoOpenFull = Boolean(opts.autoOpenFull);
   const isSelected = Boolean(opts.isSelected);
   const cardDomId = opts.domId || `law-card-${m.id}`;
 
@@ -748,17 +816,13 @@ function renderLawSheet(m, linkedCases = [], opts = {}) {
       }
       ${
         m.real_gap
-          ? `<div class="law-gap-strip"><strong>Scarto nella realtà:</strong> ${esc(m.real_gap)}</div>`
+          ? `<div class="law-gap-strip">
+              <div class="law-gap-label">Scarto nella realtà</div>
+              <p>${esc(m.real_gap)}</p>
+            </div>`
           : ""
       }
-      ${
-        hasExtended
-          ? `<details class="legal-full-drawer"${autoOpenFull ? " open" : ""}>
-              <summary>Testo integrale della norma</summary>
-              <div class="legal-excerpt">${esc(m.full_text_excerpt)}</div>
-            </details>`
-          : ""
-      }
+      ${renderOfficialLawSection(m, linkedCases, inDiptych)}
       ${linkedIndexHtml}
       <div class="law-sheet-foot">
         ${
@@ -896,7 +960,6 @@ function renderTimeline(main) {
           const pairDomId = `diptych-${yr}-${gIdx + 1}`;
           const law = grp.law;
           const isOpenMobile = Boolean(mobileYearPane[pairDomId]);
-          const autoOpenFull = law ? shouldAutoOpenLawFullText(law, grp.cases) : false;
           const isCrossYear = Boolean(law && Number(law.year) !== yr);
           const mobilePreview = law ? shortLawLabel(law.on_paper || law.real_gap || "") : "";
 
@@ -925,7 +988,6 @@ function renderTimeline(main) {
                     ? renderLawSheet(law, grp.cases, {
                         inDiptych: true,
                         contextYear: yr,
-                        autoOpenFull,
                         domId: `law-card-${yr}-${law.id}`,
                       })
                     : `<div class="col-empty">Norma storica non ancora associata a questo caso.</div>`
