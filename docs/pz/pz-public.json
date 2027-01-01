@@ -1,6 +1,6 @@
 {
-  "current_year_cursor": 1984,
-  "last_updated": "2026-12-31",
+  "current_year_cursor": 1985,
+  "last_updated": "2027-01-01",
   "project_notes": "",
   "notes_entries": [],
   "legal_milestones": [
@@ -3493,6 +3493,177 @@
       "full_text_excerpt": "SENATO DELLA REPUBBLICA - IX LEGISLATURA (1983)\n1) Disegno di legge n. 177 (29 settembre 1983), primo firmatario sen. Vincenzo Vinci Grossi e gruppo comunista:\nPrevede il superamento delle norme speciali del Codice Rocco sugli artt. 88, 89 e 222 c.p., la soppressione della misura di sicurezza dell'ospedale psichiatrico giudiziario, l'obbligo per gli organi penitenziari di richiedere la collaborazione dei servizi psichiatrici territoriali delle USL e l'istituzione di sezioni carcerarie regionali dotate di gruppi terapeutici per la riabilitazione sociale.\n\n2) Disegno di legge presentato al Senato da Franca Ongaro Basaglia (Gruppo Sinistra Indipendente e PCI, settembre 1983):\nIntitolato «Norme di indirizzo alle Regioni per l'attuazione dei servizi di salute mentale ai sensi della legge 833», fissa il termine di sei mesi alle Regioni per istituire i servizi territoriali mancanti, dichiarando tali adempimenti urgenti e indilazionabili e contrastando la proliferazione di nuove cliniche private e mini-manicomi."
     },
     {
+      "id": "law-1984-dm-degan-10feb",
+      "year": 1984,
+      "title": "Ministero della Sanità, D.M. 10 febbraio 1984 (Decreto Degan): riconoscimento dell'Educatore Professionale nel SSN",
+      "type": "Decreto Ministeriale",
+      "on_paper": "Pubblicato nella Gazzetta Ufficiale n. 45 del 15 febbraio 1984 in attuazione del D.P.R. 761/1979, il decreto del Ministro della Sanità Costante Degan individua per la prima volta il profilo dell'Educatore Professionale tra le figure della riabilitazione nel Servizio Sanitario Nazionale, stabilendo che egli «cura il recupero e il reinserimento di soggetti portatori di menomazioni psico-fisiche» previo corso abilitante almeno biennale.",
+      "real_gap": "Sebbene il decreto abbia favorito l'avvio di corsi regionali e l'ingresso di educatori nelle équipe territoriali, nei manicomi e nelle cooperative (come al Centro Sociale Basaglia di Collegno o nei nascenti servizi di Trieste dove nel 1984 nasce Radio Fragola al Padiglione M di San Giovanni), nel 1990 fu annullato dal Consiglio di Stato per vizi formali e i concorsi nelle USL rimasero bloccati o frammentati per oltre un decennio.",
+      "official_label": "G.U. n. 45 del 15 febbraio 1984 · D.M. Sanità 10 febbraio 1984",
+      "official_url": "https://www.educatoreprofessionale.it/norme-e-sentenze",
+      "sources": [
+        {
+          "label": "EducatoreProfessionale.it · Scheda normativa D.M. 10 febbraio 1984 (G.U. n. 45/1984)",
+          "url": "https://www.educatoreprofessionale.it/norme-e-sentenze"
+        },
+        {
+          "label": "ANEP · Profilo professionale dell'Educatore dal D.M. 10 febbraio 1984 al D.M. 520/1998",
+          "url": "https://www.anep.it/profiloprofessionale"
+        },
+        {
+          "label": "Itinerari Basagliani · Nascita di Radio Fragola al Padiglione M di San Giovanni a Trieste (1984)",
+          "url": "https://www.itineraribasagliani.org/salute-mentale-e-comunicazione-lesperienza-di-radio-fragola/"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "D.M. 10 febbraio 1984, Intitolazione (G.U. 15 febbraio 1984, n. 45)",
+          "text": "Identificazione dei profili professionali attinenti a figure nuove atipiche o di dubbia ascrizione ai sensi dell'art. 1, quarto comma, del decreto del Presidente della Repubblica 20 dicembre 1979, n. 761, che regolamenta lo stato giuridico del personale delle unità sanitarie locali."
+        },
+        {
+          "ref": "D.M. 10 febbraio 1984, Definizione e requisiti",
+          "text": "L'Educatore Professionale cura il recupero e il reinserimento di soggetti portatori di menomazioni psico fisiche. Il requisito specifico di ammissione al concorso è il possesso di un corso di abilitazione di durata almeno biennale svolto in presidi del Servizio Sanitario Nazionale o presso strutture universitarie, cui si accede con diploma di istruzione di secondo grado."
+        }
+      ],
+      "full_text_excerpt": "DECRETO DEL MINISTERO DELLA SANITA' 10 FEBBRAIO 1984 (Gazzetta Ufficiale 15 febbraio 1984, n. 45).\nEmanato ai sensi dell'art. 1, quarto comma, del D.P.R. 20 dicembre 1979, n. 761, individua il profilo dell'Educatore Professionale tra le figure nuove o atipiche da inquadrare nei ruoli delle Unità Sanitarie Locali:\n\n«L'Educatore Professionale cura il recupero e il reinserimento di soggetti portatori di menomazioni psico fisiche. Il requisito specifico di ammissione al concorso è il possesso di un corso di abilitazione di durata almeno biennale svolto in presidi del Servizio Sanitario Nazionale o presso strutture universitarie, cui si accede con diploma di istruzione di secondo grado.»\n\nIl provvedimento verrà poi giudicato illegittimo dal Consiglio di Stato nel 1990 per incompetenza formale dello strumento ministeriale, rendendo necessario il successivo riordino tramite il D.Lgs. 502/1992 e il D.M. 8 ottobre 1998, n. 520."
+    },
+    {
+      "id": "law-1984-ddl-degan-1429",
+      "year": 1984,
+      "title": "Governo Craxi I (Min. Costante Degan), Disegno di legge n. 1429 (15 marzo 1984): la proposta di revisione «180 bis»",
+      "type": "Disegno di Legge Parlamentare",
+      "on_paper": "Presentato alla Camera dei Deputati il 15 marzo 1984 dal Ministro della Sanità Costante Degan di concerto con Interno, Grazia e Giustizia, Tesoro, Pubblica Istruzione e Lavori Pubblici, il DDL n. 1429 modifica gli artt. 34, 35 e 64 della Legge 833/1978: istituisce residenze «apposite per i trattamenti protratti», trasforma il tetto massimo dei 15 posti letto SPDC in un minimo obbligatorio («non può essere inferiore ad uno per ogni diecimila abitanti»), reintroduce la «sorveglianza sanitaria del malato» e consente l'avvio immediato del ricovero coattivo senza doppia convalida esterna nei casi urgenti.",
+      "real_gap": "Accolto da Psichiatria Democratica, da Franca Ongaro Basaglia e dal convegno internazionale del Réseau a Roma (2-7 maggio 1984) come una vera controriforma neomanicomiale, il disegno di legge alimenta nel 1984 la legittimazione dei grandi reparti chiusi e delle cliniche private convenzionate nel Sud e nel Lazio: proprio nei giorni della sua presentazione esplodono i pestaggi sui giovani di Villa Azzurra trasferiti a Guidonia (marzo 1984) e l'inchiesta sui 500 internati privati ad Amantea e sugli 858 ex degenti assorbiti nelle cliniche catanesi.",
+      "official_label": "Camera dei Deputati IX Legislatura · DDL n. 1429 del 15 marzo 1984",
+      "official_url": "https://www.fondazionepromozionesociale.it/PA_Indice/066/66_raffronto_del_disegno_di_legge.htm",
+      "sources": [
+        {
+          "label": "Prospettive assistenziali n. 66 (aprile-giugno 1984) · Testo integrale a raffronto del DDL n. 1429",
+          "url": "https://www.fondazionepromozionesociale.it/PA_Indice/066/66_raffronto_del_disegno_di_legge.htm"
+        },
+        {
+          "label": "Prospettive assistenziali n. 66 · Enrico Pascal: Legge 180 e progetti di revisione (1984)",
+          "url": "https://www.fondazionepromozionesociale.it/PA_Indice/066/66_legge_180_e_progetti.htm"
+        },
+        {
+          "label": "Archivio storico l'Unità · Il dibattito parlamentare sul DDL Degan (6 marzo 1984, p. 1)",
+          "url": "https://archivio.unita.news/assets/main/1984/03/06/page_001.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · Un milione di europei nel nido del cuculo, convegno Réseau a Roma (4 maggio 1984, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1984/05/04/page_005.pdf"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "DDL n. 1429/1984, Art. 1 (Sorveglianza sanitaria e residenze per trattamenti protratti)",
+          "text": "Gli interventi di prevenzione, cura e riabilitazione relativi alle malattie mentali sono attuati nei servizi di cui al primo comma, assicurando in ogni caso la sorveglianza sanitaria del malato nel suo interesse e nei suoi rapporti con l'ambiente familiare e sociale, nonché la necessaria continuità terapeutica. [...] 3) servizi di assistenza socio-sanitaria attuata presso strutture e residenze apposite per i trattamenti protratti."
+        },
+        {
+          "ref": "DDL n. 1429/1984, Art. 1 (Soglia minima posti letto SPDC e deroga TSO)",
+          "text": "I servizi psichiatrici di diagnosi e cura presso gli ospedali sono dotati di posti letto nel numero fissato dal piano sanitario regionale, che non può essere inferiore ad uno per ogni diecimila abitanti residenti nel territorio della regione. [...] Nei casi predetti l'attestazione della necessità del trattamento in condizioni di degenza ospedaliera emessa dal sanitario del servizio psichiatrico tiene luogo, agli effetti del provvedimento del sindaco, della proposta e della convalida di cui al terzo comma."
+        },
+        {
+          "ref": "DDL n. 1429/1984, Art. 2 (Prosecuzione degenza lungodegenti e tutela)",
+          "text": "Qualora si debba proseguire la cura, il trattamento sarà attuato presso un idoneo servizio di assistenza socio-sanitaria che, ove necessario, può chiedere un nuovo trattamento obbligatorio in condizione di degenza ospedaliera. [...] Il giudice tutelare, quando dispone la prosecuzione della degenza in strutture sanitarie ospedaliere, nomina all'infermo un tutore provvisorio, il quale adempie all'ufficio secondo le disposizioni sulla tutela dei minori stabilite nel codice civile."
+        }
+      ],
+      "full_text_excerpt": "DISEGNO DI LEGGE N. 1429 «Modifiche degli articoli 34, 35 e 64 della legge 23 dicembre 1978, n. 833, relativi all'assistenza psichiatrica», presentato il 15 marzo 1984 alla Camera dei Deputati dal Ministro della Sanità (Costante Degan).\n\nArt. 1 (sostituzione dell'art. 34 L. 833/1978): «La legge regionale [...] disciplina l'istituzione di un dipartimento di salute mentale coordinato da un medico psichiatra di qualifica apicale, con funzioni preventive, curative e riabilitative ed articolato come segue: 1) servizi di assistenza sanitaria domiciliare ed ambulatoriale territoriale, con funzioni prevalentemente preventive e di terapia non intensiva; 2) servizi psichiatrici di diagnosi e cura presso gli ospedali generali, con funzioni prevalentemente curative dei malati acuti; 3) servizi di assistenza socio-sanitaria attuata presso strutture e residenze apposite per i trattamenti protratti.\nIl trattamento sanitario obbligatorio per malattia mentale viene prestato in condizioni di degenza ospedaliera quando esistano alterazioni psichiche che richiedano la necessità di urgenti interventi terapeutici se gli stessi non vengano accettati dall'infermo o, qualora trattasi di minore di anni 14, dal suo legale rappresentante e se non vi siano le condizioni e le circostanze che consentano di adottare tempestivi ed idonei trattamenti extraospedalieri.\nI servizi psichiatrici di diagnosi e cura presso gli ospedali sono dotati di posti letto nel numero fissato dal piano sanitario regionale, che non può essere inferiore ad uno per ogni diecimila abitanti residenti nel territorio della regione.»"
+    },
+    {
+      "id": "law-1984-cc-233",
+      "year": 1984,
+      "title": "Corte Costituzionale, Sentenza n. 233 (13 / 30 luglio 1984): attenuanti e comparazione nel proscioglimento per OPG",
+      "type": "Sentenza della Corte Costituzionale",
+      "on_paper": "Promossa dai giudici di Catania (casi Giuseppe Barbagallo, Salvatore Nicolosi e Gaetana Alma) e di Trapani (caso Nicolò Giacalone), la Sentenza n. 233/1984 (Pres. Leopoldo Elia, Rel. Alberto Malagugini, G.U. n. 218 dell'8 agosto 1984) dichiara l'illegittimità costituzionale dell'art. 384, n. 2, del codice di procedura penale nella parte in cui vietava al Giudice istruttore, nel prosciogliere per infermità psichica, di valutare le circostanze attenuanti ed effettuare il giudizio di bilanciamento ex art. 69 c.p. per escludere o ridurre l'internamento in OPG.",
+      "real_gap": "Fino al luglio 1984, chi veniva prosciolto in istruttoria per vizio totale di mente (spesso per reati minori come il tentato furto aggravato contestato a Giuseppe Barbagallo a Catania) subiva automaticamente il ricovero minimo di due anni in OPG sulla sola pena edittale aggravata, mentre chi arrivava al dibattimento poteva evitare l'internamento grazie alle attenuanti. Anche dopo la sentenza restava comunque intatto l'impianto dell'art. 222 c.p. sugli OPG.",
+      "official_label": "Corte Costituzionale · Sentenza n. 233 del 13/30 luglio 1984",
+      "official_url": "https://giurcost.org/decisioni/1984/0233s-84.html",
+      "sources": [
+        {
+          "label": "Consulta OnLine (giurcost.org) · Sentenza Corte Costituzionale n. 233/1984 testo integrale",
+          "url": "https://giurcost.org/decisioni/1984/0233s-84.html"
+        },
+        {
+          "label": "Archivio storico l'Unità · Suicidio al S. Maria della Pietà di Giorgio Tibaldeschi (11 luglio 1984, p. 14)",
+          "url": "https://archivio.unita.news/assets/main/1984/07/11/page_014.pdf"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Dispositivo (P.Q.M.) Sentenza n. 233/1984",
+          "text": "Dichiara l'illegittimità costituzionale dell'art. 384 n. 2 c.p.p., nella parte in cui tale norma, in caso di sentenza di proscioglimento per infermità psichica, preclude al Giudice istruttore di tener conto delle circostanze attenuanti e di effettuare il giudizio di comparazione di cui all'art. 69 c.p. tra queste e le circostanze aggravanti, ai fini dell'applicazione della misura di sicurezza del ricovero in ospedale psichiatrico giudiziario o della determinazione della sua durata minima ai sensi dell'art. 222 c.p."
+        },
+        {
+          "ref": "Considerato in diritto, par. 2 (Disparità di trattamento)",
+          "text": "Ne deriverebbe - secondo i giudici rimettenti - una ingiustificata disparità di trattamento rispetto agli imputati assolti per infermità psichica con sentenza dibattimentale, poiché il giudice del dibattimento - secondo una giurisprudenza consolidata - può tener conto al suddetto fine anche delle circostanze attenuanti ed effettuare il giudizio di comparazione con le aggravanti."
+        }
+      ],
+      "full_text_excerpt": "SENTENZA N. 233 ANNO 1984 - Decisa il 13 luglio 1984, depositata il 30 luglio 1984 (Pres. Leopoldo Elia, Rel. Alberto Malagugini).\nGiudizi riuniti promossi con ordinanze: G.I. Catania 18 febbraio 1981 (Nicolosi Salvatore / Barbagallo Giuseppe, G.U. n. 297/1981); G.I. Trapani 22 dicembre 1981 (Giacalone Nicolò, G.U. n. 213/1982); Sezione istruttoria Corte d'Appello di Catania 28 ottobre 1982 (Alma Gaetana, G.U. n. 149/1983).\n\nPER QUESTI MOTIVI LA CORTE COSTITUZIONALE dichiara l'illegittimità costituzionale dell'art. 384 n. 2 c.p.p., nella parte in cui tale norma, in caso di sentenza di proscioglimento per infermità psichica, preclude al Giudice istruttore di tener conto delle circostanze attenuanti e di effettuare il giudizio di comparazione di cui all'art. 69 c.p. tra queste e le circostanze aggravanti, ai fini dell'applicazione della misura di sicurezza del ricovero in ospedale psichiatrico giudiziario o della determinazione della sua durata minima ai sensi dell'art. 222 c.p."
+    },
+    {
+      "id": "law-1984-cc-269",
+      "year": 1984,
+      "title": "Corte Costituzionale, Sentenza n. 269 (3 / 6 dicembre 1984): sospensione del processo e internamento in OPG ex art. 88 c.p.p.",
+      "type": "Sentenza della Corte Costituzionale",
+      "on_paper": "Pronunciandosi sull'ordinanza del Giudice istruttore del Tribunale di Perugia relativa all'art. 88, commi 1 e 3, del codice di procedura penale del 1930, la Corte Costituzionale (Sentenza n. 269/1984) dichiara la questione inammissibile ma fissa un principio interpretativo cruciale: la sospensione del processo per infermità di mente sopravvenuta dell'imputato non impone affatto l'automatico internamento in OPG («ove occorra»), ma può e deve restarne disgiunta.",
+      "real_gap": "Il giudice perugino aveva denunciato come la combinazione tra quiescenza del processo e custodia potesse trasformarsi in una «carcerazione dell'imputato indeterminata nel tempo» che, per l'art. 88 c.p.p., «potrebbe protrarsi, anche per tutta la vita, in un manicomio giudiziario». Nella prassi degli OPG italiani i cosiddetti «eterni giudicabili» o internati in sospensione di giudizio continuarono però a restare rinchiusi per anni senza sentenza.",
+      "official_label": "Corte Costituzionale · Sentenza n. 269 del 3/6 dicembre 1984",
+      "official_url": "https://giurcost.org/decisioni/1984/0269s-84.html",
+      "sources": [
+        {
+          "label": "Consulta OnLine (giurcost.org) · Sentenza Corte Costituzionale n. 269/1984 testo integrale",
+          "url": "https://giurcost.org/decisioni/1984/0269s-84.html"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Considerato in diritto, par. 3 (Separazione tra sospensione e ricovero in OPG)",
+          "text": "Mentre la parte iniziale del primo comma dell'art. 88 cod. proc. pen. impone al giudice - salvo, ovviamente, che non si debba pronunciare sentenza di proscioglimento - la sospensione del processo ogni qualvolta «l'imputato viene a trovarsi in tale stato di infermità di mente da escludere la capacità di intendere o di volere» [...], la seconda parte del primo comma dell'art. 88 ne prescrive il ricovero in ospedale psichiatrico giudiziario solo «ove occorra». Da tale differenza discende chiaramente come la «correlazione» tra «quiescenza del processo» e «carcerazione dell'imputato» sotto forma di ricovero in ospedale psichiatrico giudiziario non si presenti affatto con carattere di automatismo."
+        }
+      ],
+      "full_text_excerpt": "SENTENZA N. 269 ANNO 1984 - Decisa il 3 dicembre 1984, depositata il 6 dicembre 1984 (Pres. Leopoldo Elia).\n\nIl Giudice istruttore del Tribunale di Perugia impugnava l'art. 88, primo e terzo comma, c.p.p. denunciando il contrasto con l'art. 13, ultimo comma, della Costituzione poiché «alla durata di tale stato l'art. 88, primo comma, cod. proc. pen. non pone alcun limite massimo... e dunque... la detenzione potrebbe protrarsi, anche per tutta la vita, in un manicomio giudiziario».\n\nLa Corte dichiara inammissibile la questione per formulazione ambigua del thema decidendum, ma chiarisce al par. 3 che il ricovero in ospedale psichiatrico giudiziario durante la sospensione del processo è previsto solo «ove occorra» e non presenta alcun carattere di automatismo né di ineluttabilità."
+    },
+    {
+      "id": "law-1984-lr-lombardia-67",
+      "year": 1984,
+      "title": "Regione Lombardia, L.R. 31 dicembre 1984, n. 67 (Riordino servizi psichiatrici) e Emilia-Romagna L.R. 27 febbraio 1984, n. 7",
+      "type": "Leggi Regionali",
+      "on_paper": "Mentre la Regione Emilia-Romagna con la L.R. 7/1984 (art. 10) finanzia in via ordinaria comunità protette, gruppi-appartamento e il progressivo svuotamento degli ospedali psichiatrici, la Regione Lombardia vara il 31 dicembre 1984 la L.R. n. 67 («Provvedimenti per la tutela socio-sanitaria dei malati di mente e per la riorganizzazione dei servizi psichiatrici»), istituendo i Dipartimenti di salute mentale e i centri psico-sociali in ogni USSL.",
+      "real_gap": "L'articolo 3 della L.R. Lombardia 67/1984 codifica però un compromesso pesante: ammette dentro le unità operative ex O.P. «comunità terapeutiche psichiatriche» da 25 fino a 35 posti letto ciascuna (oltre a centri residenziali da 12 a 20 posti), consentendo la sopravvivenza di mini-manicomi e grandi contenitori come Mombello ancora per oltre quindici anni, mentre altrove (Roma, Mezzogiorno) la carenza di servizi lasciava gli ex degenti in baracche o case private.",
+      "official_label": "Regione Lombardia · L.R. 31 dicembre 1984, n. 67 (B.U. 31/12/1984, n. 52)",
+      "official_url": "https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/xmain.aspx?view=showdoc&iddoc=lr001984123100067",
+      "sources": [
+        {
+          "label": "Consiglio Regionale della Lombardia · L.R. 31 dicembre 1984, n. 67 scheda ufficiale",
+          "url": "https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/xmain.aspx?view=showdoc&iddoc=lr001984123100067"
+        },
+        {
+          "label": "Edizioni Europee · L.R. Lombardia 31 dicembre 1984, n. 67 testo integrale",
+          "url": "https://edizionieuropee.it/law/html/121/lo2_01_092.html"
+        },
+        {
+          "label": "Assemblea Legislativa Emilia-Romagna · L.R. 27 febbraio 1984, n. 7, Art. 10 (Igiene mentale)",
+          "url": "https://demetra.regione.emilia-romagna.it/al/articolo?urn=urn:nir:regione.emilia.romagna:legge:1984-02-27;7&dl=LR/3/1984/LR_1984_7_s1/LR_1984_7_s1_v1.xml&dl_db=y&dl_t=text/xml&dl_a=y&dl_id=10&pr=idx,0;artic,0;articparziale,1&anc=art10"
+        }
+      ],
+      "key_articles": [
+        {
+          "ref": "Regione Lombardia, L.R. 67/1984, Art. 1 e Art. 2 lett. c, d",
+          "text": "La presente legge disciplina, ai sensi degli articoli 34 e 64 della legge 23 dicembre 1978, n. 833, l'istituzione dei servizi territoriali a struttura dipartimentale che svolgono funzioni preventive, curative e riabilitative relative alla salute mentale dei cittadini, anche al fine del graduale superamento degli ospedali psichiatrici e neuropsichiatrici e della diversa utilizzazione delle loro strutture. [...] c) il reinserimento sociale [...] di tutti i malati di mente compresi quelli tuttora degenti negli ex ospedali psichiatrici e negli istituti per lungodegenti."
+        },
+        {
+          "ref": "Regione Lombardia, L.R. 67/1984, Art. 3, commi 6-7 (Posti SPDC ed ex O.P.)",
+          "text": "6. L'unità operativa di psichiatria del territorio dispone dei seguenti presidi: a) centri psico-sociali [...]; b) un servizio psichiatrico di diagnosi e cura, ubicato in un ospedale generale [...]; c) uno o in via eccezionale due centri residenziali di terapie psichiatriche e di risocializzazione [...] per un minimo di 12 ed un massimo di 20 posti; [...] 7. L'unità operativa ex ospedale psichiatrico, a seguito della riconversione dello stesso, dispone di: a) comunità terapeutiche psichiatriche con finalità riabilitative, destinate ad ospitare ciascuna da un minimo di 25 ad un massimo di 35 soggetti già degenti; b) comunità-alloggio socio-sanitarie sperimentali, secondo necessità."
+        },
+        {
+          "ref": "Regione Emilia-Romagna, L.R. 7/1984, Art. 10 lett. c-d",
+          "text": "I parametri di riparto per le funzioni di igiene mentale ed assistenza psichiatrica sono determinati: [...] c) in base al numero degli utenti previsto dal piano sanitario regionale per le comunità protette e per gruppi-appartamento; d) in rapporto al numero dei ricoverati ed al costo medio giornaliero della degenza per le funzioni di assistenza psichiatrica transitoriamente svolte mediante gli ospedali psichiatrici fino al definitivo superamento degli stessi."
+        }
+      ],
+      "full_text_excerpt": "REGIONE LOMBARDIA - LEGGE REGIONALE 31 DICEMBRE 1984, N. 67 (B.U. 31 dicembre 1984, n. 52, 1° suppl. ord.)\n«Provvedimenti per la tutela socio-sanitaria dei malati di mente e per la riorganizzazione dei servizi psichiatrici».\n\nArt. 1 (Finalità): La presente legge disciplina, ai sensi degli articoli 34 e 64 della legge 23 dicembre 1978, n. 833, l'istituzione dei servizi territoriali a struttura dipartimentale che svolgono funzioni preventive, curative e riabilitative relative alla salute mentale dei cittadini, anche al fine del graduale superamento degli ospedali psichiatrici e neuropsichiatrici e della diversa utilizzazione delle loro strutture.\n\nArt. 3, commi 6-7: Prevede centri psico-sociali in ogni USSL, SPDC ospedalieri con indice di 0,085 posti letto per mille abitanti (minimo 7 posti), centri residenziali da 12 a 20 posti e, nelle unità operative ex ospedale psichiatrico, comunità terapeutiche da 25 a 35 posti letto per i soggetti già degenti."
+    },
+    {
       "id": "law-1986-663",
       "year": 1986,
       "title": "Legge 10 ottobre 1986, n. 663 (Legge Gozzini, art. 31)",
@@ -6249,6 +6420,191 @@
       ],
       "report_file": "report-giornalieri/2026-12-31-dimenticati-1983.md",
       "author": "Report 07:00"
+    },
+    {
+      "id": "case-1984-villa-azzurra-guidonia-arresti",
+      "name": "I giovani di «Villa Azzurra» trasferiti nel manicomio «Divina Provvidenza» di Guidonia: picchiati con bastoni e costretti ad abusi sessuali",
+      "age": "Ragazzi con disabilità fisiche e psichiche",
+      "year": 1984,
+      "date": "1984-03-18",
+      "structure_type": "Istituto privato convenzionato / Ospedale Psichiatrico",
+      "structure_name": "Villa Azzurra (Tor Lupara di Mentana) e Ospedale Psichiatrico «Divina Provvidenza» (Guidonia)",
+      "city": "Mentana e Guidonia, Roma (Lazio)",
+      "legal_milestone_id": "law-1984-ddl-degan-1429",
+      "summary": "Due anni dopo la chiusura d'urgenza di Villa Azzurra a Tor Lupara di Mentana (giugno 1982, quando settanta ragazzi furono trovati seminudi tra topi, scarafaggi e fogne intasate su ispezione del pretore Eugenio Bettiol), nel marzo 1984 l'inchiesta giudiziaria condotta dal pretore di Tivoli dottor Croce scoperchia che cosa subirono quegli stessi giovani durante il trasferimento coatto nel manicomio «Divina Provvidenza» di Guidonia.\n\nMentre all'epoca le direzioni assicuravano che i ragazzi stavano bene «in camerette a due letti, sorvegliati giorno e notte», le testimonianze coraggiose di altri operatori hanno portato all'arresto di sei dipendenti di Villa Azzurra (Pierina Martone e Angela Rita De Simone per reticenza e favoreggiamento; Vincenzo Minafra, Luigi Francioni, Isabella Tamborra e Nella Sfrattoni per maltrattamenti continuati e aggravati), prelevati dai carabinieri davanti agli ospiti.\n\nSecondo gli atti dell'inchiesta pubblicati da l'Unità il 18 marzo 1984, nel manicomio e forse anche dopo il rientro nella clinica riaperta i malati venivano picchiati ripetutamente a calci e pugni, colpiti con scope e bastoni se tentavano di ribellarsi e persino costretti dai sorveglianti ad avere rapporti sessuali fra loro.",
+      "legal_gap_note": "Sulla carta la Legge 180 e la L.R. Lazio 49/1983 vietavano la deportazione dei ragazzi con disabilità psichiche nei manicomi e imponevano case-famiglia protette; nella realtà il trasferimento «da un ghetto a un altro» lasciò settanta persone vulnerabili prive di tutela reale dentro strutture chiuse.",
+      "outcome": "Sei dipendenti arrestati nel marzo 1984 dal pretore di Tivoli per maltrattamenti continuati e aggravati; indagine aperta sulle violenze sessuali.",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Mentana.JPG",
+      "photo_credit": "Wikimedia Commons · Mentana (territorio di Tor Lupara, sede di Villa Azzurra)",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Mentana.JPG",
+          "credit": "Wikimedia Commons · Mentana (territorio di Tor Lupara, sede di Villa Azzurra)"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · «Riesplode il caso Villa Azzurra: pazienti picchiati in manicomio» (18 marzo 1984, p. 16)",
+          "url": "https://archivio.unita.news/assets/main/1984/03/18/page_016.pdf"
+        },
+        {
+          "label": "Prospettive assistenziali n. 66 · Testo DDL n. 1429/1984",
+          "url": "https://www.fondazionepromozionesociale.it/PA_Indice/066/66_raffronto_del_disegno_di_legge.htm"
+        }
+      ],
+      "report_file": "report-giornalieri/2027-01-01-dimenticati-1984.md",
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1984-sud-amantea-nocera-sicilia",
+      "name": "Inchiesta «Nel Sud è ancora manicomio»: i 500 internati privati di Amantea, i 240 cosentini «deportati» a Nocera Inferiore e gli 858 siciliani in clinica",
+      "age": "Centinaia di internati di ogni età (ex degenti, anziani, ragazzi)",
+      "year": 1984,
+      "date": "1984-03-24",
+      "structure_type": "Istituti privati convenzionati / Manicomi interprovinciali",
+      "structure_name": "Istituto privato di Amantea, O.P. consortile di Nocera Inferiore, cliniche di Catania e O.P. di Palermo",
+      "city": "Amantea e Cosenza (Calabria), Nocera Inferiore (Campania), Catania e Palermo (Sicilia)",
+      "legal_milestone_id": "law-1984-ddl-degan-1429",
+      "summary": "Nove giorni dopo la presentazione del DDL Degan n. 1429, l'inchiesta di Giancarlo Angeloni su l'Unità del 24 marzo 1984 fotografa la controriforma già operante nel Mezzogiorno tra Calabria, Campania e Sicilia.\n\nAd Amantea (Cosenza), un istituto privato gestito da un prete ha ricostruito nei fatti un manicomio con oltre cinquecento ricoverati di origine disperata (ex degenti, persone con disabilità, anziani, emarginati, ragazzi illegittimi) sotto rette pubbliche e con un parente dello stesso gestore presente una sola volta alla settimana come consulente psichiatrico. Intanto gli ospedali psichiatrici di Reggio Calabria e Catanzaro restano intatti e la Provincia di Cosenza mantiene in condizioni di «deportazione» 240 assistiti nell'ospedale consortile di Nocera Inferiore (per soli 30 di questi la USL spende circa un miliardo di lire l'anno, come denuncia il dottor Pierluigi Adamo).\n\nIn Sicilia, dei 1.893 ricoverati dimessi dal 1978, ben 858 ex degenti a Catania sono stati trasferiti in blocco in 18 case di ricovero private convenzionate, mentre a Palermo (denuncia lo psichiatra Vito Petruzzelli della USL 61, dove gli psichiatri pubblici sono crollati da 54 a 32) due vecchi padiglioni manicomiali hanno semplicemente cambiato etichetta in «centri residenziali» continuando ad ammettere nuovi degenti.",
+      "legal_gap_note": "L'articolo 64 della Legge 833/1978 vietava l'apertura di nuovi manicomi e imponeva di risolvere entro il 1980 le convenzioni con gli istituti psichiatrici privati; nel marzo 1984 nel Sud quel divieto viene aggirato spostando migliaia di dimenticati dentro case di ricovero convenzionate o trattenendoli fuori regione.",
+      "outcome": "Denuncia pubblica dei servizi territoriali calabresi e siciliani contro l'espansione dei manicomi privati convenzionati.",
+      "photo_url": "",
+      "photo_credit": "",
+      "photos": [],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · «Pubblico o privato, nel Sud è ancora manicomio» (24 marzo 1984, p. 4)",
+          "url": "https://archivio.unita.news/assets/main/1984/03/24/page_004.pdf"
+        },
+        {
+          "label": "Prospettive assistenziali n. 66 · Testo DDL n. 1429/1984",
+          "url": "https://www.fondazionepromozionesociale.it/PA_Indice/066/66_raffronto_del_disegno_di_legge.htm"
+        }
+      ],
+      "report_file": "report-giornalieri/2027-01-01-dimenticati-1984.md",
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1984-felice-fischetti-collegno",
+      "name": "Felice Fischetti (ex minatore e legionario internato a Collegno dal 1961): la voce restituita nei laboratori del Centro Sociale Basaglia e con Natalia Ginzburg",
+      "age": "53 anni nel 1984 (nato a Guardia Lombardi nel 1931, morto nel 2005)",
+      "year": 1984,
+      "date": "1984-06",
+      "structure_type": "Ex Ospedale Psichiatrico / Centro Sociale e Cooperativa territoriale",
+      "structure_name": "Ex Ospedale Psichiatrico di Collegno · Centro Sociale Basaglia (Cooperativa Il Margine)",
+      "city": "Collegno, Torino (Piemonte)",
+      "legal_milestone_id": "law-1984-dm-degan-10feb",
+      "summary": "Nato nel 1931 a Guardia Lombardi (Avellino), costretto a lasciare la scuola a undici anni dopo la morte del padre per fare il carrettiere e il contrabbandiere di olio, Felice Fischetti emigra nelle miniere del Belgio e della Francia, poi si arruola nel 1953 nella Legione straniera in Algeria: tra le stragi della guerra coloniale inizia a scrivere versi di notte su ogni pezzo di carta recuperato.\n\nTornato a lavorare come operaio a Torino in Barriera di Milano, nella primavera del 1961 chiede aiuto ai Carabinieri spaventato da manie di persecuzione e viene internato nel manicomio di Collegno: «contenuto da cinture che ne immobilizzano le braccia, legato per i piedi ai termosifoni», tra sporcizia e psicofarmaci mattina e sera, vi trascorre quasi trent'anni trovando nella poesia l'unico argine alla cancellazione di sé.\n\nDopo l'abbattimento dei muri e la gestione del Centro Sociale Basaglia assunta dalla cooperativa sociale Il Margine, nel 1984 i laboratori culturali e Sergio Sut danno alle stampe «Versi del pensiero mistero»: incontrato da Natalia Ginzburg durante la campagna elettorale del giugno 1984 a Collegno, Fischetti legge i propri versi al Teatrino dell'ex manicomio accanto a lei («in ogni parola si sente un estremo desiderio di allacciare rapporti con il prossimo»), venendo poi raccontato da Tonino De Bernardi su RAI nel documentario «Il cammino difficile».",
+      "legal_gap_note": "Mentre sul piano nazionale il D.M. 10 febbraio 1984 fatica a consolidare i profili educativi e il governo prepara il DDL Degan, l'esperienza concreta di Collegno dimostra che laboratori espressivi, educatori e cooperative sociali possono restituire parola pubblica e cittadinanza a chi il manicomio aveva ridotto al silenzio.",
+      "outcome": "Pubblicazione nel 1984 di «Versi del pensiero mistero» con presentazione al Teatrino di Collegno e passaggio al gruppo-appartamento di Pianezza negli anni Novanta.",
+      "photo_url": "https://rivistasavej.it/media/pages/lung/2024/felice-fischetti-tra-erranza-e-creazione/c1e39c8828-1732283997/natalia-ginzburg_felice-fischetti_sergio-sut.webp",
+      "photo_credit": "Rivista Savej (Archivio storico Collegno) · Natalia Ginzburg, Felice Fischetti e Sergio Sut alla presentazione a Collegno (1984)",
+      "photos": [
+        {
+          "url": "https://rivistasavej.it/media/pages/lung/2024/felice-fischetti-tra-erranza-e-creazione/c1e39c8828-1732283997/natalia-ginzburg_felice-fischetti_sergio-sut.webp",
+          "credit": "Rivista Savej (Archivio storico Collegno) · Natalia Ginzburg, Felice Fischetti e Sergio Sut alla presentazione a Collegno (1984)"
+        },
+        {
+          "url": "https://rivistasavej.it/media/pages/lung/2024/felice-fischetti-tra-erranza-e-creazione/71b8d249c5-1732284724/fischetti-a-25-anni.webp",
+          "credit": "Rivista Savej · Ritratto di Felice Fischetti a 25 anni"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Collegno_Ex_Manicomio.jpg",
+          "credit": "Wikimedia Commons · Padiglioni dell'ex Ospedale Psichiatrico di Collegno"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Certosa_Collegno.JPG",
+          "credit": "Wikimedia Commons · Certosa Reale di Collegno"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Rivista Savej · Rita Brescia: Felice Fischetti, tra erranza e creazione (biografia e testi 1984)",
+          "url": "https://rivistasavej.it/lung/2024/felice-fischetti-tra-erranza-e-creazione"
+        },
+        {
+          "label": "Cooperativa Sociale Il Margine · Storia dei laboratori al Centro Sociale Basaglia di Collegno",
+          "url": "https://www.ilmargine.it/chi-siamo/"
+        },
+        {
+          "label": "Archivi Polo del '900 Torino · Fondo Centro Sociale Basaglia e documenti ex O.P. Collegno",
+          "url": "https://archivi.polodel900.it/entita/Cooperativa%20sociale%20La%20Nuova%20Cooperativa"
+        }
+      ],
+      "report_file": "report-giornalieri/2027-01-01-dimenticati-1984.md",
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1984-giorgio-tibaldeschi-santa-maria-pieta",
+      "name": "Giorgio Tibaldeschi (morto ingerendo acido muriatico al Santa Maria della Pietà sotto «sorveglianza a vista»): il rinvio a giudizio del luglio 1984",
+      "age": "Non indicata nelle fonti verificate",
+      "year": 1984,
+      "date": "1984-07-11",
+      "structure_type": "Ospedale Psichiatrico Provinciale",
+      "structure_name": "Ospedale Psichiatrico Santa Maria della Pietà",
+      "city": "Roma (Lazio)",
+      "legal_milestone_id": "law-1984-cc-233",
+      "summary": "Il 10 aprile 1978, appena un mese prima dell'approvazione della Legge 180, Giorgio Tibaldeschi era ricoverato nell'ospedale psichiatrico Santa Maria della Pietà di Roma per una grave sindrome depressiva: gli stessi medici del reparto avevano prescritto una sorveglianza «a vista».\n\nEppure l'uomo riuscì ad allontanarsi inosservato dal reparto, a procurarsi una bottiglia di acido muriatico e a ingerirlo, morendo il giorno successivo fra atroci sofferenze per le gravi lesioni interne. Per sei anni il decesso rimase in attesa di giudizio, mentre nel 1984 anche altre inchieste (come quella del giudice Giancarlo Armati sull'abbandono del secondo padiglione e sugli sfruttamenti sessuali a danno di giovani degenti) mostravano il degrado dell'ex manicomio romano.\n\nL'11 luglio 1984 l'Unità dà notizia che il magistrato Riccardo Morra ha rinviato a giudizio l'infermiere Tito Salaris e tre medici (Francesco Borghi, Mario Scatraglia e Alessandro Mero) per omicidio colposo aggravato dal mancato tempestivo soccorso, censurando nell'ordinanza il loro «scadente livello di sensibilità deontologica» e «il quadro avvilente di un servizio pubblico essenziale, organizzato approssimativamente».",
+      "legal_gap_note": "Mentre il fronte neomanicomiale nel 1984 invocava la riapertura dei vecchi ospedali psichiatrici in nome della sicurezza, l'ordinanza del giudice Morra dimostra con gli atti processuali che i manicomi chiusi non garantivano affatto né cura né protezione della vita dei pazienti più fragili.",
+      "outcome": "Rinvio a giudizio (luglio 1984) per omicidio colposo aggravato nei confronti di un infermiere e tre medici del Santa Maria della Pietà.",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Santa_Maria_della_Piet%C3%A0_padiglione_30.jpg",
+      "photo_credit": "Wikimedia Commons · Padiglione 30 dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Santa_Maria_della_Piet%C3%A0_padiglione_30.jpg",
+          "credit": "Wikimedia Commons · Padiglione 30 dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Entrata_principale_del_Santa_Maria_della_Piet%C3%A0.jpg",
+          "credit": "Wikimedia Commons · Entrata principale del Santa Maria della Pietà, Roma"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · «Si uccise in manicomio: 4 accusati di omicidio» (11 luglio 1984, p. 14)",
+          "url": "https://archivio.unita.news/assets/main/1984/07/11/page_014.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · Inchiesta del giudice Armati al Santa Maria della Pietà (12 aprile 1984, p. 14)",
+          "url": "https://archivio.unita.news/assets/main/1984/04/12/page_014.pdf"
+        }
+      ],
+      "report_file": "report-giornalieri/2027-01-01-dimenticati-1984.md",
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1984-giuseppe-soli-abbandono-post-assoluzione",
+      "name": "Giuseppe Soli (46 anni, dieci anni al Santa Maria della Pietà e assolto nel marzo 1984 dopo 15 anni da «mostro», poi abbandonato in baracca senza cure)",
+      "age": "46 anni nel 1984",
+      "year": 1984,
+      "date": "1984-12-18",
+      "structure_type": "Ospedale Psichiatrico / Abbandono territoriale post-dimissione e post-carcerazione",
+      "structure_name": "Ex Ospedale Psichiatrico Santa Maria della Pietà e baraccamento a Roma",
+      "city": "Roma (nato in Sicilia)",
+      "legal_milestone_id": "law-1984-lr-lombardia-67",
+      "summary": "Nato in Sicilia e affetto da schizofrenia fin dall'età di vent'anni, Giuseppe Soli era rimasto «sepolto» dieci anni dentro il manicomio romano del Santa Maria della Pietà, uscendone poco prima dell'aprile 1970 quando il piccolo Marco Dominici scomparve dall'oratorio Don Bosco. Perché povero, baraccato e «strano» agli occhi del quartiere, venne indicato come il «mostro» e travolto per quindici anni tra carcere, perizie psichiatriche, manicomio e processi, fino alla piena assoluzione in appello del 19 marzo 1984 (difeso dall'avvocato Rocco Ventre).\n\nMa la liberazione processuale a 46 anni non porta alcuna cura né tutela sociale: come documenta Anna Morelli su l'Unità del 18 dicembre 1984, Soli torna nella sua baracca senza lavoro, senza casa né assistenza psichiatrica territoriale. Nell'estate del 1984 rifiuta il cibo per quaranta giorni pur di «meritare» almeno un ricovero ospedaliero e ricordare al mondo di esistere.\n\nL'intero carico ricade sulla madre settantenne con pensione sociale e sulla sorella Rosetta, che riesce appena a fargli ottenere un sussidio provvisorio da 200.000 lire e si rivolge con un appello al sindaco di Roma: «10 anni di manicomio e altri 15 di inferno fra carcere e processi non possono accollarli tutti a me... chiediamo con urgenza un chiarimento sulla mancata realizzazione delle strutture previste dalla legge».",
+      "legal_gap_note": "L'articolo 34 della Legge 833/1978 e le leggi regionali attuative impongono continuità terapeutica, assistenza domiciliare e comunità alloggio per gli ex degenti; la vicenda di Giuseppe Soli mostra come la mancanza di servizi territoriali trasformi l'assoluzione e l'uscita dal manicomio in abbandono sulle spalle delle famiglie.",
+      "outcome": "Assolto con formula piena il 19 marzo 1984 ma privo di presa in carico territoriale continuativa fino al dicembre 1984 (sussidio temporaneo di 200.000 lire).",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Manicomio_Santa_Maria_della_piet%C3%A0.jpg",
+      "photo_credit": "Wikimedia Commons · Complesso dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Manicomio_Santa_Maria_della_piet%C3%A0.jpg",
+          "credit": "Wikimedia Commons · Complesso dell'ex Ospedale Psichiatrico Santa Maria della Pietà, Roma"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · «Un 'mostro' fino a ieri ora lasciato senza cure: il dramma di Giuseppe Soli» (18 dicembre 1984, p. 14)",
+          "url": "https://archivio.unita.news/assets/main/1984/12/18/page_014.pdf"
+        },
+        {
+          "label": "Consiglio Regionale della Lombardia · L.R. 31 dicembre 1984, n. 67 (confronto sui servizi di reinserimento sociale)",
+          "url": "https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/xmain.aspx?view=showdoc&iddoc=lr001984123100067"
+        }
+      ],
+      "report_file": "report-giornalieri/2027-01-01-dimenticati-1984.md",
+      "author": "Report 07:00"
     }
   ],
   "backlog_cases": [
@@ -6373,6 +6729,10 @@
   ],
   "reports": [
     {
+      "name": "2027-01-01-dimenticati-1984.md",
+      "path": "report-giornalieri/2027-01-01-dimenticati-1984.md"
+    },
+    {
       "name": "2026-12-31-dimenticati-1983.md",
       "path": "report-giornalieri/2026-12-31-dimenticati-1983.md"
     },
@@ -6452,6 +6812,10 @@
     }
   ],
   "reports_map": {
+    "report-giornalieri/2027-01-01-dimenticati-1984.md": {
+      "title": "2027-01-01-dimenticati-1984",
+      "content": "# Report «I Dimenticati» · 1 gennaio 2027 (Anno studiato: 1984)\n\n**App:** pz · Archivio «I Dimenticati» (linea del tempo 1973-oggi · La Legge sulla carta vs La Realtà dei corpi)  \n**Cursore anno studiato:** 1984 (anno chiuso e completato; cursore avanzato a 1985)  \n**Fonti incrociate:** Prospettive assistenziali n. 66 (1984), Gazzetta Ufficiale / ANEP, Consulta OnLine (`giurcost.org`), Consiglio Regionale della Lombardia, Assemblea Legislativa Emilia-Romagna, Archivio storico *l'Unità*, Rivista Savej, Cooperativa Sociale Il Margine, Polo del '900, Itinerari Basagliani.\n\n---\n\n## A) Quadro normativo dettagliato dell'anno (1984)\n\nNel 1984 il cantiere psichiatrico italiano si spacca lungo due linee opposte: da un lato l'offensiva governativa per riscrivere la Legge 180 con il Disegno di legge Degan n. 1429 («180 bis»), la persistenza degli ospedali psichiatrici giudiziari e i compromessi regionali sui contenitori medio-grandi; dall'altro le sentenze garantiste della Corte Costituzionale sugli OPG, il riconoscimento formale dell'Educatore Professionale nel SSN e la resistenza di operatori, utenti e movimenti a Roma, Trieste, Collegno e nel Mezzogiorno.\n\n### 1. Ministero della Sanità · Decreto Ministeriale 10 febbraio 1984 (Decreto Degan, G.U. n. 45 del 15 febbraio 1984)\n- **Sulla carta:** Riconosce formalmente nel Servizio Sanitario Nazionale il profilo professionale dell'Educatore Professionale, assegnandogli il compito di curare «il recupero e il reinserimento di soggetti portatori di menomazioni psico fisiche» previo corso abilitante almeno biennale.\n- **Sul piano reale:** Pur aprendo la strada a corsi regionali e al lavoro educativo nelle comunità e nei comprensori liberati (come il Centro Sociale Basaglia di Collegno o Trieste, dove nel 1984 nasce Radio Fragola al Padiglione M), il decreto verrà annullato dal Consiglio di Stato nel 1990 per vizi formali e i ruoli territoriali resteranno carenti per oltre un decennio.\n- **Fonti ufficiali:** [EducatoreProfessionale.it · D.M. 10 febbraio 1984](https://www.educatoreprofessionale.it/norme-e-sentenze) · [ANEP · Profilo Educatore Professionale](https://www.anep.it/profiloprofessionale) · [Itinerari Basagliani · Radio Fragola 1984](https://www.itineraribasagliani.org/salute-mentale-e-comunicazione-lesperienza-di-radio-fragola/)\n\n### 2. Governo Craxi I · Disegno di legge n. 1429 (15 marzo 1984, Ministro della Sanità Costante Degan: la «180 bis»)\n- **Sulla carta:** Modifica gli artt. 34, 35 e 64 della Legge 833/1978: istituisce «strutture e residenze apposite per i trattamenti protratti», trasforma il tetto massimo di 15 posti letto degli SPDC in un pavimento minimo («non può essere inferiore ad uno per ogni diecimila abitanti»), reintroduce la «sorveglianza sanitaria del malato» e consente in urgenza l'attestazione del ricovero coattivo senza doppia convalida esterna.\n- **Sul piano reale:** Suscita la ferma opposizione di Franca Ongaro Basaglia, di Psichiatria Democratica e del convegno internazionale del Réseau a Roma (2-7 maggio 1984), mentre legittima di fatto l'esplosione delle convenzioni private al Sud e il ritorno a logiche custodialistiche negli istituti chiusi.\n- **Fonti ufficiali:** [Prospettive assistenziali n. 66 · Testo integrale a raffronto DDL n. 1429](https://www.fondazionepromozionesociale.it/PA_Indice/066/66_raffronto_del_disegno_di_legge.htm) · [Prospettive assistenziali n. 66 · Enrico Pascal](https://www.fondazionepromozionesociale.it/PA_Indice/066/66_legge_180_e_progetti.htm) · [l'Unità · Dibattito 6 marzo 1984](https://archivio.unita.news/assets/main/1984/03/06/page_001.pdf)\n\n### 3. Corte Costituzionale · Sentenza n. 233 (13 / 30 luglio 1984, G.U. n. 218 dell'8 agosto 1984)\n- **Sulla carta:** Su ordinanze siciliane di Catania (casi Giuseppe Barbagallo, Salvatore Nicolosi e Gaetana Alma) e Trapani (Nicolò Giacalone), dichiara l'illegittimità costituzionale dell'art. 384, n. 2, c.p.p. nella parte in cui impediva al Giudice istruttore, in caso di proscioglimento per infermità psichica, di applicare le circostanze attenuanti ed effettuare il giudizio di comparazione ex art. 69 c.p. ai fini del ricovero in OPG ex art. 222 c.p.\n- **Sul piano reale:** Elimina una grave disparità tra fase istruttoria e dibattimento che spediva automaticamente in OPG imputati prosciolti per reati bagatellari o aggravati sulla sola pena edittale, lasciando però invariato l'impianto detentivo dell'art. 222 c.p.\n- **Fonte ufficiale:** [Consulta OnLine · Sentenza n. 233/1984](https://giurcost.org/decisioni/1984/0233s-84.html)\n\n### 4. Corte Costituzionale · Sentenza n. 269 (3 / 6 dicembre 1984) su sospensione del processo e OPG\n- **Sulla carta:** Esaminando il ricorso del Giudice istruttore di Perugia sull'art. 88, commi 1 e 3, c.p.p. (rischio di detenzione a vita in OPG durante la sospensione del processo per infermità mentale sopravvenuta), dichiara la questione inammissibile ma chiarisce che il ricovero in OPG scatta solo «ove occorra», potendo e dovendo restare disgiunto dalla sospensione del procedimento.\n- **Sul piano reale:** Nonostante il chiarimento interpretativo, negli OPG italiani la figura degli internati «in sospensione di giudizio» continuò per anni a generare detenzioni indefinite senza processo.\n- **Fonte ufficiale:** [Consulta OnLine · Sentenza n. 269/1984](https://giurcost.org/decisioni/1984/0269s-84.html)\n\n### 5. Regione Lombardia · L.R. 31 dicembre 1984, n. 67 e Regione Emilia-Romagna · L.R. 27 febbraio 1984, n. 7\n- **Sulla carta:** L'Emilia-Romagna (art. 10 L.R. 7/1984) consolida i parametri di riparto per comunità protette, gruppi-appartamento e chiusura progressiva degli O.P.; la Lombardia (L.R. 67/1984) istituisce i Dipartimenti di salute mentale e i centri psico-sociali in tutte le USSL per il superamento dei manicomi.\n- **Sul piano reale:** L'art. 3 della legge lombarda autorizza tuttavia «comunità terapeutiche» ex manicomiali da 25 a 35 posti letto ciascuna e centri residenziali da 12 a 20 posti, consentendo a mega-complessi come Mombello di sopravvivere come strutture segregate per oltre quindici anni ancora.\n- **Fonti ufficiali:** [Consiglio Regionale della Lombardia · L.R. 31 dicembre 1984, n. 67](https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/xmain.aspx?view=showdoc&iddoc=lr001984123100067) · [Edizioni Europee · L.R. 67/1984](https://edizionieuropee.it/law/html/121/lo2_01_092.html) · [Assemblea Emilia-Romagna · L.R. 7/1984](https://demetra.regione.emilia-romagna.it/al/articolo?urn=urn:nir:regione.emilia.romagna:legge:1984-02-27;7&dl=LR/3/1984/LR_1984_7_s1/LR_1984_7_s1_v1.xml&dl_db=y&dl_t=text/xml&dl_a=y&dl_id=10&pr=idx,0;artic,0;articparziale,1&anc=art10)\n\n---\n\n## B) Le 5 storie da inchiesta selezionate oggi (1984, in ordine cronologico)\n\n### 1. 1984-03-18 · Mentana e Guidonia (Roma) · I giovani di «Villa Azzurra» trasferiti al «Divina Provvidenza»: picchiati con bastoni e costretti ad abusi sessuali (Nel male)\n- **Struttura e contesto:** Villa Azzurra (Tor Lupara di Mentana) e Ospedale Psichiatrico «Divina Provvidenza» di Guidonia.\n- **Fatti documentati:** A quasi due anni dal blitz del 1982 su Villa Azzurra, l'indagine del pretore di Tivoli Croce rivela nel marzo 1984 che, dopo il trasferimento coatto in pullman nel manicomio «Divina Provvidenza» di Guidonia (e probabilmente anche al rientro nella clinica riaperta), i giovani ospiti con disabilità psichiche e fisiche erano stati picchiati ripetutamente a calci e pugni, colpiti con scope e bastoni e costretti dai sorveglianti ad avere rapporti sessuali fra loro. Arrestati sei dipendenti su denuncia di altri operatori.\n- **Fonte:** [Archivio storico l'Unità · 18 marzo 1984, p. 16](https://archivio.unita.news/assets/main/1984/03/18/page_016.pdf)\n\n### 2. 1984-03-24 · Amantea, Cosenza, Nocera Inferiore, Catania e Palermo · Inchiesta «Nel Sud è ancora manicomio» (Nel male)\n- **Struttura e contesto:** Istituto privato di Amantea, Ospedale Psichiatrico Consortile di Nocera Inferiore, 18 cliniche private di Catania e Ospedale Psichiatrico di Palermo.\n- **Fatti documentati:** Mentre il governo presenta il DDL Degan, l'inchiesta di Giancarlo Angeloni su *l'Unità* documenta la realtà meridionale: ad Amantea oltre 500 persone (ex degenti, disabili, anziani, ragazzi illegittimi) vivono rinchiuse in un istituto privato gestito da un prete con un solo parente consulente psichiatrico una volta a settimana; la Provincia di Cosenza tiene «deportati» 240 assistiti a Nocera Inferiore spendendo circa un miliardo l'anno per soli 30 di loro; in Sicilia 858 ex degenti su 1.893 dimessi sono stati convogliati in blocco in 18 case private catanesi e a Palermo vecchi reparti manicomiali diventano per sola etichetta «centri residenziali» aperti a nuovi ricoveri.\n- **Fonte:** [Archivio storico l'Unità · 24 marzo 1984, p. 4](https://archivio.unita.news/assets/main/1984/03/24/page_004.pdf)\n\n### 3. 1984-06 · Collegno (Torino) · Felice Fischetti, i laboratori de «Il Margine» e l'incontro con Natalia Ginzburg (Nel bene)\n- **Struttura e contesto:** Ex Ospedale Psichiatrico di Collegno, Centro Sociale Basaglia (Cooperativa Il Margine).\n- **Fatti documentati:** Nato nel 1931 a Guardia Lombardi (Avellino), ex carrettiere, minatore in Belgio e Francia, legionario in Algeria, operaio a Torino internato nel manicomio di Collegno dalla primavera 1961 («legato per i piedi ai termosifoni»), Felice Fischetti trascorre quasi trent'anni tra le mura manicomiali trovando nella poesia l'unico spazio di resistenza. Nel 1984 i laboratori del Centro Sociale Basaglia guidati dalla cooperativa Il Margine pubblicano «Versi del pensiero mistero», presentato al Teatrino di Collegno insieme a Natalia Ginzburg.\n- **Fonti:** [Rivista Savej · Felice Fischetti](https://rivistasavej.it/lung/2024/felice-fischetti-tra-erranza-e-creazione) · [Il Margine · Chi siamo](https://www.ilmargine.it/chi-siamo/) · [Polo del '900 Torino](https://archivi.polodel900.it/entita/Cooperativa%20sociale%20La%20Nuova%20Cooperativa)\n\n### 4. 1984-07-11 · Roma · Giorgio Tibaldeschi, morto con l'acido muriatico al Santa Maria della Pietà sotto «sorveglianza a vista» (Nel male)\n- **Struttura e contesto:** Ospedale Psichiatrico Santa Maria della Pietà, Roma.\n- **Fatti documentati:** Ricoverato al Santa Maria della Pietà con grave depressione e prescrizione medica di sorveglianza «a vista», il 10 aprile 1978 Giorgio Tibaldeschi riesce ad allontanarsi senza alcun controllo, procurarsi acido muriatico e ingerirlo, morendo il giorno dopo fra atroci sofferenze. L'11 luglio 1984 il giudice Riccardo Morra rinvia a giudizio l'infermiere Tito Salaris e tre medici (Francesco Borghi, Mario Scatraglia, Alessandro Mero) per omicidio colposo aggravato, descrivendo nell'ordinanza lo «scadente livello di sensibilità deontologica» e «il quadro avvilente di un servizio pubblico essenziale, organizzato approssimativamente».\n- **Fonte:** [Archivio storico l'Unità · 11 luglio 1984, p. 14](https://archivio.unita.news/assets/main/1984/07/11/page_014.pdf)\n\n### 5. 1984-12-18 · Roma / Sicilia · Giuseppe Soli, assolto nel marzo 1984 dopo 15 anni da presunto «mostro» e abbandonato in baracca senza cure (Nel male)\n- **Struttura e contesto:** Ex Ospedale Psichiatrico Santa Maria della Pietà e baraccamento a Roma (assenza di servizi territoriali).\n- **Fatti documentati:** Nato in Sicilia e schizofrenico dai vent'anni, dopo dieci anni di internamento al Santa Maria della Pietà Giuseppe Soli viene travolto nel 1970 come capro espiatorio per il caso Dominici e trattenuto per quindici anni fra carcere, manicomio e processi fino all'assoluzione piena del 19 marzo 1984 (a 46 anni). Tornato nella sua baracca senza casa né cure, nell'estate 1984 digiuna per quaranta giorni pur di ottenere un ricovero, lasciando l'intero peso dell'assistenza sulla madre anziana e sulla sorella Rosetta (con un sussidio provvisorio da 200.000 lire).\n- **Fonte:** [Archivio storico l'Unità · 18 dicembre 1984, p. 14](https://archivio.unita.news/assets/main/1984/12/18/page_014.pdf)\n"
+    },
     "report-giornalieri/2026-12-31-dimenticati-1983.md": {
       "title": "2026-12-31-dimenticati-1983",
       "content": "# Report «I Dimenticati» · 31 dicembre 1983 (Anno studiato: 1983)\n\n**App:** pz · Archivio «I Dimenticati» (linea del tempo 1973-oggi · La Legge sulla carta vs La Realtà dei corpi)  \n**Cursore anno studiato:** 1983 (anno chiuso e completato; cursore avanzato a 1984)  \n**Fonti incrociate:** Norme regionali ufficiali (Regione Campania, Regione Veneto, Regione Liguria, Consiglio Regionale del Lazio), Consulta OnLine (`giurcost.org`), Senato della Repubblica (IX Legislatura), Archivio storico *l'Unità*, Ristretti Orizzonti, Consorzio Interland / Confcooperative Trieste.\n\n---\n\n## A) Quadro normativo dettagliato dell'anno (1983)\n\nA cinque anni esatti dall'approvazione della Legge 180/1978, il 1983 segna il contrasto netto fra il tentativo delle leggi regionali e della giurisprudenza costituzionale di colmare i vuoti attuativi della riforma e la persistenza materiale delle vecchie istituzioni chiuse (manicomi civili ancora abitati da centinaia di «ospiti», SPDC trasformati in reparti sovraffollati e manicomi giudiziari retti dal Codice Rocco).\n\n### 1. Regione Campania · Legge Regionale 3 gennaio 1983, n. 1 («Istituzione in ciascuna USL del servizio per la tutela della salute mentale»)\n- **Sulla carta:** Istituisce il servizio dipartimentale territoriale in ogni USL (Art. 1 e 5), trasferendo funzioni e patrimoni di manicomi e CIM ai Comuni (Art. 2 e 3). Impone che entro un triennio ogni USL organizzi strutture alternative extraospedaliere non superiori di regola a 10 posti letto (Art. 4), vieta espressamente che il dipartimento coincida con l'SPDC ospedaliero (Art. 5, comma 3) e obbliga i servizi territoriali a intervenire costantemente dentro gli ex manicomi per favorire le dimissioni (Art. 6, comma 3).\n- **Sul piano reale:** I grandi istituti campani, come il «Leonardo Bianchi» e il Frullone a Napoli o il manicomio di Nocera Inferiore, insieme alle cliniche private convenzionate, restano sovraffollati ancora per quasi due decenni, mentre molte USL non avviano le residenze territoriali previste.\n- **Fonte ufficiale:** [Regione Campania · L.R. 3 gennaio 1983, n. 1](https://www.regione.campania.it/normativa/item.php?b79f7d70f28fffc18af20b3afb0a87ac=a65e564ee707daf8fa64075ded7ba7c3&pgCode=G19I231R1266&id_doc_type=1&id_tema=26&refresh=on)\n\n### 2. Corte Costituzionale · Ordinanze n. 2 (14 gennaio 1983) e n. 17 (14 gennaio / 1 febbraio 1983) sugli OPG\n- **Sulla carta:** Riunendo i ricorsi dei giudici di Velletri (Giovanni De Falco), Torino (Mario Spada), Brindisi (Gilberto Corrado), Bari (Anna Aliano), Bolzano (Giuseppe Ciocchetti) e Grosseto (Maurizio Stellato), la Consulta ribadisce il principio della Sentenza n. 139/1982: nessun ricovero in OPG senza previo accertamento della persistente pericolosità sociale.\n- **Sul piano reale:** Respinge tuttavia i dubbi sollevati dai giudici istruttori di Bari e Bolzano sull'afflittività del manicomio giudiziario (privo di effettiva cura rispetto alla Legge 180) e sui reati commessi anche in conseguenza dell'omissione dei trattamenti sanitari obbligatori sul territorio.\n- **Fonti ufficiali:** [Consulta OnLine · Ordinanza n. 17/1983](https://giurcost.org/decisioni/1983/0017o-83.html) · [Consulta OnLine · Ordinanza n. 2/1983](https://giurcost.org/decisioni/1983/0002o-83.html)\n\n### 3. Regione Veneto · L.R. 6 aprile 1983, n. 20 (Cooperative di lavoro per pazienti psichiatrici) e Regione Liguria · L.R. 19 maggio 1983, n. 18\n- **Sulla carta:** La L.R. Veneto n. 20/1983 integra la L.R. 46/1980 aggiungendo all'art. 11 la lettera g), per agevolare la costituzione e il funzionamento di cooperative di lavoro con «particolare riguardo ai pazienti psichiatrici, anche ricoverati negli ospedali psichiatrici e nelle case di salute mentale». La L.R. Liguria n. 18/1983 dispone la trasformazione degli ospedali psichiatrici di Genova-Quarto e Cogoleto in presidi sociali e sanitari.\n- **Sul piano reale:** Laddove i territori costruiscono davvero cooperative sociali (Trieste, Parma, Collegno), l'ergoterapia gratuita lascia il posto al salario e all'autonomia; altrove la legge resta priva di risorse adeguate (la L.R. Liguria n. 18/1983 verrà abrogata nel 1988, mentre Quarto e Cogoleto chiuderanno solo nel 1999).\n- **Fonti ufficiali:** [ISFOL Arlex · L.R. Veneto 6 aprile 1983, n. 20](https://old.isfol.it/Doc%45ditor/arlex/File/Veneto_LR%20del%206-04-83%20n.20.pdf) · [Regione Liguria · L.R. 19 maggio 1983, n. 18](https://lrv.regione.liguria.it/liguriass_prod/articolo?urndoc=urn:nir:regione.liguria:legge:1983;18&sv=storico)\n\n### 4. Regione Lazio · Legge Regionale 14 luglio 1983, n. 49 («Organizzazione del servizio dipartimentale di salute mentale»)\n- **Sulla carta:** Dopo una precedente bocciatura governativa e sette mesi di confronto consiliare (con voto di astensione del PCI in aprile), la L.R. 49/1983 istituisce in ogni USL il servizio dipartimentale di salute mentale con attività ambulatoriali e domiciliari per 12 ore nei feriali, pronto intervento 24 ore su 24, SPDC non superiori a 1 posto letto ogni 10.000 abitanti, comunità protette, case famiglia, alberghi convenzionati e cooperative artigianali, artistiche e agricole (Art. 2).\n- **Sul piano reale:** La normativa arriva dopo mesi di crisi gravissime documentate a Roma nei primi mesi del 1983: la tragedia notturna di via di Bravetta (gennaio), i 32 pazienti ammassati e «legati ai letti» al San Filippo Neri (febbraio), le manifestazioni di migliaia di operatori e familiari in piazza Santi Apostoli contro l'immobilismo della giunta e l'occupazione simbolica di via Baccina 81 (7 aprile) da parte di quattro ex degenti del padiglione «Ospiti» del Santa Maria della Pietà, dove ancora 900 persone restavano senza casa.\n- **Fonti ufficiali:** [Consiglio Regionale del Lazio · L.R. 14 luglio 1983, n. 49](https://consiglio.regione.lazio.it/consiglio-regionale/?vw=leggiregionalidettaglio&id=8098&sv=vigente) · [l'Unità · Approvata legge Lazio (13/04/1983)](https://archivio.unita.news/assets/derived/1983/04/13/page_014.pdf)\n\n### 5. Corte Costituzionale · Sentenza n. 249 (15 / 28 luglio 1983) sull'automatico internamento in casa di cura e custodia\n- **Sulla carta:** Su rimessione della Corte d'Assise d'Appello di Cagliari nel caso di Agostinangelo Russino (Pres. Leopoldo Elia, Rel. Alberto Malagugini), dichiara incostituzionali gli artt. 204, comma 2, e 219, commi 1 e 2, c.p. nella parte in cui imponevano automaticamente il ricovero in casa di cura e di custodia ai condannati con vizio parziale di mente senza previo accertamento della persistente pericolosità sociale.\n- **Sul piano reale:** Nonostante l'eliminazione dell'automatismo giuridico, le case di cura e di custodia continuarono a coincidere materialmente con i reparti chiusi degli OPG fino alla riforma del 2014.\n- **Fonte ufficiale:** [Consulta OnLine · Sentenza n. 249/1983](https://giurcost.org/decisioni/1983/0249s-83.html)\n\n### 6. Senato della Repubblica (IX Legislatura) · DDL n. 177 (29 settembre 1983, sen. Vinci Grossi) e DDL Franca Ongaro Basaglia\n- **Sulla carta:** Il DDL n. 177 (sen. Vincenzo Vinci Grossi e Gruppo PCI, illustrato il 13 ottobre 1983) propone per la prima volta in modo organico l'abrogazione delle norme speciali per gli infermi di mente, l'abolizione degli ospedali psichiatrici giudiziari, la collaborazione obbligatoria dei servizi territoriali nelle carceri e la creazione di sezioni carcerarie regionali terapeutiche. Parallelamente, il DDL di Franca Ongaro Basaglia (settembre 1983) fissa un termine perentorio di sei mesi alle Regioni per istituire i servizi territoriali mancanti con poteri sostitutivi statali.\n- **Sul piano reale:** Entrambi i disegni di legge si arenano in Parlamento mentre, come denunciavano gli stessi firmatari su *l'Unità* (14 ottobre 1983), a fronte di vecchi ordini del giorno parlamentari favorevoli al superamento degli OPG i ministeri continuavano a potenziarne gli edifici.\n- **Fonti ufficiali:** [Senato della Repubblica · Elenco DDL IX Legislatura](https://www.senato.it/leg/09/BGT/Elenchi/DDL/index_9_0.html) · [l'Unità · Conferenza stampa DDL Vinci Grossi (14/10/1983)](https://archivio.unita.news/assets/derived/1983/10/14/page_006.pdf) · [l'Unità · Franca Ongaro Basaglia sul DDL Regioni (10/09/1983)](https://archivio.unita.news/assets/derived/1983/09/10/page_006.pdf)\n\n---\n\n## B) Le storie selezionate oggi (5 casi del 1983, in ordine cronologico)\n\n### 1. 1983-01 · Trieste · Fondazione della Cooperativa Sociale «Germano» con il DSM di Trieste (Nel bene)\n- **Struttura e contesto:** Comunità di San Martino al Campo e Dipartimento di Salute Mentale di Trieste (ex comprensorio di San Giovanni).\n- **Fatti documentati:** Nel gennaio 1983 nasce a Trieste la Cooperativa Sociale «Germano», su impulso della Comunità di San Martino al Campo guidata da don Mario Vatta e in raccordo diretto con il Dipartimento di Salute Mentale triestino. Attiva nei settori di movimentazione merci anche portuale, manutenzione del verde, pulizie e servizi socio-assistenziali, trasforma il diritto alla dignità della Legge 180 in lavoro salariato reale sul mercato ordinario per persone con fragilità psichica o marginalità, arrivando oggi a circa 70 soci lavoratori.\n- **Fonti:** [Consorzio Interland Trieste · Germano](https://www.interlandconsorzio.it/cooperative2-0/germano) · [Confcooperative Alpe Adria · Germano](https://www.alpeadria.confcooperative.it/Organizzazione/germano-societ224-cooperativa-sociale)\n\n### 2. 1983-01-20 · Roma · Carmela Alfe e le cinque ex degenti della casa-famiglia pilota di via di Bravetta (USL RM/16) (Dal reinserimento alla crisi senza pronto intervento notturno)\n- **Struttura e contesto:** Casa-famiglia di via di Forte Bravetta, seguita dal Centro di Igiene Mentale di via del Casaletto (USL RM/16).\n- **Fatti documentati:** Cinque ex pazienti di ospedale psichiatrico convivevano da tre anni in un appartamento affidato a Giovanna Mangioni (500.000 lire al mese di retta per ciascuna) con tre incontri settimanali del CIM. Tre delle donne, inclusa Carmela Alfe, lavoravano in una cooperativa di pulizie anche nei presidi della USL. Tutto appariva tranquillo nella visita del 17 gennaio 1983; nella notte fra il 18 e il 19 gennaio, però, Carmela Alfe tenta di svenarsi e dà fuoco al letto della compagna di stanza, mentre una terza ospite si getta dalla finestra per lo spavento. Due compagne vengono ricoverate in fin di vita, Carmela rischia il rinvio al manicomio giudiziario e l'incidente costringe la giunta regionale a varare lo stesso giorno misure urgenti per tenere aperti i CIM 8-20 con pronto intervento notturno.\n- **Fonte:** [Archivio storico l'Unità · 20 gennaio 1983, p. 14](https://archivio.unita.news/assets/derived/1983/01/20/page_014.pdf)\n\n### 3. 1983-02-03 · Roma · I trentadue ricoverati «legati ai letti» nel SPDC dell'Ospedale San Filippo Neri (USL RM/19) (Nel male)\n- **Struttura e contesto:** Servizio Psichiatrico di Diagnosi e Cura dell'Ospedale San Filippo Neri di Roma (uno dei soli tre centri d'urgenza della provincia, 45 posti totali).\n- **Fatti documentati:** In un reparto dimensionato al massimo per 15 posti letto vengono ammassati trentadue ricoverati su letti e materassi lungo i corridoi, con «pazienti legati ai letti» e tre soli infermieri per turno, compresi pazienti trasferiti da Bracciano pur essendoci posti liberi nell'ospedale locale. Gli infermieri denunciano pubblicamente l'impossibilità di garantire cura e sicurezza, sostenuti dal primario professor Tommaso Lo Savio e dal presidente della USL Crescenzio Paliotta, ottenendo l'assunzione d'urgenza di sei infermieri specializzati.\n- **Fonte:** [Archivio storico l'Unità · 3 febbraio 1983, p. 15](https://archivio.unita.news/assets/derived/1983/02/03/page_015.pdf)\n\n### 4. 1983-06-13 · Colorno e Vigheffio (Parma) · «Il Nacio» (internato a 4 anni e dimesso a 55) e i quasi mille usciti dal manicomio di Colorno (Nel male e nel bene)\n- **Struttura e contesto:** Ex Ospedale Psichiatrico di Colorno e Fattoria di Vigheffio (Parma).\n- **Fatti documentati:** L'inchiesta de *l'Unità* racconta la vicenda di «Il Nacio», chiuso nel manicomio di Colorno dall'età di quattro anni fino a cinquantacinque anni (cinquantuno anni consecutivi di reclusione, in un istituto in cui fino al 1968 gli infermieri vedevano i degenti «con le mani legate dietro» e retribuiti con «una mela in più durante il pasto»). Nel giugno 1983 vive libero da oltre dieci anni con una ventina di altri dimessi alla fattoria di Vigheffio accanto a una cooperativa agricola di giovani: il recinto degli animali è stato costruito «con le inferriate tolte al manicomio di Colorno». Quasi mille gli ex degenti usciti da Colorno in 150 appartamenti, comunità e fattorie dentro la dismissione provinciale anche di brefotrofio e carcere minorile guidata da Mario Tommasini.\n- **Fonte:** [Archivio storico l'Unità · 13 giugno 1983, p. 4](https://archivio.unita.news/assets/derived/1983/06/13/page_004.pdf)\n\n### 5. 1983-07-28 · Cagliari · Agostinangelo Russino, escluso da pericolosità sociale in perizia ma condannato al ricovero coatto in casa di cura e custodia (Svolta costituzionale)\n- **Struttura e contesto:** Casa di cura e di custodia (procedimento Corte d'Assise d'Appello di Cagliari; Corte Costituzionale, Sentenza n. 249/1983).\n- **Fatti documentati:** Condannato in primo grado a tre anni di reclusione e venti giorni di arresto con il vizio parziale di mente, Agostinangelo Russino veniva sottoposto per automatismo del Codice Rocco (artt. 204 comma 2 e 219 comma 1 c.p.) al ricovero coatto minimo di un anno in casa di cura e custodia benché «la pericolosità sociale del prevenuto era stata esclusa in sede di perizia psichiatrica». Sulla base dell'ordinanza cagliaritana del 15 ottobre 1982, il 15/28 luglio 1983 la Corte Costituzionale dichiara incostituzionale ogni presunzione automatica di pericolosità sociale anche per la casa di cura e di custodia.\n- **Fonte:** [Consulta OnLine · Sentenza n. 249/1983](https://giurcost.org/decisioni/1983/0249s-83.html)\n"
