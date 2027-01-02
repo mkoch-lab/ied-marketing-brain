@@ -1,6 +1,6 @@
 {
-  "current_year_cursor": 1985,
-  "last_updated": "2027-01-01",
+  "current_year_cursor": 1986,
+  "last_updated": "2027-01-02",
   "project_notes": "",
   "notes_entries": [],
   "legal_milestones": [
@@ -3986,6 +3986,150 @@
         }
       ],
       "full_text_excerpt": "Corte Costituzionale, sentenza n. 22 del 27 gennaio 2022 (red. Viganò).\n\nPur dichiarando inammissibili le questioni sollevate dal GIP di Tivoli per rispetto della discrezionalità legislativa, la Corte documenta 670-750 persone in lista d’attesa REMS (con attese medie di circa 10 mesi spesso trascorse in carcere) e intima a Parlamento, Governo e Regioni una riforma organica per garantire posti letto, risorse e alternative territoriali."
+    },
+    {
+      "id": "law-1985-cc-24",
+      "year": 1985,
+      "date": "1985-01-30",
+      "title": "Corte Costituzionale, Ordinanza n. 24 (24 / 30 gennaio 1985): OPG e assenza di misure alternative territoriali",
+      "type": "Giurisprudenza costituzionale",
+      "key_articles": [
+        {
+          "ref": "Questione sollevata dal G.I. di Torino (caso Ventura Cataldo) su artt. 215 e 222 c.p.",
+          "text": "«adeguate forme d'affidamento coattivo del soggetto ai servizi psichiatrici di zona o ai servizi psichiatrici istituiti presso gli ospedali generali, a seconda i casi»."
+        },
+        {
+          "ref": "Dispositivo e motivazione (Pres. Leopoldo Elia, Rel. Alberto Malagugini)",
+          "text": "«che simili interventi d'innovazione normativa esulano del tutto dai poteri della Corte, in quanto comportano l'esercizio di scelte discrezionali rientranti nell'esclusiva competenza del legislatore [...] dichiara manifestamente inammissibile la questione di legittimità costituzionale degli artt. 215, secondo e terzo comma, e 222, primo comma, c.p.»"
+        }
+      ],
+      "full_text_excerpt": "ORDINANZA N. 24 ANNO 1985 (decisa il 24 gennaio 1985, depositata il 30 gennaio 1985) nel giudizio di legittimità costituzionale degli artt. 215, secondo e terzo comma, e 222, primo comma, del codice penale, promosso con ordinanza emessa il 31 ottobre 1983 dal G.I. presso il Tribunale di Torino nel procedimento penale a carico di Ventura Cataldo (G.U. n. 162 del 1984). Ritenuto che il G.I. di Torino dubita della legittimità costituzionale in riferimento all'art. 32, primo comma, Cost., in quanto prevedono per chi sia prosciolto per totale infermità psichica la misura di sicurezza del ricovero in ospedale psichiatrico giudiziario e non prevedono anche adeguate forme d'affidamento coattivo ai servizi psichiatrici di zona o agli ospedali generali. Considerato che simili interventi d'innovazione normativa esulano del tutto dai poteri della Corte, comportando scelte discrezionali rientranti nell'esclusiva competenza del legislatore (cfr. sentenze nn. 25, 70 e 148 del 1984), dichiara manifestamente inammissibile la questione.",
+      "on_paper": "Sancisce la separazione dei poteri rimettendo al Parlamento la riforma del sistema delle misure di sicurezza psichiatriche previste dal codice penale del 1930.",
+      "real_gap": "Lasciando intatto l'art. 222 c.p., la pronuncia conferma il doppio binario tra manicomi civili chiusi e manicomi giudiziari operativi (tema affrontato anche al convegno di Castiglione delle Stiviere del 25-28 marzo 1985 con relazione di Luigi Daga), consentendo internamenti coatti in OPG persino su procedimenti minori o politici.",
+      "official_url": "https://giurcost.org/decisioni/1985/0024o-85.html",
+      "official_label": "Consulta OnLine · Ordinanza Corte Costituzionale n. 24/1985",
+      "sources": [
+        {
+          "label": "Consulta OnLine · Testo integrale Ordinanza n. 24/1985",
+          "url": "https://giurcost.org/decisioni/1985/0024o-85.html"
+        },
+        {
+          "label": "Ministero della Giustizia · Luigi Daga, Convegno OPG Castiglione delle Stiviere (25-28 marzo 1985)",
+          "url": "https://www.giustizia.it/giustizia/it/mg_1_12_1.page?contentId=SPS137927"
+        }
+      ]
+    },
+    {
+      "id": "law-1985-marche27-lomb72-lazio4",
+      "year": 1985,
+      "date": "1985-06-27",
+      "title": "Leggi e Regolamenti Regionali sui Dipartimenti di Salute Mentale: Marche L.R. n. 27/1985, Lombardia L.R. n. 72/1985 e Regolamento Lazio n. 4/1985",
+      "type": "Normativa regionale",
+      "key_articles": [
+        {
+          "ref": "Regolamento Regionale Lazio 27 giugno 1985, n. 4 · Art. 1",
+          "text": "«Il S.D.S.M. servizio dipartimentale di salute mentale, è un servizio della unità sanitaria locale per l'assistenza socio-sanitaria organizzato in modo dipartimentale al fine di assicurare il collegamento e il coordinamento delle funzioni territoriali ed ospedaliere in materia di salute mentale»."
+        },
+        {
+          "ref": "Regolamento Regionale Lazio 27 giugno 1985, n. 4 · Artt. 2, 5 e 6",
+          "text": "«erogare assistenza economica tramite i sussidi terapeutici [...] L'unità operativa territoriale consta delle seguenti strutture: a) presidio interdistrettuale (con apertura minima di dodici ore); b) centro diurno; c) strutture finalizzate ad assicurare interventi nell'arco delle ventiquattro ore. Fornisce assistenza multidisciplinare specialistica ai distretti sanitari di base, alle comunità terapeutiche e riabilitative, alle strutture alloggiative (case-alloggio, case-famiglia, altro)»."
+        },
+        {
+          "ref": "L.R. Marche 3 maggio 1985, n. 27 e L.R. Lombardia 7 giugno 1985, n. 72",
+          "text": "«Istituzione del servizio per la tutela della salute mentale a struttura dipartimentale» (Marche, B.U.R. 9 maggio 1985, n. 60); «Aggregazione funzionale delle U.S.S.L. al fine di costituire i dipartimenti di salute mentale e le unità operative di psichiatria e di individuare i presidi psichiatrici» (Lombardia, B.U. 12 giugno 1985, n. 24)."
+        }
+      ],
+      "full_text_excerpt": "Regolamento Regionale Lazio 27 giugno 1985, n. 4 (BUR n. 27 del 2 ottobre 1985): Art. 1 Il S.D.S.M. è un servizio dell'USL organizzato in modo dipartimentale al fine di assicurare il collegamento e il coordinamento delle funzioni territoriali ed ospedaliere garantendo la continuità dei trattamenti preventivi, curativi e riabilitativi. Art. 2 È compito del S.D.S.M. svolgere attività permanente di ricerca epidemiologica, erogare assistenza economica tramite sussidi terapeutici, organizzare momenti residenziali anche integrati, accogliere tirocini e disporre di un fondo economico per attività risocializzanti. Art. 4 Le attività sono articolate attraverso: 1) unità operativa territoriale per l'assistenza ambulatoriale, domiciliare e di pronto intervento; 2) unità operative finalizzate al recupero ed alla riabilitazione, compresa l'utenza degli ex OO.PP.; 3) unità operativa per l'assistenza ospedaliera anche in day-hospital. Art. 5 L'unità operativa territoriale consta di presidio interdistrettuale (minimo 12 ore), centro diurno e strutture h24. Quadro parallelo: L.R. Marche 3 maggio 1985, n. 27 (dipartimenti in ogni USL) e L.R. Lombardia 7 giugno 1985, n. 72 (aggregazione funzionale delle USSL per costituire i DSM e individuare i presidi psichiatrici).",
+      "on_paper": "Disegna sulla carta una rete dipartimentale completa in USL e USSL con presidi h12 e h24, case-alloggio, case-famiglia, pronto intervento e fondi per sussidi terapeutici.",
+      "real_gap": "Come denuncia l'inchiesta de l'Unità del 7 marzo 1985 sul bilancio del Lazio, i piani restavano senza finanziamenti ordinari (sbloccati solo con un emendamento stralcio da 4 miliardi), mentre i blocchi di organico lasciavano sguarniti i servizi territoriali e alimentavano le cliniche convenzionate.",
+      "official_url": "https://www.regione.lazio.it/regolamenti-regionali-testo-coordinato/regolamento-regionale-27-giugno-1985-n-4/14052021",
+      "official_label": "Regione Lazio · Testo coordinato Regolamento regionale n. 4/1985",
+      "sources": [
+        {
+          "label": "Regione Lazio · Testo integrale Regolamento regionale 27 giugno 1985, n. 4",
+          "url": "https://www.regione.lazio.it/regolamenti-regionali-testo-coordinato/regolamento-regionale-27-giugno-1985-n-4/14052021"
+        },
+        {
+          "label": "Consiglio Regionale delle Marche · Scheda L.R. 3 maggio 1985, n. 27",
+          "url": "https://www.consiglio.marche.it/banche_dati_e_documentazione/leggi/dettaglio.php?arc=sto&idl=608"
+        },
+        {
+          "label": "Edizioni Europee · L.R. Lombardia 7 giugno 1985, n. 72",
+          "url": "https://www.edizionieuropee.it/law/html/121/lo2_01_103.html"
+        },
+        {
+          "label": "Archivio storico l'Unità · Piano psichiatrico Lazio e carenze di bilancio (7 marzo 1985, p. 18)",
+          "url": "https://archivio.unita.news/assets/main/1985/03/07/page_018.pdf"
+        }
+      ]
+    },
+    {
+      "id": "law-1985-dpcm-8ago",
+      "year": 1985,
+      "date": "1985-08-08",
+      "title": "Presidenza del Consiglio dei Ministri, D.P.C.M. 8 agosto 1985 (G.U. n. 191 del 14 agosto 1985): confine tra sanità e assistenza per i malati mentali",
+      "type": "Decreto del Presidente del Consiglio",
+      "key_articles": [
+        {
+          "ref": "D.P.C.M. 8 agosto 1985 · Art. 2",
+          "text": "«Non rientrano tra le attività di rilievo sanitario connesse con quelle socio-assistenziali le attività direttamente ed esclusivamente socio-assistenziali [...] l'assistenza economica in denaro o in natura e l'assistenza domestica, le comunità alloggio, le strutture diurne socio-formative, i corsi di formazione professionale, gli interventi per l'inserimento e il reinserimento lavorativo, i centri di aggregazione e di incontro diurni, i soggiorni estivi, i ricoveri in strutture protette extra-ospedaliere meramente sostitutivi, sia pure temporaneamente, dell'assistenza familiare»."
+        },
+        {
+          "ref": "D.P.C.M. 8 agosto 1985 · Art. 6",
+          "text": "«Rientrano tra le attività socio-assistenziali di rilievo sanitario, con imputazione dei relativi oneri sul Fondo sanitario nazionale, i ricoveri in strutture protette, comunque denominate, sempre che le stesse svolgano le attività di cui all'art. 1. Le prestazioni in esse erogate devono essere dirette, in via esclusiva o prevalente: [...] alla cura e al recupero fisico-psichico dei malati mentali, ai sensi dell'art. 64 della legge 23 dicembre 1978, n. 833, purché le suddette prestazioni siano integrate con quelle dei servizi psichiatrici territoriali»."
+        }
+      ],
+      "full_text_excerpt": "D.P.C.M. 8 agosto 1985 (G.U. 14 agosto 1985, n. 191) - Atto di indirizzo e coordinamento alle regioni e alle province autonome in materia di attività di rilievo sanitario connesse con quelle socio-assistenziali, ai sensi dell'art. 5 della legge 23 dicembre 1978, n. 833: 1. Le attività di rilievo sanitario connesse con quelle socio-assistenziali di cui all'art. 30 della legge 27 dicembre 1983, n. 730 sono quelle che richiedono personale e tipologie propri dei servizi socio-assistenziali, purché dirette immediatamente e in via prevalente alla tutela della salute del cittadino e di supporto all'attività sanitaria di prevenzione, cura e riabilitazione senza le quali l'attività sanitaria non può svolgersi. 2. Sono escluse le attività direttamente socio-assistenziali tra cui comunità alloggio, strutture diurne, inserimento lavorativo e ricoveri in strutture protette meramente sostitutivi dell'assistenza familiare. 6. Rientrano a carico del Fondo sanitario nazionale i ricoveri in strutture protette diretti in via esclusiva o prevalente alla riabilitazione degli handicappati ex art. 26 L. 833/78 e alla cura e recupero fisico-psichico dei malati mentali ex art. 64 L. 833/78 purché integrati con i servizi psichiatrici territoriali; quando non sia possibile disgiungere intervento sanitario e socio-assistenziale le regioni possono convenzionarsi con istituzioni pubbliche o private ponendo forfettariamente l'onere in proporzione tra Fondo sanitario nazionale, enti di assistenza sociale ed eventuale partecipazione dei cittadini.",
+      "on_paper": "Definisce la ripartizione finanziaria tra Fondo sanitario nazionale e assistenza sociale locale per comunità, strutture protette e ricoveri di lungo periodo.",
+      "real_gap": "Escludendo comunità-alloggio, inserimento lavorativo e ricoveri di lungo periodo dalla spesa sanitaria gratuita e introducendo la quota a carico dei cittadini, il decreto apre la breccia allo scarico economico delle persone fragili dal SSN ai Comuni e alle famiglie (come denunciato sul n. 72 di Prospettive assistenziali: «Un decreto per l'emarginazione di massa dei più deboli»).",
+      "official_url": "https://www.mtdonlus.org/home/pdf/leggi/DPCM%208Agosto%201985-3295.pdf",
+      "official_label": "Gazzetta Ufficiale n. 191/1985 · Testo D.P.C.M. 8 agosto 1985 (PDF)",
+      "sources": [
+        {
+          "label": "Testo integrale D.P.C.M. 8 agosto 1985 (G.U. n. 191 del 14/08/1985, PDF)",
+          "url": "https://www.mtdonlus.org/home/pdf/leggi/DPCM%208Agosto%201985-3295.pdf"
+        },
+        {
+          "label": "Prospettive assistenziali n. 72 (1985) · «Un decreto per l'emarginazione di massa dei più deboli»",
+          "url": "https://www.fondazionepromozionesociale.it/PA_Indice/072/72_un_decreto_per_l_emarginazione.htm"
+        }
+      ]
+    },
+    {
+      "id": "law-1985-595",
+      "year": 1985,
+      "date": "1985-10-23",
+      "title": "Legge 23 ottobre 1985, n. 595 (G.U. n. 260 del 5 novembre 1985): progetti-obiettivo per la salute mentale, opposizioni dei cittadini e poteri sostitutivi",
+      "type": "Legge statale",
+      "key_articles": [
+        {
+          "ref": "Legge 23 ottobre 1985, n. 595 · Art. 8, comma 2, lett. c) e d)",
+          "text": "«Per lo stesso triennio sono indicati i seguenti progetti-obiettivo, da realizzare mediante la integrazione funzionale operativa dei servizi sanitari e dei servizi socio-assistenziali degli enti locali [...]: c) la tutela della salute mentale e la risocializzazione dei disabili psichici; d) la prevenzione degli handicap, la riabilitazione e la socializzazione dei disabili fisici, psichici e sensoriali»."
+        },
+        {
+          "ref": "Legge 23 ottobre 1985, n. 595 · Art. 4, comma 1",
+          "text": "«Avverso gli atti con cui si nega o si limita ai cittadini la fruibilità delle prestazioni di assistenza sanitaria, sono ammesse osservazioni ed opposizioni in via amministrativa redatte in carta semplice, da presentarsi, entro quindici giorni dal momento in cui l'interessato abbia avuto conoscenza dell'atto contro cui intende osservare od opporsi, al comitato di gestione della unità sanitaria locale, che decide in via definitiva entro quindici giorni»."
+        },
+        {
+          "ref": "Legge 23 ottobre 1985, n. 595 · Art. 6, commi 1 e 2",
+          "text": "«l'erogazione alle regioni e alle provincie autonome dei fondi vincolati per le azioni programmate e per i progetti obiettivo e dei fondi in conto capitale [...] è sospesa fino alla approvazione [...] della legge di piano sanitario. In caso di persistente inattività degli organi regionali [...] il Consiglio dei Ministri, su proposta del Ministro della sanità, dispone il compimento degli atti relativi in sostituzione dell'amministrazione regionale»."
+        }
+      ],
+      "full_text_excerpt": "Legge 23 ottobre 1985, n. 595 (Norme per la programmazione sanitaria e per il piano sanitario triennale 1986-88, G.U. n. 260 del 5 novembre 1985): Art. 4 (Osservazioni e opposizioni) 1. Avverso gli atti con cui si nega o si limita ai cittadini la fruibilità delle prestazioni di assistenza sanitaria sono ammesse osservazioni ed opposizioni in via amministrativa in carta semplice entro quindici giorni al comitato di gestione della USL che decide in via definitiva entro quindici giorni. 2. La presentazione non preclude l'impugnativa giurisdizionale. Art. 6 (Interventi in casi di inadempienza) 1. Sospensione dei fondi vincolati per azioni programmate e progetti-obiettivo dopo 120 giorni se le regioni non approvano la legge di piano sanitario. 2. In caso di persistente inattività, il Consiglio dei Ministri su proposta del Ministro della sanità dispone il compimento degli atti in sostituzione dell'amministrazione regionale. Art. 8 (Azioni programmate e progetti-obiettivo) 2. Per il triennio 1986-88 sono indicati i seguenti progetti-obiettivo: [...] c) la tutela della salute mentale e la risocializzazione dei disabili psichici; d) la prevenzione degli handicap, la riabilitazione e la socializzazione dei disabili fisici, psichici e sensoriali.",
+      "on_paper": "Eleva la salute mentale a progetto-obiettivo nazionale vincolante per il triennio 1986-88, arma i cittadini contro il diniego di cure (art. 4) e introduce sanzioni finanziarie e commissariamenti statali per le Regioni inerti (art. 6).",
+      "real_gap": "Nonostante i principi fissati dalla legge, i fondi restarono frammentati e il potere sostitutivo statale praticamente inapplicato per oltre un decennio mentre circa 30.000 internati restavano ancora confinati nei vecchi manicomi.",
+      "official_url": "https://www.edizionieuropee.it/law/html/21/zn45_01_119.html",
+      "official_label": "Edizioni Europee · Testo integrale Legge 23 ottobre 1985, n. 595",
+      "sources": [
+        {
+          "label": "Edizioni Europee · Testo integrale Legge 23 ottobre 1985, n. 595",
+          "url": "https://www.edizionieuropee.it/law/html/21/zn45_01_119.html"
+        },
+        {
+          "label": "AIENP · Legge 23 ottobre 1985, n. 595 (PDF completo)",
+          "url": "http://www.aienp.it/documents/legislativi/legge_595-1985.pdf"
+        }
+      ]
     }
   ],
   "signatories_1973": [
@@ -6605,6 +6749,198 @@
       ],
       "report_file": "report-giornalieri/2027-01-01-dimenticati-1984.md",
       "author": "Report 07:00"
+    },
+    {
+      "id": "case-1985-anziana-san-lazzaro-reggio-emilia",
+      "name": "La donna di 73 anni ricoverata provocatoriamente al «San Lazzaro» di Reggio Emilia (figlio Giovanni Ferrari) e trasferita al centro comunitario",
+      "age": "73 anni",
+      "year": 1985,
+      "date": "1985-01-24",
+      "structure_type": "Ospedale Psichiatrico / Centro comunitario",
+      "structure_name": "Ex Istituto Psichiatrico «San Lazzaro» e casa colonica comunitaria SIMAP",
+      "city": "Reggio Emilia (Emilia-Romagna)",
+      "legal_milestone_id": "law-1985-marche27-lomb72-lazio4",
+      "summary": "Nel gennaio 1985 a Reggio Emilia esplode un caso politico nazionale attorno al corpo di una donna anziana di 73 anni con diagnosi di «schizofrenia paranoide». Il figlio, Giovanni Ferrari, sindacalista della UIL, aveva denunciato pubblicamente l'impossibilità della famiglia di reggere da sola la situazione domestica.\n\nInvece di attivare subito le soluzioni territoriali già previste, il presidente socialista dell'USL Giovanni Chierici dispone il ricovero della donna dentro il vecchio Istituto psichiatrico «San Lazzaro» (complesso operante dal 1754 dove restavano ancora circa 500 dei 2.000 internati storici, giudicati troppo istituzionalizzati per una dimissione rapida), autodenunciandosi alla magistratura per violazione aperta della Legge 180 e sostenendo che la norma «non dà una risposta a tutti i drammatici problemi della follia».\n\nLa mossa viene denunciata da Psichiatria Democratica e dagli operatori psichiatrici reggiani iscritti alla CGIL come una strumentalizzazione ideologica volta a far credere al ritorno del manicomio. Entro pochi giorni, grazie all'intervento del responsabile del SIMAP (Servizio di igiene mentale), le porte del San Lazzaro si riaprono per l'anziana donna, che viene trasferita e presa in carico in un centro comunitario allestito in una casa colonica ristrutturata sul territorio.",
+      "legal_gap_note": "Contrasto diretto con gli artt. 34 e 64 della Legge 833/1978, che vietano nuovi ricoveri nei vecchi ospedali psichiatrici e impongono alle USL risposte residenziali e territoriali alternative al manicomio.",
+      "outcome": "Dimessa dal manicomio «San Lazzaro» dopo pochi giorni tramite il SIMAP e trasferita in un centro comunitario in casa colonica ristrutturata (febbraio 1985).",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/San_Lazzaro_chiesa_reggio_emilia.jpg",
+      "photo_credit": "Wikimedia Commons · Complesso dell'ex Ospedale Psichiatrico San Lazzaro a Reggio Emilia",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/San_Lazzaro_chiesa_reggio_emilia.jpg",
+          "credit": "Wikimedia Commons · Complesso dell'ex Ospedale Psichiatrico San Lazzaro a Reggio Emilia"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/San_Lazzaro_neoclassico.jpg",
+          "credit": "Wikimedia Commons · Edificio neoclassico nel comprensorio del San Lazzaro a Reggio Emilia"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/San_lazzaro_chiesa_prospetto_reggio_emilia.jpg",
+          "credit": "Wikimedia Commons · Prospetto storico del San Lazzaro a San Maurizio (Reggio Emilia)"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · «A Reggio: ancora il manicomio» (24 gennaio 1985, p. 6)",
+          "url": "https://archivio.unita.news/assets/main/1985/01/24/page_006.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · «Risolto il caso-Reggio: dal manicomio al centro comunitario» (10 febbraio 1985, p. 6)",
+          "url": "https://archivio.unita.news/assets/main/1985/02/10/page_006.pdf"
+        }
+      ],
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1985-primavera-85-grugliasco-collegno",
+      "name": "Associazione «Primavera '85»: gli ex degenti di Collegno e Grugliasco si costituiscono in auto-organizzazione autonoma",
+      "age": "Adulti ex degenti (non indicate anagrafi individuali)",
+      "year": 1985,
+      "date": "1985-03-28",
+      "structure_type": "Associazione di ex degenti / Comunità alloggio",
+      "structure_name": "Ex Ospedali Psichiatrici di Collegno e Grugliasco · Associazione Primavera '85 e comunità «Il Bardo»",
+      "city": "Grugliasco, Collegno e Nichelino, Torino (Piemonte)",
+      "legal_milestone_id": "law-1985-dpcm-8ago",
+      "summary": "Il 28 marzo 1985 a Grugliasco viene depositato l'atto costitutivo e lo statuto dell'Associazione «Primavera '85» (conservato negli archivi del Polo del '900 con segnatura 1601.21T, 31 pagine), promossa direttamente dagli ex degenti ed ospiti delle nuove comunità nate intorno agli ex ospedali psichiatrici di Collegno e Grugliasco.\n\nNata nel pieno del processo di deistituzionalizzazione piemontese avviato dopo la Legge 180, l'associazione funziona come un sindacato e strumento di auto-mutuo aiuto per restituire alle persone uscite dai reparti chiusi il governo concreto della propria vita quotidiana: gestione collettiva dei pasti e dei menu, lavanderia, manutenzione degli arredi, bilancio domestico, gite, corsi di alfabetizzazione e laboratori per imparare a usare la banca e muoversi in autonomia nella città esterna.\n\nL'associazione stringe protocolli d'intesa formali con il Comune di Grugliasco e la USSL 24, affiancata dalle cooperative nate dal superamento del manicomio (nello stesso 1985 la cooperativa «Il Sogno di una Cosa» apre a Nichelino la comunità alloggio «Il Bardo», mentre ad Arezzo cinque ex volontarie del manicomio costituiscono la cooperativa «Progetto 5» per il sostegno domiciliare agli ex ricoverati).",
+      "legal_gap_note": "Mentre il D.P.C.M. 8 agosto 1985 tenterà mesi dopo di escludere comunità alloggio, corsi e inserimento lavorativo dai finanziamenti sanitari, gli ex degenti di Grugliasco dimostrano sul campo che la ricostruzione dell'autonomia civile è parte essenziale della cura.",
+      "outcome": "Costituzione formale (28 marzo 1985) e avvio della gestione autonoma delle comunità alloggio e dei percorsi di reinserimento sociale nel Torinese.",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Collegno_Ex_Manicomio.jpg",
+      "photo_credit": "Wikimedia Commons · Padiglioni dell'ex Ospedale Psichiatrico di Collegno",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Collegno_Ex_Manicomio.jpg",
+          "credit": "Wikimedia Commons · Padiglioni dell'ex Ospedale Psichiatrico di Collegno"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Certosa_Collegno.JPG",
+          "credit": "Wikimedia Commons · Complesso della Certosa e dell'ex Ospedale Psichiatrico di Collegno"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Chiara Sasso · «Diecimila lenzuola dopo» sulla storia della deistituzionalizzazione a Collegno e Grugliasco (PDF)",
+          "url": "https://www.chiarasasso.it/Diecimila%20lenzuola%20dopo.pdf"
+        },
+        {
+          "label": "Cooperativa Sociale Il Sogno di una Cosa · Comunità nell'area torinese (1985)",
+          "url": "https://ilsognodiunacosa.org/"
+        },
+        {
+          "label": "Cooperativa Sociale Progetto 5 · Storia dalla deistituzionalizzazione di Arezzo (1985)",
+          "url": "https://progetto5.it/about/"
+        }
+      ],
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1985-carlo-sabattini-opg-castiglione",
+      "name": "Carlo Sabattini (57 anni, ecologista di Nonantola internato nell'OPG di Castiglione delle Stiviere ed eletto consigliere mentre era recluso)",
+      "age": "57 anni (nato il 2 maggio 1928)",
+      "year": 1985,
+      "date": "1985-04-09",
+      "structure_type": "Ospedale Psichiatrico Giudiziario (OPG)",
+      "structure_name": "Ospedale Psichiatrico Giudiziario di Castiglione delle Stiviere",
+      "city": "Nonantola e Modena (Emilia-Romagna) / Castiglione delle Stiviere (Lombardia)",
+      "legal_milestone_id": "law-1985-cc-24",
+      "summary": "Nato a Mirandola il 2 maggio 1928 e agricoltore a Nonantola, Carlo Sabattini inizia a denunciare sistematicamente gli sversamenti industriali e agricoli negli anni Settanta, arrivando a presentare 114 esposti contro inquinamenti, amministratori e magistrati e subendo oltre 90 interventi di polizia e una quarantina di procedimenti.\n\nDopo una querela del sindaco di Modena Mario Del Monte per avere affisso manifesti di protesta sui muri pubblici con una colla che danneggia i marmi, il pretore Luigi Persico dispone d'ufficio una perizia psichiatrica eseguita con un breve ricovero coatto in ospedale. Depositata il 3 aprile 1985, la perizia definisce Sabattini affetto da «paranoia sistemica» (citando tra gli indicatori anche «altruismo morboso, autodidattismo e manie rivendicazioniste») e «socialmente pericoloso».\n\nIl 9 aprile 1985 viene prelevato e internato nell'Ospedale Psichiatrico Giudiziario di Castiglione delle Stiviere, perdendo secondo la stampa anche l'iscrizione elettorale ordinaria. Il caso suscita una mobilitazione nazionale: candidato capolista nella Lista Verde pur trovandosi internato, il 12 maggio 1985 ottiene 870 preferenze ed è proclamato eletto all'unanimità dal Consiglio comunale modenese il 27 giugno. Il 9 luglio 1985 il giudice d'appello nominato dal presidente del Tribunale di Modena ne esclude la pericolosità sociale e ne dispone l'immediata dimissione dall'OPG.",
+      "legal_gap_note": "Mentre poche settimane prima l'Ordinanza n. 24/1985 aveva rifiutato di smantellare l'obbligo di OPG ex art. 222 c.p., il caso Sabattini svela l'uso del manicomio giudiziario su un reato bagatellare di protesta civile come strumento di neutralizzazione del dissenso.",
+      "outcome": "Eletto consigliere comunale a Modena il 12 maggio 1985 mentre era internato (870 preferenze); dimesso dall'OPG il 9 luglio 1985 su decisione del giudice d'appello.",
+      "photo_url": "https://www.lapressa.it/articles/015020/sabattini-modena-verdi_1260x708.jpg",
+      "photo_credit": "La Pressa · Ritratto d'archivio di Carlo Sabattini a Modena",
+      "photos": [
+        {
+          "url": "https://www.lapressa.it/articles/015020/sabattini-modena-verdi_1260x708.jpg",
+          "credit": "La Pressa · Ritratto d'archivio di Carlo Sabattini a Modena"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · «Aspre polemiche a Modena» su Sabattini (14 aprile 1985, p. 6)",
+          "url": "https://archivio.unita.news/assets/main/1985/04/14/page_006.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · «Chi è Carlo Sabattini, l'ecologo in manicomio» (3 maggio 1985, p. 7)",
+          "url": "https://archivio.unita.news/assets/main/1985/05/03/page_007.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · «Carlo Sabattini proclamato eletto» (28 giugno 1985, p. 6)",
+          "url": "https://archivio.unita.news/assets/main/1985/06/28/page_006.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · «Sabattini è stato dimesso dal manicomio giudiziario» (10 luglio 1985, p. 4)",
+          "url": "https://archivio.unita.news/assets/main/1985/07/10/page_004.pdf"
+        },
+        {
+          "label": "La Pressa · «In ricordo di Carlo Sabattini, a 30 anni dalla morte»",
+          "url": "https://www.lapressa.it/opinioni/parola_d_autore/in-ricordo-di-carlo-sabattini-a-30-anni-dalla-morte"
+        }
+      ],
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1985-villa-mauritius-siracusa-elettroshock",
+      "name": "I degenti di «Villa Mauritius» a Siracusa: elettroshock senza anestesia, due morti per abbandono e truffa sulla convenzione",
+      "age": "Non indicate nelle fonti verificate (oltre 100 degenti)",
+      "year": 1985,
+      "date": "1985-06-21",
+      "structure_type": "Clinica psichiatrica privata convenzionata",
+      "structure_name": "Casa di cura per malattie mentali «Villa Mauritius»",
+      "city": "Siracusa (Sicilia)",
+      "legal_milestone_id": "law-1985-595",
+      "summary": "Nel giugno 1985 il sostituto procuratore della Repubblica di Siracusa Cantaro ordina l'arresto del proprietario e direttore sanitario della clinica psichiatrica privata «Villa Mauritius», Ugo Tigano, per maltrattamenti, truffa aggravata continuata nei confronti della Regione e peculato, dopo l'esposto-denuncia presentato nel dicembre 1984 dal Comitato per i diritti civili di Siracusa e oggetto di un'interrogazione alla Camera il 18 giugno 1985.\n\nLe indagini documentano la pratica dell'elettroshock senza autorizzazione né anestesia (in clinica non si era mai visto un anestesista), l'uso massiccio di psicofarmaci non autorizzati dal Ministero della Sanità e la sorveglianza notturna di oltre cento degenti affidata a due soli infermieri. Nel dossier firmato dal Comitato compaiono due degenti morti per puro abbandono: un ricoverato fuggito di notte senza che nessuno se ne accorgesse e trovato assiderato l'indomani vicino alla struttura, e un altro morto soffocato in reparto durante una crisi bulimica senza alcun soccorso, oltre alla segnalazione di una donna sola e senza parenti morta per elettroshock.\n\nPer incassare la convenzione regionale da due miliardi di lire l'anno, Tigano aveva dichiarato sulla carta un laboratorio d'analisi inesistente, il proprio figlio sedicenne come tecnico elettroencefalografista nel 1980 e una ventina di dipendenti mai visti nei reparti, compresa la collaboratrice domestica di casa propria, Giuseppina Amodio, iscritta come inserviente.",
+      "legal_gap_note": "Totale assenza di vigilanza da parte della USL locale e della Regione sulle convenzioni private finanziate con fondi pubblici, in violazione dei requisiti di legge e della dignità delle persone previste dalla Legge 833/1978 e poi richiamate dai poteri di controllo della Legge 595/1985.",
+      "outcome": "Arresto del direttore e proprietario Ugo Tigano (20 giugno 1985) e avvisi giudiziari per funzionari di USL e assessorato regionale sui controlli omessi.",
+      "photo_url": "",
+      "photo_credit": "",
+      "photos": [],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · Arresto direttore di Villa Mauritius a Siracusa (21 giugno 1985, p. 5)",
+          "url": "https://archivio.unita.news/assets/main/1985/06/21/page_005.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · «Elettroshock nella clinica convenzionata» (22 giugno 1985, p. 6)",
+          "url": "https://archivio.unita.news/assets/main/1985/06/22/page_006.pdf"
+        },
+        {
+          "label": "Camera dei Deputati · Resoconto stenografico IX Legislatura su Villa Mauritius (18 giugno 1985, PDF)",
+          "url": "https://documenti.camera.it/_dati/leg09/lavori/stenografici/sed0323/sed0323.pdf"
+        }
+      ],
+      "author": "Report 07:00"
+    },
+    {
+      "id": "case-1985-mamme-villa-azzurra-tor-lupara",
+      "name": "«Le mamme di Villa Azzurra» (Anna Laicardi e le madri in presidio per tre anni): i giovani con disabilità riconquistano l'ala ristrutturata",
+      "age": "Giovani e ragazzi con disabilità (oltre ai genitori in presidio)",
+      "year": 1985,
+      "date": "1985-12-24",
+      "structure_type": "Clinica privata / Presidio pubblico USL RM 24",
+      "structure_name": "Villa Azzurra e locali accettazione USL RM 24 di Tor Lupara",
+      "city": "Tor Lupara di Mentana, Roma (Lazio)",
+      "legal_milestone_id": "law-1985-marche27-lomb72-lazio4",
+      "summary": "Dopo il sequestro disposto nel giugno 1982 dal pretore Eugenio Bettiol per le condizioni degradanti in cui erano ammassati settanta ragazzi e il successivo trasferimento coatto nel manicomio «La Martellona» di Guidonia (sfociato nelle denunce per violenze del 1984), un gruppo di madri riportò dieci figli a Tor Lupara sistemandoli nelle stanzette dell'accettazione della USL RM 24 davanti alla clinica, mentre altri trenta ospiti restavano collocati nel vicino geriatrico.\n\nPer tre anni queste donne, note in tutto il paese come «le mamme di Villa Azzurra» (tra loro Anna Laicardi e una madre trasferitasi dalla Sardegna per restare vicina al figlio), hanno dormito e mangiato giorno e notte accanto ai propri ragazzi in spazi angusti pur di impedirne una nuova deportazione. Il 7 giugno 1985 bloccano il traffico sulla via Nomentana per sbloccare i lavori fermi da anni; dall'altro lato il proprietario privato Delfo Faroni reclama un canone d'affitto da 360 milioni l'anno più gli arretrati.\n\nNella notte tra il 23 e il 24 dicembre 1985, collaborando personalmente con gli operai della USL a spostare brande e materassi dalla portineria, le madri accompagnano finalmente i giovani nelle dodici stanze dell'ala ristrutturata (capienza fino a quaranta ospiti), chiedendo alla Regione che il servizio resti in gestione pubblica alla USL anziché tornare in mano privata.",
+      "legal_gap_note": "Mentre il Regolamento Lazio 4/1985 disegna presidi residenziali pubblici, le famiglie devono ricorrere a tre anni di occupazione fisica e blocchi stradali per ottenere stanze sicure e impedire il rientro alla gestione speculativa privata.",
+      "outcome": "Inaugurazione il 24 dicembre 1985 dell'ala ristrutturata di Villa Azzurra con il rientro dei ragazzi dalla portineria USL.",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Mentana.JPG",
+      "photo_credit": "Wikimedia Commons · Territorio di Mentana (area di Tor Lupara di Mentana, Roma)",
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Mentana.JPG",
+          "credit": "Wikimedia Commons · Territorio di Mentana (area di Tor Lupara di Mentana, Roma)"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Archivio storico l'Unità · «Madri di ragazzi handicappati bloccano la strada per protesta» (8 giugno 1985, p. 16)",
+          "url": "https://archivio.unita.news/assets/main/1985/06/08/page_016.pdf"
+        },
+        {
+          "label": "Archivio storico l'Unità · «Le mamme di Villa Azzurra» e rientro nell'ala ristrutturata (24 dicembre 1985, p. 20)",
+          "url": "https://archivio.unita.news/assets/main/1985/12/24/page_020.pdf"
+        }
+      ],
+      "author": "Report 07:00"
     }
   ],
   "backlog_cases": [
@@ -6729,6 +7065,10 @@
   ],
   "reports": [
     {
+      "name": "2027-01-02-dimenticati-1985.md",
+      "path": "report-giornalieri/2027-01-02-dimenticati-1985.md"
+    },
+    {
       "name": "2027-01-01-dimenticati-1984.md",
       "path": "report-giornalieri/2027-01-01-dimenticati-1984.md"
     },
@@ -6812,6 +7152,10 @@
     }
   ],
   "reports_map": {
+    "report-giornalieri/2027-01-02-dimenticati-1985.md": {
+      "title": "2027-01-02-dimenticati-1985",
+      "content": "# Report «I Dimenticati» · 2 gennaio 2027 (Anno studiato: 1985)\n\n**App:** pz · Archivio «I Dimenticati» (linea del tempo 1973-oggi · La Legge sulla carta vs La Realtà dei corpi)  \n**Cursore anno studiato:** 1985 (anno chiuso e completato; cursore avanzato a 1986)  \n**Fonti incrociate:** Consulta OnLine (`giurcost.org`), Gazzetta Ufficiale / AIENP, Edizioni Europee, Regione Lazio, Consiglio Regionale delle Marche, Fondazione Promozione Sociale (*Prospettive assistenziali* n. 72, 1985), Archivio storico *l'Unità*, Camera dei Deputati (IX Legislatura), Ministero della Giustizia (*Rassegna penitenziaria e criminologica* 1985), Archivio Polo del '900, La Pressa, Cooperativa «Il Sogno di una Cosa», Cooperativa «Progetto 5».\n\n---\n\n## A) Quadro normativo dettagliato dell'anno (1985)\n\nNel 1985, a sette anni dalla Legge 180, il conflitto tra norme formali e gestione concreta dei corpi si gioca su quattro piani intrecciati: la chiusura della Corte Costituzionale a interventi additivi sugli OPG; il varo delle leggi e dei regolamenti regionali per i Dipartimenti di salute mentale (spesso frenati da blocchi degli organici); il D.P.C.M. dell'8 agosto 1985 che separa il «sanitario» dal «socio-assistenziale» aprendo la porta allo scarico dei costi su Comuni e famiglie; e infine la Legge n. 595/1985 che iscrive la salute mentale tra i progetti-obiettivo nazionali introducendo poteri sostitutivi e opposizioni amministrative dei cittadini.\n\n### 1. Corte Costituzionale · Ordinanza n. 24 (24 / 30 gennaio 1985, caso Ventura Cataldo)\n- **Sulla carta:** Il Giudice istruttore presso il Tribunale di Torino impugna gli artt. 215 (commi 2 e 3) e 222 (comma 1) del codice penale in riferimento all'art. 32 Cost., chiedendo che ai prosciolti per totale infermità psichica siano applicabili «adeguate forme d'affidamento coattivo del soggetto ai servizi psichiatrici di zona o ai servizi psichiatrici istituiti presso gli ospedali generali». La Corte dichiara la questione manifestamente inammissibile perché creare misure alternative all'OPG spetta alla discrezionalità del Parlamento.\n- **Sul piano reale:** Il rifiuto della Consulta di intervenire sull'art. 222 c.p. lascia intatto l'automatismo del manicomio giudiziario, come confermano nello stesso anno il convegno di studi di Castiglione delle Stiviere del 25-28 marzo 1985 (relazione di Luigi Daga) e i decreti di internamento per «pericolosità sociale» anche su reati bagatellari o di dissenso.\n- **Fonte ufficiale:** [Consulta OnLine · Ordinanza n. 24/1985](https://giurcost.org/decisioni/1985/0024o-85.html) · [Ministero della Giustizia · Luigi Daga, Convegno di Castiglione delle Stiviere (25-28 marzo 1985)](https://www.giustizia.it/giustizia/it/mg_1_12_1.page?contentId=SPS137927)\n\n### 2. Normativa regionale di riordino dipartimentale · L.R. Marche 3 maggio 1985, n. 27 · L.R. Lombardia 7 giugno 1985, n. 72 · Regolamento Lazio 27 giugno 1985, n. 4\n- **Sulla carta:** Le Regioni ridisegnano l'assistenza psichiatrica attorno ai Dipartimenti di salute mentale nelle USL/USSL: il Regolamento Lazio n. 4/1985 articola unità territoriali, case-alloggio, case-famiglia, pronto intervento, centri diurni e presidi h24 oltre ai sussidi terapeutici; la L.R. Marche n. 27/1985 istituisce il servizio dipartimentale in ogni USL; la L.R. Lombardia n. 72/1985 aggrega le USSL per costituire i dipartimenti e individuare i presidi.\n- **Sul piano reale:** Come documenta *l'Unità* sul Lazio il 7 marzo 1985, i bilanci ordinari spesso non stanziano neppure una lira per la psichiatria (sbloccata solo da emendamenti stralcio da 4 miliardi), mentre i blocchi del personale e la mancata apertura delle strutture residenziali mantengono centinaia di degenti nei vecchi complessi e alimentano l'appalto alle cliniche private.\n- **Fonti ufficiali:** [Regione Lazio · Regolamento regionale 27 giugno 1985, n. 4](https://www.regione.lazio.it/regolamenti-regionali-testo-coordinato/regolamento-regionale-27-giugno-1985-n-4/14052021) · [Consiglio Regionale delle Marche · L.R. 3 maggio 1985, n. 27](https://www.consiglio.marche.it/banche_dati_e_documentazione/leggi/dettaglio.php?arc=sto&idl=608) · [Edizioni Europee · L.R. Lombardia 7 giugno 1985, n. 72](https://www.edizionieuropee.it/law/html/121/lo2_01_103.html)\n\n### 3. Presidenza del Consiglio dei Ministri · D.P.C.M. 8 agosto 1985 (G.U. n. 191 del 14 agosto 1985)\n- **Sulla carta:** Emanato in attuazione dell'art. 30 della legge n. 730/1983, separa le attività di «rilievo sanitario» (a carico del Fondo sanitario nazionale, art. 1) da quelle «direttamente ed esclusivamente socio-assistenziali» escluse dal fondo (art. 2: assistenza domestica, comunità-alloggio, centri diurni, inserimento lavorativo, ricoveri sostitutivi dell'assistenza familiare). L'art. 6 ammette la copertura sanitaria per i malati mentali solo «purché le suddette prestazioni siano integrate con quelle dei servizi psichiatrici territoriali» e introduce convenzioni private e compartecipazioni forfettarie.\n- **Sul piano reale:** Sul numero 72 di *Prospettive assistenziali* (ottobre-dicembre 1985), l'articolo di apertura «Un decreto per l'emarginazione di massa dei più deboli» denuncia che il governo ha scavalcato il Parlamento per creare un doppio binario: sanità gratuita per gli acuti e settore assistenziale a pagamento per malati mentali cronici, disabili gravi e anziani non autosufficienti, scaricando i costi sui Comuni e sui familiari.\n- **Fonti ufficiali:** [Testo integrale D.P.C.M. 8 agosto 1985 (PDF)](https://www.mtdonlus.org/home/pdf/leggi/DPCM%208Agosto%201985-3295.pdf) · [Prospettive assistenziali n. 72 · «Un decreto per l'emarginazione di massa dei più deboli»](https://www.fondazionepromozionesociale.it/PA_Indice/072/72_un_decreto_per_l_emarginazione.htm)\n\n### 4. Parlamento · Legge 23 ottobre 1985, n. 595 (G.U. n. 260 del 5 novembre 1985)\n- **Sulla carta:** Nel fissare le norme per la programmazione sanitaria 1986-1988, l'art. 8 comma 2 inserisce tra i progetti-obiettivo nazionali vincolanti «c) la tutela della salute mentale e la risocializzazione dei disabili psichici». L'art. 4 riconosce ai cittadini il diritto di presentare osservazioni e opposizioni in carta semplice entro 15 giorni contro atti che negano o limitano le cure; l'art. 6 istituisce la sospensione dei fondi vincolati e i poteri sostitutivi del Consiglio dei Ministri contro le Regioni inadempienti.\n- **Sul piano reale:** Nonostante il rango nazionale del progetto-obiettivo sulla salute mentale e il ricorso all'indagine conoscitiva Censis avviata nel 1985, quasi 30.000 lungodegenti restano ancora nei vecchi ospedali psichiatrici mentre circa l'80% della spesa psichiatrica continua ad andare alle strutture ospedaliere tradizionali e alle convenzioni private.\n- **Fonti ufficiali:** [Edizioni Europee · Testo integrale Legge 23 ottobre 1985, n. 595](https://www.edizionieuropee.it/law/html/21/zn45_01_119.html) · [AIENP · Legge 23 ottobre 1985, n. 595 (PDF)](http://www.aienp.it/documents/legislativi/legge_595-1985.pdf)\n\n---\n\n## B) Le 5 storie da inchiesta selezionate oggi (1985, in ordine cronologico)\n\n### 1. 1985-01-24 · Reggio Emilia (Emilia-Romagna) · La donna di 73 anni ricoverata provocatoriamente al «San Lazzaro» e trasferita in casa colonica comunitaria (Snodo legge vs realtà)\n- **Struttura e contesto:** Ex Istituto psichiatrico «San Lazzaro» di Reggio Emilia e centro comunitario territoriale del SIMAP.\n- **Fatti documentati:** Nel gennaio 1985 il presidente dell'USL di Reggio Emilia Giovanni Chierici dispone il ricovero all'istituto psichiatrico «San Lazzaro» (dove restano circa 500 degenti su 2.000 storici) di un'anziana donna di 73 anni con diagnosi di «schizofrenia paranoide», il cui figlio Giovanni Ferrari, sindacalista UIL, aveva denunciato l'impossibilità di assisterla in casa. Chierici si autodenuncia alla magistratura per «violazione della legge 180», trasformando il caso in un attacco mediatico alla riforma. Dopo la dura replica di Psichiatria Democratica e degli operatori CGIL, entro il 10 febbraio 1985 il responsabile del SIMAP dimette la donna dal manicomio e la accoglie in un «centro comunitario» sistemato in una casa colonica ristrutturata.\n- **Fonti:** [Archivio storico l'Unità · 24 gennaio 1985, p. 6](https://archivio.unita.news/assets/main/1985/01/24/page_006.pdf) · [Archivio storico l'Unità · 10 febbraio 1985, p. 6](https://archivio.unita.news/assets/main/1985/02/10/page_006.pdf)\n\n### 2. 1985-03-28 · Grugliasco, Collegno e Nichelino (Torino, Piemonte) · L'Associazione «Primavera '85», il sindacato degli ex degenti (Nel bene)\n- **Struttura e contesto:** Area socio-sanitaria degli ex Ospedali Psichiatrici di Collegno e Grugliasco; comunità alloggio «Il Bardo» a Nichelino.\n- **Fatti documentati:** Il 28 marzo 1985 a Grugliasco viene costituito lo statuto e l'atto costitutivo dell'Associazione «Primavera '85» (conservato al Polo del '900, segnatura `1601.21T`), promossa direttamente dagli ex degenti e ospiti delle comunità dell'area ex manicomiale. L'associazione nasce come strumento di auto-organizzazione per governare in autonomia le regole della vita quotidiana negate per decenni dall'istituzione totale (cucina, menu, acquisti, arredi, socialità, corsi per muoversi in città e in banca), siglando protocolli d'intesa con il Comune di Grugliasco e la USSL 24. Nello stesso 1985 la cooperativa sociale «Il Sogno di una Cosa» apre a Nichelino la comunità alloggio «Il Bardo», mentre ad Arezzo nasce la cooperativa «Progetto 5» per il supporto domiciliare agli ex ricoverati dell'ex OP aretino.\n- **Fonti:** [Chiara Sasso · Diecimila lenzuola dopo (PDF)](https://www.chiarasasso.it/Diecimila%20lenzuola%20dopo.pdf) · [Cooperativa Sociale Il Sogno di una Cosa](https://ilsognodiunacosa.org/) · [Cooperativa Sociale Progetto 5 · Storia](https://progetto5.it/about/)\n\n### 3. 1985-04-09 · Modena / Castiglione delle Stiviere (Emilia-Romagna / Lombardia) · Carlo Sabattini, l'ecologo internato in OPG ed eletto consigliere in lista Verde (Nel male / liberazione civile)\n- **Struttura e contesto:** Ospedale Psichiatrico Giudiziario (OPG) di Castiglione delle Stiviere (Mantova).\n- **Fatti documentati:** Carlo Sabattini (nato nel 1928 a Mirandola), contadino ecologista di Nonantola autore di 114 esposti contro sversamenti inquinanti e magistrati locali, viene querelato dal sindaco di Modena per l'affissione di manifesti con colla dannosa sui marmi pubblici. Il pretore Luigi Persico dispone d'ufficio una perizia psichiatrica tramite breve ricovero coatto depositata il 3 aprile 1985: diagnosi di «paranoia sistemica» e «pericolosità sociale». Il 9 aprile 1985 viene internato nell'OPG di Castiglione delle Stiviere. Candidato capolista della Lista Verde nonostante la detenzione, il 12 maggio 1985 ottiene 870 preferenze ed è proclamato eletto all'unanimità dal Consiglio comunale modenese il 27 giugno. Il 9 luglio 1985 il giudice d'appello ne esclude la pericolosità sociale ordinandone la dimissione dall'OPG.\n- **Fonti:** [Archivio storico l'Unità · 14 aprile 1985, p. 6](https://archivio.unita.news/assets/main/1985/04/14/page_006.pdf) · [Archivio storico l'Unità · 3 maggio 1985, p. 7](https://archivio.unita.news/assets/main/1985/05/03/page_007.pdf) · [Archivio storico l'Unità · 28 giugno 1985, p. 6](https://archivio.unita.news/assets/main/1985/06/28/page_006.pdf) · [Archivio storico l'Unità · 10 luglio 1985, p. 4](https://archivio.unita.news/assets/main/1985/07/10/page_004.pdf) · [La Pressa · Ricordo di Carlo Sabattini](https://www.lapressa.it/opinioni/parola_d_autore/in-ricordo-di-carlo-sabattini-a-30-anni-dalla-morte)\n\n### 4. 1985-06-21 · Siracusa (Sicilia) · Clinica psichiatrica «Villa Mauritius»: elettroshock senza anestesia, due morti per abbandono e finti dipendenti (Nel male)\n- **Struttura e contesto:** Casa di cura psichiatrica privata convenzionata «Villa Mauritius», Siracusa.\n- **Fatti documentati:** Su ordine di cattura del sostituto procuratore Cantaro e a seguito dell'esposto presentato nel dicembre 1984 dal Comitato per i diritti civili di Siracusa, nel giugno 1985 viene arrestato il proprietario e direttore sanitario Ugo Tigano per maltrattamenti, truffa aggravata continuata ai danni della Regione e peculato. Dalle inchieste emergono elettroshock praticati senza autorizzazione né anestesia (in assenza totale di un anestesista), somministrazione massiccia di psicofarmaci non autorizzati e abbandono notturno di oltre cento degenti affidati a due soli infermieri. Nel dossier firmato dal Comitato risultano due ricoverati morti per abbandono (uno fuggito di notte e trovato morto assiderato l'indomani presso la clinica, un altro soffocato durante una crisi senza soccorsi) e la segnalazione di una donna sola senza parenti deceduta per elettroshock. Sulla carta della convenzione regionale da due miliardi l'anno figuravano un laboratorio mai esistito, il figlio sedicenne di Tigano come tecnico EEG nel 1980 e una ventina di falsi dipendenti tra cui la collaboratrice domestica di casa Tigano, Giuseppina Amodio, dichiarata inserviente di clinica.\n- **Fonti:** [Archivio storico l'Unità · 21 giugno 1985, p. 5](https://archivio.unita.news/assets/main/1985/06/21/page_005.pdf) · [Archivio storico l'Unità · 22 giugno 1985, p. 6](https://archivio.unita.news/assets/main/1985/06/22/page_006.pdf) · [Camera dei Deputati · Resoconto stenografico 18 giugno 1985 (PDF)](https://documenti.camera.it/_dati/leg09/lavori/stenografici/sed0323/sed0323.pdf)\n\n### 5. 1985-12-24 · Tor Lupara di Mentana (Roma, Lazio) · «Le mamme di Villa Azzurra» riconquistano l'ala ristrutturata dopo tre anni in portineria (Nel bene)\n- **Struttura e contesto:** Clinica «Villa Azzurra» e presidio di accettazione della USL RM 24 a Tor Lupara di Mentana.\n- **Fatti documentati:** Dopo il sequestro giudiziario del giugno 1982 e le denunce sulle violenze seguite al trasferimento coatto nell'OP di Guidonia «La Martellona», dieci ragazzi con disabilità psichica e fisica erano rimasti per oltre due anni nelle anguste stanzette dell'accettazione della USL davanti a Villa Azzurra, mentre altri trenta erano stati sistemati nel geriatrico di Tor Lupara. Per tre anni le loro madri (tra cui Anna Laicardi e una madre trasferitasi dalla Sardegna per stare accanto al figlio) hanno dormito e mangiato giorno e notte accanto a loro, bloccando anche il traffico sulla via Nomentana il 7 giugno 1985 contro l'arresto dei lavori e le pretese economiche del proprietario Delfo Faroni (360 milioni l'anno d'affitto più arretrati). Nella notte tra il 23 e il 24 dicembre 1985 «le mamme di Villa Azzurra» spostano insieme agli operai USL brande e materassi dalla portineria alle dodici stanze ristrutturate capaci di ospitare fino a quaranta ragazzi, rivendicando una gestione pubblica USL.\n- **Fonti:** [Archivio storico l'Unità · 8 giugno 1985, p. 16](https://archivio.unita.news/assets/main/1985/06/08/page_016.pdf) · [Archivio storico l'Unità · 24 dicembre 1985, p. 20](https://archivio.unita.news/assets/main/1985/12/24/page_020.pdf)\n"
+    },
     "report-giornalieri/2027-01-01-dimenticati-1984.md": {
       "title": "2027-01-01-dimenticati-1984",
       "content": "# Report «I Dimenticati» · 1 gennaio 2027 (Anno studiato: 1984)\n\n**App:** pz · Archivio «I Dimenticati» (linea del tempo 1973-oggi · La Legge sulla carta vs La Realtà dei corpi)  \n**Cursore anno studiato:** 1984 (anno chiuso e completato; cursore avanzato a 1985)  \n**Fonti incrociate:** Prospettive assistenziali n. 66 (1984), Gazzetta Ufficiale / ANEP, Consulta OnLine (`giurcost.org`), Consiglio Regionale della Lombardia, Assemblea Legislativa Emilia-Romagna, Archivio storico *l'Unità*, Rivista Savej, Cooperativa Sociale Il Margine, Polo del '900, Itinerari Basagliani.\n\n---\n\n## A) Quadro normativo dettagliato dell'anno (1984)\n\nNel 1984 il cantiere psichiatrico italiano si spacca lungo due linee opposte: da un lato l'offensiva governativa per riscrivere la Legge 180 con il Disegno di legge Degan n. 1429 («180 bis»), la persistenza degli ospedali psichiatrici giudiziari e i compromessi regionali sui contenitori medio-grandi; dall'altro le sentenze garantiste della Corte Costituzionale sugli OPG, il riconoscimento formale dell'Educatore Professionale nel SSN e la resistenza di operatori, utenti e movimenti a Roma, Trieste, Collegno e nel Mezzogiorno.\n\n### 1. Ministero della Sanità · Decreto Ministeriale 10 febbraio 1984 (Decreto Degan, G.U. n. 45 del 15 febbraio 1984)\n- **Sulla carta:** Riconosce formalmente nel Servizio Sanitario Nazionale il profilo professionale dell'Educatore Professionale, assegnandogli il compito di curare «il recupero e il reinserimento di soggetti portatori di menomazioni psico fisiche» previo corso abilitante almeno biennale.\n- **Sul piano reale:** Pur aprendo la strada a corsi regionali e al lavoro educativo nelle comunità e nei comprensori liberati (come il Centro Sociale Basaglia di Collegno o Trieste, dove nel 1984 nasce Radio Fragola al Padiglione M), il decreto verrà annullato dal Consiglio di Stato nel 1990 per vizi formali e i ruoli territoriali resteranno carenti per oltre un decennio.\n- **Fonti ufficiali:** [EducatoreProfessionale.it · D.M. 10 febbraio 1984](https://www.educatoreprofessionale.it/norme-e-sentenze) · [ANEP · Profilo Educatore Professionale](https://www.anep.it/profiloprofessionale) · [Itinerari Basagliani · Radio Fragola 1984](https://www.itineraribasagliani.org/salute-mentale-e-comunicazione-lesperienza-di-radio-fragola/)\n\n### 2. Governo Craxi I · Disegno di legge n. 1429 (15 marzo 1984, Ministro della Sanità Costante Degan: la «180 bis»)\n- **Sulla carta:** Modifica gli artt. 34, 35 e 64 della Legge 833/1978: istituisce «strutture e residenze apposite per i trattamenti protratti», trasforma il tetto massimo di 15 posti letto degli SPDC in un pavimento minimo («non può essere inferiore ad uno per ogni diecimila abitanti»), reintroduce la «sorveglianza sanitaria del malato» e consente in urgenza l'attestazione del ricovero coattivo senza doppia convalida esterna.\n- **Sul piano reale:** Suscita la ferma opposizione di Franca Ongaro Basaglia, di Psichiatria Democratica e del convegno internazionale del Réseau a Roma (2-7 maggio 1984), mentre legittima di fatto l'esplosione delle convenzioni private al Sud e il ritorno a logiche custodialistiche negli istituti chiusi.\n- **Fonti ufficiali:** [Prospettive assistenziali n. 66 · Testo integrale a raffronto DDL n. 1429](https://www.fondazionepromozionesociale.it/PA_Indice/066/66_raffronto_del_disegno_di_legge.htm) · [Prospettive assistenziali n. 66 · Enrico Pascal](https://www.fondazionepromozionesociale.it/PA_Indice/066/66_legge_180_e_progetti.htm) · [l'Unità · Dibattito 6 marzo 1984](https://archivio.unita.news/assets/main/1984/03/06/page_001.pdf)\n\n### 3. Corte Costituzionale · Sentenza n. 233 (13 / 30 luglio 1984, G.U. n. 218 dell'8 agosto 1984)\n- **Sulla carta:** Su ordinanze siciliane di Catania (casi Giuseppe Barbagallo, Salvatore Nicolosi e Gaetana Alma) e Trapani (Nicolò Giacalone), dichiara l'illegittimità costituzionale dell'art. 384, n. 2, c.p.p. nella parte in cui impediva al Giudice istruttore, in caso di proscioglimento per infermità psichica, di applicare le circostanze attenuanti ed effettuare il giudizio di comparazione ex art. 69 c.p. ai fini del ricovero in OPG ex art. 222 c.p.\n- **Sul piano reale:** Elimina una grave disparità tra fase istruttoria e dibattimento che spediva automaticamente in OPG imputati prosciolti per reati bagatellari o aggravati sulla sola pena edittale, lasciando però invariato l'impianto detentivo dell'art. 222 c.p.\n- **Fonte ufficiale:** [Consulta OnLine · Sentenza n. 233/1984](https://giurcost.org/decisioni/1984/0233s-84.html)\n\n### 4. Corte Costituzionale · Sentenza n. 269 (3 / 6 dicembre 1984) su sospensione del processo e OPG\n- **Sulla carta:** Esaminando il ricorso del Giudice istruttore di Perugia sull'art. 88, commi 1 e 3, c.p.p. (rischio di detenzione a vita in OPG durante la sospensione del processo per infermità mentale sopravvenuta), dichiara la questione inammissibile ma chiarisce che il ricovero in OPG scatta solo «ove occorra», potendo e dovendo restare disgiunto dalla sospensione del procedimento.\n- **Sul piano reale:** Nonostante il chiarimento interpretativo, negli OPG italiani la figura degli internati «in sospensione di giudizio» continuò per anni a generare detenzioni indefinite senza processo.\n- **Fonte ufficiale:** [Consulta OnLine · Sentenza n. 269/1984](https://giurcost.org/decisioni/1984/0269s-84.html)\n\n### 5. Regione Lombardia · L.R. 31 dicembre 1984, n. 67 e Regione Emilia-Romagna · L.R. 27 febbraio 1984, n. 7\n- **Sulla carta:** L'Emilia-Romagna (art. 10 L.R. 7/1984) consolida i parametri di riparto per comunità protette, gruppi-appartamento e chiusura progressiva degli O.P.; la Lombardia (L.R. 67/1984) istituisce i Dipartimenti di salute mentale e i centri psico-sociali in tutte le USSL per il superamento dei manicomi.\n- **Sul piano reale:** L'art. 3 della legge lombarda autorizza tuttavia «comunità terapeutiche» ex manicomiali da 25 a 35 posti letto ciascuna e centri residenziali da 12 a 20 posti, consentendo a mega-complessi come Mombello di sopravvivere come strutture segregate per oltre quindici anni ancora.\n- **Fonti ufficiali:** [Consiglio Regionale della Lombardia · L.R. 31 dicembre 1984, n. 67](https://normelombardia.consiglio.regione.lombardia.it/normelombardia/accessibile/xmain.aspx?view=showdoc&iddoc=lr001984123100067) · [Edizioni Europee · L.R. 67/1984](https://edizionieuropee.it/law/html/121/lo2_01_092.html) · [Assemblea Emilia-Romagna · L.R. 7/1984](https://demetra.regione.emilia-romagna.it/al/articolo?urn=urn:nir:regione.emilia.romagna:legge:1984-02-27;7&dl=LR/3/1984/LR_1984_7_s1/LR_1984_7_s1_v1.xml&dl_db=y&dl_t=text/xml&dl_a=y&dl_id=10&pr=idx,0;artic,0;articparziale,1&anc=art10)\n\n---\n\n## B) Le 5 storie da inchiesta selezionate oggi (1984, in ordine cronologico)\n\n### 1. 1984-03-18 · Mentana e Guidonia (Roma) · I giovani di «Villa Azzurra» trasferiti al «Divina Provvidenza»: picchiati con bastoni e costretti ad abusi sessuali (Nel male)\n- **Struttura e contesto:** Villa Azzurra (Tor Lupara di Mentana) e Ospedale Psichiatrico «Divina Provvidenza» di Guidonia.\n- **Fatti documentati:** A quasi due anni dal blitz del 1982 su Villa Azzurra, l'indagine del pretore di Tivoli Croce rivela nel marzo 1984 che, dopo il trasferimento coatto in pullman nel manicomio «Divina Provvidenza» di Guidonia (e probabilmente anche al rientro nella clinica riaperta), i giovani ospiti con disabilità psichiche e fisiche erano stati picchiati ripetutamente a calci e pugni, colpiti con scope e bastoni e costretti dai sorveglianti ad avere rapporti sessuali fra loro. Arrestati sei dipendenti su denuncia di altri operatori.\n- **Fonte:** [Archivio storico l'Unità · 18 marzo 1984, p. 16](https://archivio.unita.news/assets/main/1984/03/18/page_016.pdf)\n\n### 2. 1984-03-24 · Amantea, Cosenza, Nocera Inferiore, Catania e Palermo · Inchiesta «Nel Sud è ancora manicomio» (Nel male)\n- **Struttura e contesto:** Istituto privato di Amantea, Ospedale Psichiatrico Consortile di Nocera Inferiore, 18 cliniche private di Catania e Ospedale Psichiatrico di Palermo.\n- **Fatti documentati:** Mentre il governo presenta il DDL Degan, l'inchiesta di Giancarlo Angeloni su *l'Unità* documenta la realtà meridionale: ad Amantea oltre 500 persone (ex degenti, disabili, anziani, ragazzi illegittimi) vivono rinchiuse in un istituto privato gestito da un prete con un solo parente consulente psichiatrico una volta a settimana; la Provincia di Cosenza tiene «deportati» 240 assistiti a Nocera Inferiore spendendo circa un miliardo l'anno per soli 30 di loro; in Sicilia 858 ex degenti su 1.893 dimessi sono stati convogliati in blocco in 18 case private catanesi e a Palermo vecchi reparti manicomiali diventano per sola etichetta «centri residenziali» aperti a nuovi ricoveri.\n- **Fonte:** [Archivio storico l'Unità · 24 marzo 1984, p. 4](https://archivio.unita.news/assets/main/1984/03/24/page_004.pdf)\n\n### 3. 1984-06 · Collegno (Torino) · Felice Fischetti, i laboratori de «Il Margine» e l'incontro con Natalia Ginzburg (Nel bene)\n- **Struttura e contesto:** Ex Ospedale Psichiatrico di Collegno, Centro Sociale Basaglia (Cooperativa Il Margine).\n- **Fatti documentati:** Nato nel 1931 a Guardia Lombardi (Avellino), ex carrettiere, minatore in Belgio e Francia, legionario in Algeria, operaio a Torino internato nel manicomio di Collegno dalla primavera 1961 («legato per i piedi ai termosifoni»), Felice Fischetti trascorre quasi trent'anni tra le mura manicomiali trovando nella poesia l'unico spazio di resistenza. Nel 1984 i laboratori del Centro Sociale Basaglia guidati dalla cooperativa Il Margine pubblicano «Versi del pensiero mistero», presentato al Teatrino di Collegno insieme a Natalia Ginzburg.\n- **Fonti:** [Rivista Savej · Felice Fischetti](https://rivistasavej.it/lung/2024/felice-fischetti-tra-erranza-e-creazione) · [Il Margine · Chi siamo](https://www.ilmargine.it/chi-siamo/) · [Polo del '900 Torino](https://archivi.polodel900.it/entita/Cooperativa%20sociale%20La%20Nuova%20Cooperativa)\n\n### 4. 1984-07-11 · Roma · Giorgio Tibaldeschi, morto con l'acido muriatico al Santa Maria della Pietà sotto «sorveglianza a vista» (Nel male)\n- **Struttura e contesto:** Ospedale Psichiatrico Santa Maria della Pietà, Roma.\n- **Fatti documentati:** Ricoverato al Santa Maria della Pietà con grave depressione e prescrizione medica di sorveglianza «a vista», il 10 aprile 1978 Giorgio Tibaldeschi riesce ad allontanarsi senza alcun controllo, procurarsi acido muriatico e ingerirlo, morendo il giorno dopo fra atroci sofferenze. L'11 luglio 1984 il giudice Riccardo Morra rinvia a giudizio l'infermiere Tito Salaris e tre medici (Francesco Borghi, Mario Scatraglia, Alessandro Mero) per omicidio colposo aggravato, descrivendo nell'ordinanza lo «scadente livello di sensibilità deontologica» e «il quadro avvilente di un servizio pubblico essenziale, organizzato approssimativamente».\n- **Fonte:** [Archivio storico l'Unità · 11 luglio 1984, p. 14](https://archivio.unita.news/assets/main/1984/07/11/page_014.pdf)\n\n### 5. 1984-12-18 · Roma / Sicilia · Giuseppe Soli, assolto nel marzo 1984 dopo 15 anni da presunto «mostro» e abbandonato in baracca senza cure (Nel male)\n- **Struttura e contesto:** Ex Ospedale Psichiatrico Santa Maria della Pietà e baraccamento a Roma (assenza di servizi territoriali).\n- **Fatti documentati:** Nato in Sicilia e schizofrenico dai vent'anni, dopo dieci anni di internamento al Santa Maria della Pietà Giuseppe Soli viene travolto nel 1970 come capro espiatorio per il caso Dominici e trattenuto per quindici anni fra carcere, manicomio e processi fino all'assoluzione piena del 19 marzo 1984 (a 46 anni). Tornato nella sua baracca senza casa né cure, nell'estate 1984 digiuna per quaranta giorni pur di ottenere un ricovero, lasciando l'intero peso dell'assistenza sulla madre anziana e sulla sorella Rosetta (con un sussidio provvisorio da 200.000 lire).\n- **Fonte:** [Archivio storico l'Unità · 18 dicembre 1984, p. 14](https://archivio.unita.news/assets/main/1984/12/18/page_014.pdf)\n"
